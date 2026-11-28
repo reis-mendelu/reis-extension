@@ -12,7 +12,7 @@ import { useNotificationFeed } from '../useNotificationFeed';
  */
 const row = (id: string, day: string) => ({
   id,
-  associationId: 'au_frrms',
+  associationId: 'supef',
   subscribersOnly: false,
   title: id,
   body: id,
