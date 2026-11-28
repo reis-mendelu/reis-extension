@@ -41,6 +41,9 @@ export interface Facts {
   tapSize: string;
 }
 
+/** Every fixture table, in page order: one that goes missing would quietly take its check with it. */
+const FIXTURE_TABLES = ['exam', 'cards', 'att', 'plan', 'scroller', 'people', 'filter'];
+
 export function problems(width: number, f: Facts): string[] {
   const out: string[] = [];
   if (!f.styled) out.push('the frame stylesheet was not applied');
@@ -71,6 +74,9 @@ export function problems(width: number, f: Facts): string[] {
   if (f.hiddenRow !== 'hidden') out.push('a row IS hides is shown as a card');
   if (!f.registerVisible)
     out.push('the exam register control is not on screen without scrolling sideways');
+  const found = f.tables.map((t) => t.id).join(' ');
+  if (found !== FIXTURE_TABLES.join(' '))
+    out.push(`fixture tables measured: "${found}", expected "${FIXTURE_TABLES.join(' ')}"`);
   for (const t of f.tables) {
     if (t.expect === 'scroll') {
       if (!t.scrollsByTouch) out.push(`#${t.id} should scroll inside its own box and does not`);

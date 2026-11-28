@@ -166,7 +166,7 @@ input, select, textarea, button { font-size: 16px; }
 .mainpage table.reis-att tr > td.a-op3 { grid-column: 10; }
 .mainpage table.reis-att tr > td.a-op4 { grid-column: 11; }
 .mainpage table.reis-att tr > td.a-set { grid-column: 12; }
-.mainpage table.reis-att tr > td.reis-dash { visibility: hidden; }
+.mainpage table.reis-att tr > td.reis-dash:not(.a-week) { visibility: hidden; }
 .mainpage table.reis-att tr > td.a-slot { grid-column: 1 / -1; font-size: 12px !important; color: #55606a; }
 .mainpage table.reis-att tr > td.a-week { display: flex !important; flex-direction: column; align-items: center; align-self: stretch; box-sizing: border-box; min-height: 46px; padding: 3px !important; overflow: hidden; border: 1px solid #e1e5df !important; border-radius: 6px; font-size: 6px !important; }
 .mainpage table.reis-att tr > td.a-week::before { content: attr(data-label); flex: 0 0 auto; font-size: 9px; line-height: 12px; color: #7a858f; }
