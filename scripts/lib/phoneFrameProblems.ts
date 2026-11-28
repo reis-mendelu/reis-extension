@@ -42,7 +42,20 @@ export interface Facts {
 }
 
 /** Every fixture table, in page order: one that goes missing would quietly take its check with it. */
-const FIXTURE_TABLES = ['exam', 'cards', 'att', 'plan', 'scroller', 'people', 'filter'];
+const FIXTURE_TABLES = [
+  'exam',
+  'cards',
+  'att',
+  'formtight',
+  'details',
+  'schedule',
+  'plan',
+  'scroller',
+  'people',
+  'empty',
+  'squeezed',
+  'filter',
+];
 
 export function problems(width: number, f: Facts): string[] {
   const out: string[] = [];
