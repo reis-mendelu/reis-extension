@@ -49,9 +49,16 @@ export function findOverlaps() {
       if (getComputedStyle(p).position === 'fixed') return true;
     return false;
   };
+  // Opacity is not inherited: a control inside a transparent box is not seen either.
   const seen = (el) => {
-    const cs = getComputedStyle(el);
-    return cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05;
+    if (getComputedStyle(el).visibility === 'hidden') return false;
+    let alpha = 1;
+    for (let p = el; p; p = p.parentElement) {
+      const cs = getComputedStyle(p);
+      if (cs.display === 'none') return false;
+      alpha *= Number(cs.opacity);
+    }
+    return alpha > 0.05;
   };
   const marks = [];
   // Icons and pictures: the drawn box (an IS icon's svg is positioned inside its span).

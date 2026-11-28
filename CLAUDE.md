@@ -485,7 +485,8 @@ These are enforced by linting and project convention:
   one inline `zoom` on IS's tables and boxes, and takes its own back when the
   phone is turned: nothing in an IS page is created, moved or removed, and the
   stylesheet hides only what a card replaces. Every rule is general, decided by
-  what an element measures and never by which page it is on, and
+  what an element measures and by a table's structure and header words (the
+  two layouts of their own are found that way too), never by a page's URL, and
   `npm run check:phone-frame` holds an example of each pattern and fails on
   overlapping, squeezed or protruding content. Phone only:
   `src/test/guards/isPhoneFrameIsPhoneOnly.test.ts`.

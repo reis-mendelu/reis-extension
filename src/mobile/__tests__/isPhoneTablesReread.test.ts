@@ -116,7 +116,9 @@ describe('the phone script re-reading IS tables', () => {
       loaded = resolve;
     });
     window.dispatchEvent(new Event('load'));
-    await new Promise((resolve) => setTimeout(resolve, 50));
+    // The script asked for the frame on `load`, before this callback: it has run once this does.
+    await new Promise((resolve) => (window.requestAnimationFrame ?? setTimeout)(resolve));
+    await Promise.resolve();
     expect($('#t').classList.contains('reis-cards')).toBe(false);
 
     size('#t', 900);

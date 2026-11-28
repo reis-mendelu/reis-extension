@@ -85,6 +85,18 @@ describe('the phone script and IS tables', () => {
     expect(cells[9]!.getAttribute('data-label')).toBe(headers[9]);
   });
 
+  // The columns are found by their header words, not by where they stand.
+  it('follows the headers when IS puts the exam columns in another order', () => {
+    document.body.innerHTML = page(exam([...EXAM_CZ].reverse()));
+    size('#t', 1000);
+    run();
+    expect($('#t').classList.contains('reis-exam')).toBe(true);
+    const cells = [...$('#t tbody tr').children] as HTMLElement[];
+    expect(cells.map((c) => [...c.classList].find((k) => k.startsWith('x-')))).toEqual(
+      [...EXAM_KEYS].reverse().map((k) => `x-${k}`)
+    );
+  });
+
   it('reads the two header rows of List záznamníku and keeps a second time slot', () => {
     document.body.innerHTML = page(ATTENDANCE);
     size('#t', 1300);
