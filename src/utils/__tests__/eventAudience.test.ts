@@ -41,9 +41,24 @@ describe('audienceOf', () => {
 });
 
 describe('canSee', () => {
-  it('public events are for everyone', () => {
+  it('public events of a non-faculty society are for everyone', () => {
     expect(canSee(ev('esn', false), cat, frrms)).toBe(true);
-    expect(canSee(ev('supef'), cat, unknown)).toBe(true);
+    expect(canSee(ev('reis'), cat, frrms)).toBe(true);
+  });
+
+  // 2026-11-28: switching to another study changed nothing on the map, because a
+  // faculty society's PUBLIC events were shown to every faculty. Events follow
+  // the student's faculty; only a viewer whose faculty is not known yet (first
+  // launch, before IS answers) still sees them, as before.
+  it("a faculty society's events follow the faculty, public or not", () => {
+    expect(canSee(ev('supef', false), cat, pef)).toBe(true);
+    expect(canSee(ev('supef', false), cat, frrms)).toBe(false);
+    expect(canSee(ev('au_frrms', false), cat, frrms)).toBe(true);
+    expect(canSee(ev('au_frrms'), cat, pef)).toBe(false);
+  });
+
+  it('an unknown faculty still sees public faculty events', () => {
+    expect(canSee(ev('supef', false), cat, unknown)).toBe(true);
   });
 
   it('a faculty society restricts to its faculty, strictly', () => {
@@ -110,7 +125,7 @@ describe('canSee: partners obey their audience, whatever subscribersOnly says', 
     expect(canSee(ev('ey', false), cat, frrms)).toBe(false);
   });
   it('societies keep their faculty rule', () => {
-    expect(canSee(ev('supef', false), withSap, frrms)).toBe(true);
+    expect(canSee(ev('supef', false), withSap, frrms)).toBe(false);
     expect(canSee(ev('supef', true), withSap, frrms)).toBe(false);
   });
 });
