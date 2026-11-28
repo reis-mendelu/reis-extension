@@ -37,7 +37,8 @@ describe('Novinky audience', () => {
         notifications: {
           ...useAppStore.getState().notifications,
           data: [
-            row('pub', 'au_frrms', false),
+            row('pub', 'supef', false),
+            row('otherFacultyPub', 'au_frrms', false),
             row('mine', 'supef', true),
             row('esn', 'esn', true),
             row('esnPub', 'esn', false),
@@ -50,7 +51,7 @@ describe('Novinky audience', () => {
     );
   });
 
-  it("shows public events, my faculty's own and reIS rows, without any follow", () => {
+  it("shows my faculty's events, public or not, ESN's public ones and reIS rows, without any follow", () => {
     const { result } = renderHook(() => useNotificationFeed());
     expect(result.current.notifications.map((n) => n.id)).toEqual([
       'pub',
@@ -72,7 +73,7 @@ describe('Novinky audience', () => {
     );
     const { result } = renderHook(() => useNotificationFeed());
     expect(result.current.notifications.map((n) => n.id)).toEqual([
-      'pub',
+      'otherFacultyPub',
       'esnPub',
       'frrms',
       'reisNotice',

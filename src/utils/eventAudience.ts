@@ -77,7 +77,15 @@ export function canSee(
   // Partners reach their audience and nobody else, whatever the event's own
   // flag (spec 2026-10-09). Noise control, like the rest of this file.
   if (society && isPartner(society)) return matchesAudience(society.audience, viewer);
-  if (!event.subscribersOnly) return true;
+  if (!event.subscribersOnly) {
+    // A faculty society's events follow the student's faculty, public or not:
+    // before this, a student who switched to another study still saw the
+    // previous faculty's events, because "public" meant every faculty. A viewer
+    // whose faculty is not known yet (first launch) still sees them.
+    const faculty = audienceOf(society);
+    if (faculty === 'everyone' || faculty === 'erasmus') return true;
+    return viewer.facultyKey === null || viewer.facultyKey === faculty;
+  }
   // Restricted, by a society we cannot name: hide rather than guess an audience.
   if (!society) return false;
   const audience = audienceOf(society);

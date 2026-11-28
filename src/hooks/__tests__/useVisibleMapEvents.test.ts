@@ -39,7 +39,14 @@ describe('useVisibleMapEvents', () => {
   });
 
   it('a regular student sees what they always did', () => {
-    expect(ids()).toEqual(['esn-public', 'supef-public', 'frrms-public', 'ey', 'reis']);
+    expect(ids()).toEqual(['esn-public', 'supef-public', 'ey', 'reis']);
+  });
+
+  // A faculty society's events follow the faculty, so switching to another
+  // study changes the map (reported 2026-11-28).
+  it("follows the faculty: an FRRMS student sees AU FRRMS's events and not SU PEF's", () => {
+    useAppStore.setState({ userFaculty: 'FRRMS', userProgramme: 'B-ER' });
+    expect(ids()).toEqual(['esn-public', 'frrms-public', 'reis']);
   });
 
   it("an exchange student (Z-EXC) sees ESN only, and reIS's own", () => {
@@ -49,13 +56,6 @@ describe('useVisibleMapEvents', () => {
 
   it('the Erasmus text flag alone adds ESN events and hides nothing', () => {
     useAppStore.setState({ isErasmus: true });
-    expect(ids()).toEqual([
-      'esn-public',
-      'esn-erasmus',
-      'supef-public',
-      'frrms-public',
-      'ey',
-      'reis',
-    ]);
+    expect(ids()).toEqual(['esn-public', 'esn-erasmus', 'supef-public', 'ey', 'reis']);
   });
 });
