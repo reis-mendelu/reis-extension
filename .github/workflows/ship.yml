@@ -335,7 +335,7 @@ jobs:
       - run: npm ci
       - name: Build the .mcpb and the plugin
         run: npm run mcp:pack && npm run mcp:plugin
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: reis-for-claude
           # The plugin keeps its manifest in .claude-plugin/.
