@@ -238,6 +238,11 @@ export const FLOWS: Flow[] = [
         'you tap the "Data pro projekt" line above the open odevzdávárny of any subject (shown only to students of Otevřená informatika and Aplikovaná informatika), once per app session; stored as one row per install per day',
         'the random install identifier, the school and the fixed `project_data_opened` label. We cannot see which subject or box, and nothing about what you do with the data',
       ],
+      [
+        'Store rating asked',
+        "the mobile app asks your phone for its own app-store rating dialog, right after you register for an exam or after you have read three files in reIS's reader (at most once in 120 days), stored as one row per install per day",
+        'the random install identifier, the school and one fixed label (`store_review_asked_exam`, `store_review_asked_file`). We count that reIS asked, never whether your phone showed the dialog or whether you rated',
+      ],
     ],
     stores: {
       // Which screens an install opened is "how the user interacts with the

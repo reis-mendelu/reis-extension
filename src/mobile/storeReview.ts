@@ -1,6 +1,7 @@
 import { getPlatform } from '../platform';
 import { isDemoMode } from '../errors/demoMode';
 import { logError } from '../utils/reportError';
+import { trackFeatureSignal, type FeatureSignal } from '../api/featureUsage';
 import { IndexedDBService, STORE_REVIEW_KEY } from '../services/storage/IndexedDBService';
 import {
   markAsked,
@@ -15,9 +16,10 @@ import {
  * The OS's store-rating dialog on the phone and iPad. The rule for WHEN is in
  * utils/storeReviewDecision.ts; this file keeps the record and asks the OS.
  *
- * Nothing here reaches reIS: the record stays in IndexedDB on the device, and
- * whether the student rated, or even saw a dialog, is never known — neither OS
- * tells the app. So there is no feature counter and no disclosure change.
+ * The record stays in IndexedDB on the device. Whether the student rated, or
+ * even saw a dialog, is never known — neither OS tells the app. The only thing
+ * that reaches reIS is the install-level counter that reIS ASKED (2026-11-30:
+ * `store_review_asked_*`, one label per moment), never the record itself.
  *
  * Some callers are shared code (useExamActions), so every
  * entry point returns early outside Capacitor, and the plugin is imported
@@ -41,6 +43,11 @@ export const STORE_REVIEW_MOMENTS = {
   file_reader_closed: true,
 } as const;
 export type StoreReviewMoment = keyof typeof STORE_REVIEW_MOMENTS;
+
+const ASKED_SIGNAL: Record<StoreReviewMoment, FeatureSignal> = {
+  exam_registered: 'store_review_asked_exam',
+  file_reader_closed: 'store_review_asked_file',
+};
 
 /** Lets the success toast land and the sheet close before the OS dialog. */
 export const ASK_DELAY_MS = 1500;
@@ -133,6 +140,9 @@ export async function maybeAskForStoreReview(moment: StoreReviewMoment): Promise
   setTimeout(() => {
     void import('@capacitor-community/in-app-review')
       .then(({ InAppReview }) => InAppReview.requestReview())
+      // Counted once the OS took the ask (Android rejects outside Play). It is the
+      // ask that is counted, never whether a dialog appeared or a rating followed.
+      .then(() => trackFeatureSignal(ASKED_SIGNAL[moment]))
       // Android rejects on any build not installed from Play.
       .catch((e: unknown) => logError('Mobile.storeReview', e))
       .finally(() => {
