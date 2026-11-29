@@ -1471,7 +1471,7 @@
     },
     "studyAids": {
       "title": "Study aids",
-      "note": "The link to mendelu.app under Subjects. Shown only to students of the chosen faculties and programmes, and only once switched on.",
+      "note": "Links for some students: mendelu.app under Subjects and a programme's Discord in the profile. Shown only to students of the chosen faculties and programmes, and only once switched on.",
       "audience": "Who sees the link",
       "active": "Show to students",
       "save": "Save",

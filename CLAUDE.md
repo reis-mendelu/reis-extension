@@ -369,9 +369,12 @@ Supabase, never a list in code**, so the admin console can retarget or remove
 it without a store release. The audience is tokens (`af`, `pef:B-OI`,
 `mendelu`), decided on the device by `matchesAudience(tokens, useViewer())`.
 
-- A link under Předměty (mendelu.app, a programme's Discord) is a `study_aids`
-  row (audience, on/off) plus an entry in `src/data/studyAids.ts` (URL, label,
-  counter, icon). Every matching link is shown, on both trees.
+- A link for some students (mendelu.app under Předměty, a programme's Discord in
+  the profile) is a `study_aids` row (audience, on/off) plus an entry in
+  `src/data/studyAids.ts` (URL, label, counter, icon, and `home`: where it is
+  shown). Every matching link is shown, on both trees: the Předměty rows and the
+  profile rows (`CommunityLinks` in the extension's popup, `CommunityRows` in
+  Profil) each ask `useStudyAids(home)`; `studyAidsPlacement.test.ts` pins it.
   `src/test/guards/studyAidsRegistry.test.ts` names what a new entry still
   needs: seed row, counter label, allowed host, disclosure, both languages.
 - A partner's audience is `societies.audience`.

@@ -8,6 +8,7 @@ import { StudySwitcher } from '../../StudySwitcher/StudySwitcher';
 import { ProfileIdentity } from './profile/ProfileIdentity';
 import { IskamProfileRow } from './profile/IskamProfileRow';
 import { HelpRow } from './profile/HelpRow';
+import { CommunityRows } from './profile/CommunityRows';
 import { NavRow } from '../primitives/NavRow';
 import { ScreenHeader } from './calendar/ScreenHeader';
 import { AlwaysScrollable } from '../primitives/AlwaysScrollable';
@@ -99,6 +100,11 @@ export function ProfileScreen() {
             sublabel={t('mobile.student.documentsSub')}
             onClick={() => pushSheet({ kind: 'docs' })}
           />
+
+          {/* Your programme's Discord (2026-11-29, moved from Předměty: only
+            informatics students use it). One row for those students, nothing
+            for the rest, so the budget above holds for everyone else. */}
+          <CommunityRows />
 
           {hasAdminSession && (
             <NavRow icon={ShieldCheck} label={t('admin.entry')} onClick={openSocietyAdmin} />
