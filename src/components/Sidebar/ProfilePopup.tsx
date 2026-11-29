@@ -19,6 +19,7 @@ import { RateReisLink } from './Profile/RateReisLink';
 import { HelpLink } from './Profile/HelpLink';
 import { ContactLink } from './Profile/ContactLink';
 import { PartnersBlock } from '../Partners/PartnersBlock';
+import { CommunityLinks } from './Profile/CommunityLinks';
 import { desktopEduroamTarget } from '../../utils/desktopEduroamTarget';
 import { useLongPress } from '../../hooks/ui/useLongPress';
 import { StudySwitcher } from '../StudySwitcher/StudySwitcher';
@@ -160,6 +161,11 @@ export function ProfilePopup({ isOpen, onClose }: { isOpen: boolean; onClose?: (
             </button>
           </div>
         )}
+
+        {/* Your programme's Discord, as on the phone's Profil (2026-11-29): it
+            moved here from Předměty because only informatics students use it.
+            Renders nothing for a programme without a server. */}
+        <CommunityLinks className="border-b border-base-200 py-1 empty:hidden" />
 
         {/* Who reIS works with, as on the phone's Profil (spec 2026-10-09):
             partners reach their field on every product, the extension too.

@@ -7,8 +7,8 @@ import cs from '../../i18n/locales/cs.json';
 import en from '../../i18n/locales/en.json';
 
 /**
- * A link under Předměty shown to some students only (`src/data/studyAids.ts`:
- * mendelu.app, the programme Discord servers) needs the same handful of pieces
+ * A link shown to some students only (`src/data/studyAids.ts`: mendelu.app under
+ * Předměty, the programme Discord servers in the profile) needs the same handful of pieces
  * in six places, and a missing one fails silently: no seeded row shows the link
  * to nobody, a host outside the allow-list escapes the privacy filing, a counter
  * nobody discloses is a store-form lie. This names, per entry, what it still

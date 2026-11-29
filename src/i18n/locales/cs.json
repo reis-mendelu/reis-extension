@@ -1471,7 +1471,7 @@
     },
     "studyAids": {
       "title": "Studijní opory",
-      "note": "Odkaz na mendelu.app pod Předměty. Ukáže se jen studentům vybraných fakult a programů, a to až po zapnutí.",
+      "note": "Odkazy pro vybrané studenty: mendelu.app pod Předměty a Discord programu v profilu. Ukáže se jen studentům vybraných fakult a programů, a to až po zapnutí.",
       "audience": "Komu se odkaz ukáže",
       "active": "Zobrazovat studentům",
       "save": "Uložit",

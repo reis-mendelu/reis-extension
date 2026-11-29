@@ -1,8 +1,10 @@
 import type { FeatureSignal } from '../api/featureUsage';
 
 /**
- * The links shown under Předměty to some students only, keyed by `study_aids.id`:
- * mendelu.app's study aids, and each programme's Discord server.
+ * The links shown to some students only, keyed by `study_aids.id`: mendelu.app's
+ * study aids (under Předměty) and each programme's Discord server (in the
+ * profile, since 2026-11-29: only informatics students use Discord, so under
+ * Předměty it was noise to everyone else).
  *
  * Only what is fixed per link lives here: where it goes, what it says and what
  * counts its tap. WHO sees it is a row of the `study_aids` table with the same
@@ -22,6 +24,12 @@ import type { FeatureSignal } from '../api/featureUsage';
 export interface StudyAidsEntry {
   /** `study_aids.id` of the row that holds this link's audience. */
   id: string;
+  /**
+   * Where it is shown, on both trees: under the subjects, or in the profile
+   * (the extension's profile popup, the phone's Profil tab). A place is fixed
+   * per link like its icon; who sees it stays the row's audience.
+   */
+  home: 'subjects' | 'profile';
   url: string;
   /**
    * What counts a tap: the installs that tapped, which can be handed to whoever
@@ -39,6 +47,7 @@ export interface StudyAidsEntry {
 export const STUDY_AIDS: readonly StudyAidsEntry[] = [
   {
     id: 'mendelu-app',
+    home: 'subjects',
     url: 'https://mendelu.app/',
     clickSignal: 'study_aids_click_mendelu_app',
     labelKey: 'subjects.studyAids',
@@ -48,6 +57,7 @@ export const STUDY_AIDS: readonly StudyAidsEntry[] = [
   {
     // Otevřená informatika, the B-OI students' server (2026-11-27).
     id: 'discord-b-oi',
+    home: 'profile',
     url: 'https://discord.gg/fN9XrTqmVf',
     clickSignal: 'study_aids_click_discord_b_oi',
     labelKey: 'subjects.discordBOi',
@@ -57,6 +67,7 @@ export const STUDY_AIDS: readonly StudyAidsEntry[] = [
   {
     // Administrace IS/ICT, the B-AII students' server (2026-11-27).
     id: 'discord-b-aii',
+    home: 'profile',
     url: 'https://discord.gg/THue2RgVr2',
     clickSignal: 'study_aids_click_discord_b_aii',
     labelKey: 'subjects.discordBAii',

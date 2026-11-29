@@ -7,6 +7,7 @@ import { studyAidsFor } from '../studyAids';
 // `af:B-ATE`, the same shape a partner's audience has).
 const entry = (id: string): StudyAidsEntry => ({
   id,
+  home: 'subjects',
   url: `https://${id}.example/`,
   clickSignal: 'study_aids_click_mendelu_app',
   labelKey: 'subjects.studyAids',

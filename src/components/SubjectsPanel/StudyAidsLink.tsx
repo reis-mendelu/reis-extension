@@ -6,7 +6,7 @@ import { studyAidsIcon } from '../StudyAids/studyAidsIcon';
 
 /**
  * The links under the subjects for this student's field (mendelu.app's
- * "Studijní opory", their programme's Discord): the extension's half of the
+ * "Studijní opory"; a programme's Discord is in the profile popup, `CommunityLinks`): the extension's half of the
  * phone's StudyAidsRow. One card per link, each `className` apart.
  *
  * Plain `target="_blank"` links: a browser tab is exactly right in a browser.
@@ -21,7 +21,7 @@ import { studyAidsIcon } from '../StudyAids/studyAidsIcon';
  */
 export function StudyAidsLink({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
-  const aids = useStudyAids();
+  const aids = useStudyAids('subjects');
   if (aids.length === 0) return null;
 
   return (

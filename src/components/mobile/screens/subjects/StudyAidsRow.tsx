@@ -9,7 +9,7 @@ import type { StudyAidsEntry } from '../../../../data/studyAids';
 
 /**
  * The links under the semester card for this student's field (mendelu.app's
- * "Studijní opory", their programme's Discord): one tap to the site each. A
+ * "Studijní opory"; a programme's Discord is in Profil, `CommunityRows`): one tap to the site each. A
  * NavRow that leaves the app, in a card of its own per link, with the sublabel
  * saying what is behind it.
  *
@@ -25,7 +25,7 @@ import type { StudyAidsEntry } from '../../../../data/studyAids';
  */
 export function StudyAidsRow() {
   const { t } = useTranslation();
-  const aids = useStudyAids();
+  const aids = useStudyAids('subjects');
   if (aids.length === 0) return null;
 
   const open = (aid: StudyAidsEntry) => {
