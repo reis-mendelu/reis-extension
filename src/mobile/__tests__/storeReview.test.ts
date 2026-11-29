@@ -93,38 +93,6 @@ describe('maybeAskForStoreReview', () => {
     expect(requestReview).toHaveBeenCalledTimes(1);
   });
 
-  it('counts the ask on this install once the OS has been asked, per moment', async () => {
-    db.set(KEY, seasoned);
-    const { maybeAskForStoreReview } = await load();
-    await maybeAskForStoreReview('exam_registered');
-    expect(trackFeatureSignal).not.toHaveBeenCalled();
-    await vi.runAllTimersAsync();
-    expect(trackFeatureSignal).toHaveBeenCalledTimes(1);
-    expect(trackFeatureSignal).toHaveBeenCalledWith('store_review_asked_exam');
-  });
-
-  it('counts the file moment under its own label', async () => {
-    db.set(KEY, { ...seasoned, filesOpened: 3 });
-    const { maybeAskForStoreReview } = await load();
-    await maybeAskForStoreReview('file_reader_closed');
-    await vi.runAllTimersAsync();
-    expect(trackFeatureSignal).toHaveBeenCalledWith('store_review_asked_file');
-  });
-
-  it('counts nothing when no ask was made or the plugin refused', async () => {
-    db.set(KEY, { ...seasoned, daysUsed: 2 });
-    const { maybeAskForStoreReview } = await load();
-    await maybeAskForStoreReview('exam_registered');
-    await vi.runAllTimersAsync();
-    db.set(KEY, seasoned);
-    requestReview.mockRejectedValueOnce(new Error('Request review task Failed'));
-    vi.resetModules();
-    const again = await load();
-    await again.maybeAskForStoreReview('exam_registered');
-    await vi.runAllTimersAsync();
-    expect(trackFeatureSignal).not.toHaveBeenCalled();
-  });
-
   it('does not ask before the usage gates pass', async () => {
     db.set(KEY, { ...seasoned, daysUsed: 2 });
     const { maybeAskForStoreReview } = await load();

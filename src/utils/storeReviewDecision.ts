@@ -37,6 +37,9 @@ export interface StoreReviewState {
   /** Files reIS's reader has shown, across days. Absent on a record written
    *  before files were counted, which reads as none. */
   filesOpened?: number;
+  /** The counter label of an ask the OS took whose count has not reached reIS
+   *  yet (`store_review_asked_*`); retried at the next open, then cleared. */
+  unreportedAsk?: string | null;
 }
 
 const DAY_MS = 86_400_000;

@@ -89,6 +89,34 @@ function serially<T>(step: () => Promise<T>): Promise<T> {
   return run;
 }
 
+/**
+ * Counts an ask the OS took. The label is kept in the record until reIS has it,
+ * because the ask is only made once in 120 days: a send lost to bad wi-fi would
+ * otherwise be lost for good, and retried at the next open (noteAppUsedToday).
+ */
+async function reportAsk(signal: FeatureSignal): Promise<void> {
+  try {
+    await serially(async () => {
+      const state = await read();
+      if (state) await IndexedDBService.set('meta', KEY, { ...state, unreportedAsk: signal });
+    });
+    await sendUnreportedAsk();
+  } catch (e) {
+    logError('Mobile.storeReview.reportAsk', e);
+  }
+}
+
+async function sendUnreportedAsk(): Promise<void> {
+  const pending = (await read())?.unreportedAsk;
+  if (!pending || !(await trackFeatureSignal(pending as FeatureSignal))) return;
+  await serially(async () => {
+    const state = await read();
+    if (state?.unreportedAsk === pending) {
+      await IndexedDBService.set('meta', KEY, { ...state, unreportedAsk: null });
+    }
+  });
+}
+
 /** Counts today as a day of use. Called at boot and on every resume. */
 export async function noteAppUsedToday(): Promise<void> {
   if (!applies()) return;
@@ -98,6 +126,7 @@ export async function noteAppUsedToday(): Promise<void> {
       const after = noteDayUsed(before, today());
       if (after !== before) await IndexedDBService.set('meta', KEY, after);
     });
+    await sendUnreportedAsk();
   } catch (e) {
     logError('Mobile.storeReview.noteDay', e);
   }
@@ -142,7 +171,7 @@ export async function maybeAskForStoreReview(moment: StoreReviewMoment): Promise
       .then(({ InAppReview }) => InAppReview.requestReview())
       // Counted once the OS took the ask (Android rejects outside Play). It is the
       // ask that is counted, never whether a dialog appeared or a rating followed.
-      .then(() => trackFeatureSignal(ASKED_SIGNAL[moment]))
+      .then(() => reportAsk(ASKED_SIGNAL[moment]))
       // Android rejects on any build not installed from Play.
       .catch((e: unknown) => logError('Mobile.storeReview', e))
       .finally(() => {
