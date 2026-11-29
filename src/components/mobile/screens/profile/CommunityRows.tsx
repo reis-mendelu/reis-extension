@@ -17,7 +17,8 @@ import type { StudyAidsEntry } from '../../../../data/studyAids';
  * `openExternal` rather than a `target="_blank"` link: a third-party host goes
  * to the real browser view, never the IS WebView, and a Discord invite goes to
  * the Discord app (`HAS_OWN_APP`). A tap is counted on the install under the
- * link's own label, once per day per install.
+ * link's own label, once per app session (the database keeps one row per
+ * install per day).
  */
 export function CommunityRows() {
   const { t } = useTranslation();

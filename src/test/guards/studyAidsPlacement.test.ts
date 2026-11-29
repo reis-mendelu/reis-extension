@@ -33,6 +33,7 @@ describe('study-aids placement', () => {
       'components/mobile/screens/subjects/StudyAidsRow.tsx',
     ]) {
       expect(read(f), f).toContain("useStudyAids('subjects')");
+      expect(read(f), f).not.toContain("useStudyAids('profile')");
     }
   });
 
@@ -42,6 +43,7 @@ describe('study-aids placement', () => {
       'components/mobile/screens/profile/CommunityRows.tsx',
     ]) {
       expect(read(f), f).toContain("useStudyAids('profile')");
+      expect(read(f), f).not.toContain("useStudyAids('subjects')");
     }
     // Desktop: the profile popup. Phone and iPad: the Profil tab.
     expect(read('components/Sidebar/ProfilePopup.tsx')).toContain('<CommunityLinks');
