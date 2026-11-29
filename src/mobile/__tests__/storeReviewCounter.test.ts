@@ -104,4 +104,30 @@ describe('store-rating ask counter', () => {
     expect((db.get(KEY) as StoreReviewState).unreportedAsk ?? null).toBeNull();
     expect(requestReview).toHaveBeenCalledTimes(1);
   });
+
+  it('overlapping retries share one send, so a failed one is not cleared by the other', async () => {
+    // Like the real latch: a label already in flight answers true at once.
+    const inFlight = new Set<string>();
+    let finish: (ok: boolean) => void = () => {};
+    trackFeatureSignal.mockImplementation(async (signal: string) => {
+      if (inFlight.has(signal)) return true;
+      inFlight.add(signal);
+      const ok = await new Promise<boolean>((resolve) => (finish = resolve));
+      if (!ok) inFlight.delete(signal);
+      return ok;
+    });
+    db.set(KEY, {
+      ...seasoned,
+      lastAskedDay: '2026-11-15',
+      unreportedAsk: 'store_review_asked_exam',
+    });
+    vi.setSystemTime(new Date('2026-11-16T11:00:00Z'));
+    const { noteAppUsedToday } = await load();
+    const first = noteAppUsedToday();
+    const second = noteAppUsedToday();
+    await vi.advanceTimersByTimeAsync(0);
+    finish(false);
+    await Promise.all([first, second]);
+    expect((db.get(KEY) as StoreReviewState).unreportedAsk).toBe('store_review_asked_exam');
+  });
 });

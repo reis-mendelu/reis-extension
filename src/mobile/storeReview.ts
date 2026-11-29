@@ -106,15 +106,26 @@ async function reportAsk(signal: FeatureSignal): Promise<void> {
   }
 }
 
-async function sendUnreportedAsk(): Promise<void> {
-  const pending = (await read())?.unreportedAsk;
-  if (!pending || !(await trackFeatureSignal(pending as FeatureSignal))) return;
-  await serially(async () => {
-    const state = await read();
-    if (state?.unreportedAsk === pending) {
-      await IndexedDBService.set('meta', KEY, { ...state, unreportedAsk: null });
-    }
+/**
+ * One send at a time, shared by every caller: trackFeatureSignal answers true at
+ * once for a label already in flight, so a second caller would clear the record
+ * while the first send could still fail.
+ */
+let sending: Promise<void> | null = null;
+function sendUnreportedAsk(): Promise<void> {
+  sending ??= (async () => {
+    const pending = (await read())?.unreportedAsk;
+    if (!pending || !(await trackFeatureSignal(pending as FeatureSignal))) return;
+    await serially(async () => {
+      const state = await read();
+      if (state?.unreportedAsk === pending) {
+        await IndexedDBService.set('meta', KEY, { ...state, unreportedAsk: null });
+      }
+    });
+  })().finally(() => {
+    sending = null;
   });
+  return sending;
 }
 
 /** Counts today as a day of use. Called at boot and on every resume. */
