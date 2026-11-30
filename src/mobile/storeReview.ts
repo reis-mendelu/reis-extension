@@ -1,7 +1,9 @@
 import { getPlatform } from '../platform';
 import { isDemoMode } from '../errors/demoMode';
 import { logError } from '../utils/reportError';
-import { trackFeatureSignal, type FeatureSignal } from '../api/featureUsage';
+import type { FeatureSignal } from '../api/featureUsage';
+import { read, serially } from './storeReviewRecord';
+import { reportAsk, sendUnreportedAsk } from './storeReviewCount';
 import { IndexedDBService, STORE_REVIEW_KEY } from '../services/storage/IndexedDBService';
 import {
   markAsked,
@@ -9,7 +11,6 @@ import {
   filesToCredit,
   noteFilesOpened,
   shouldAskForReview,
-  type StoreReviewState,
 } from '../utils/storeReviewDecision';
 
 /**
@@ -70,62 +71,6 @@ function applies(): boolean {
     // No platform installed (a test, a bare page): not the app, so never ask.
     return false;
   }
-}
-
-async function read(): Promise<StoreReviewState | null> {
-  return ((await IndexedDBService.get('meta', KEY)) as StoreReviewState | undefined) ?? null;
-}
-
-/**
- * Every read-and-rewrite of the record runs one after another. Returning from
- * the background counts a day while a success moment may be asking; unserialised,
- * the later write was built on the earlier read and erased the other's change —
- * a lost `lastAskedDay` meant asking again inside the 120-day break.
- */
-let queue: Promise<unknown> = Promise.resolve();
-function serially<T>(step: () => Promise<T>): Promise<T> {
-  const run = queue.then(step);
-  queue = run.catch(() => undefined);
-  return run;
-}
-
-/**
- * Counts an ask the OS took. The label is kept in the record until reIS has it,
- * because the ask is only made once in 120 days: a send lost to bad wi-fi would
- * otherwise be lost for good, and retried at the next open (noteAppUsedToday).
- */
-async function reportAsk(signal: FeatureSignal): Promise<void> {
-  try {
-    await serially(async () => {
-      const state = await read();
-      if (state) await IndexedDBService.set('meta', KEY, { ...state, unreportedAsk: signal });
-    });
-    await sendUnreportedAsk();
-  } catch (e) {
-    logError('Mobile.storeReview.reportAsk', e);
-  }
-}
-
-/**
- * One send at a time, shared by every caller: trackFeatureSignal answers true at
- * once for a label already in flight, so a second caller would clear the record
- * while the first send could still fail.
- */
-let sending: Promise<void> | null = null;
-function sendUnreportedAsk(): Promise<void> {
-  sending ??= (async () => {
-    const pending = (await read())?.unreportedAsk;
-    if (!pending || !(await trackFeatureSignal(pending as FeatureSignal))) return;
-    await serially(async () => {
-      const state = await read();
-      if (state?.unreportedAsk === pending) {
-        await IndexedDBService.set('meta', KEY, { ...state, unreportedAsk: null });
-      }
-    });
-  })().finally(() => {
-    sending = null;
-  });
-  return sending;
 }
 
 /** Counts today as a day of use. Called at boot and on every resume. */
