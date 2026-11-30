@@ -28,6 +28,9 @@ vi.mock('../../services/storage/IndexedDBService', () => ({
   },
 }));
 
+const trackFeatureSignal = vi.hoisted(() => vi.fn(async () => true));
+vi.mock('../../api/featureUsage', () => ({ trackFeatureSignal }));
+
 const requestReview = vi.hoisted(() => vi.fn(async () => {}));
 vi.mock('@capacitor-community/in-app-review', () => ({ InAppReview: { requestReview } }));
 

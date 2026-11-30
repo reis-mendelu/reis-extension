@@ -1336,6 +1336,8 @@
       "signalCriticalUpdateShown": "Okno „Je tu opravená verze reISu“ zobrazeno",
       "signalCriticalUpdateOpened": "Klik na Aktualizovat u opravené verze",
       "signalProjectDataOpened": "Klik na „Data pro projekt“ u odevzdávárny",
+      "signalStoreReviewAskedExam": "Žádost o hodnocení v obchodě po přihlášení na zkoušku (jen mobilní aplikace)",
+      "signalStoreReviewAskedFile": "Žádost o hodnocení v obchodě po čtení souborů (jen mobilní aplikace)",
       "signalShare": "{pct} % denních instalací",
       "signalShareHint": "Průměrný den za 30 dní: kolik z instalací, které ten den reIS otevřely, otevřelo i tohle. Kalendář je na telefonu úvodní obrazovka, takže tam je skoro vždy.",
       "signalInstalls": "instalací",

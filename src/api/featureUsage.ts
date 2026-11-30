@@ -100,6 +100,14 @@ export const FEATURE_SIGNALS = [
    * and EBC-PJ, 2026-11-28): how many installs went for the datasets.
    */
   'project_data_opened',
+  /**
+   * reIS asked the OS for its store-rating dialog (phone/iPad only; at most once
+   * per 120 days per install), one label per moment so we can tell which one
+   * brings the ask (2026-11-30). It counts the ASK, not a dialog shown or a
+   * rating given: neither OS says. Added because the ratings stayed at four.
+   */
+  'store_review_asked_exam',
+  'store_review_asked_file',
 ] as const;
 
 /** Each label must also be in the database whitelist (featureSignalWhitelist.test.ts). */
