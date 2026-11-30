@@ -21,6 +21,7 @@ export const SIGNAL_LABEL_KEY: Record<FeatureSignal, string> = {
   library_booking_made: 'signalLibraryBookingMade',
   screen_internships: 'signalScreenInternships',
   internship_click_ey: 'signalInternshipClickEy',
+  internship_click_ey_brno: 'signalInternshipClickEyBrno',
   app_update_opened: 'signalAppUpdateOpened',
   study_aids_click_mendelu_app: 'signalStudyAidsClickMendeluApp',
   study_aids_click_discord_b_oi: 'signalStudyAidsClickDiscordBOi',

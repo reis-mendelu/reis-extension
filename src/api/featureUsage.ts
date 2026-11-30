@@ -72,6 +72,8 @@ export const FEATURE_SIGNALS = [
    * widens the whitelist, so each is a deliberate step.
    */
   'internship_click_ey',
+  /** The Brno job under EY's programme (2026-11-30), counted apart from the programme's site. */
+  'internship_click_ey_brno',
   /** "Nová verze reISu" tapped in Novinky (phone/iPad): how many outdated installs went to update. */
   'app_update_opened',
   /**
