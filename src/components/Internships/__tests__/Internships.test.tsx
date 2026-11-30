@@ -56,7 +56,7 @@ describe('Stáže', () => {
     const link = screen.getByRole('link', { name: /Cesta s EY/ });
     expect(link).toHaveAttribute('href', 'https://cestasey.cz/');
     expect(link).toHaveAttribute('target', '_blank');
-    expect(screen.getByRole('img', { name: 'EY' })).toBeInTheDocument();
+    expect(screen.getAllByRole('img', { name: 'EY' }).length).toBeGreaterThan(0);
     // The card says what it is; an intro line above it was redundant (Task List).
     expect(screen.queryByText(/se kterými spolupracujeme/)).toBeNull();
   });
@@ -76,6 +76,18 @@ describe('Stáže', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Stáže' }));
       fireEvent.click(screen.getByRole('link', { name: /Cesta s EY/ }));
       expect(trackFeatureSignal).toHaveBeenCalledWith('internship_click_ey');
+    });
+
+    it('counts the Brno job on its own label, under the programme', () => {
+      render(<InternshipsSheet onClose={() => {}} />);
+      const links = screen.getAllByRole('link');
+      const job = screen.getByRole('link', { name: /Audit support specialist/ });
+      expect(links.indexOf(job)).toBeGreaterThan(
+        links.indexOf(screen.getByRole('link', { name: /Cesta s EY/ }))
+      );
+      fireEvent.click(job);
+      expect(trackFeatureSignal).toHaveBeenCalledWith('internship_click_ey_brno');
+      expect(trackFeatureSignal).not.toHaveBeenCalledWith('internship_click_ey');
     });
 
     it('counts a middle-click, but not a right-click that only opens the context menu', () => {

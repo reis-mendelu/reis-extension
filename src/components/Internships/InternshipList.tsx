@@ -33,7 +33,7 @@ export function InternshipList({ items }: { items: ShownInternship[] }) {
             className="group flex items-start gap-3 rounded-xl border border-base-300 bg-base-100 p-4 transition-colors hover:bg-base-200"
           >
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              <PartnerMark partner={partner} className="h-6 self-start" />
+              <PartnerMark partner={partner} className="h-10 self-start" />
               <span className="font-semibold text-base-content">{internship.title}</span>
               <span className="text-sm leading-snug text-base-content/70">
                 {internship.body[language]}

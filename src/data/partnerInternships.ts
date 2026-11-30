@@ -36,4 +36,17 @@ export const PARTNER_INTERNSHIPS: readonly PartnerInternship[] = [
       en: "EY's programme for students. The details are on the programme's website.",
     },
   },
+  {
+    // A single open position under the programme (Tonda, 2026-11-29): the
+    // generic site first, then this job in Brno. Its own label, because a
+    // click on the job is a different number for EY than a click on the site.
+    partnerId: 'ey',
+    title: 'Audit support specialist – Centrum auditních služeb',
+    url: 'https://cestasey.cz/volne-pozice/2001464139-audit-support-specialist---centrum-auditnich-sluzeb',
+    clickSignal: 'internship_click_ey_brno',
+    body: {
+      cz: 'Volná pozice v EY v Brně, plný úvazek. Podrobnosti a přihláška jsou na webu.',
+      en: 'An open full-time position at EY in Brno. The details and the application are on the website.',
+    },
+  },
 ];

@@ -172,7 +172,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: 'Twenty-eight feature counters on the random install id and the school label, one whitelisted label each: sixteen feature uses (taps and actions, among them a tap on a partner programme card in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, and the mobile app asking your phone for its store-rating dialog) and twelve screens opened.',
+    what: 'Twenty-nine feature counters on the random install id and the school label, one whitelisted label each: seventeen feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, and the mobile app asking your phone for its store-rating dialog) and twelve screens opened.',
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
@@ -210,8 +210,8 @@ export const FLOWS: Flow[] = [
       ],
       [
         'Partner programme opened',
-        'you tap the card of a partner programme in Stáže (today only "Cesta s EY"), once per app session; stored as one row per install per day',
-        'the random install identifier, the school and a fixed label naming the programme (`internship_click_ey`). We count how many installs tapped, which the partner is told as a number; we never tell the partner who, and we cannot see what you do on its website',
+        'you tap the card of a partner programme or one of its open positions in Stáže (today "Cesta s EY" and one EY position in Brno), once per app session for each card; stored as one row per install per day for each card',
+        'the random install identifier, the school and a fixed label naming the programme or position (`internship_click_ey`, `internship_click_ey_brno`). We count how many installs tapped, which the partner is told as a number; we never tell the partner who, and we cannot see what you do on its website',
       ],
       [
         'New version opened',
