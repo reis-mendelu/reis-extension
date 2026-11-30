@@ -172,7 +172,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: 'Twenty-six feature counters on the random install id and the school label, one whitelisted label each: fourteen feature uses (taps and actions, among them a tap on a partner programme card in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty and on the project-data line of an open odevzdávárna) and twelve screens opened.',
+    what: 'Twenty-eight feature counters on the random install id and the school label, one whitelisted label each: sixteen feature uses (taps and actions, among them a tap on a partner programme card in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, and the mobile app asking your phone for its store-rating dialog) and twelve screens opened.',
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
@@ -237,6 +237,11 @@ export const FLOWS: Flow[] = [
         'Project data line opened',
         'you tap the "Data pro projekt" line above the open odevzdávárny of any subject (shown only to students of Otevřená informatika and Aplikovaná informatika), once per app session; stored as one row per install per day',
         'the random install identifier, the school and the fixed `project_data_opened` label. We cannot see which subject or box, and nothing about what you do with the data',
+      ],
+      [
+        'Store rating asked',
+        "the mobile app asks your phone for its own app-store rating dialog, which it does only after you register for an exam on your first attempt at it, or after you have read files in reIS's reader several times, and only once you have used the app on several different days over more than a week (at most once in 120 days), stored as one row per install per day",
+        'the random install identifier, the school and one fixed label (`store_review_asked_exam`, `store_review_asked_file`). We count that reIS asked, never whether your phone showed the dialog or whether you rated',
       ],
     ],
     stores: {

@@ -29,4 +29,6 @@ export const SIGNAL_LABEL_KEY: Record<FeatureSignal, string> = {
   critical_update_shown: 'signalCriticalUpdateShown',
   critical_update_opened: 'signalCriticalUpdateOpened',
   project_data_opened: 'signalProjectDataOpened',
+  store_review_asked_exam: 'signalStoreReviewAskedExam',
+  store_review_asked_file: 'signalStoreReviewAskedFile',
 };

@@ -1,6 +1,9 @@
 import { getPlatform } from '../platform';
 import { isDemoMode } from '../errors/demoMode';
 import { logError } from '../utils/reportError';
+import type { FeatureSignal } from '../api/featureUsage';
+import { read, serially } from './storeReviewRecord';
+import { reportAsk, sendUnreportedAsk } from './storeReviewCount';
 import { IndexedDBService, STORE_REVIEW_KEY } from '../services/storage/IndexedDBService';
 import {
   markAsked,
@@ -8,16 +11,16 @@ import {
   filesToCredit,
   noteFilesOpened,
   shouldAskForReview,
-  type StoreReviewState,
 } from '../utils/storeReviewDecision';
 
 /**
  * The OS's store-rating dialog on the phone and iPad. The rule for WHEN is in
  * utils/storeReviewDecision.ts; this file keeps the record and asks the OS.
  *
- * Nothing here reaches reIS: the record stays in IndexedDB on the device, and
- * whether the student rated, or even saw a dialog, is never known — neither OS
- * tells the app. So there is no feature counter and no disclosure change.
+ * The record stays in IndexedDB on the device. Whether the student rated, or
+ * even saw a dialog, is never known — neither OS tells the app. The only thing
+ * that reaches reIS is the install-level counter that reIS ASKED (2026-11-30:
+ * `store_review_asked_*`, one label per moment), never the record itself.
  *
  * Some callers are shared code (useExamActions), so every
  * entry point returns early outside Capacitor, and the plugin is imported
@@ -42,6 +45,11 @@ export const STORE_REVIEW_MOMENTS = {
 } as const;
 export type StoreReviewMoment = keyof typeof STORE_REVIEW_MOMENTS;
 
+const ASKED_SIGNAL: Record<StoreReviewMoment, FeatureSignal> = {
+  exam_registered: 'store_review_asked_exam',
+  file_reader_closed: 'store_review_asked_file',
+};
+
 /** Lets the success toast land and the sheet close before the OS dialog. */
 export const ASK_DELAY_MS = 1500;
 
@@ -65,23 +73,6 @@ function applies(): boolean {
   }
 }
 
-async function read(): Promise<StoreReviewState | null> {
-  return ((await IndexedDBService.get('meta', KEY)) as StoreReviewState | undefined) ?? null;
-}
-
-/**
- * Every read-and-rewrite of the record runs one after another. Returning from
- * the background counts a day while a success moment may be asking; unserialised,
- * the later write was built on the earlier read and erased the other's change —
- * a lost `lastAskedDay` meant asking again inside the 120-day break.
- */
-let queue: Promise<unknown> = Promise.resolve();
-function serially<T>(step: () => Promise<T>): Promise<T> {
-  const run = queue.then(step);
-  queue = run.catch(() => undefined);
-  return run;
-}
-
 /** Counts today as a day of use. Called at boot and on every resume. */
 export async function noteAppUsedToday(): Promise<void> {
   if (!applies()) return;
@@ -91,6 +82,7 @@ export async function noteAppUsedToday(): Promise<void> {
       const after = noteDayUsed(before, today());
       if (after !== before) await IndexedDBService.set('meta', KEY, after);
     });
+    await sendUnreportedAsk();
   } catch (e) {
     logError('Mobile.storeReview.noteDay', e);
   }
@@ -133,6 +125,9 @@ export async function maybeAskForStoreReview(moment: StoreReviewMoment): Promise
   setTimeout(() => {
     void import('@capacitor-community/in-app-review')
       .then(({ InAppReview }) => InAppReview.requestReview())
+      // Counted once the OS took the ask (Android rejects outside Play). It is the
+      // ask that is counted, never whether a dialog appeared or a rating followed.
+      .then(() => reportAsk(ASKED_SIGNAL[moment]))
       // Android rejects on any build not installed from Play.
       .catch((e: unknown) => logError('Mobile.storeReview', e))
       .finally(() => {

@@ -1335,6 +1335,8 @@
       "signalCriticalUpdateShown": "“A fixed version of reIS is out” shown",
       "signalCriticalUpdateOpened": "Update tapped for the fixed version",
       "signalProjectDataOpened": "Click on “Data for your project” on a submission box",
+      "signalStoreReviewAskedExam": "Store rating asked after an exam registration (mobile app only)",
+      "signalStoreReviewAskedFile": "Store rating asked after reading files (mobile app only)",
       "signalShare": "{pct}% of daily installs",
       "signalShareHint": "An average day over 30 days: of the installs that opened reIS that day, how many also opened this. The calendar is the phone’s start screen, so it is near 100% there.",
       "signalInstalls": "installs",
