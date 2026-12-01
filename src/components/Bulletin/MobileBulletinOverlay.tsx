@@ -5,8 +5,7 @@ import { useEscapeLayer } from '../../hooks/ui/useEscapeLayer';
 import { useTranslation } from '../../hooks/useTranslation';
 import type { BulletinPost } from '../../types/bulletin';
 import { BulletinList } from './BulletinList';
-
-const VYVESKA_URL = 'https://is.mendelu.cz/auth/vyveska/nove_prispevky.pl?zalozka=2';
+import { schoolOrigin } from '../../utils/school';
 
 interface MobileBulletinOverlayProps {
   isOpen: boolean;
@@ -70,7 +69,7 @@ export function MobileBulletinOverlay({
           </div>
         </div>
         <a
-          href={VYVESKA_URL}
+          href={`${schoolOrigin()}/auth/vyveska/nove_prispevky.pl?zalozka=2`}
           target="_blank"
           rel="noopener noreferrer"
           className="p-2 hover:bg-base-200 rounded-lg text-base-content/70 hover:text-primary transition-colors"

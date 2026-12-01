@@ -9,6 +9,7 @@ import { TermExtras } from './ExamPanel/TermExtras';
 import { AttemptPill } from './ExamPanel/AttemptPill';
 import { OpeningNow } from './ExamPanel/OpeningNow';
 import { isJustOpened } from '../utils/exams/registrationOpening';
+import { schoolOrigin } from '../utils/school';
 
 const attemptAccentClass: Record<string, string> = {
   regular: 'bg-success/50',
@@ -130,7 +131,7 @@ export function TermTile({
           {term.teacher &&
             (term.teacherId ? (
               <a
-                href={`https://is.mendelu.cz/auth/lide/clovek.pl?id=${term.teacherId};lang=${language === 'en' ? 'en' : 'cz'}`}
+                href={`${schoolOrigin()}/auth/lide/clovek.pl?id=${term.teacherId};lang=${language === 'en' ? 'en' : 'cz'}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
@@ -278,7 +279,7 @@ export function TermTile({
                   ) : null}
                   {term.teacherId ? (
                     <a
-                      href={`https://is.mendelu.cz/auth/lide/clovek.pl?id=${term.teacherId};lang=${language === 'en' ? 'en' : 'cz'}`}
+                      href={`${schoolOrigin()}/auth/lide/clovek.pl?id=${term.teacherId};lang=${language === 'en' ? 'en' : 'cz'}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}

@@ -1,8 +1,7 @@
 import { fetchWithAuth } from './client';
 import { getStudium } from '../utils/userParams';
 import { logError } from '../utils/reportError';
-
-const PREHLED_URL = 'https://is.mendelu.cz/auth/ca/prehled_tydnu.pl';
+import { schoolOrigin } from '../utils/school';
 
 export interface TeachingWeekEntry {
   week: number;
@@ -70,7 +69,9 @@ export async function fetchTeachingWeeks(): Promise<TeachingWeekData | null> {
   if (!studium) return null;
 
   try {
-    const res = await fetchWithAuth(`${PREHLED_URL}?studium=${studium};lang=cz`);
+    const res = await fetchWithAuth(
+      `${schoolOrigin()}/auth/ca/prehled_tydnu.pl?studium=${studium};lang=cz`
+    );
     const html = await res.text();
     return parseTeachingWeeks(html);
   } catch (e) {

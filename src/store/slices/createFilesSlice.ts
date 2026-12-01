@@ -11,6 +11,7 @@ import { loadAllFilesFromCache } from './files/fetchAllFiles';
 import { prefetchTodaySubjectsImpl } from './files/prefetchTodaySubjects';
 import { speculativeRefreshFilesImpl } from './files/speculativeRefreshFiles';
 import { broadcastFilesUpdate } from './files/broadcastFilesSync';
+import { schoolOrigin } from '../../utils/school';
 
 // Inert while impersonating: these hit IS and write IndexedDB per subject code,
 // and the store then holds another programme's subjects (createImpersonationSlice).
@@ -110,7 +111,7 @@ export const createFilesSlice: AppSlice<FilesSlice> = (set, get) => ({
         return;
       }
 
-      const folderUrl = `https://is.mendelu.cz/auth/dok_server/slozka.pl?id=${folderId}`;
+      const folderUrl = `${schoolOrigin()}/auth/dok_server/slozka.pl?id=${folderId}`;
       const fullFilesList = await fetchFilesFromFolder(folderUrl, currentLang, true, 0, 2);
 
       // Always persist under the language used at fetch time (correct regardless of current lang).
@@ -182,7 +183,7 @@ export const createFilesSlice: AppSlice<FilesSlice> = (set, get) => ({
         if (subject?.folderUrl) {
           const folderId = subject.folderUrl.match(/[?&;]id=(\d+)/)?.[1];
           if (folderId) {
-            const folderUrl = `https://is.mendelu.cz/auth/dok_server/slozka.pl?id=${folderId}`;
+            const folderUrl = `${schoolOrigin()}/auth/dok_server/slozka.pl?id=${folderId}`;
             try {
               const [czFiles, enFiles] = await Promise.all([
                 fetchFilesFromFolder(folderUrl, 'cz'),

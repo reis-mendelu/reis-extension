@@ -14,7 +14,7 @@ export const page = (main: string) => `
 
 export const setUrl = (url: string) =>
   (window as unknown as { happyDOM: { setURL: (url: string) => void } }).happyDOM.setURL(url);
-export const run = () => new Function(buildPhoneFrameScript())();
+export const run = () => new Function(buildPhoneFrameScript('is.mendelu.cz'))();
 export const $ = (sel: string) => document.querySelector(sel) as HTMLElement;
 export const $$ = (sel: string) => [...document.querySelectorAll(sel)] as HTMLElement[];
 

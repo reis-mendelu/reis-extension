@@ -8,6 +8,7 @@ import { AdaptiveDrawer } from '../ui/AdaptiveDrawer';
 import { usePersonPhoto } from '../../hooks/data/usePersonPhoto';
 import { PersonPhotoLightbox } from '../ui/PersonPhotoLightbox';
 import type { Classmate } from '../../types/classmates';
+import { schoolOrigin } from '../../utils/school';
 
 interface ClassmatePersonDrawerProps {
   classmate: Classmate | null;
@@ -33,7 +34,7 @@ export function ClassmatePersonDrawer({ classmate, onClose }: ClassmatePersonDra
   };
 
   const profileUrl = classmate
-    ? `https://is.mendelu.cz/auth/lide/clovek.pl?id=${classmate.personId};lang=cz`
+    ? `${schoolOrigin()}/auth/lide/clovek.pl?id=${classmate.personId};lang=cz`
     : '';
 
   return (

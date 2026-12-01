@@ -1,4 +1,5 @@
 import type { ExamTerm } from '../../types/exams';
+import { schoolOrigin } from '../school';
 
 /**
  * IS's own "Kdo jde se mnou na termín" page for one term, or null when we
@@ -19,5 +20,5 @@ export function termPeopleUrl(
     return term.detailUrl.replace(`termin=${term.id}`, `termin=${term.id};spoluzaci=1`);
   }
   if (!studiumId || !obdobiId) return null;
-  return `https://is.mendelu.cz/auth/student/terminy_info.pl?termin=${term.id};spoluzaci=1;studium=${studiumId};obdobi=${obdobiId};lang=${language}`;
+  return `${schoolOrigin()}/auth/student/terminy_info.pl?termin=${term.id};spoluzaci=1;studium=${studiumId};obdobi=${obdobiId};lang=${language}`;
 }

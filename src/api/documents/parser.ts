@@ -6,6 +6,7 @@ import { getColumnIndices } from './columnIndices';
 import { iconSysid } from './iconSysid';
 import { folderPageLinks } from './folderPagination';
 import { attachmentFilename, typeFromFilename } from './attachmentFilename';
+import { currentSchool } from '../../utils/school';
 
 export function parseServerFiles(html: string): {
   files: ParsedFile[];
@@ -41,7 +42,7 @@ export function parseServerFiles(html: string): {
       const type = iconSysid(row).replace('mime-', '') || 'unknown';
 
       const sName = validateFileName(name || 'Unknown');
-      const vUrl = validateUrl(link, 'is.mendelu.cz');
+      const vUrl = validateUrl(link, currentSchool.host);
       if (sName && vUrl) {
         return {
           files: [
@@ -126,7 +127,7 @@ export function parseServerFiles(html: string): {
               : href.startsWith('/')
                 ? href
                 : `/auth/dok_server/${href.replace(/^\.\//, '')}`,
-            'is.mendelu.cz'
+            currentSchool.host
           );
 
           // The WHOLE name, optionally with IS's count ("Nové dokumenty (436)",

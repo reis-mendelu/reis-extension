@@ -3,6 +3,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { useTranslation } from '@/hooks/useTranslation';
 import { parseRegistrationStart } from '@/utils/termUtils';
 import { useMemo } from 'react';
+import { schoolOrigin } from '../../utils/school';
 
 interface ZaznamnikLineProps {
   courseCode: string;
@@ -10,7 +11,6 @@ interface ZaznamnikLineProps {
   className?: string;
 }
 
-const IS_BASE = 'https://is.mendelu.cz';
 const DAY_MS = 1000 * 60 * 60 * 24;
 
 function dayDiff(ts: number): number {
@@ -88,7 +88,7 @@ export function ZaznamnikLine({ courseCode, subjectId, className }: ZaznamnikLin
           href={
             accessibleCount === 1
               ? accessibleTests[0].url
-              : `${IS_BASE}/auth/student/seznam_osnov.pl?studium=${studium};lang=${lang}`
+              : `${schoolOrigin()}/auth/student/seznam_osnov.pl?studium=${studium};lang=${lang}`
           }
           target="_blank"
           rel="noopener noreferrer"

@@ -14,8 +14,7 @@ import { useOdevzdavarny } from '../../hooks/data/useOdevzdavarny';
 import { LoadFailed } from '../LoadFailed';
 import { zaznamnikPeriod } from '../../utils/zaznamnik/pastSemester';
 import { PersonaUnavailable } from '../Impersonation/PersonaUnavailable';
-
-const IS_BASE = 'https://is.mendelu.cz';
+import { schoolOrigin } from '../../utils/school';
 
 interface ZaznamnikTabProps {
   courseCode: string;
@@ -48,7 +47,7 @@ export function ZaznamnikTab({ courseCode }: ZaznamnikTabProps) {
   const hasTop = hasAttendance || boxes.length > 0;
 
   const buildUrl = (extra: string) =>
-    `${IS_BASE}/auth/student/list.pl?studium=${studium};obdobi=${period};predmet=${subjectId};${extra};lang=${lang}`;
+    `${schoolOrigin()}/auth/student/list.pl?studium=${studium};obdobi=${period};predmet=${subjectId};${extra};lang=${lang}`;
 
   const backlinks =
     (subjectInfo?.hasPrubezne || subjectInfo?.hasTest) && studium && period && subjectId ? (

@@ -23,7 +23,7 @@ The content script injects reIS on IS's home page, so a plain link there
 reopens reIS (an IS outage notice has no link of its own and used to do exactly
 that). A link that must show the real IS carries the fragment `#reis-off`;
 `content.ts` returns before hiding the page, injecting or syncing when
-`isReisOff(location.hash)`. `utils/reisOff.ts` (imports nothing) owns the marker,
+`isReisOff(location.hash)`. `utils/reisOff.ts` (imports only `utils/school`, already in the content script's graph) owns the marker,
 the dashboard path list and `openInRealIs(url)`; `sniper.ts` shares the path
 list, and `isNoticeRows` wraps every Novinky IS notice link. A fragment never
 reaches IS. The sidebar's "Dashboard" item deliberately keeps linking to the

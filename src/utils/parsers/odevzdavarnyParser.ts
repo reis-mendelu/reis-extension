@@ -13,6 +13,7 @@
 
 import { instructionsFromOnclick } from './boxInstructions';
 import { layoutFromHeaders } from './odevzdavarnyHeaders';
+import { schoolOrigin } from '../school';
 
 export type OdevzdavarnaSection = 'open' | 'submitted' | 'closed';
 
@@ -95,8 +96,8 @@ function tableBetween(doc: Document, start: Element, stop: Element | null) {
 function absolute(href: string): string {
   if (!href) return '';
   if (href.startsWith('http')) return href;
-  if (href.startsWith('/')) return `https://is.mendelu.cz${href}`;
-  return `https://is.mendelu.cz/auth/student/${href}`;
+  if (href.startsWith('/')) return `${schoolOrigin()}${href}`;
+  return `${schoolOrigin()}/auth/student/${href}`;
 }
 
 function parseRow(cols: HTMLCollectionOf<Element>, section: OdevzdavarnaSection, L: Layout = LAYOUTS[section]) {

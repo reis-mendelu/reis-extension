@@ -1,3 +1,5 @@
+import { schoolOrigin } from './school';
+
 /**
  * URL utilities for file handling.
  */
@@ -11,9 +13,9 @@ export function normalizeFileUrl(link: string): string {
   if (link.startsWith('http')) {
     return normalized;
   } else if (link.startsWith('/')) {
-    return `https://is.mendelu.cz${link.replace(/;/g, '&')}`;
+    return `${schoolOrigin()}${link.replace(/;/g, '&')}`;
   } else {
-    return `https://is.mendelu.cz/auth/dok_server/${link.replace(/;/g, '&')}`;
+    return `${schoolOrigin()}/auth/dok_server/${link.replace(/;/g, '&')}`;
   }
 }
 

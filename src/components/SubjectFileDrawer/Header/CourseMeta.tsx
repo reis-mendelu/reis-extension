@@ -9,7 +9,7 @@ import { MapHoverCard } from '../../MapHoverCard';
 import roomsIndexJson from '../../../data/map/rooms-index.json';
 import type { RoomIndexEntry } from '../../../types/campusMap';
 import { lookupRoomTarget } from '../../../utils/rooms/lookupRoomPlace';
-import { currentSchool } from '../../../utils/school';
+import { currentSchool, schoolOrigin } from '../../../utils/school';
 
 const INDEX = roomsIndexJson as RoomIndexEntry[];
 export function CourseMeta({
@@ -42,7 +42,7 @@ export function CourseMeta({
                   className="flex items-center gap-1"
                 >
                   <a
-                    href={`https://is.mendelu.cz/auth/lide/clovek.pl?;id=${lesson.teachers[0].id};lang=${language === 'cz' ? 'cz' : 'en'}`}
+                    href={`${schoolOrigin()}/auth/lide/clovek.pl?;id=${lesson.teachers[0].id};lang=${language === 'cz' ? 'cz' : 'en'}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="clickable-link flex items-center gap-1"
@@ -109,7 +109,7 @@ export function CourseMeta({
               {courseInfo.garant.id ? (
                 <PersonHoverCard personId={String(courseInfo.garant.id)}>
                   <a
-                    href={`https://is.mendelu.cz/auth/lide/clovek.pl?id=${courseInfo.garant.id};lang=${language}`}
+                    href={`${schoolOrigin()}/auth/lide/clovek.pl?id=${courseInfo.garant.id};lang=${language}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:underline"
@@ -136,7 +136,7 @@ export function CourseMeta({
                   {teacher.id ? (
                     <PersonHoverCard personId={String(teacher.id)}>
                       <a
-                        href={`https://is.mendelu.cz/auth/lide/clovek.pl?id=${teacher.id};lang=${language}`}
+                        href={`${schoolOrigin()}/auth/lide/clovek.pl?id=${teacher.id};lang=${language}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hover:underline"

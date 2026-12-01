@@ -3,6 +3,7 @@ import { logError } from '../../../utils/reportError';
 import type { ParsedFile, SubjectsData } from '../../../types/documents';
 import type { Language } from '../../types';
 import { mergeFolderListing } from './mergeFolderListing';
+import { schoolOrigin } from '../../../utils/school';
 
 export const FILES_LAST_FETCHED_KEY = 'files_last_fetched';
 
@@ -36,7 +37,7 @@ export async function fetchAndPersistFolderFiles({
   const folderId = subject.folderUrl.match(/[?&;]id=(\d+)/)?.[1];
   if (!folderId) return null;
 
-  const folderUrl = `https://is.mendelu.cz/auth/dok_server/slozka.pl?id=${folderId}`;
+  const folderUrl = `${schoolOrigin()}/auth/dok_server/slozka.pl?id=${folderId}`;
   const { fetchFolderListing } = await import('../../../api/documents/service');
   const listing = await fetchFolderListing(folderUrl, language, true, 0, 2);
 

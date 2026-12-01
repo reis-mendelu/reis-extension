@@ -1,6 +1,5 @@
 import type { Language } from '../store/types';
-
-const PROFILE_BASE = 'https://is.mendelu.cz/auth/lide/clovek.pl';
+import { schoolOrigin } from './school';
 
 /**
  * A person's own page in IS (`clovek.pl`), for a student to open — the
@@ -14,5 +13,5 @@ const PROFILE_BASE = 'https://is.mendelu.cz/auth/lide/clovek.pl';
  * vocabulary IS's `lang=` takes.
  */
 export function isPersonProfileUrl(personId: string | number, language: Language): string {
-  return `${PROFILE_BASE}?id=${personId};lang=${language}`;
+  return `${schoolOrigin()}/auth/lide/clovek.pl?id=${personId};lang=${language}`;
 }

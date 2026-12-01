@@ -50,6 +50,7 @@ if (
 )
   throw new Error('check:phone-frame: the table or icon fixtures were not inserted');
 const URL_ON_IS = 'https://is.mendelu.cz/auth/reis-phone-frame-fixture';
+const IS_HOST = new URL(URL_ON_IS).hostname;
 /** The widths the app claims to support. Same three `scripts/shot.ts` uses. */
 const WIDTHS = [320, 390, 430];
 
@@ -168,7 +169,7 @@ async function main() {
       await context.addInitScript({
         content: 'globalThis.__name = globalThis.__name || ((f) => f);',
       });
-      await context.addInitScript(buildPhoneFrameScript());
+      await context.addInitScript(buildPhoneFrameScript(IS_HOST));
       const page = await context.newPage();
       await page.route('**/*', (route) =>
         route.request().url() === URL_ON_IS

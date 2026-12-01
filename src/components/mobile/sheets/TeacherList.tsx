@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronRight, ChevronUp } from 'lucide-react';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { groupTeachersByRole, type SyllabusTeacher } from '../../../utils/mobile/teacherGroups';
+import { schoolOrigin } from '../../../utils/school';
 
 export interface TeacherListProps {
   /** The syllabus's `courseInfo.teachers`. */
@@ -63,7 +64,7 @@ export function TeacherList({ teachers }: TeacherListProps) {
                 teacher.id ? (
                   <a
                     key={teacher.id}
-                    href={`https://is.mendelu.cz/auth/lide/clovek.pl?id=${teacher.id};lang=${language}`}
+                    href={`${schoolOrigin()}/auth/lide/clovek.pl?id=${teacher.id};lang=${language}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex min-h-11 items-center gap-2 rounded-lg text-left active:bg-base-200"
