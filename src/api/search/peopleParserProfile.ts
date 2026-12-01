@@ -1,6 +1,7 @@
 import { personNameElement } from '../personProfileDom';
 import { sanitizeString, validateUrl } from '../../utils/validation/index';
 import type { Person } from './types';
+import { currentSchool } from '../../utils/school';
 
 export function parseMendeluProfileResult(doc: Document, baseUrl: string): Person[] {
   const nameElement = personNameElement(doc);
@@ -73,7 +74,7 @@ export function parseMendeluProfileResult(doc: Document, baseUrl: string): Perso
   if (personLink && !personLink.includes('lang=')) personLink += ';lang=cz';
 
   const sanitizedName = sanitizeString(name, 200);
-  const validatedLink = validateUrl(personLink, 'is.mendelu.cz');
+  const validatedLink = validateUrl(personLink, currentSchool.host);
 
   if (!sanitizedName) return [];
 

@@ -1,8 +1,9 @@
 import { fetchWithAuth } from './client';
 import { getStudium } from '../utils/userParams';
 import { logError } from '../utils/reportError';
+import { schoolOrigin } from '../utils/school';
 
-const PREHLED_URL = 'https://is.mendelu.cz/auth/ca/prehled_tydnu.pl';
+const PREHLED_URL = `${schoolOrigin()}/auth/ca/prehled_tydnu.pl`;
 
 export interface TeachingWeekEntry {
   week: number;

@@ -3,11 +3,12 @@
 // credentials, same as file downloads). All assembly stays client-side; the
 // private key is never sent anywhere. See src/services/eduroam for the generator.
 
-const CERT_URL = 'https://is.mendelu.cz/auth/wifi/certifikat.pl';
+const CERT_URL = `${schoolOrigin()}/auth/wifi/certifikat.pl`;
 
 import { fetchWithAuth, fetchAuthedBytes } from './client';
 import { certNotAfter } from '../services/eduroam/certValidity';
 import { logError } from '../utils/reportError';
+import { schoolOrigin } from '../utils/school';
 
 export interface EduroamCertMaterial {
   /** MENDELU root CA, DER bytes (also the server-validation anchor). */

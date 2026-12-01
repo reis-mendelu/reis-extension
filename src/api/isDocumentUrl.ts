@@ -1,3 +1,4 @@
+import { schoolOrigin } from '../utils/school';
 /**
  * IS exposes each document twice: a `dokumenty_cteni.pl` VIEWER page and a
  * `slozka.pl?download=` direct file. The documents parser collects both anchors
@@ -18,7 +19,7 @@
  * IS separates query params with `;` (occasionally `&`), which is why this
  * cannot use URLSearchParams directly.
  */
-const DOK_SERVER = 'https://is.mendelu.cz/auth/dok_server';
+const DOK_SERVER = `${schoolOrigin()}/auth/dok_server`;
 
 function readParam(query: string, name: string): string | null {
   const m = query.match(new RegExp(`(?:^|[;&?])${name}=([^;&]+)`));
