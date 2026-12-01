@@ -64,7 +64,10 @@ export function surfaceOf(manifest: Manifest): PermissionSurface {
 }
 
 /** What the built manifest changes that would disable or hold an update; empty when nothing. */
-export function comparePermissions(baseline: PermissionSurface, built: PermissionSurface): string[] {
+export function comparePermissions(
+  baseline: PermissionSurface,
+  built: PermissionSurface
+): string[] {
   const problems: string[] = [];
   const diff = (label: string, was: string[], now: string[]) => {
     for (const p of now.filter((x) => !was.includes(x))) problems.push(`${label} added: ${p}`);
@@ -72,7 +75,9 @@ export function comparePermissions(baseline: PermissionSurface, built: Permissio
   };
   diff('required host', baseline.hosts, built.hosts);
   diff('static content-script match', baseline.matches, built.matches);
-  for (const p of built.api.filter((x) => !baseline.api.includes(x) && !Object.hasOwn(WARNING_FREE, x)))
+  for (const p of built.api.filter(
+    (x) => !baseline.api.includes(x) && !Object.hasOwn(WARNING_FREE, x)
+  ))
     problems.push(`API permission added without a warning-free source in WARNING_FREE: ${p}`);
   return problems;
 }

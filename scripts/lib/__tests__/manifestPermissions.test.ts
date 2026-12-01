@@ -46,13 +46,19 @@ describe('comparePermissions', () => {
   const base = surfaceOf(mv3());
 
   it('passes an unchanged manifest, and ignores optional permissions', () => {
-    const built = mv3({ optional_host_permissions: ['https://is.czu.cz/*', 'https://insis.vse.cz/*'] });
+    const built = mv3({
+      optional_host_permissions: ['https://is.czu.cz/*', 'https://insis.vse.cz/*'],
+    });
     expect(comparePermissions(base, surfaceOf(built))).toEqual([]);
   });
 
   it('fails a new required host: Chrome disables reIS for every Web Store install', () => {
-    const built = mv3({ host_permissions: ['https://is.mendelu.cz/*', 'https://cdn.example/*', 'https://is.czu.cz/*'] });
-    expect(comparePermissions(base, surfaceOf(built)).join('\n')).toMatch(/added.*https:\/\/is\.czu\.cz\/\*/);
+    const built = mv3({
+      host_permissions: ['https://is.mendelu.cz/*', 'https://cdn.example/*', 'https://is.czu.cz/*'],
+    });
+    expect(comparePermissions(base, surfaceOf(built)).join('\n')).toMatch(
+      /added.*https:\/\/is\.czu\.cz\/\*/
+    );
   });
 
   it('fails a removed required host too, so the baseline moves only on purpose', () => {
@@ -64,7 +70,9 @@ describe('comparePermissions', () => {
     const built = mv3({
       content_scripts: [{ matches: ['https://is.mendelu.cz/auth/*', 'https://is.czu.cz/auth/*'] }],
     });
-    expect(comparePermissions(base, surfaceOf(built)).join('\n')).toMatch(/content-script.*is\.czu\.cz/);
+    expect(comparePermissions(base, surfaceOf(built)).join('\n')).toMatch(
+      /content-script.*is\.czu\.cz/
+    );
   });
 
   it('lets permissions grow by a warning-free entry only', () => {
@@ -83,8 +91,14 @@ describe('comparePermissions', () => {
   // The regression this check exists for: v5.7.0 put sklubpixie.cz into the
   // required hosts, which disables an update for default Web Store installs
   // (research/chrome-permission-update.md). These are the real built manifests.
-  it.each(['chrome-mv3', 'firefox-mv2'])('would have failed v5.7.0 (%s) on sklubpixie.cz', (build) => {
-    const problems = comparePermissions(surfaceOf(real('v5.6.0', build)), surfaceOf(real('v5.7.0', build)));
-    expect(problems.join('\n')).toContain('https://sklubpixie.cz/*');
-  });
+  it.each(['chrome-mv3', 'firefox-mv2'])(
+    'would have failed v5.7.0 (%s) on sklubpixie.cz',
+    (build) => {
+      const problems = comparePermissions(
+        surfaceOf(real('v5.6.0', build)),
+        surfaceOf(real('v5.7.0', build))
+      );
+      expect(problems.join('\n')).toContain('https://sklubpixie.cz/*');
+    }
+  );
 });
