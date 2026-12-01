@@ -68,7 +68,7 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
         contact,
         screenshot: attachments.screenshot !== null,
         diagnostics: withDiagnostics,
-        page: pageReady,
+        page: isBug && pageReady,
       })
     );
     setIsSending(true);
@@ -96,7 +96,7 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
           : null;
       const result = await submitSuggestion(
         { type, title, body: message, contact },
-        { ...(await attachments.draft(withDiagnostics)), page: sentPage }
+        { ...(await attachments.draft(withDiagnostics)), ...(sentPage ? { page: sentPage } : {}) }
       );
 
       if (result.ok) {

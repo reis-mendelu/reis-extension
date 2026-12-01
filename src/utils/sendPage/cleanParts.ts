@@ -132,7 +132,7 @@ const PRIVATE_LABEL =
   /^(datum narození|date of birth|rodné číslo|birth number|místo narození|place of birth)\s*:?$/i;
 const DATE = /\d{1,2}\.\s?\d{1,2}\.\s?\d{4}|\d{4}-\d{2}-\d{2}/;
 
-const cellText = (el: Element) => (el.textContent ?? '').replace(/ /g, ' ').trim();
+const cellText = (el: Element) => (el.textContent ?? '').replace(/\u00a0/g, ' ').trim();
 
 /**
  * The personal-data block is any table with a date-of-birth row. In it, the

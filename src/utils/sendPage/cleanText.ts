@@ -62,7 +62,7 @@ export function replaceEverywhere(
   { textOnly = false }: { textOnly?: boolean } = {}
 ): Set<string> {
   const hits = new Set<string>();
-  const onHit = (m: string) => hits.add(m.toLowerCase().replace(/[\s ]/g, ''));
+  const onHit = (m: string) => hits.add(m.toLowerCase().replace(/[\s\u00a0]/g, ''));
   for (const node of textNodes(doc)) {
     const before = node.data;
     const after = applyOne(before, r, onHit);

@@ -8,7 +8,7 @@ import { isPageRequest } from '../../utils/sendPage/isPages';
 import type { IsPageId } from '../../types/messages/base';
 import { gzipBase64 } from './gzip';
 
-/** The server's cap on one compressed page (submit_suggestion_v5). */
+/** The server's cap on one compressed page (the report RPC refuses a larger one). */
 export const MAX_PAGE_GZ_BYTES = 2 * 1024 * 1024;
 
 export interface PreparedPage {

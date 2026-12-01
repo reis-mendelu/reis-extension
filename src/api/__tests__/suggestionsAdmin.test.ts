@@ -132,7 +132,9 @@ describe('suggestionsAdmin attachments', () => {
     });
     const result = await listSuggestions();
     const cols = String(vi.mocked(select).mock.calls[0]![0]);
-    expect(cols).toBe('*, suggestion_attachments(has_screenshot,diagnostics_count)');
+    expect(cols).toBe(
+      '*, suggestion_attachments(has_screenshot,diagnostics_count), suggestion_pages(page_name)'
+    );
     expect(result?.map((r) => r.attachments)).toEqual([
       { has_screenshot: true, diagnostics_count: 3 },
       null,

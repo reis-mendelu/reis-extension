@@ -32,7 +32,7 @@ export interface CleanedPage {
 
 const EMAIL = /[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi;
 // A Czech or Slovak number: nine digits, spaced in threes or not, optional +4xx.
-const PHONE = /(^|[^\d+])((?:\+\d{3}[\s ]?)?\d{3}[\s ]?\d{3}[\s ]?\d{3})(?!\d)/g;
+const PHONE = /(^|[^\d+])((?:\+\d{3}[\s\u00a0]?)?\d{3}[\s\u00a0]?\d{3}[\s\u00a0]?\d{3})(?!\d)/g;
 
 /** The name without titles ("Bc.", "Ph.D.") or anything after a comma. */
 function nameCore(fullName: string | undefined): string[] {

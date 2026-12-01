@@ -141,7 +141,10 @@ describe('SubjectsPanel Erasmus fallback', () => {
     useAppStore.setState({ reportOpen: false, reportPrefill: null });
     renderPanel();
     fireEvent.click(screen.getByRole('button', { name: 'Something missing? Report it' }));
-    expect(useAppStore.getState().reportPrefill).toEqual({ title: 'Subjects: list is empty' });
+    expect(useAppStore.getState().reportPrefill).toEqual({
+      title: 'Subjects: list is empty',
+      page: 'subjects',
+    });
   });
 
   it('renders the skeleton, not the fallback, when subjects are present but the plan has not settled yet', () => {

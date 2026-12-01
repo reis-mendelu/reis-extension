@@ -396,6 +396,11 @@ export const EXEMPT: Exempt[] = [
     why: 'Admin inbox read, signed-in reis_admin.',
   },
   {
+    call: 'suggestion_pages',
+    files: ['src/api/suggestionsAdmin.ts'],
+    why: 'Admin inbox read of a sent IS page, signed-in reis_admin.',
+  },
+  {
     call: 'spolky_accounts',
     files: ['src/api/societyAccounts.ts', 'src/store/slices/createAdminSlice.ts'],
     why: 'Admin/society account lookups, signed-in accounts only.',

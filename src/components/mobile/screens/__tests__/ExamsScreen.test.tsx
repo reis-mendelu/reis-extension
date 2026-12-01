@@ -66,7 +66,10 @@ describe('ExamsScreen', () => {
     useAppStore.setState({ reportOpen: false, reportPrefill: null } as never);
     render(<ExamsScreen />);
     fireEvent.click(screen.getByRole('button', { name: 'Chybí tu něco? Nahlásit' }));
-    expect(useAppStore.getState().reportPrefill).toEqual({ title: 'Zkoušky: prázdný seznam' });
+    expect(useAppStore.getState().reportPrefill).toEqual({
+      title: 'Zkoušky: prázdný seznam',
+      page: 'exams',
+    });
   });
 
   it('renders a collapsed card for a subject with terms', () => {
