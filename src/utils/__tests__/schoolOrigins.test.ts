@@ -43,7 +43,8 @@ describe('origin checks at another school (is.czu.cz)', () => {
 
 describe('a spoofed ?school=mendelu iframe inside an is.czu.cz page', () => {
   it('rejects its real parent: it fails closed', async () => {
-    // What the frame installs from the spoofed parameter.
+    // What the frame installs from the spoofed parameter (the parsing itself:
+    // src/test/guards/schoolIsInstalledFirst.test.ts).
     const m = await load('mendelu');
     expect(m.host.isTrustedHostOrigin(CZU, false)).toBe(false);
     expect(m.proxy.isTrustedProxyOrigin(CZU, 'extension', 'chrome-extension://x')).toBe(false);

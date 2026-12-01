@@ -47,7 +47,12 @@ vi.mock('@capacitor/core', async (importOriginal) => ({
 }));
 // The school this build is for. MENDELU unless a test says otherwise.
 const school = vi.hoisted(() => ({ currentSchool: { id: 'mendelu' as string } }));
-vi.mock('@/utils/school', () => school);
+// Over the real module: its other exports (schoolOrigin for BASE_URL, the
+// database name) stay real and MENDELU.
+vi.mock('@/utils/school', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  ...school,
+}));
 
 describe('submitSuggestion', () => {
   beforeEach(() => {

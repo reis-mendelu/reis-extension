@@ -1,5 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import { currentSchool } from '../../utils/school';
+import { builtForOneSchool, currentSchool } from '../../utils/school';
 import { databaseName } from './databaseName';
 import type {
   SubjectsData,
@@ -129,7 +129,8 @@ interface ReisDB extends DBSchema {
 const MOCK = import.meta.env?.VITE_USE_MOCK_DATA === 'true';
 // Per school (databaseName.ts), read when the database is first opened, which
 // is after the entry point installed the school.
-const dbName = () => databaseName(currentSchool.id, MOCK);
+// A per-school build keeps `reis_db` (utils/school.ts, builtForOneSchool).
+const dbName = () => databaseName(builtForOneSchool ? 'mendelu' : currentSchool.id, MOCK);
 const DB_VERSION = 23;
 
 /**

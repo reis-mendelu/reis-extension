@@ -35,6 +35,13 @@ const pinned: SchoolProfile | null =
     ? { ...SCHOOL_PROFILES[built], host: 'is.mendelu.cz' }
     : null;
 
+/**
+ * True in a per-school build. It has an extension origin of its own, so its
+ * database keeps the plain `reis_db` name it always had: renaming it would
+ * strand the VŠE tester's notes, which IS cannot re-sync.
+ */
+export const builtForOneSchool = pinned !== null;
+
 let installed: SchoolProfile = pinned ?? SCHOOL_PROFILES.mendelu;
 /** Set by the first read: from then on, constants built from the school are frozen. */
 let read = false;

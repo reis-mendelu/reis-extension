@@ -71,3 +71,18 @@ describe('IndexedDBService at two schools in one browser', () => {
     expect(await readRaw('reis_db@czu', 'per_school_kept')).toBeUndefined();
   });
 });
+
+describe('a per-school build (REIS_SCHOOL=vse)', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('keeps the reis_db it always had: its notes cannot be re-synced from IS', async () => {
+    vi.stubEnv('VITE_REIS_SCHOOL', 'vse');
+    vi.resetModules();
+    const { IndexedDBService } = await import('../IndexedDBService');
+    await IndexedDBService.set('meta', 'pinned_probe', 'vse');
+    expect(await readRaw('reis_db', 'pinned_probe')).toBe('vse');
+    expect(await readRaw('reis_db@vse', 'pinned_probe')).toBeUndefined();
+  });
+});

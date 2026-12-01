@@ -6,7 +6,7 @@ import { SCHOOL_PROFILES } from '../../utils/schoolProfiles';
 const MAIN = 'chrome-extension://abc/main.html';
 
 describe('the iframe URL', () => {
-  it("is unchanged for MENDELU: a missing parameter means MENDELU", () => {
+  it('is unchanged for MENDELU: a missing parameter means MENDELU', () => {
     expect(frameUrl(MAIN, 'mendelu')).toBe(MAIN);
   });
 

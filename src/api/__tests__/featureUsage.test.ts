@@ -37,7 +37,12 @@ const school = vi.hoisted(() => {
   };
   return { currentSchool, s };
 });
-vi.mock('../../utils/school', () => school);
+// Over the real module: its other exports (schoolOrigin for BASE_URL, the
+// database name) stay real and MENDELU.
+vi.mock('../../utils/school', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  ...school,
+}));
 
 import {
   __resetCountedOpensForTests,

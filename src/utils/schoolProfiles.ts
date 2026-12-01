@@ -131,7 +131,15 @@ const generalUis = Object.fromEntries(ALL_FEATURES.map((f) => [f, false])) as Re
  * address format. Its id is the school's own label in its IS host.
  */
 function derived(id: SchoolId, host: string, name: string): SchoolProfile {
-  return { id, host, name, tier: 'derived', features: generalUis, emailDomain: null, listing: null };
+  return {
+    id,
+    host,
+    name,
+    tier: 'derived',
+    features: generalUis,
+    emailDomain: null,
+    listing: null,
+  };
 }
 
 export const SCHOOL_PROFILES: Readonly<Record<SchoolId, SchoolProfile>> = {
