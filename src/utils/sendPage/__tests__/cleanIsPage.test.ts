@@ -103,6 +103,14 @@ describe('cleanIsPage', () => {
     expect(html).toContain('predmet=5');
   });
 
+  it('and in URL-encoded back-links', () => {
+    const { html } = cleanIsPage(
+      page(`<a href="/x.pl?zpet=%2Fauth%2Fy.pl%3Fstudium%3D123456%26obdobi%3D987;lang=cz">x</a>`),
+      OWNER
+    );
+    expect(html).not.toMatch(/123456|987/);
+  });
+
   it("a teacher whose name contains the student's is another person, replaced as whole words", () => {
     const { html, removed } = cleanIsPage(
       page(

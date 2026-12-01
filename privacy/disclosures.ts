@@ -179,7 +179,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: 'Thirty feature counters on the random install id and the school label, one whitelisted label each: eighteen feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, and an IS page sent from a screen reIS could not read) and twelve screens opened.',
+    what: "Thirty-three feature counters on the random install id and the school label, one whitelisted label each: twenty feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, and an IS page sent from a screen reIS could not read) and thirteen screens opened.",
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
@@ -254,6 +254,11 @@ export const FLOWS: Flow[] = [
         'Store rating asked',
         "the mobile app asks your phone for its own app-store rating dialog, which it does only after you register for an exam on your first attempt at it, or after you have read files in reIS's reader several times, and only once you have used the app on several different days over more than a week (at most once in 120 days), stored as one row per install per day",
         'the random install identifier, the school and one fixed label (`store_review_asked_exam`, `store_review_asked_file`). We count that reIS asked, never whether your phone showed the dialog or whether you rated',
+      ],
+      [
+        'Toolbar popup used',
+        "you open reIS's toolbar popup in the browser extension, tap its \"Otevřít reIS v IS\", or switch reIS on at a school other than MENDELU by letting it use that school's IS, at most once while reIS's background stays awake; stored as one row per install per day for each label, with a count of how often",
+        'the random install identifier, the school the popup is about and one fixed label (`screen_popup`, `popup_open_is`, `school_enabled`). We cannot see which page you were on',
       ],
     ],
     stores: {

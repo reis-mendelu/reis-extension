@@ -32,6 +32,8 @@ export function CalendarScreen() {
   useScreenSignal('screen_calendar');
   const { t, language } = useTranslation();
   const unreadable = useUnreadable('schedule');
+  // The student's own and saved events stay on screen whatever IS answered.
+  const hasOwnEvents = useAppStore((s) => s.customEvents.length > 0);
   const { schedule } = useSchedule();
   const setMobileSelectedDay = useAppStore((s) => s.setMobileSelectedDay);
   const setMobileCalendarView = useAppStore((s) => s.setMobileCalendarView);
@@ -172,7 +174,7 @@ export function CalendarScreen() {
   }
 
   // reIS could not read IS's timetable and has none cached (UIS spec §4).
-  if (unreadable && schedule.length === 0) {
+  if (unreadable && schedule.length === 0 && !hasOwnEvents) {
     return shell(<UnreadablePage page="schedule" className="flex-1" />);
   }
 

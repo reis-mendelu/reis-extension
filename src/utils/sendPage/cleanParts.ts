@@ -80,7 +80,7 @@ export function cleanLinks(doc: Document): boolean {
   // and anywhere else an attribute carries them.
   for (const el of Array.from(doc.querySelectorAll('*'))) {
     for (const attr of Array.from(el.attributes)) {
-      const after = attr.value.replace(/\b(studium|obdobi)(=|%3D)(?!0\b)\d+/gi, (_m, k, eq) => {
+      const after = attr.value.replace(/(studium|obdobi)(=|%3D)(?!0(?!\d))\d+/gi, (_m, k, eq) => {
         mark();
         return `${k}${eq}0`;
       });

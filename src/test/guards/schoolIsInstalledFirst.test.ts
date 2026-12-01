@@ -17,6 +17,8 @@ const ENTRIES: Record<string, string> = {
   'src/entrypoints/content.ts': "import '@/injector/installSchoolFromPage';",
   'src/entrypoints/main/frame.ts': "import './installSchoolFromUrl';",
   'src/entrypoints/background.ts': "import '@/utils/installSchoolMendelu';",
+  // The toolbar popup: outside any school's page; its counters name their school.
+  'src/entrypoints/popup/main.tsx': "import '@/utils/installSchoolMendelu';",
   'capacitor/main.capacitor.tsx': "import '@/utils/installSchoolMendelu';",
   'dev/main.web.tsx': "import '@/utils/installSchoolMendelu';",
 };

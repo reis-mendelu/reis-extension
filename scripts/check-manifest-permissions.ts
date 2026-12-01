@@ -1,6 +1,13 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { comparePermissions, surfaceOf, type PermissionSurface } from './lib/manifestPermissions';
+import {
+  comparePermissions,
+  missingOptionalHosts,
+  surfaceOf,
+  type PermissionSurface,
+} from './lib/manifestPermissions';
+import { SCHOOL_PROFILES } from '../src/utils/schoolProfiles';
+import { OPTIONAL_SCHOOL_IDS, originPattern } from '../src/utils/schoolPermissions';
 
 /**
  * `npm run check:manifest` — after `wxt build` and `wxt build --browser firefox`.
@@ -41,11 +48,19 @@ if (process.argv.includes('--write')) {
   process.stdout.write(`check:manifest: baseline written from the ${baseline.release} build\n`);
 } else {
   const baseline = JSON.parse(readFileSync(BASELINE, 'utf8')) as Baseline;
+  const schoolHosts = OPTIONAL_SCHOOL_IDS.map((id) => originPattern(SCHOOL_PROFILES[id].host));
   let failed = false;
   for (const build of BUILDS) {
-    const problems = comparePermissions(baseline[build], surfaceOf(built(build)));
+    const manifest = built(build);
+    const problems = comparePermissions(baseline[build], surfaceOf(manifest));
     for (const p of problems) process.stderr.write(`check:manifest: ${build}: ${p}\n`);
     failed ||= problems.length > 0;
+    // Not a baseline difference: without these the popup cannot switch reIS on.
+    const missing = missingOptionalHosts(manifest, schoolHosts);
+    for (const h of missing) {
+      process.stderr.write(`check:manifest: ${build}: school host not optional: ${h}\n`);
+    }
+    failed ||= missing.length > 0;
   }
   if (failed) {
     process.stderr.write(

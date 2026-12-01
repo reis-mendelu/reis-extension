@@ -10,6 +10,11 @@ import {
   isHostSwapPlugin,
   swapManifest,
 } from './scripts/isHostSwap';
+import {
+  OTHER_SCHOOL_ORIGINS,
+  otherSchoolsForMv2,
+  withoutOtherSchools,
+} from './scripts/manifestSchools';
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
@@ -46,7 +51,10 @@ export default defineConfig({
     // the release fails with "Could not find manifest.version". Learned the
     // hard way, twice, in one release.
     'build:manifestGenerated'(wxt, manifest) {
-      if (isHostSwapped) swapManifest(manifest);
+      if (isHostSwapped) {
+        withoutOtherSchools(manifest);
+        swapManifest(manifest);
+      }
       if (wxt.config.manifestVersion === 3) return;
       delete manifest.declarative_net_request;
       const osmTiles = 'https://tile.openstreetmap.org/*';
@@ -60,6 +68,7 @@ export default defineConfig({
         manifest.host_permissions = manifest.host_permissions.filter(
           (p: string) => !dropped.includes(p)
         );
+      otherSchoolsForMv2(manifest, isHostSwapped);
       // The rest is for the map's tiles, which a school without it never loads.
       if (!SCHOOL.features.campusMap) return;
       // Firefox's half of the tile identity instead: a blocking webRequest
@@ -90,7 +99,19 @@ export default defineConfig({
     // review than blanket request-blocking would.
     //
     // MV3 only — the Firefox build is MV2 and the hook above strips it.
-    permissions: ['storage', 'unlimitedStorage', 'alarms', 'declarativeNetRequestWithHostAccess'],
+    //
+    // `scripting` registers the content script at a school the student switched
+    // reIS on for (src/background/schoolScripts.ts); `activeTab` lets the popup
+    // read the tab in front to preselect the school. Neither has an install
+    // warning, so neither disables reIS on update (scripts/lib/manifestPermissions.ts).
+    permissions: [
+      'storage',
+      'unlimitedStorage',
+      'alarms',
+      'declarativeNetRequestWithHostAccess',
+      'scripting',
+      'activeTab',
+    ],
     // The campus map's basemap comes from OpenStreetMap, whose tile usage
     // policy blocks traffic it cannot attribute to a named app — and the block
     // is silent: every tile returns a 403 "not following the tile usage policy"
@@ -138,8 +159,12 @@ export default defineConfig({
       'https://hei.api.uni-foundation.eu/*',
       'https://photon.komoot.io/*',
     ],
+    // Firefox MV2: WXT drops this key; the build hook (otherSchoolsForMv2) moves the hosts into `optional_permissions`.
+    optional_host_permissions: OTHER_SCHOOL_ORIGINS,
     action: {
-      default_popup: 'main.html',
+      // Its own small page (src/entrypoints/popup), not the app: main.html in a
+      // popup rendered as an empty square.
+      default_popup: 'popup.html',
     },
     browser_specific_settings: {
       gecko: {
@@ -184,7 +209,9 @@ export default defineConfig({
           'reIS_logo.svg',
           'fonts/*',
         ],
-        matches: ['https://is.mendelu.cz/*'],
+        // Not a permission (Chrome builds no PermissionSet from it), so the
+        // other schools' hosts here cannot disable reIS on update.
+        matches: ['https://is.mendelu.cz/*', ...OTHER_SCHOOL_ORIGINS],
       },
     ],
   },

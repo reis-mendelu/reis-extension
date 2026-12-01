@@ -6,6 +6,7 @@ import { logError } from '../utils/reportError';
 import { hasDataConsent } from '../utils/firefoxDataConsent';
 import { claimFirstOpen, confirmOpen, releaseOpen } from '../services/spolky/countedOpens';
 import { currentSchool } from '../utils/school';
+import type { School } from '../utils/school';
 
 /**
  * The counters reIS keeps about its own features, and the per-event map view
@@ -138,9 +139,11 @@ export type FeatureSignal = (typeof FEATURE_SIGNALS)[number];
  * all 164 rows ever labelled `platform = 'web'` written by a harness rather
  * than a student.
  */
-function writesAllowed(): boolean {
+function writesAllowed(school: School = currentSchool): boolean {
   // A school without the counters (the per-school VŠE build) sends reIS nothing.
-  if (!currentSchool.has('usageCounts')) return false;
+  // Both are asked: a count the popup labels with another school is still sent
+  // from this build, and the per-school build sends nothing at all.
+  if (!currentSchool.has('usageCounts') || !school.has('usageCounts')) return false;
   return !isDemoMode() && !isHarnessEnabled(import.meta.env);
 }
 
@@ -150,7 +153,8 @@ function writesAllowed(): boolean {
  * campus wi-fi does not cost this install its place in the day's count. Same
  * reasoning as the in-flight promise in `api/feedback.ts`.
  */
-const sentSignals = new Set<FeatureSignal>();
+/** Keyed `signal@school`: the background can count `school_enabled` for two schools. */
+const sentSignals = new Set<string>();
 const viewedEvents = new Set<string>();
 
 /** Test-only: drop the once-per-session latches. */
@@ -173,30 +177,40 @@ export function __resetFeatureSignalsForTests(): void {
  * other outcome, including a build that never writes and declined consent, is
  * settled and resolves `true`.
  */
-export async function trackFeatureSignal(signal: FeatureSignal): Promise<boolean> {
-  if (!writesAllowed()) return true;
-  if (sentSignals.has(signal)) return true;
-  sentSignals.add(signal);
+export async function trackFeatureSignal(
+  signal: FeatureSignal,
+  /**
+   * The school to label the count with. Only the toolbar popup and the
+   * background pass one: they run outside any school's page, so `currentSchool`
+   * is MENDELU there (utils/installSchoolMendelu.ts) whatever school the count
+   * is about.
+   */
+  school: School = currentSchool
+): Promise<boolean> {
+  if (!writesAllowed(school)) return true;
+  const latch = `${signal}@${school.id}`;
+  if (sentSignals.has(latch)) return true;
+  sentSignals.add(latch);
   // Latched before the await so two concurrent calls cannot both send; released
   // when Firefox's technical-data toggle is off, so turning it on counts again.
   if (!(await hasDataConsent('technicalAndInteraction'))) {
-    sentSignals.delete(signal);
+    sentSignals.delete(latch);
     return true;
   }
   try {
     const { error } = await supabase.rpc('track_feature_usage_v2', {
       p_install_id: await getInstallId(),
       p_feature: signal,
-      p_school: currentSchool.id,
+      p_school: school.id,
     });
     if (error) {
-      sentSignals.delete(signal);
+      sentSignals.delete(latch);
       logError('Api.trackFeatureSignal', new Error(error.message));
       return false;
     }
     return true;
   } catch (err) {
-    sentSignals.delete(signal);
+    sentSignals.delete(latch);
     logError('Api.trackFeatureSignal', err);
     return false;
   }

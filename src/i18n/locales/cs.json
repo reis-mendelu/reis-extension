@@ -1946,5 +1946,12 @@
     "attach": {
       "label": "Přiložit stránku z IS ({page})"
     }
+  },
+  "popup": {
+    "open": "Otevřít reIS v IS",
+    "yourSchool": "Vaše škola",
+    "otherSchool": "Jiná škola",
+    "enable": "Zapnout reIS pro {school}",
+    "enableHint": "Prohlížeč se zeptá, jestli reIS smí na {host}."
   }
 }
