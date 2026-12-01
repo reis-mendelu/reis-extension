@@ -1,5 +1,6 @@
 import { IS_PHONE_FRAME_CSS } from './isPhoneFrameCss';
 import { PHONE_TABLES_JS } from './isPhoneTablesScript';
+import { currentSchool } from '../utils/school';
 
 /**
  * Makes an old IS page readable on a phone.
@@ -44,7 +45,6 @@ import { PHONE_TABLES_JS } from './isPhoneTablesScript';
  * script ever run twice on one page, only the run that added the stylesheet
  * keeps handling tables (`document.__reisPhone`).
  */
-const IS_HOST = 'is.mendelu.cz';
 /** Android's sw600dp. Not Tailwind's `md` (768): an iPad mini is 744 wide. */
 const TABLET_MIN_SIDE = 600;
 export const PHONE_FRAME_STYLE_ID = 'reis-phone-frame';
@@ -55,7 +55,7 @@ export function buildPhoneFrameScript(): string {
   const css = JSON.stringify(IS_PHONE_FRAME_CSS);
   return `(function(){try{
 if(window.top!==window)return;
-if(location.hostname!==${JSON.stringify(IS_HOST)})return;
+if(location.hostname!==${JSON.stringify(currentSchool.host)})return;
 if(Math.min(screen.width,screen.height)>=${TABLET_MIN_SIDE})return;
 var d=document,done=false,applied=false,obs=null,lastW=-1,me={};
 ${PHONE_TABLES_JS}

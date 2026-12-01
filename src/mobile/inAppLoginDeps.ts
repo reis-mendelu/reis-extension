@@ -1,8 +1,11 @@
 import { loadStoredToken, saveStoredToken } from '../platform/tokenStore';
 import type { SessionDeps } from './ensureSession';
+import { schoolOrigin } from '../utils/school';
 
-export const IS_LOGIN_URL = 'https://is.mendelu.cz/system/login.pl?lang=cz';
-export const IS_COOKIE_URL = 'https://is.mendelu.cz/';
+/** The installed school's IS login page (the phone installs MENDELU). Read at call time. */
+export const isLoginUrl = (): string => `${schoolOrigin()}/system/login.pl?lang=cz`;
+/** The URL whose cookie jar holds the IS session. Read at call time. */
+export const isCookieUrl = (): string => `${schoolOrigin()}/`;
 
 /**
  * The `SessionDeps` that drive the IS login WebView on Capacitor.
@@ -28,7 +31,7 @@ export async function buildInAppLoginDeps(): Promise<SessionDeps> {
     save: (token) => saveStoredToken(token),
     openLogin: async () => {
       await InAppBrowser.openWebView({
-        url: IS_LOGIN_URL,
+        url: isLoginUrl(),
         title: 'Přihlášení do UIS',
         isPresentAfterPageLoad: true,
         // A UISAuth still in the jar would answer this login with the
@@ -57,7 +60,7 @@ export async function buildInAppLoginDeps(): Promise<SessionDeps> {
     // Backing out of the login must reject rather than hang the caller.
     onDismissed: (cb) => InAppBrowser.addListener('closeEvent', () => cb()),
     readCookies: () =>
-      InAppBrowser.getCookies({ url: IS_COOKIE_URL, includeHttpOnly: true }) as Promise<
+      InAppBrowser.getCookies({ url: isCookieUrl(), includeHttpOnly: true }) as Promise<
         Record<string, string>
       >,
     closeWebView: async () => {
