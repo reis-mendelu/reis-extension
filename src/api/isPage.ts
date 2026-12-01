@@ -61,12 +61,11 @@ export function notUnderstood(resource: string, shape: PageShape): UnrecognisedP
  * unreadable (src/injector/unreadableRun.ts).
  */
 export class UnrecognisedPage extends Error {
-  constructor(
-    message: string,
-    readonly loginForm: boolean
-  ) {
+  readonly loginForm: boolean;
+  constructor(message: string, loginForm: boolean) {
     super(message);
     this.name = 'UnrecognisedPage';
+    this.loginForm = loginForm;
   }
 }
 

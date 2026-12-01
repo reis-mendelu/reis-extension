@@ -1,0 +1,69 @@
+import { fetchWithAuth } from '../client';
+import { getUserId } from '../user';
+import { isLoginForm } from '../isPage';
+import { getUserParams } from '../../utils/userParams';
+import { logError } from '../../utils/reportError';
+import { cleanIsPage, type Removed } from '../../utils/sendPage/cleanIsPage';
+import { isPageRequest } from '../../utils/sendPage/isPages';
+import type { IsPageId } from '../../types/messages/base';
+import { gzipBase64 } from './gzip';
+
+/** The server's cap on one compressed page (submit_suggestion_v5). */
+export const MAX_PAGE_GZ_BYTES = 2 * 1024 * 1024;
+
+export interface PreparedPage {
+  page: IsPageId;
+  /** The cleaned page, exactly what is sent (gzipped). */
+  html: string;
+  /** Size of the cleaned page, uncompressed, for the consent text. */
+  bytes: number;
+  removed: Removed;
+  gzipBase64: string;
+}
+
+export type PrepareResult =
+  | { ok: true; prepared: PreparedPage }
+  | { ok: false; reason: 'signedOut' | 'failed' | 'tooLarge' | 'unsupported' };
+
+/**
+ * Fetches the IS page behind a screen again with the student's own session (the
+ * content script's proxy in the extension, the phone's transport on native, as
+ * sync does), cleans it on the device and compresses it. Sends nothing: the
+ * student sees the result and decides (UIS spec §5.2–5.4).
+ */
+export async function preparePage(page: IsPageId): Promise<PrepareResult> {
+  try {
+    const params = await getUserParams();
+    if (!params?.studium) return { ok: false, reason: 'failed' };
+    const request = isPageRequest(page, {
+      studium: params.studium,
+      obdobi: params.obdobi,
+      userId: page === 'schedule' ? params.studentId || (await getUserId()) : null,
+    });
+    if (!request) return { ok: false, reason: 'failed' };
+    const res = await fetchWithAuth(request.url, {
+      method: request.method,
+      ...(request.body ? { body: request.body } : {}),
+    });
+    if (!res.ok) return { ok: false, reason: 'failed' };
+    const raw = await res.text();
+    if (isLoginForm(raw)) return { ok: false, reason: 'signedOut' };
+    const { html, removed } = cleanIsPage(raw, params);
+    const gz = await gzipBase64(html);
+    if (!gz) return { ok: false, reason: 'unsupported' };
+    if (gz.bytes > MAX_PAGE_GZ_BYTES) return { ok: false, reason: 'tooLarge' };
+    return {
+      ok: true,
+      prepared: {
+        page,
+        html,
+        bytes: new TextEncoder().encode(html).length,
+        removed,
+        gzipBase64: gz.base64,
+      },
+    };
+  } catch (err) {
+    logError('Api.preparePage', err, { page });
+    return { ok: false, reason: 'failed' };
+  }
+}

@@ -57,6 +57,11 @@ export interface SuggestionAttachmentSummary {
   diagnostics_count: number;
 }
 
+/** A sent IS page's name, listed with its report; the bytes load on demand. */
+export interface SuggestionPageSummary {
+  page_name: string;
+}
+
 /** One report's attachments, loaded when an admin opens them. */
 export interface SuggestionAttachment {
   /** A `data:` URL — no object URL to revoke, and at ≤ 600 KB it is cheap to hold. */
@@ -69,8 +74,13 @@ export interface SuggestionAttachmentsDraft {
   diagnostics?: DiagnosticsPayload | null;
   /** JPEG bytes as base64, no `data:` prefix — see utils/diagnostics/encodeScreenshot. */
   screenshotBase64?: string | null;
+  /**
+   * An IS page the student chose to send, cleaned on the device and shown to
+   * them first (api/sendPage/preparePage). `name` is reIS's page id.
+   */
+  page?: { name: string; gzipBase64: string } | null;
 }
 
 export type SubmitResult =
-  | { ok: true; screenshotDropped?: true }
+  | { ok: true; screenshotDropped?: true; pageDropped?: true }
   | { ok: false; error: 'rate_limited' | 'invalid' | 'upstream' | 'offline' };

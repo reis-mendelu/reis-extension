@@ -3,6 +3,13 @@ import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
 import type { ReportPrefillKey } from './reportPrefill';
 import { currentSchool } from '../../utils/school';
+import type { IsPageId } from '../../types/messages/base';
+
+/** The IS page an entry point's report is about, offered as an attachment. */
+const PREFILL_PAGE: Partial<Record<ReportPrefillKey, IsPageId>> = {
+  examsEmpty: 'exams',
+  subjectsEmpty: 'subjects',
+};
 
 /**
  * The "something missing?" button under an empty state fed by parsed IS data.
@@ -25,7 +32,9 @@ export function ReportMissingLink({
   return (
     <button
       type="button"
-      onClick={() => openReport({ title: t(`feedback.prefill.${prefill}`) })}
+      onClick={() =>
+        openReport({ title: t(`feedback.prefill.${prefill}`), page: PREFILL_PAGE[prefill] })
+      }
       className={`btn btn-outline btn-sm min-h-11 h-auto gap-2 font-medium border-base-content/20 text-base-content ${className}`}
     >
       <MessageSquarePlus size={16} aria-hidden="true" />

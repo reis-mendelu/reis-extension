@@ -6,7 +6,7 @@ import { logError } from '../utils/reportError';
 import { isLoginForm } from './isPage';
 import type { BlockLesson, ScheduleData } from '../types/schedule';
 
-const SCHEDULE_URL = `${BASE_URL}/auth/katalog/rozvrhy_view.pl`;
+export const SCHEDULE_URL = `${BASE_URL}/auth/katalog/rozvrhy_view.pl`;
 
 /**
  * IS's "this window has no lessons" sentence, in both languages it serves.
@@ -23,6 +23,42 @@ export const NO_RESULTS_MARKERS = [
   'nevyhovuje žádná rozvrhová akce',
   'No class match the selected criteria',
 ] as const;
+
+/**
+ * The form rozvrhy_view.pl is posted. `json` is what the sync parses; `html` is
+ * the same listing as IS shows it, which is what send-page sends (a person in
+ * it is a link the cleaning can find; in JSON a name is only text).
+ */
+export function scheduleRequestBody(
+  userId: string,
+  studiumId: string,
+  obdobiId: string,
+  start: string,
+  end: string,
+  isLang: string,
+  format: 'json' | 'html'
+): URLSearchParams {
+  return new URLSearchParams({
+    rozvrh_student: userId,
+    zpet: `../student/moje_studium.pl?_m=3110,studium=${studiumId},obdobi=${obdobiId};lang=${isLang}`,
+    rezervace: '0',
+    poznamky_base: '1',
+    poznamky_parovani: '1',
+    poznamky_jiny_areal: '1',
+    poznamky_dl_omez: '1',
+    typ_vypisu: 'konani',
+    konani_od: start,
+    konani_do: end,
+    format,
+    lang: isLang,
+    nezvol_all: '2',
+    poznamky: '1',
+    poznamky_zmeny: '1',
+    poznamky_dalsi_ucit: '1',
+    zobraz: '1',
+    zobraz2: 'Zobrazit',
+  });
+}
 
 export async function fetchWeekSchedule(
   specific?: { start: Date; end: Date },
@@ -56,26 +92,7 @@ export async function fetchWeekSchedule(
     end = getScheduleFormat(weekLater);
   }
 
-  const body = new URLSearchParams({
-    rozvrh_student: userId,
-    zpet: `../student/moje_studium.pl?_m=3110,studium=${studiumId},obdobi=${obdobiId};lang=${isLang}`,
-    rezervace: '0',
-    poznamky_base: '1',
-    poznamky_parovani: '1',
-    poznamky_jiny_areal: '1',
-    poznamky_dl_omez: '1',
-    typ_vypisu: 'konani',
-    konani_od: start,
-    konani_do: end,
-    format: 'json',
-    lang: isLang,
-    nezvol_all: '2',
-    poznamky: '1',
-    poznamky_zmeny: '1',
-    poznamky_dalsi_ucit: '1',
-    zobraz: '1',
-    zobraz2: 'Zobrazit',
-  });
+  const body = scheduleRequestBody(userId, studiumId, obdobiId, start, end, isLang, 'json');
 
   try {
     const response = await fetchWithAuth(`${SCHEDULE_URL}?lang=${isLang}`, {

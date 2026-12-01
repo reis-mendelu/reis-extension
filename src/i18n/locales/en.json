@@ -1886,5 +1886,59 @@
   },
   "guides": {
     "help": "Help"
+  },
+  "sendPage": {
+    "unreadable": {
+      "title": "reIS can't read this at your school yet",
+      "body": "IS sent the page, but reIS doesn't understand it yet. Open it in IS directly, or send it to us and we'll teach reIS to read it.",
+      "openInIs": "Open in IS",
+      "send": "Send us this page"
+    },
+    "pages": {
+      "schedule": "Timetable",
+      "exams": "Exams",
+      "subjects": "Subjects",
+      "studyPlan": "Study plan",
+      "odevzdavarny": "Submission boxes"
+    },
+    "consent": {
+      "title": "Send a page from IS",
+      "preparing": "Loading the page from IS and cleaning it…",
+      "summary": "We will send the page {page} ({size}).",
+      "removed": "We removed: {list}.",
+      "removedNothing": "We found nothing personal in it.",
+      "limit": "Free text (a thesis title, a teacher's note) can't be cleaned automatically. Look through the page before you send it.",
+      "retention": "We delete the page after 30 days at most.",
+      "preview": "Show what we'll send",
+      "hidePreview": "Hide preview",
+      "previewTitle": "The cleaned page, as we'll send it",
+      "send": "Send",
+      "sending": "Sending…",
+      "cancel": "Cancel",
+      "sent": "Thanks, we have the page. We'll look at it.",
+      "pageDropped": "We have your message, but the server didn't accept the page. Try again later.",
+      "reportTitle": "A page reIS could not read: {page}",
+      "reportBody": "Sent from the \"reIS can't read this at your school yet\" screen."
+    },
+    "removedItems": {
+      "name": "your name",
+      "studentId": "student number",
+      "login": "login",
+      "email": "your e-mail",
+      "studyIds": "your study ids",
+      "birthDate": "date of birth and personal details",
+      "people": "other people's names ({count})",
+      "contacts": "e-mails and phone numbers ({count})"
+    },
+    "errors": {
+      "signedOut": "Your IS sign-in has expired. Sign in again, then try again.",
+      "failed": "Couldn't load the page from IS. Try again.",
+      "tooLarge": "The page is too large to send.",
+      "unsupported": "This browser can't pack the page for sending."
+    },
+    "attach": {
+      "label": "Attach the IS page ({page})",
+      "hint": "We load it again, clean it and show it to you before you send it. Deleted after 30 days."
+    }
   }
 }

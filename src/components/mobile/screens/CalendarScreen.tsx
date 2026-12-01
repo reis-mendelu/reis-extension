@@ -25,10 +25,13 @@ import { WeekMenuButton } from './calendar/WeekMenuButton';
 import { CalendarSkeleton } from './calendar/CalendarSkeleton';
 import { useCalendarTitle } from './calendar/useCalendarTitle';
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
+import { UnreadablePage } from '../../SendPage/UnreadablePage';
+import { useUnreadable } from '../../SendPage/useUnreadable';
 
 export function CalendarScreen() {
   useScreenSignal('screen_calendar');
   const { t, language } = useTranslation();
+  const unreadable = useUnreadable('schedule');
   const { schedule } = useSchedule();
   const setMobileSelectedDay = useAppStore((s) => s.setMobileSelectedDay);
   const setMobileCalendarView = useAppStore((s) => s.setMobileCalendarView);
@@ -166,6 +169,11 @@ export function CalendarScreen() {
     (isSyncing && !syncLoaded.schedule && schedule.length === 0)
   ) {
     return shell(<CalendarSkeleton />);
+  }
+
+  // reIS could not read IS's timetable and has none cached (UIS spec §4).
+  if (unreadable && schedule.length === 0) {
+    return shell(<UnreadablePage page="schedule" className="flex-1" />);
   }
 
   // The third state. A finished sync that never delivered this domain, with

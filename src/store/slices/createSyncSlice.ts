@@ -18,6 +18,11 @@ export const createSyncSlice: AppSlice<SyncSlice> = (set) => {
     isSyncing: true,
     firstSyncSettled: false,
     syncLoaded: {},
+    unreadablePages: {},
+    applyUnreadable: (update) =>
+      set((state) => ({ unreadablePages: { ...state.unreadablePages, ...update } })),
+    seedUnreadable: (stored) =>
+      set((state) => ({ unreadablePages: { ...stored, ...state.unreadablePages } })),
     markSyncLoaded: (domains) =>
       set((state) => ({
         syncLoaded: { ...state.syncLoaded, ...Object.fromEntries(domains.map((d) => [d, true])) },

@@ -29,14 +29,19 @@ import type { SubjectZaznamnik } from '../types/zaznamnik';
 import { schoolOrigin } from '../utils/school';
 import { getPlatform } from '../platform';
 import { isHarnessEnabled } from '../utils/harnessEnabled';
-import type { SyncDomain } from '../types/messages/base';
+import type { IsPageId, SyncDomain } from '../types/messages/base';
 import { currentSchool } from '../utils/school';
+
+/** The `meta` key holding which core IS pages reIS could not read (UIS spec §4). */
+const UNREADABLE_PAGES_KEY = 'unreadable_pages';
 
 interface SyncedData {
   /** The study the per-study data belongs to; see the guard in the listener. */
   studium?: string;
   /** The IS period `odevzdavarny` was read for (see types/messages/base.ts). */
   odevzdavarnyObdobi?: string;
+  /** See types/messages/base.ts. */
+  unreadable?: Partial<Record<IsPageId, boolean>>;
   schedule?: BlockLesson[];
   exams?: ExamSubject[];
   subjects?: SubjectsData;
@@ -99,6 +104,14 @@ export function useAppLogic() {
         if (typeof v === 'number') useAppStore.getState().seedLastSync(v);
       })
       .catch((e) => logError('useAppLogic.seedLastSync', e));
+
+    // Which core pages reIS could not read, so a reload inside a TTL (no fetch,
+    // no message) does not fall back to "you have nothing".
+    IndexedDBService.get('meta', UNREADABLE_PAGES_KEY)
+      .then((v) => {
+        if (v && typeof v === 'object') useAppStore.getState().seedUnreadable(v);
+      })
+      .catch((e) => logError('useAppLogic.seedUnreadable', e));
 
     let unsub: (() => void) | undefined;
     initializeStore().then((unsubscribe) => {
@@ -213,6 +226,14 @@ export function useAppLogic() {
       // Before the data branches: a domain can finish with nothing to send
       // (no exams this month), and the screen still has to stop waiting.
       if (r.loaded) useAppStore.getState().markSyncLoaded(r.loaded);
+      if (r.unreadable) {
+        useAppStore.getState().applyUnreadable(r.unreadable);
+        void IndexedDBService.set(
+          'meta',
+          UNREADABLE_PAGES_KEY,
+          useAppStore.getState().unreadablePages
+        ).catch((e) => logError('useAppLogic.unreadablePages', e));
+      }
 
       // `?.length`, not truthiness: [] is truthy, and an empty schedule push
       // used to both blank the store and overwrite `schedule/current` in IDB —

@@ -15,6 +15,8 @@ import { useOpenSemesters } from './useOpenSemesters';
 import { useZameraniPicks } from './useZameraniPicks';
 import { useSubjectsData } from './useSubjectsData';
 import { getSemesterState, isZameraniCode } from './utils';
+import { UnreadablePage } from '../SendPage/UnreadablePage';
+import { useUnreadable } from '../SendPage/useUnreadable';
 
 interface StudyPlanPageProps {
   onBack: () => void;
@@ -49,6 +51,7 @@ export function StudyPlanPage({
 }: StudyPlanPageProps) {
   useScreenSignal('screen_study_plan');
   const { t } = useTranslation();
+  const unreadable = useUnreadable('studyPlan');
   const searchPrefillRef = useRef<((query: string) => void) | null>(null);
   const prefillSearch = useCallback((name: string) => {
     searchPrefillRef.current?.(name);
@@ -113,7 +116,11 @@ export function StudyPlanPage({
     return (
       <div className="h-full flex flex-col overflow-hidden">
         {header}
-        <SubjectsPanelSkeleton />
+        {unreadable ? (
+          <UnreadablePage page="studyPlan" className="flex-1" />
+        ) : (
+          <SubjectsPanelSkeleton />
+        )}
       </div>
     );
   }

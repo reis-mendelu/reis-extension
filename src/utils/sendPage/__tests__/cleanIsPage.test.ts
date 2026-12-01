@@ -52,7 +52,9 @@ describe('cleanIsPage', () => {
 
   it('finds the name where IS separates its parts with non-breaking spaces', () => {
     const { html } = cleanIsPage(
-      page(`<td>Jana\u00a0Testovací</td><a href="/auth/lide/clovek.pl?id=5">Karel Zkušební</a><td>Karel\u00a0Zkušební</td>`),
+      page(
+        `<td>Jana\u00a0Testovací</td><a href="/auth/lide/clovek.pl?id=5">Karel Zkušební</a><td>Karel\u00a0Zkušební</td>`
+      ),
       OWNER
     );
     expect(html).not.toMatch(/Testovací|Zkušební/);

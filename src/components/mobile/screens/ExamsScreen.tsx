@@ -34,6 +34,8 @@ import { CriticalUpdateHint } from '../CriticalUpdateHint';
 import { PersonaUnavailable } from '../../Impersonation/PersonaUnavailable';
 import { useMarkExamTermsSeen } from '../../../hooks/ui/useMarkExamTermsSeen';
 import { useRefreshAtExamOpening } from '../../../hooks/ui/useRefreshAtExamOpening';
+import { UnreadablePage } from '../../SendPage/UnreadablePage';
+import { useUnreadable } from '../../SendPage/useUnreadable';
 
 function ExamsSkeleton() {
   const { t } = useTranslation();
@@ -61,6 +63,7 @@ function ExamsSkeleton() {
 export function ExamsScreen() {
   useScreenSignal('screen_exams');
   const { t, language } = useTranslation();
+  const unreadable = useUnreadable('exams');
   const { exams } = useExams();
   const now = useAppStore((s) => s.now);
   const userSemester = useAppStore((s) => s.userSemester);
@@ -244,6 +247,11 @@ export function ExamsScreen() {
 
   if (loading) {
     return shell(<ExamsSkeleton />);
+  }
+
+  // reIS could not read IS's page: that, not "no exams" and not a network error.
+  if (unreadable && (failed || nothingToShow)) {
+    return shell(<UnreadablePage page="exams" className="flex-1" />);
   }
 
   if (failed) {

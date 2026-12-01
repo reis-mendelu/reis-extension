@@ -79,10 +79,12 @@ export function reportConsentCategories(r: {
   contact: string;
   screenshot: boolean;
   diagnostics: boolean;
+  /** An IS page (send-page): the website's own content. */
+  page?: boolean;
 }): DataCategory[] {
   const out: DataCategory[] = ['personalCommunications'];
   if (r.contact.trim()) out.push('personallyIdentifyingInfo');
-  if (r.screenshot) out.push('websiteContent');
+  if (r.screenshot || r.page) out.push('websiteContent');
   if (r.diagnostics) out.push('technicalAndInteraction');
   return out;
 }
