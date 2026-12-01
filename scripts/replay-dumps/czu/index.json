@@ -1,0 +1,204 @@
+{
+ "host": "is.czu.cz",
+ "at": "2026-10-26T19:08:50.722Z",
+ "pages": [
+  {
+   "file": "studium.default.cz.html",
+   "path": "/auth/student/studium.pl?lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 15969,
+   "title": "Informace o&nbsp;mém studiu"
+  },
+  {
+   "file": "moje_studium.cz.html",
+   "path": "/auth/student/moje_studium.pl?studium=245351;lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 27819,
+   "title": "Moje studium"
+  },
+  {
+   "file": "subjects_list.cz.html",
+   "path": "/auth/student/list.pl?studium=245351;obdobi=3541;lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 51975,
+   "title": "List záznamníku učitele"
+  },
+  {
+   "file": "exams_terminy_seznam.cz.html",
+   "path": "/auth/student/terminy_seznam.pl?studium=245351;lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 30030,
+   "title": "Přihlašování na zkoušky"
+  },
+  {
+   "file": "study_plan.cz.html",
+   "path": "/auth/studijni/studijni_povinnosti.pl?studium=245351;razeni=obdobi;lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 142291,
+   "title": "Nesplněné studijní povinnosti"
+  },
+  {
+   "file": "odevzdavarny.cz.html",
+   "path": "/auth/student/odevzdavarny.pl?studium=245351;obdobi=3541;lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 20127,
+   "title": "Odevzdávání prací a projektů"
+  },
+  {
+   "file": "cvicne_testy_osnovy.cz.html",
+   "path": "/auth/elis/student/seznam_osnov.pl?studium=245351;lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 9074,
+   "title": "Chyba při použití informačního systému"
+  },
+  {
+   "file": "documents_tree.cz.html",
+   "path": "/auth/dok_server/strom_od.pl?id=6;lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 9782,
+   "title": "Chyba při použití informačního systému"
+  },
+  {
+   "file": "timetable.cz.json",
+   "path": "/auth/katalog/rozvrhy_view.pl?lang=cz",
+   "method": "POST",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "bytes": 18343
+  },
+  {
+   "file": "subjects_list.en.html",
+   "path": "/auth/student/list.pl?studium=245351;obdobi=3541;lang=en",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 51562,
+   "title": "My lectures sheet"
+  },
+  {
+   "file": "exams_terminy_seznam.en.html",
+   "path": "/auth/student/terminy_seznam.pl?studium=245351;lang=en",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 30083,
+   "title": "Register for examinations"
+  },
+  {
+   "file": "study_plan.en.html",
+   "path": "/auth/studijni/studijni_povinnosti.pl?studium=245351;razeni=obdobi;lang=en",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 143193,
+   "title": "Unaccomplished study duties"
+  },
+  {
+   "file": "odevzdavarny.en.html",
+   "path": "/auth/student/odevzdavarny.pl?studium=245351;obdobi=3541;lang=en",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 20289,
+   "title": "Submission of theses and projects"
+  },
+  {
+   "file": "cvicne_testy_osnovy.en.html",
+   "path": "/auth/elis/student/seznam_osnov.pl?studium=245351;lang=en",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 9139,
+   "title": "Error when using information system"
+  },
+  {
+   "file": "documents_tree.en.html",
+   "path": "/auth/dok_server/strom_od.pl?id=6;lang=en",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 9813,
+   "title": "Error when using information system"
+  },
+  {
+   "file": "timetable.en.json",
+   "path": "/auth/katalog/rozvrhy_view.pl?lang=en",
+   "method": "POST",
+   "status": 200,
+   "type": "application/json; charset=utf-8",
+   "bytes": 18124
+  },
+  {
+   "file": "study_stats_stat_info.cz.html",
+   "path": "/auth/student/pruchod_studiem.pl?vyber=stat_info;studium=245351;obdobi=3541;lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 25626,
+   "title": "Přehledy a informace o Vašem studiu"
+  },
+  {
+   "file": "study_comparison_percentil.cz.html",
+   "path": "/auth/student/pruchod_studiem.pl?vyber=zobrazeni_percentilu;studium=245351;obdobi=3541;lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 13095,
+   "title": "Přehledy a informace o Vašem studiu"
+  },
+  {
+   "file": "eduroam_certifikat.cz.html",
+   "path": "/auth/wifi/certifikat.pl?lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 10110,
+   "title": "Certifikát bezdrátové sítě (eduroam)"
+  },
+  {
+   "file": "subject_folder_slozka.cz.html",
+   "path": "/auth/dok_server/slozka.pl?ds=1;id=296698;lang=cz",
+   "method": "GET",
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 15465,
+   "title": "Dokumentový server"
+  },
+  {
+   "file": "classmates_listing_spoluzaci.cz.html",
+   "path": "/auth/student/spoluzaci.pl?studium=245351;obdobi=3541;lang=cz",
+   "method": "GET",
+   "redacted": true,
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 30545,
+   "title": "Moji spolužáci"
+  },
+  {
+   "file": "classmates_group_spoluzaci.cz.html",
+   "path": "/auth/student/spoluzaci.pl?predmet=501428;;studium=245351;obdobi=3541;vyucujici=1;skupina=208406;lang=cz",
+   "method": "GET",
+   "redacted": true,
+   "status": 200,
+   "type": "text/html; charset=UTF-8",
+   "bytes": 49864,
+   "title": "Moji spolužáci"
+  }
+ ]
+}

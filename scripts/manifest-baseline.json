@@ -1,0 +1,53 @@
+{
+  "release": "v5.8.1",
+  "chrome-mv3": {
+    "hosts": [
+      "https://cdn.jsdelivr.net/gh/reis-mendelu/reis-data@main/*",
+      "https://hei.api.uni-foundation.eu/*",
+      "https://is.mendelu.cz/*",
+      "https://mendelu.cz/*",
+      "https://photon.komoot.io/*",
+      "https://raw.githubusercontent.com/reis-mendelu/reis-data/*",
+      "https://sklubpixie.cz/*",
+      "https://skm.mendelu.cz/*",
+      "https://tile.openstreetmap.org/*",
+      "https://zvbpgkmnrqyprtkyxkwn.supabase.co/*"
+    ],
+    "matches": [
+      "https://is.mendelu.cz/auth/",
+      "https://is.mendelu.cz/auth/?*",
+      "https://is.mendelu.cz/auth/index.pl*"
+    ],
+    "api": [
+      "alarms",
+      "declarativeNetRequestWithHostAccess",
+      "storage",
+      "unlimitedStorage"
+    ]
+  },
+  "firefox-mv2": {
+    "hosts": [
+      "https://cdn.jsdelivr.net/gh/reis-mendelu/reis-data@main/*",
+      "https://hei.api.uni-foundation.eu/*",
+      "https://is.mendelu.cz/*",
+      "https://mendelu.cz/*",
+      "https://photon.komoot.io/*",
+      "https://raw.githubusercontent.com/reis-mendelu/reis-data/*",
+      "https://sklubpixie.cz/*",
+      "https://skm.mendelu.cz/*",
+      "https://zvbpgkmnrqyprtkyxkwn.supabase.co/*"
+    ],
+    "matches": [
+      "https://is.mendelu.cz/auth/",
+      "https://is.mendelu.cz/auth/?*",
+      "https://is.mendelu.cz/auth/index.pl*"
+    ],
+    "api": [
+      "alarms",
+      "storage",
+      "unlimitedStorage",
+      "webRequest",
+      "webRequestBlocking"
+    ]
+  }
+}

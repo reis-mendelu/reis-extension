@@ -1,0 +1,189 @@
+{
+  "result": {
+    "files": [
+      {
+        "subfolder": "",
+        "file_name": "Formular_01",
+        "title": "Formular_01",
+        "file_comment": "",
+        "author": "J. Vyučující",
+        "date": "01.10.2026",
+        "modified": "01.10.2026",
+        "files": [
+          {
+            "name": "Formular_01",
+            "type": "pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700001;id=900002;z=1;lang=cz",
+            "filename": "Formular_01.pdf"
+          }
+        ]
+      },
+      {
+        "subfolder": "",
+        "file_name": "Formular_02",
+        "title": "Formular_02",
+        "file_comment": "",
+        "author": "J. Vyučující",
+        "date": "01.10.2026",
+        "modified": "01.10.2026",
+        "files": [
+          {
+            "name": "Formular_02",
+            "type": "pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700002;id=900002;z=1;lang=cz",
+            "filename": "Formular_02.pdf"
+          }
+        ]
+      },
+      {
+        "subfolder": "",
+        "file_name": "Formular_03",
+        "title": "Formular_03",
+        "file_comment": "",
+        "author": "J. Vyučující",
+        "date": "01.10.2026",
+        "modified": "01.10.2026",
+        "files": [
+          {
+            "name": "Formular_03",
+            "type": "pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700003;id=900002;z=1;lang=cz",
+            "filename": "Formular_03.pdf"
+          }
+        ]
+      },
+      {
+        "subfolder": "",
+        "file_name": "Formular_04",
+        "title": "Formular_04",
+        "file_comment": "",
+        "author": "J. Vyučující",
+        "date": "01.10.2026",
+        "modified": "01.10.2026",
+        "files": [
+          {
+            "name": "Formular_04",
+            "type": "pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700004;id=900002;z=1;lang=cz",
+            "filename": "Formular_04.pdf"
+          }
+        ]
+      },
+      {
+        "subfolder": "",
+        "file_name": "Formular_05",
+        "title": "Formular_05",
+        "file_comment": "",
+        "author": "J. Vyučující",
+        "date": "01.10.2026",
+        "modified": "01.10.2026",
+        "files": [
+          {
+            "name": "Formular_05",
+            "type": "pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700005;id=900002;z=1;lang=cz",
+            "filename": "Formular_05.pdf"
+          }
+        ]
+      },
+      {
+        "subfolder": "",
+        "file_name": "Formular_06",
+        "title": "Formular_06",
+        "file_comment": "",
+        "author": "J. Vyučující",
+        "date": "01.10.2026",
+        "modified": "01.10.2026",
+        "files": [
+          {
+            "name": "Formular_06",
+            "type": "pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700006;id=900002;z=1;lang=cz",
+            "filename": "Formular_06.pdf"
+          }
+        ]
+      },
+      {
+        "subfolder": "",
+        "file_name": "Formular_07",
+        "title": "Formular_07",
+        "file_comment": "",
+        "author": "J. Vyučující",
+        "date": "01.10.2026",
+        "modified": "01.10.2026",
+        "files": [
+          {
+            "name": "Formular_07",
+            "type": "pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700007;id=900002;z=1;lang=cz",
+            "filename": "Formular_07.pdf"
+          }
+        ]
+      },
+      {
+        "subfolder": "",
+        "file_name": "Formular_08",
+        "title": "Formular_08",
+        "file_comment": "",
+        "author": "J. Vyučující",
+        "date": "01.10.2026",
+        "modified": "01.10.2026",
+        "files": [
+          {
+            "name": "Formular_08",
+            "type": "pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700008;id=900002;z=1;lang=cz",
+            "filename": "Formular_08.pdf"
+          }
+        ]
+      },
+      {
+        "subfolder": "",
+        "file_name": "Formular_09",
+        "title": "Formular_09",
+        "file_comment": "",
+        "author": "J. Vyučující",
+        "date": "01.10.2026",
+        "modified": "01.10.2026",
+        "files": [
+          {
+            "name": "Formular_09",
+            "type": "pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700009;id=900002;z=1;lang=cz",
+            "filename": "Formular_09.pdf"
+          }
+        ]
+      },
+      {
+        "subfolder": "",
+        "file_name": "Formular_10",
+        "title": "Formular_10",
+        "file_comment": "",
+        "author": "J. Vyučující",
+        "date": "01.10.2026",
+        "modified": "01.10.2026",
+        "files": [
+          {
+            "name": "Formular_10",
+            "type": "pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700010;id=900002;z=1;lang=cz",
+            "filename": "Formular_10.pdf"
+          }
+        ]
+      }
+    ],
+    "paginationLinks": [
+      "slozka.pl?id=900002;typ=mod;on=1;lang=cz",
+      "slozka.pl?id=900002;typ=mod;on=2;lang=cz",
+      "slozka.pl?id=900002;typ=mod;on=3;lang=cz",
+      "slozka.pl?id=900002;typ=mod;on=4;lang=cz",
+      "slozka.pl?id=900002;typ=mod;on=5;lang=cz",
+      "slozka.pl?id=900002;typ=mod;on=6;lang=cz",
+      "slozka.pl?id=900002;typ=mod;on=7;lang=cz",
+      "slozka.pl?id=900002;typ=mod;on=8;lang=cz",
+      "slozka.pl?id=900002;typ=mod;on=9;lang=cz"
+    ],
+    "paginationTruncated": false,
+    "totalRecords": 96
+  }
+}

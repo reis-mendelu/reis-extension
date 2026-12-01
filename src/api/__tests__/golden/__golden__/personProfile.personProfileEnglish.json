@@ -1,0 +1,39 @@
+{
+  "result": {
+    "teacher": {
+      "personId": 18583,
+      "name": "Ing. David Procházka, Ph.D.",
+      "universityEmail": "david.prochazka@mendelu.cz",
+      "privateEmail": "test.osoba@example.com",
+      "programmeCode": null,
+      "programmeName": null,
+      "studyTypeSentence": null,
+      "yearSemesterSentence": null,
+      "roles": [
+        "Assistant Professor - Department of Informatics (FBE)",
+        "External Instructor - Department of Forest Management and Applied Geoinformatics (FFWT)"
+      ],
+      "officeCode": "BA39N2056",
+      "officeName": "Q2.56",
+      "phone": "+420 500 000 000",
+      "workplace": "DI FBE, Zemědělská 1, 61300 Brno",
+      "consultationHours": "Please, use Bookings for reservation of a consultation with me."
+    },
+    "student": {
+      "personId": 900349,
+      "name": "Jakub Dvořák",
+      "universityEmail": "xdvorak@node.mendelu.cz",
+      "privateEmail": "test.student@example.com",
+      "programmeCode": "B0613A140025",
+      "programmeName": "Open Informatics B-OI",
+      "studyTypeSentence": "Bachelor type of study, full-time form",
+      "yearSemesterSentence": "1st year of study / 2nd semester of study",
+      "roles": [],
+      "officeCode": null,
+      "officeName": null,
+      "phone": null,
+      "workplace": null,
+      "consultationHours": null
+    }
+  }
+}

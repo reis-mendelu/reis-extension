@@ -1,0 +1,21 @@
+{
+  "result": {
+    "personId": 18583,
+    "name": "Ing. David Procházka, Ph.D.",
+    "universityEmail": "david.prochazka@mendelu.cz",
+    "privateEmail": "test.osoba@example.com",
+    "programmeCode": null,
+    "programmeName": null,
+    "studyTypeSentence": null,
+    "yearSemesterSentence": null,
+    "roles": [
+      "Akademický pracovník - odborný asistent - Ústav informatiky (PEF)",
+      "Externí školitel - Ústav hospodářské úpravy lesů a aplikované geoinformatiky (LDF)"
+    ],
+    "officeCode": "BA39N2056",
+    "officeName": "Q2.56",
+    "phone": "+420 500 000 000",
+    "workplace": "ÚI PEF, Zemědělská 1, 61300 Brno",
+    "consultationHours": "Konzultaci si prosím rezervujte online přes Bookings."
+  }
+}

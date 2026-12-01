@@ -1,6 +1,8 @@
 import { chromium } from 'playwright';
 
-const LOGIN_URL = 'https://is.mendelu.cz/system/login.pl';
+import { IS_HOST } from './isHost';
+
+const LOGIN_URL = `https://${IS_HOST}/system/login.pl`;
 
 /**
  * Signs in to IS Mendelu as the student in `.env` (MENDELU_USER / MENDELU_PASS)
@@ -27,7 +29,7 @@ export async function isLogin(): Promise<string> {
         .catch(() => page.waitForLoadState('networkidle')),
       page.press('input[name="credential_1"]', 'Enter'),
     ]);
-    const cookies = await context.cookies('https://is.mendelu.cz');
+    const cookies = await context.cookies(`https://${IS_HOST}`);
     if (!cookies.length) throw new Error('Login produced no cookies — check credentials');
     return cookies.map((c) => `${c.name}=${c.value}`).join('; ');
   } finally {

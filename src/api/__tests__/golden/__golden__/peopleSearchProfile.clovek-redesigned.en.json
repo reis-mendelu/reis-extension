@@ -1,0 +1,15 @@
+{
+  "result": [
+    {
+      "id": "900349",
+      "name": "Jakub Dvořák",
+      "email": "xdvorak@node.mendelu.cz",
+      "link": "https://is.mendelu.cz/auth/lide/clovek.pl?id=900349;lang=cz",
+      "faculty": "FBE B-OI-ZBOI pres [term 3, year 2]",
+      "programAndMode": "Student Profile",
+      "status": "Student",
+      "rawDetails": "FBE B-OI-ZBOI pres [term 3, year 2]",
+      "type": "student"
+    }
+  ]
+}

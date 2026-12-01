@@ -2,11 +2,10 @@ import { Window } from 'happy-dom';
 import { setPlatform } from '@/platform';
 import { createWebPlatform } from '@/platform/webPlatform';
 
-const IS_HOST = 'is.mendelu.cz';
-
-/** Returns a fetch that injects the Cookie header for is.mendelu.cz requests. */
+/** Returns a fetch that injects the Cookie header for requests to `isHost`, and only those. */
 export function createCookieFetch(
   cookieHeader: string,
+  isHost: string,
   baseFetch: typeof fetch = fetch
 ): typeof fetch {
   return (async (input: RequestInfo | URL, init: RequestInit = {}) => {
@@ -17,19 +16,27 @@ export function createCookieFetch(
     } catch {
       host = '';
     }
-    if (host !== IS_HOST) return baseFetch(input, init);
+    if (host !== isHost) return baseFetch(input, init);
     const headers = new Headers(init.headers);
     headers.set('Cookie', cookieHeader);
     return baseFetch(input, { ...init, headers });
   }) as typeof fetch;
 }
 
-/** Install DOM + IndexedDB + cookie-fetch globals so src/api/* runs in Node.
- *  MUST run before importing any @/api/* module. */
-export async function installNodeRuntime(cookieHeader: string): Promise<void> {
+/**
+ * Install DOM + IndexedDB + fetch globals so src/api/* runs in Node.
+ * MUST run before importing any @/api/* module.
+ *
+ * `host` is the IS the run talks to: the page the DOM pretends to be on. The
+ * live scripts pass the one they signed in to (`IS_HOST` in isLogin.ts) with a
+ * `createCookieFetch`; a replay passes its dump's host with `createReplayFetch`.
+ */
+export async function installNodeRuntime(opts: {
+  host: string;
+  fetch: typeof fetch;
+}): Promise<void> {
   await import('fake-indexeddb/auto');
-  const nativeFetch = globalThis.fetch;
-  const win = new Window({ url: 'https://is.mendelu.cz/' });
+  const win = new Window({ url: `https://${opts.host}/` });
   const g = globalThis as Record<string, unknown>;
   g.window = win;
   g.document = win.document;
@@ -51,7 +58,7 @@ export async function installNodeRuntime(cookieHeader: string): Promise<void> {
   ] as const) {
     g[name] = (win as unknown as Record<string, unknown>)[name];
   }
-  g.fetch = createCookieFetch(cookieHeader, nativeFetch);
+  g.fetch = opts.fetch;
 
   // Node is a FOURTH host, and `getPlatform()` throws for anything it cannot
   // auto-detect: it installs the extension host only when `chrome.runtime.id`
@@ -61,7 +68,7 @@ export async function installNodeRuntime(cookieHeader: string): Promise<void> {
   //
   // The web host is the right one: `fetchWithAuth` consults the platform only to
   // special-case `kind === 'capacitor'`, so every other kind falls through to the
-  // global `fetch` installed above — the cookie-injecting one. Its in-memory
+  // global `fetch` installed above — the cookie-injecting one, or the replay. Its in-memory
   // storage also suits a process that should start from a known state.
   setPlatform(createWebPlatform());
 }
