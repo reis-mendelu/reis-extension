@@ -56,7 +56,21 @@ export default defineConfig({
     // the release fails with "Could not find manifest.version". Learned the
     // hard way, twice, in one release.
     'build:manifestGenerated'(wxt, manifest) {
-      if (isHostSwapped) swapManifest(manifest);
+      // A per-school build (until the spec's PR 8 removes it) is one school's
+      // listing: it keeps the manifest it always had, without the other
+      // schools, the permissions that switch them on, or the popup for it.
+      if (isHostSwapped) {
+        delete manifest.optional_host_permissions;
+        manifest.permissions = manifest.permissions?.filter(
+          (p: string) => p !== 'scripting' && p !== 'activeTab'
+        );
+        for (const war of manifest.web_accessible_resources ?? []) {
+          if (typeof war === 'object') war.matches = ['https://is.mendelu.cz/*'];
+        }
+        const action = manifest.action ?? manifest.browser_action;
+        if (action) action.default_popup = 'main.html';
+        swapManifest(manifest);
+      }
       if (wxt.config.manifestVersion === 3) return;
       delete manifest.declarative_net_request;
       const osmTiles = 'https://tile.openstreetmap.org/*';
@@ -72,10 +86,12 @@ export default defineConfig({
         );
       // MV2 has no `optional_host_permissions` and WXT drops it, so the other
       // schools' hosts go where MV2 keeps optional hosts.
-      manifest.optional_permissions = [
-        ...(manifest.optional_permissions ?? []),
-        ...otherSchoolHosts.map(originPattern),
-      ];
+      if (!isHostSwapped) {
+        manifest.optional_permissions = [
+          ...(manifest.optional_permissions ?? []),
+          ...otherSchoolHosts.map(originPattern),
+        ];
+      }
       delete manifest.optional_host_permissions;
       // The rest is for the map's tiles, which a school without it never loads.
       if (!SCHOOL.features.campusMap) return;
