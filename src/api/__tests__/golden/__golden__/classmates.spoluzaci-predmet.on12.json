@@ -1,18 +1,18 @@
 {
   "result": [
     {
-      "messageUrl": "/auth/posta/nova_zprava.pl?uzivatel=800120;zpet=/auth/student/spoluzaci.pl?studium=222222,obdobi=333,predmet=111111,on=12;lang=cz",
-      "name": "Černý Ondřej",
       "personId": 900120,
+      "name": "Černý Ondřej",
       "photoUrl": "https://is.mendelu.cz/auth/lide/foto.pl?id=900120;lang=cz",
-      "studyInfo": "PEF B-EM prez [sem 1, roč 1]"
+      "studyInfo": "PEF B-EM prez [sem 1, roč 1]",
+      "messageUrl": "/auth/posta/nova_zprava.pl?uzivatel=800120;zpet=/auth/student/spoluzaci.pl?studium=222222,obdobi=333,predmet=111111,on=12;lang=cz"
     },
     {
-      "messageUrl": "/auth/posta/nova_zprava.pl?uzivatel=800120;zpet=/auth/student/spoluzaci.pl?studium=222222,obdobi=333,predmet=111111,on=12;lang=cz",
-      "name": "Procházková Ema",
       "personId": 900121,
+      "name": "Procházková Ema",
       "photoUrl": "https://is.mendelu.cz/auth/lide/foto.pl?id=900121;lang=cz",
-      "studyInfo": "PEF B-EM prez [sem 1, roč 1]"
+      "studyInfo": "PEF B-EM prez [sem 1, roč 1]",
+      "messageUrl": "/auth/posta/nova_zprava.pl?uzivatel=800120;zpet=/auth/student/spoluzaci.pl?studium=222222,obdobi=333,predmet=111111,on=12;lang=cz"
     }
   ]
 }

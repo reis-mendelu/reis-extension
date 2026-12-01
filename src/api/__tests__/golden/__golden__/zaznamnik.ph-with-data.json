@@ -1,28 +1,28 @@
 {
   "result": {
-    "fetchedAt": 1794049200000,
     "sections": [
       {
+        "label": "Archy ze cvičení - všichni studenti",
         "arches": [
           {
-            "columns": [],
-            "empty": true,
             "name": "Zápočet",
+            "empty": true,
+            "columns": [],
             "values": []
           },
           {
+            "name": "vstupní test",
+            "empty": false,
             "columns": [
               "1"
             ],
-            "empty": false,
-            "name": "vstupní test",
             "values": [
               "ano"
             ]
           }
-        ],
-        "label": "Archy ze cvičení - všichni studenti"
+        ]
       }
-    ]
+    ],
+    "fetchedAt": 1794049200000
   }
 }

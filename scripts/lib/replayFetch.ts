@@ -41,7 +41,9 @@ export interface ReplayFetch {
  * sorted. IS joins parameters with `;`, the app sometimes with `&`, and IS's
  * own links carry empty segments (`slozka.pl?;id=494`), so none of that may
  * decide whether a page is found. Neither may `_m`, which only tells IS which
- * menu item to highlight. The host is not part of the key.
+ * menu item to highlight. The host is not part of the key, and neither is a
+ * POST body: a dump holds one answer per URL, so the timetable POST
+ * (`rozvrhy_view.pl`) replays the same page whatever filter the app sends.
  */
 export function replayKey(method: string, url: string): string {
   const { pathname, params } = splitUrl(url);
@@ -99,7 +101,13 @@ export function createReplayFetch(
 ): ReplayFetch {
   const index = readDumpIndex(dir);
   const hosts = new Set([index.host, ...(opts.alsoServe ?? [])]);
-  const byKey = new Map(index.pages.map((p) => [replayKey(p.method, p.path), p]));
+  const byKey = new Map<string, DumpPage>();
+  for (const p of index.pages) {
+    const key = replayKey(p.method, p.path);
+    const twin = byKey.get(key);
+    if (twin) throw new Error(`replay: ${twin.file} and ${p.file} answer the same request ${key}`);
+    byKey.set(key, p);
+  }
   const misses = new Set<string>();
   const served = new Set<string>();
   const defaulted = new Set<string>();

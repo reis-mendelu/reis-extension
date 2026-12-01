@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 
-/** The IS these scripts sign in to; its session cookie is only valid there. */
-export const IS_HOST = 'is.mendelu.cz';
+import { IS_HOST } from './isHost';
+
 const LOGIN_URL = `https://${IS_HOST}/system/login.pl`;
 
 /**

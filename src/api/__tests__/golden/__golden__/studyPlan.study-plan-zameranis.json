@@ -1,11 +1,11 @@
 {
   "result": {
     "cz": {
-      "blocks": [],
+      "title": "Study Plan",
+      "isFulfilled": true,
       "creditsAcquired": 0,
       "creditsRequired": 0,
-      "isFulfilled": true,
-      "title": "Study Plan",
+      "blocks": [],
       "zameranis": [
         {
           "name": "Vývoj webových aplikací",
@@ -94,11 +94,11 @@
       ]
     },
     "en": {
-      "blocks": [],
+      "title": "Study Plan",
+      "isFulfilled": true,
       "creditsAcquired": 0,
       "creditsRequired": 0,
-      "isFulfilled": true,
-      "title": "Study Plan",
+      "blocks": [],
       "zameranis": []
     }
   }

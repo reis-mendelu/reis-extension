@@ -1,48 +1,48 @@
 {
   "result": [
     {
-      "code": "ETWHZ",
+      "version": 1,
       "id": "ETWHZ",
       "name": "Etologie a welfare hospodářských zvířat",
       "nameCs": "Etologie a welfare hospodářských zvířat",
+      "code": "ETWHZ",
       "sections": [
         {
           "id": "ETWHZ-zápis-na-cvičení",
           "name": "Zápis na cvičení",
           "nameCs": "Zápis na cvičení",
+          "type": "test",
           "status": "open",
           "terms": [
             {
+              "id": "900001",
+              "date": "13.11.2026",
+              "time": "10:00",
+              "capacity": {
+                "occupied": 46,
+                "total": 46,
+                "raw": "46/46"
+              },
+              "full": true,
+              "room": "ZOO Vyškov",
+              "teacher": "J. Novák",
+              "teacherId": "12345",
+              "roomCs": "ZOO Vyškov",
+              "registrationStart": "30.10.2026 13:00",
+              "registrationEnd": "12.11.2026 09:00",
+              "deregistrationDeadline": "12.11.2026 09:00",
               "attemptTypes": [
                 "regular",
                 "retake1"
               ],
-              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=900001;studium=100001;obdobi=800;zobraz_duvod=1;lang=cz",
               "canRegisterNow": false,
-              "cannotRegister": true,
-              "capacity": {
-                "occupied": 46,
-                "raw": "46/46",
-                "total": 46
-              },
-              "date": "13.11.2026",
-              "deregistrationDeadline": "12.11.2026 09:00",
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=900001;studium=100001;obdobi=800;zobraz_duvod=1;lang=cz",
               "detailUrl": "https://is.mendelu.cz/auth/student/terminy_info.pl?termin=900001;studium=100001;obdobi=800;lang=cz",
-              "full": true,
-              "id": "900001",
-              "registrationEnd": "12.11.2026 09:00",
-              "registrationStart": "30.10.2026 13:00",
-              "room": "ZOO Vyškov",
-              "roomCs": "ZOO Vyškov",
-              "teacher": "J. Novák",
-              "teacherId": "12345",
-              "time": "10:00"
+              "cannotRegister": true
             }
-          ],
-          "type": "test"
+          ]
         }
-      ],
-      "version": 1
+      ]
     }
   ]
 }

@@ -2,678 +2,678 @@
   "result": {
     "cz": [
       {
+        "number": 1,
+        "title": "1. semestr ZS 2026/2027 - PEF",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBC-ALG",
+                "name": "Algoritmizace",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Algoritmizace",
                 "predmetId": "164219"
               },
               {
                 "code": "EBC-AP",
+                "name": "Architektura počítačů",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Architektura počítačů",
                 "predmetId": "164220"
               },
               {
                 "code": "EBC-KOM",
+                "name": "Komunikace",
                 "completion": "zápočet",
                 "credits": 2,
-                "name": "Komunikace",
                 "predmetId": "164225"
               },
               {
                 "code": "EBC-TZI",
+                "name": "Teoretické základy informatiky",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Teoretické základy informatiky",
                 "predmetId": "164221"
               },
               {
                 "code": "EBC-UICT",
+                "name": "Úvod do ICT",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Úvod do ICT",
                 "predmetId": "164222"
               },
               {
                 "code": "EBC-ZOO",
+                "name": "Základy objektového návrhu",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Základy objektového návrhu",
                 "predmetId": "164233"
               }
             ]
           }
-        ],
-        "number": 1,
-        "title": "1. semestr ZS 2026/2027 - PEF"
+        ]
       },
       {
+        "number": 2,
+        "title": "2. semestr LS 2026/2027 - PEF",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBA-AJII",
+                "name": "Angličtina pro IS/ICT",
                 "completion": "zápočet",
                 "credits": 2,
-                "name": "Angličtina pro IS/ICT",
                 "predmetId": "166925"
               },
               {
                 "code": "EBC-AOS",
+                "name": "Architektura operačních systémů",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Architektura operačních systémů",
                 "predmetId": "166906"
               },
               {
                 "code": "EBC-DSND",
+                "name": "Databázové systémy a návrh databází",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Databázové systémy a návrh databází",
                 "predmetId": "166907"
               },
               {
                 "code": "EBC-IV",
+                "name": "Internet věcí",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Internet věcí",
                 "predmetId": "166926"
               },
               {
                 "code": "EBC-MT",
+                "name": "Matematika",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Matematika",
                 "predmetId": "166927"
               },
               {
                 "code": "EBC-PYT",
+                "name": "Programovací jazyk Python",
                 "completion": "zápočet",
                 "credits": 5,
-                "name": "Programovací jazyk Python",
                 "predmetId": "166928"
               }
             ]
           }
-        ],
-        "number": 2,
-        "title": "2. semestr LS 2026/2027 - PEF"
+        ]
       },
       {
+        "number": 3,
+        "title": "3. semestr (dosud neaktivní)",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBC-M",
+                "name": "Matlab",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Matlab",
                 "predmetId": null
               },
               {
                 "code": "EBA-OTII",
+                "name": "Odborná terminologie v AJ: IS/ICT",
                 "completion": "zkouška",
                 "credits": 3,
-                "name": "Odborná terminologie v AJ: IS/ICT",
                 "predmetId": null
               },
               {
                 "code": "EBC-PS",
+                "name": "Počítačové sítě",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Počítačové sítě",
                 "predmetId": null
               },
               {
                 "code": "EBC-PE",
+                "name": "Podniková ekonomika 1",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Podniková ekonomika 1",
                 "predmetId": null
               },
               {
                 "code": "EBC-VWA",
+                "name": "Vývoj webových aplikací",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Vývoj webových aplikací",
                 "predmetId": null
               }
             ]
           },
           {
-            "minCount": 1,
             "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
             "rows": [
               {
                 "code": "EBC-PCP",
+                "name": "Programovací jazyk C++",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Programovací jazyk C++",
                 "predmetId": null
               },
               {
                 "code": "EBC-PJ",
+                "name": "Programovací jazyk Java",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Programovací jazyk Java",
                 "predmetId": null
               }
-            ]
+            ],
+            "minCount": 1
           }
-        ],
-        "number": 3,
-        "title": "3. semestr (dosud neaktivní)"
+        ]
       },
       {
+        "number": 4,
+        "title": "4. semestr (dosud neaktivní)",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBC-FJP",
+                "name": "Formální jazyky a překladače",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Formální jazyky a překladače",
                 "predmetId": null
               },
               {
                 "code": "EBC-ST",
+                "name": "Statistika",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Statistika",
                 "predmetId": null
               }
             ]
           },
           {
-            "minCount": 2,
             "name": "Skupina předmětů povinně volitelných (min. 2 př.)",
             "rows": [
               {
                 "code": "EBC-ZBRP",
+                "name": "Zaměření: řízení podniku",
                 "completion": "zkouška",
                 "credits": 0,
-                "name": "Zaměření: řízení podniku",
                 "predmetId": null
               },
               {
                 "code": "EBC-ZBVMA",
+                "name": "Zaměření: vývoj mobilních aplikací",
                 "completion": "zkouška",
                 "credits": 0,
-                "name": "Zaměření: vývoj mobilních aplikací",
                 "predmetId": null
               },
               {
                 "code": "EBC-ZBVVS",
+                "name": "Zaměření: vývoj vestavěných systémů",
                 "completion": "zkouška",
                 "credits": 0,
-                "name": "Zaměření: vývoj vestavěných systémů",
                 "predmetId": null
               },
               {
                 "code": "EBC-ZBVWA",
+                "name": "Zaměření: vývoj webových aplikací",
                 "completion": "zkouška",
                 "credits": 0,
-                "name": "Zaměření: vývoj webových aplikací",
                 "predmetId": null
               },
               {
                 "code": "EBA-ZBZM",
+                "name": "Zaměření: zahraniční mobilita",
                 "completion": "zkouška",
                 "credits": 0,
-                "name": "Zaměření: zahraniční mobilita",
                 "predmetId": null
               }
-            ]
+            ],
+            "minCount": 2
           }
-        ],
-        "number": 4,
-        "title": "4. semestr (dosud neaktivní)"
+        ]
       },
       {
+        "number": 5,
+        "title": "5. semestr (dosud neaktivní)",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBC-AIS",
+                "name": "Architektury informačních systémů",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Architektury informačních systémů",
                 "predmetId": null
               },
               {
                 "code": "EBC-BSII",
+                "name": "Bakalářský seminář IS/ICT",
                 "completion": "zápočet",
                 "credits": 2,
-                "name": "Bakalářský seminář IS/ICT",
                 "predmetId": null
               },
               {
                 "code": "EBC-P6II",
+                "name": "Odborná praxe IS/ICT",
                 "completion": "zápočet",
                 "credits": 6,
-                "name": "Odborná praxe IS/ICT",
                 "predmetId": null
               },
               {
                 "code": "EBC-TP",
+                "name": "Technologický projekt",
                 "completion": "zápočet",
                 "credits": 4,
-                "name": "Technologický projekt",
                 "predmetId": null
               },
               {
                 "code": "EBC-ZUI",
+                "name": "Základy umělé inteligence",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Základy umělé inteligence",
                 "predmetId": null
               }
             ]
           }
-        ],
-        "number": 5,
-        "title": "5. semestr (dosud neaktivní)"
+        ]
       },
       {
+        "number": 6,
+        "title": "6. semestr (dosud neaktivní)",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBC-BPR",
+                "name": "Bakalářský projekt",
                 "completion": "zápočet",
                 "credits": 10,
-                "name": "Bakalářský projekt",
                 "predmetId": null
               },
               {
                 "code": "EBC-SBZ",
+                "name": "Státní závěrečná zkouška",
                 "completion": "státní bakalářská zkouška",
                 "credits": 0,
-                "name": "Státní závěrečná zkouška",
                 "predmetId": null
               }
             ]
           },
           {
-            "minCount": 1,
             "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
             "rows": [
               {
                 "code": "EBC-EKM",
+                "name": "Ekonometrie 1",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Ekonometrie 1",
                 "predmetId": null
               },
               {
                 "code": "EBC-FT",
+                "name": "Finanční trhy",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Finanční trhy",
                 "predmetId": null
               },
               {
                 "code": "EBC-MNG",
+                "name": "Management",
                 "completion": "zápočet",
                 "credits": 4,
-                "name": "Management",
                 "predmetId": null
               }
-            ]
+            ],
+            "minCount": 1
           }
-        ],
-        "number": 6,
-        "title": "6. semestr (dosud neaktivní)"
+        ]
       }
     ],
     "en": [
       {
+        "number": 1,
+        "title": "1st semester WS 2026/2027 - FBE",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-ALG",
+                "name": "Algorithmization",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Algorithmization",
                 "predmetId": "164219"
               },
               {
                 "code": "EBC-ZOO",
+                "name": "Basics of Object Oriented Design",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Basics of Object Oriented Design",
                 "predmetId": "164233"
               },
               {
                 "code": "EBC-KOM",
+                "name": "Communications",
                 "completion": "Pass credit",
                 "credits": 2,
-                "name": "Communications",
                 "predmetId": "164225"
               },
               {
                 "code": "EBC-AP",
+                "name": "Computer Architecture",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Computer Architecture",
                 "predmetId": "164220"
               },
               {
                 "code": "EBC-UICT",
+                "name": "Introduction to ICT",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Introduction to ICT",
                 "predmetId": "164222"
               },
               {
                 "code": "EBC-TZI",
+                "name": "Theoretical Foundations of Informatics",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Theoretical Foundations of Informatics",
                 "predmetId": "164221"
               }
             ]
           }
-        ],
-        "number": 1,
-        "title": "1st semester WS 2026/2027 - FBE"
+        ]
       },
       {
+        "number": 2,
+        "title": "2nd semester SS 2026/2027 - FBE",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-DSND",
+                "name": "Database Systems and Database Design",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Database Systems and Database Design",
                 "predmetId": "166907"
               },
               {
                 "code": "EBA-AJII",
+                "name": "English Language for IS/ICT",
                 "completion": "Pass credit",
                 "credits": 2,
-                "name": "English Language for IS/ICT",
                 "predmetId": "166925"
               },
               {
                 "code": "EBC-IV",
+                "name": "Internet of Things",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Internet of Things",
                 "predmetId": "166926"
               },
               {
                 "code": "EBC-MT",
+                "name": "Mathematics",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Mathematics",
                 "predmetId": "166927"
               },
               {
                 "code": "EBC-AOS",
+                "name": "Operating Systems Architecture",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Operating Systems Architecture",
                 "predmetId": "166906"
               },
               {
                 "code": "EBC-PYT",
+                "name": "Python Programming Language",
                 "completion": "Pass credit",
                 "credits": 5,
-                "name": "Python Programming Language",
                 "predmetId": "166928"
               }
             ]
           }
-        ],
-        "number": 2,
-        "title": "2nd semester SS 2026/2027 - FBE"
+        ]
       },
       {
+        "number": 3,
+        "title": "3rd semester (has not been activated)",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-PE",
+                "name": "Business Economics 1",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Business Economics 1",
                 "predmetId": null
               },
               {
                 "code": "EBC-PS",
+                "name": "Computer Networks",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Computer Networks",
                 "predmetId": null
               },
               {
                 "code": "EBA-OTII",
+                "name": "English Terminology: IS/ICT",
                 "completion": "Exam",
                 "credits": 3,
-                "name": "English Terminology: IS/ICT",
                 "predmetId": null
               },
               {
                 "code": "EBC-M",
+                "name": "Matlab",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Matlab",
                 "predmetId": null
               },
               {
                 "code": "EBC-VWA",
+                "name": "Web Applications Development",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Web Applications Development",
                 "predmetId": null
               }
             ]
           },
           {
-            "minCount": 1,
             "name": "A group of elective courses (min. 1 cours.)",
             "rows": [
               {
                 "code": "EBC-PJ",
+                "name": "Java Programming Language",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Java Programming Language",
                 "predmetId": null
               },
               {
                 "code": "EBC-PCP",
+                "name": "Programming Language C++",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Programming Language C++",
                 "predmetId": null
               }
-            ]
+            ],
+            "minCount": 1
           }
-        ],
-        "number": 3,
-        "title": "3rd semester (has not been activated)"
+        ]
       },
       {
+        "number": 4,
+        "title": "4th semester (has not been activated)",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-FJP",
+                "name": "Formal Languages and Compilers",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Formal Languages and Compilers",
                 "predmetId": null
               },
               {
                 "code": "EBC-ST",
+                "name": "Statistics",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Statistics",
                 "predmetId": null
               }
             ]
           },
           {
-            "minCount": 2,
             "name": "A group of elective courses (min. 2 cours.)",
             "rows": [
               {
                 "code": "EBC-ZBRP",
+                "name": "Scope: Business Management",
                 "completion": "Exam",
                 "credits": 0,
-                "name": "Scope: Business Management",
                 "predmetId": null
               },
               {
                 "code": "EBC-ZBVVS",
+                "name": "Scope: Development of Integrated Systems",
                 "completion": "Exam",
                 "credits": 0,
-                "name": "Scope: Development of Integrated Systems",
                 "predmetId": null
               },
               {
                 "code": "EBA-ZBZM",
+                "name": "Scope: International Mobility",
                 "completion": "Exam",
                 "credits": 0,
-                "name": "Scope: International Mobility",
                 "predmetId": null
               },
               {
                 "code": "EBC-ZBVMA",
+                "name": "Scope: Mobile Applications Development",
                 "completion": "Exam",
                 "credits": 0,
-                "name": "Scope: Mobile Applications Development",
                 "predmetId": null
               },
               {
                 "code": "EBC-ZBVWA",
+                "name": "Scope: Web Application Development",
                 "completion": "Exam",
                 "credits": 0,
-                "name": "Scope: Web Application Development",
                 "predmetId": null
               }
-            ]
+            ],
+            "minCount": 2
           }
-        ],
-        "number": 4,
-        "title": "4th semester (has not been activated)"
+        ]
       },
       {
+        "number": 5,
+        "title": "5th semester (has not been activated)",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-BSII",
+                "name": "Bachelor's Thesis Seminar IS/ICT",
                 "completion": "Pass credit",
                 "credits": 2,
-                "name": "Bachelor's Thesis Seminar IS/ICT",
                 "predmetId": null
               },
               {
                 "code": "EBC-AIS",
+                "name": "Information Systems Architectures",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Information Systems Architectures",
                 "predmetId": null
               },
               {
                 "code": "EBC-ZUI",
+                "name": "Introduction to Artificial Intelligence",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Introduction to Artificial Intelligence",
                 "predmetId": null
               },
               {
                 "code": "EBC-P6II",
+                "name": "Practical Training IS/ICT",
                 "completion": "Pass credit",
                 "credits": 6,
-                "name": "Practical Training IS/ICT",
                 "predmetId": null
               },
               {
                 "code": "EBC-TP",
+                "name": "Technological Project",
                 "completion": "Pass credit",
                 "credits": 4,
-                "name": "Technological Project",
                 "predmetId": null
               }
             ]
           }
-        ],
-        "number": 5,
-        "title": "5th semester (has not been activated)"
+        ]
       },
       {
+        "number": 6,
+        "title": "6th semester (has not been activated)",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-BPR",
+                "name": "Bachelor project",
                 "completion": "Pass credit",
                 "credits": 10,
-                "name": "Bachelor project",
                 "predmetId": null
               },
               {
                 "code": "EBC-SBZ",
+                "name": "State Final Examination",
                 "completion": "B.Sc. exam",
                 "credits": 0,
-                "name": "State Final Examination",
                 "predmetId": null
               }
             ]
           },
           {
-            "minCount": 1,
             "name": "A group of elective courses (min. 1 cours.)",
             "rows": [
               {
                 "code": "EBC-EKM",
+                "name": "Econometrics 1",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Econometrics 1",
                 "predmetId": null
               },
               {
                 "code": "EBC-FT",
+                "name": "Financial Markets",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Financial Markets",
                 "predmetId": null
               },
               {
                 "code": "EBC-MNG",
+                "name": "Management",
                 "completion": "Pass credit",
                 "credits": 4,
-                "name": "Management",
                 "predmetId": null
               }
-            ]
+            ],
+            "minCount": 1
           }
-        ],
-        "number": 6,
-        "title": "6th semester (has not been activated)"
+        ]
       }
     ]
   }

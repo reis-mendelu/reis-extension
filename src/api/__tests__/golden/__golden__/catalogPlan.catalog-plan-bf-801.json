@@ -2,818 +2,818 @@
   "result": {
     "cz": [
       {
+        "number": 1,
+        "title": "1. semestr ZS 2025/2026 - PEF",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBA-AJ1",
+                "name": "Angličtina 1",
                 "completion": "zápočet",
                 "credits": 4,
-                "name": "Angličtina 1",
                 "predmetId": "158903"
               },
               {
                 "code": "EBC-DS",
+                "name": "Daňová soustava",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Daňová soustava",
                 "predmetId": "158904"
               },
               {
                 "code": "EBC-KOM",
+                "name": "Komunikace",
                 "completion": "zápočet",
                 "credits": 2,
-                "name": "Komunikace",
                 "predmetId": "158216"
               },
               {
                 "code": "EBC-MT",
+                "name": "Matematika",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Matematika",
                 "predmetId": "157993"
               },
               {
                 "code": "EBC-PE",
+                "name": "Podniková ekonomika 1",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Podniková ekonomika 1",
                 "predmetId": "157994"
               },
               {
                 "code": "EBC-P",
+                "name": "Právo",
                 "completion": "zkouška",
                 "credits": 4,
-                "name": "Právo",
                 "predmetId": "158572"
               },
               {
                 "code": "EBC-UDE",
+                "name": "Úvod do ekonomie",
                 "completion": "zápočet",
                 "credits": 3,
-                "name": "Úvod do ekonomie",
                 "predmetId": "157996"
               }
             ]
           }
-        ],
-        "number": 1,
-        "title": "1. semestr ZS 2025/2026 - PEF"
+        ]
       },
       {
+        "number": 2,
+        "title": "2. semestr LS 2025/2026 - PEF",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBC-AVD",
+                "name": "Analytika a vizualizace dat",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Analytika a vizualizace dat",
                 "predmetId": "162535"
               },
               {
                 "code": "EBA-AJ2",
+                "name": "Angličtina 2",
                 "completion": "zkouška",
                 "credits": 4,
-                "name": "Angličtina 2",
                 "predmetId": "162553"
               },
               {
                 "code": "EBC-EIG",
+                "name": "Evropská integrace a globalizace",
                 "completion": "zkouška",
                 "credits": 4,
-                "name": "Evropská integrace a globalizace",
                 "predmetId": "162551"
               },
               {
                 "code": "EBC-MI",
+                "name": "Mikroekonomie 1",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Mikroekonomie 1",
                 "predmetId": "162537"
               },
               {
                 "code": "EBC-PF",
+                "name": "Podnikové finance",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Podnikové finance",
                 "predmetId": "162536"
               },
               {
                 "code": "EBC-ST",
+                "name": "Statistika",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Statistika",
                 "predmetId": "162552"
               }
             ]
           }
-        ],
-        "number": 2,
-        "title": "2. semestr LS 2025/2026 - PEF"
+        ]
       },
       {
+        "number": 3,
+        "title": "3. semestr ZS 2026/2027 - PEF",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBC-AZD",
+                "name": "Automatické zpracování dat",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Automatické zpracování dat",
                 "predmetId": "162664"
               },
               {
                 "code": "EBC-FT",
+                "name": "Finanční trhy",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Finanční trhy",
                 "predmetId": "164066"
               },
               {
                 "code": "EBC-FU",
+                "name": "Finanční účetnictví 1",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Finanční účetnictví 1",
                 "predmetId": "164067"
               },
               {
                 "code": "EBC-MA",
+                "name": "Makroekonomie 1",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Makroekonomie 1",
                 "predmetId": "162667"
               },
               {
                 "code": "EBC-MAR",
+                "name": "Marketing 1",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Marketing 1",
                 "predmetId": "164004"
               }
             ]
           },
           {
-            "minCredits": 2,
             "name": "Skupina předmětů povinně volitelných (min. 2 kr.)",
             "rows": [
               {
                 "code": "EBA-OTDU",
+                "name": "Odborná terminologie v AJ: Daně a účetnictví",
                 "completion": "zápočet",
                 "credits": 2,
-                "name": "Odborná terminologie v AJ: Daně a účetnictví",
                 "predmetId": "164069"
               },
               {
                 "code": "EBA-OTF",
+                "name": "Odborná terminologie v AJ: Finance",
                 "completion": "zápočet",
                 "credits": 2,
-                "name": "Odborná terminologie v AJ: Finance",
                 "predmetId": "164068"
               }
-            ]
+            ],
+            "minCredits": 2
           }
-        ],
-        "number": 3,
-        "title": "3. semestr ZS 2026/2027 - PEF"
+        ]
       },
       {
+        "number": 4,
+        "title": "4. semestr LS 2026/2027 - PEF",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBC-BA",
+                "name": "Bankovnictví 1",
                 "completion": "zkouška",
                 "credits": 4,
-                "name": "Bankovnictví 1",
                 "predmetId": "166920"
               },
               {
                 "code": "EBC-EKM",
+                "name": "Ekonometrie 1",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Ekonometrie 1",
                 "predmetId": "164114"
               },
               {
                 "code": "EBC-HPO",
+                "name": "Hospodářská politika",
                 "completion": "zkouška",
                 "credits": 8,
-                "name": "Hospodářská politika",
                 "predmetId": "167299"
               },
               {
                 "code": "EBC-MAN",
+                "name": "Management",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Management",
                 "predmetId": "166924"
               },
               {
                 "code": "EBC-ND",
+                "name": "Nepřímé daně",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Nepřímé daně",
                 "predmetId": "167298"
               }
             ]
           }
-        ],
-        "number": 4,
-        "title": "4. semestr LS 2026/2027 - PEF"
+        ]
       },
       {
+        "number": 5,
+        "title": "5. semestr (dosud neaktivní)",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBC-BS",
+                "name": "Bakalářský seminář",
                 "completion": "zápočet",
                 "credits": 2,
-                "name": "Bakalářský seminář",
                 "predmetId": null
               },
               {
                 "code": "EBC-PD",
+                "name": "Přímé daně",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Přímé daně",
                 "predmetId": null
               },
               {
                 "code": "EBC-VF",
+                "name": "Veřejné finance 1",
                 "completion": "zkouška",
                 "credits": 4,
-                "name": "Veřejné finance 1",
                 "predmetId": null
               }
             ]
           },
           {
-            "minCredits": 6,
             "name": "Skupina předmětů povinně volitelných (min. 6 kr.)",
             "rows": [
               {
                 "code": "EBC-FAP",
+                "name": "Finanční analýza podniku",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Finanční analýza podniku",
                 "predmetId": null
               },
               {
                 "code": "EBC-ORF",
+                "name": "Osobní a rodinné finance",
                 "completion": "zkouška",
                 "credits": 4,
-                "name": "Osobní a rodinné finance",
                 "predmetId": null
               },
               {
                 "code": "EBC-SMD",
+                "name": "Seminář manažerských dovedností",
                 "completion": "zápočet",
                 "credits": 6,
-                "name": "Seminář manažerských dovedností",
                 "predmetId": null
               },
               {
                 "code": "EXA-UP01",
+                "name": "Uznaný předmět ze zahraničního výjezdu 1",
                 "completion": "zápočet",
                 "credits": 999,
-                "name": "Uznaný předmět ze zahraničního výjezdu 1",
                 "predmetId": null
               },
               {
                 "code": "EXA-UP02",
+                "name": "Uznaný předmět ze zahraničního výjezdu 2",
                 "completion": "zápočet",
                 "credits": 999,
-                "name": "Uznaný předmět ze zahraničního výjezdu 2",
                 "predmetId": null
               },
               {
                 "code": "EBC-VS",
+                "name": "Veřejná správa",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Veřejná správa",
                 "predmetId": null
               },
               {
                 "code": "EBC-ZP",
+                "name": "Základy personalistiky",
                 "completion": "zkouška",
                 "credits": 3,
-                "name": "Základy personalistiky",
                 "predmetId": null
               }
-            ]
+            ],
+            "minCredits": 6
           }
-        ],
-        "number": 5,
-        "title": "5. semestr (dosud neaktivní)"
+        ]
       },
       {
+        "number": 6,
+        "title": "6. semestr (dosud neaktivní)",
         "groups": [
           {
             "name": "Skupina předmětů povinných",
             "rows": [
               {
                 "code": "EBC-BPR",
+                "name": "Bakalářský projekt",
                 "completion": "zápočet",
                 "credits": 10,
-                "name": "Bakalářský projekt",
                 "predmetId": null
               },
               {
                 "code": "EBC-OP1",
+                "name": "Obchodní právo 1",
                 "completion": "zkouška",
                 "credits": 4,
-                "name": "Obchodní právo 1",
                 "predmetId": null
               },
               {
                 "code": "EBC-PO",
+                "name": "Pojišťovnictví 1",
                 "completion": "zkouška",
                 "credits": 4,
-                "name": "Pojišťovnictví 1",
                 "predmetId": null
               },
               {
                 "code": "EBC-SBZ",
+                "name": "Státní závěrečná zkouška",
                 "completion": "státní bakalářská zkouška",
                 "credits": 0,
-                "name": "Státní závěrečná zkouška",
                 "predmetId": null
               }
             ]
           },
           {
-            "minCredits": 6,
             "name": "Skupina předmětů povinně volitelných (min. 6 kr.)",
             "rows": [
               {
                 "code": "EBC-MAAN",
+                "name": "Makroekonomická analýza",
                 "completion": "zkouška",
                 "credits": 4,
-                "name": "Makroekonomická analýza",
                 "predmetId": null
               },
               {
                 "code": "EBC-PVN",
+                "name": "Právní vztahy k nemovitostem",
                 "completion": "zkouška",
                 "credits": 4,
-                "name": "Právní vztahy k nemovitostem",
                 "predmetId": null
               },
               {
                 "code": "EBC-SPR",
+                "name": "Systémy na podporu rozhodování",
                 "completion": "zkouška",
                 "credits": 6,
-                "name": "Systémy na podporu rozhodování",
                 "predmetId": null
               },
               {
                 "code": "EBC-US",
+                "name": "Účetní software",
                 "completion": "zkouška",
                 "credits": 5,
-                "name": "Účetní software",
                 "predmetId": null
               },
               {
                 "code": "EXA-UP03",
+                "name": "Uznaný předmět ze zahraničního výjezdu 3",
                 "completion": "zápočet",
                 "credits": 999,
-                "name": "Uznaný předmět ze zahraničního výjezdu 3",
                 "predmetId": null
               },
               {
                 "code": "EXA-UP04",
+                "name": "Uznaný předmět ze zahraničního výjezdu 4",
                 "completion": "zápočet",
                 "credits": 999,
-                "name": "Uznaný předmět ze zahraničního výjezdu 4",
                 "predmetId": null
               },
               {
                 "code": "EXA-UP05",
+                "name": "Uznaný předmět ze zahraničního výjezdu 5",
                 "completion": "zápočet",
                 "credits": 999,
-                "name": "Uznaný předmět ze zahraničního výjezdu 5",
                 "predmetId": null
               }
-            ]
+            ],
+            "minCredits": 6
           }
-        ],
-        "number": 6,
-        "title": "6. semestr (dosud neaktivní)"
+        ]
       }
     ],
     "en": [
       {
+        "number": 1,
+        "title": "1st semester WS 2025/2026 - FBE",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-PE",
+                "name": "Business Economics 1",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Business Economics 1",
                 "predmetId": "157994"
               },
               {
                 "code": "EBC-KOM",
+                "name": "Communications",
                 "completion": "Pass credit",
                 "credits": 2,
-                "name": "Communications",
                 "predmetId": "158216"
               },
               {
                 "code": "EBA-AJ1",
+                "name": "English Language 1",
                 "completion": "Pass credit",
                 "credits": 4,
-                "name": "English Language 1",
                 "predmetId": "158903"
               },
               {
                 "code": "EBC-UDE",
+                "name": "Introduction to Economics",
                 "completion": "Pass credit",
                 "credits": 3,
-                "name": "Introduction to Economics",
                 "predmetId": "157996"
               },
               {
                 "code": "EBC-P",
+                "name": "Law",
                 "completion": "Exam",
                 "credits": 4,
-                "name": "Law",
                 "predmetId": "158572"
               },
               {
                 "code": "EBC-MT",
+                "name": "Mathematics",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Mathematics",
                 "predmetId": "157993"
               },
               {
                 "code": "EBC-DS",
+                "name": "Tax System",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Tax System",
                 "predmetId": "158904"
               }
             ]
           }
-        ],
-        "number": 1,
-        "title": "1st semester WS 2025/2026 - FBE"
+        ]
       },
       {
+        "number": 2,
+        "title": "2nd semester SS 2025/2026 - FBE",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-PF",
+                "name": "Business Finance",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Business Finance",
                 "predmetId": "162536"
               },
               {
                 "code": "EBC-AVD",
+                "name": "Data analysis and visualisation",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Data analysis and visualisation",
                 "predmetId": "162535"
               },
               {
                 "code": "EBA-AJ2",
+                "name": "English Language 2",
                 "completion": "Exam",
                 "credits": 4,
-                "name": "English Language 2",
                 "predmetId": "162553"
               },
               {
                 "code": "EBC-EIG",
+                "name": "European Integration and Globalization",
                 "completion": "Exam",
                 "credits": 4,
-                "name": "European Integration and Globalization",
                 "predmetId": "162551"
               },
               {
                 "code": "EBC-MI",
+                "name": "Microeconomics 1",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Microeconomics 1",
                 "predmetId": "162537"
               },
               {
                 "code": "EBC-ST",
+                "name": "Statistics",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Statistics",
                 "predmetId": "162552"
               }
             ]
           }
-        ],
-        "number": 2,
-        "title": "2nd semester SS 2025/2026 - FBE"
+        ]
       },
       {
+        "number": 3,
+        "title": "3rd semester WS 2026/2027 - FBE",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-AZD",
+                "name": "Automatic Data Processing",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Automatic Data Processing",
                 "predmetId": "162664"
               },
               {
                 "code": "EBC-FU",
+                "name": "Financial Accounting 1",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Financial Accounting 1",
                 "predmetId": "164067"
               },
               {
                 "code": "EBC-FT",
+                "name": "Financial Markets",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Financial Markets",
                 "predmetId": "164066"
               },
               {
                 "code": "EBC-MA",
+                "name": "Macroeconomics 1",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Macroeconomics 1",
                 "predmetId": "162667"
               },
               {
                 "code": "EBC-MAR",
+                "name": "Marketing 1",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Marketing 1",
                 "predmetId": "164004"
               }
             ]
           },
           {
-            "minCredits": 2,
             "name": "A group of elective courses (min. 2 crd.)",
             "rows": [
               {
                 "code": "EBA-OTF",
+                "name": "English Terminology: Finance",
                 "completion": "Pass credit",
                 "credits": 2,
-                "name": "English Terminology: Finance",
                 "predmetId": "164068"
               },
               {
                 "code": "EBA-OTDU",
+                "name": "English Terminology: Taxes and Accounting",
                 "completion": "Pass credit",
                 "credits": 2,
-                "name": "English Terminology: Taxes and Accounting",
                 "predmetId": "164069"
               }
-            ]
+            ],
+            "minCredits": 2
           }
-        ],
-        "number": 3,
-        "title": "3rd semester WS 2026/2027 - FBE"
+        ]
       },
       {
+        "number": 4,
+        "title": "4th semester SS 2026/2027 - FBE",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-BA",
+                "name": "Banking 1",
                 "completion": "Exam",
                 "credits": 4,
-                "name": "Banking 1",
                 "predmetId": "166920"
               },
               {
                 "code": "EBC-EKM",
+                "name": "Econometrics 1",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Econometrics 1",
                 "predmetId": "164114"
               },
               {
                 "code": "EBC-HPO",
+                "name": "Economic Policy",
                 "completion": "Exam",
                 "credits": 8,
-                "name": "Economic Policy",
                 "predmetId": "167299"
               },
               {
                 "code": "EBC-ND",
+                "name": "Indirect Taxes",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Indirect Taxes",
                 "predmetId": "167298"
               },
               {
                 "code": "EBC-MAN",
+                "name": "Management",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Management",
                 "predmetId": "166924"
               }
             ]
           }
-        ],
-        "number": 4,
-        "title": "4th semester SS 2026/2027 - FBE"
+        ]
       },
       {
+        "number": 5,
+        "title": "5th semester (has not been activated)",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-BS",
+                "name": "Bachelor's Thesis Seminar",
                 "completion": "Pass credit",
                 "credits": 2,
-                "name": "Bachelor's Thesis Seminar",
                 "predmetId": null
               },
               {
                 "code": "EBC-PD",
+                "name": "Direct Taxes",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Direct Taxes",
                 "predmetId": null
               },
               {
                 "code": "EBC-VF",
+                "name": "Public Finance 1",
                 "completion": "Exam",
                 "credits": 4,
-                "name": "Public Finance 1",
                 "predmetId": null
               }
             ]
           },
           {
-            "minCredits": 6,
             "name": "A group of elective courses (min. 6 crd.)",
             "rows": [
               {
                 "code": "EBC-FAP",
+                "name": "Financial Analysis",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Financial Analysis",
                 "predmetId": null
               },
               {
                 "code": "EBC-ZP",
+                "name": "Introduction to Human Resources",
                 "completion": "Exam",
                 "credits": 3,
-                "name": "Introduction to Human Resources",
                 "predmetId": null
               },
               {
                 "code": "EBC-SMD",
+                "name": "Management Skills Seminar",
                 "completion": "Pass credit",
                 "credits": 6,
-                "name": "Management Skills Seminar",
                 "predmetId": null
               },
               {
                 "code": "EBC-ORF",
+                "name": "Personal and Family Finance",
                 "completion": "Exam",
                 "credits": 4,
-                "name": "Personal and Family Finance",
                 "predmetId": null
               },
               {
                 "code": "EBC-VS",
+                "name": "Public Administration",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Public Administration",
                 "predmetId": null
               },
               {
                 "code": "EXA-UP01",
+                "name": "Recognized International Mobility Course 1",
                 "completion": "Pass credit",
                 "credits": 999,
-                "name": "Recognized International Mobility Course 1",
                 "predmetId": null
               },
               {
                 "code": "EXA-UP02",
+                "name": "Recognized International Mobility Course 2",
                 "completion": "Pass credit",
                 "credits": 999,
-                "name": "Recognized International Mobility Course 2",
                 "predmetId": null
               }
-            ]
+            ],
+            "minCredits": 6
           }
-        ],
-        "number": 5,
-        "title": "5th semester (has not been activated)"
+        ]
       },
       {
+        "number": 6,
+        "title": "6th semester (has not been activated)",
         "groups": [
           {
             "name": "A group of required courses",
             "rows": [
               {
                 "code": "EBC-BPR",
+                "name": "Bachelor project",
                 "completion": "Pass credit",
                 "credits": 10,
-                "name": "Bachelor project",
                 "predmetId": null
               },
               {
                 "code": "EBC-OP1",
+                "name": "Business Law 1",
                 "completion": "Exam",
                 "credits": 4,
-                "name": "Business Law 1",
                 "predmetId": null
               },
               {
                 "code": "EBC-PO",
+                "name": "Insurance 1",
                 "completion": "Exam",
                 "credits": 4,
-                "name": "Insurance 1",
                 "predmetId": null
               },
               {
                 "code": "EBC-SBZ",
+                "name": "State Final Examination",
                 "completion": "B.Sc. exam",
                 "credits": 0,
-                "name": "State Final Examination",
                 "predmetId": null
               }
             ]
           },
           {
-            "minCredits": 6,
             "name": "A group of elective courses (min. 6 crd.)",
             "rows": [
               {
                 "code": "EBC-US",
+                "name": "Accounting Software",
                 "completion": "Exam",
                 "credits": 5,
-                "name": "Accounting Software",
                 "predmetId": null
               },
               {
                 "code": "EBC-SPR",
+                "name": "Decision Support Systems",
                 "completion": "Exam",
                 "credits": 6,
-                "name": "Decision Support Systems",
                 "predmetId": null
               },
               {
                 "code": "EBC-PVN",
+                "name": "Legal Regulations on Real Estate Property",
                 "completion": "Exam",
                 "credits": 4,
-                "name": "Legal Regulations on Real Estate Property",
                 "predmetId": null
               },
               {
                 "code": "EBC-MAAN",
+                "name": "Macroeconomic Analysis",
                 "completion": "Exam",
                 "credits": 4,
-                "name": "Macroeconomic Analysis",
                 "predmetId": null
               },
               {
                 "code": "EXA-UP03",
+                "name": "Recognized International Mobility Course 3",
                 "completion": "Pass credit",
                 "credits": 999,
-                "name": "Recognized International Mobility Course 3",
                 "predmetId": null
               },
               {
                 "code": "EXA-UP04",
+                "name": "Recognized International Mobility Course 4",
                 "completion": "Pass credit",
                 "credits": 999,
-                "name": "Recognized International Mobility Course 4",
                 "predmetId": null
               },
               {
                 "code": "EXA-UP05",
+                "name": "Recognized International Mobility Course 5",
                 "completion": "Pass credit",
                 "credits": 999,
-                "name": "Recognized International Mobility Course 5",
                 "predmetId": null
               }
-            ]
+            ],
+            "minCredits": 6
           }
-        ],
-        "number": 6,
-        "title": "6th semester (has not been activated)"
+        ]
       }
     ]
   }

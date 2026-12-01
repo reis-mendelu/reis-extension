@@ -1,12 +1,12 @@
 {
   "result": [
     {
-      "from": null,
       "key": "link:/auth/kontrola/",
+      "title": "Kontrola osobních údajů",
+      "text": "Vážení uživatelé UIS,\nstejně jako každý akademický rok, i tento rok je potřeba potvrdit správnost Vašich osobních údajů v příslušné aplikaci Univerzitního informačního systému.\nDěkujeme.",
       "link": "https://is.mendelu.cz/auth/kontrola/?lang=cz",
       "severity": "crit",
-      "text": "Vážení uživatelé UIS,\nstejně jako každý akademický rok, i tento rok je potřeba potvrdit správnost Vašich osobních údajů v příslušné aplikaci Univerzitního informačního systému.\nDěkujeme.",
-      "title": "Kontrola osobních údajů",
+      "from": null,
       "until": null
     }
   ]

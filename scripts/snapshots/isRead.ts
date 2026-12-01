@@ -10,7 +10,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loginToIs } from '../../mcp/login';
-import { installNodeRuntime } from '../lib/nodeRuntime';
+import { IS_HOST } from '../lib/isHost';
+import { createCookieFetch, installNodeRuntime } from '../lib/nodeRuntime';
 import type { Capture } from './archive';
 import { isFirstPages, isKept, isSubjectPages } from './isPages';
 import type { Credentials } from './keychain';
@@ -36,7 +37,7 @@ export async function readIs(
       problems: [`IS: ${err instanceof Error ? err.message : 'login failed'}`],
     };
   }
-  await installNodeRuntime(cookie);
+  await installNodeRuntime({ host: IS_HOST, fetch: createCookieFetch(cookie, IS_HOST) });
   const { getUserParams } = await import('@/utils/userParams');
   const { fetchWithAuth, BASE_URL } = await import('@/api/client');
   const params = await getUserParams();

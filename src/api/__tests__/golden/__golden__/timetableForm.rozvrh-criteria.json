@@ -1,5 +1,39 @@
 {
   "result": {
+    "criteria": {
+      "programmes": [
+        {
+          "programId": "1892",
+          "shortCode": "B-EAM",
+          "name": "Ekonomika a management"
+        },
+        {
+          "programId": "3066",
+          "shortCode": "B-EM",
+          "name": "Ekonomika a management"
+        },
+        {
+          "programId": "1889",
+          "shortCode": "B-F",
+          "name": "Finance"
+        },
+        {
+          "programId": "1888",
+          "shortCode": "B-FS",
+          "name": "Finanční služby"
+        },
+        {
+          "programId": "2686",
+          "shortCode": "N-F",
+          "name": "Finance"
+        }
+      ],
+      "years": [
+        1,
+        2,
+        3
+      ]
+    },
     "courses": [
       {
         "code": "EBC-FT",
@@ -41,40 +75,6 @@
         "name": "Finanční trhy v AJ",
         "predmetId": "164023"
       }
-    ],
-    "criteria": {
-      "programmes": [
-        {
-          "name": "Ekonomika a management",
-          "programId": "1892",
-          "shortCode": "B-EAM"
-        },
-        {
-          "name": "Ekonomika a management",
-          "programId": "3066",
-          "shortCode": "B-EM"
-        },
-        {
-          "name": "Finance",
-          "programId": "1889",
-          "shortCode": "B-F"
-        },
-        {
-          "name": "Finanční služby",
-          "programId": "1888",
-          "shortCode": "B-FS"
-        },
-        {
-          "name": "Finance",
-          "programId": "2686",
-          "shortCode": "N-F"
-        }
-      ],
-      "years": [
-        1,
-        2,
-        3
-      ]
-    }
+    ]
   }
 }

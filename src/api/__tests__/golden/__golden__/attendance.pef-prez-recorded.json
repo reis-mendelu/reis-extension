@@ -1,51 +1,51 @@
 {
   "result": {
-    "EBC-PS": [
-      {
-        "label": "EBC-PS Cv Út 15.00-16.50 Q01.48",
-        "records": [
-          {
-            "date": "22. 9. 2026",
-            "room": "Q01.48",
-            "status": "present",
-            "time": "15.00-16.50"
-          },
-          {
-            "date": "29. 9. 2026",
-            "room": "Q01.48",
-            "status": "present",
-            "time": "15.00-16.50"
-          },
-          {
-            "date": "6. 10. 2026",
-            "room": "Q01.48",
-            "status": "present",
-            "time": "15.00-16.50"
-          },
-          {
-            "date": "13. 10. 2026",
-            "room": "Q01.48",
-            "status": "present",
-            "time": "15.00-16.50"
-          }
-        ]
-      }
-    ],
     "EXC-KPSIT": [
       {
         "label": "EXC-KPSIT Cv St 17.00-18.50 Q01.48",
         "records": [
           {
             "date": "23. 9. 2026",
+            "time": "17.00-18.50",
             "room": "Q01.48",
-            "status": "absent",
-            "time": "17.00-18.50"
+            "status": "absent"
           },
           {
             "date": "30. 9. 2026",
+            "time": "17.00-18.50",
             "room": "Q01.48",
-            "status": "present",
-            "time": "17.00-18.50"
+            "status": "present"
+          }
+        ]
+      }
+    ],
+    "EBC-PS": [
+      {
+        "label": "EBC-PS Cv Út 15.00-16.50 Q01.48",
+        "records": [
+          {
+            "date": "22. 9. 2026",
+            "time": "15.00-16.50",
+            "room": "Q01.48",
+            "status": "present"
+          },
+          {
+            "date": "29. 9. 2026",
+            "time": "15.00-16.50",
+            "room": "Q01.48",
+            "status": "present"
+          },
+          {
+            "date": "6. 10. 2026",
+            "time": "15.00-16.50",
+            "room": "Q01.48",
+            "status": "present"
+          },
+          {
+            "date": "13. 10. 2026",
+            "time": "15.00-16.50",
+            "room": "Q01.48",
+            "status": "present"
           }
         ]
       }

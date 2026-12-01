@@ -150,6 +150,14 @@ describe('createReplayFetch', () => {
     expect(replay.misses()).toEqual(['GET is.example.cz/p.pl?lang=cz']);
   });
 
+  it('refuses a dump with two pages for one request', () => {
+    const d = dump([
+      { file: 'a.html', path: '/p.pl?a=1;lang=cz', body: 'a' },
+      { file: 'b.html', path: '/p.pl?lang=cz&a=1', body: 'b' },
+    ]);
+    expect(() => createReplayFetch(d)).toThrow(/a\.html.*b\.html|b\.html.*a\.html/);
+  });
+
   it('lists the files it served', async () => {
     const replay = createReplayFetch(dir);
     await replay.fetch('https://is.example.cz/auth/student/studium.pl?studium=7;lang=cz');

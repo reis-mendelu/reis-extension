@@ -1,15 +1,15 @@
 {
   "result": {
-    "lastFetched": 1794049200000,
     "tests": [
       {
         "courseId": "164062",
         "courseNameCs": "Odborná terminologie v AJ: IS/ICT",
         "courseNameEn": "English Terminology: IS/ICT",
         "name": "Textbook",
-        "status": "accessible",
-        "url": "https://is.mendelu.cz/auth/elis/student/seznam_osnov.pl?studium=1;obdobi=829;osnova=10550;lang=cz"
+        "url": "https://is.mendelu.cz/auth/elis/student/seznam_osnov.pl?studium=1;obdobi=829;osnova=10550;lang=cz",
+        "status": "accessible"
       }
-    ]
+    ],
+    "lastFetched": 1794049200000
   }
 }

@@ -1,439 +1,439 @@
 {
   "result": {
-    "fetchedAt": 1794049200000,
     "tests": [
       {
-        "hasDetail": false,
-        "maxScore": 50,
         "name": "Vstupní test",
         "score": 50,
-        "submittedAt": "16. 02. 2026 10:13",
+        "maxScore": 50,
         "successPct": 100,
-        "teacher": "V. Blašková"
+        "submittedAt": "16. 02. 2026 10:13",
+        "teacher": "V. Blašková",
+        "hasDetail": false
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 0.5,
-        "submittedAt": "26. 02. 2026 13:45",
+        "maxScore": 20,
         "successPct": 2.5,
-        "teacher": "D. Říhová"
+        "submittedAt": "26. 02. 2026 13:45",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 8,
-        "submittedAt": "03. 03. 2026 09:36",
+        "maxScore": 20,
         "successPct": 40,
-        "teacher": "D. Říhová"
+        "submittedAt": "03. 03. 2026 09:36",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 0,
+        "maxScore": 20,
+        "successPct": 0,
         "submittedAt": "03. 03. 2026 09:37",
-        "successPct": 0,
-        "teacher": "D. Říhová"
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 0,
+        "maxScore": 20,
+        "successPct": 0,
         "submittedAt": "03. 03. 2026 10:23",
-        "successPct": 0,
-        "teacher": "D. Říhová"
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 0,
-        "submittedAt": "03. 03. 2026 10:27",
+        "maxScore": 20,
         "successPct": 0,
-        "teacher": "D. Říhová"
+        "submittedAt": "03. 03. 2026 10:27",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 3,
-        "submittedAt": "03. 03. 2026 13:29",
+        "maxScore": 20,
         "successPct": 15,
-        "teacher": "D. Říhová"
+        "submittedAt": "03. 03. 2026 13:29",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 2.25,
-        "submittedAt": "03. 03. 2026 13:50",
+        "maxScore": 20,
         "successPct": 11.25,
-        "teacher": "D. Říhová"
+        "submittedAt": "03. 03. 2026 13:50",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": -0.75,
-        "submittedAt": "03. 03. 2026 14:32",
+        "maxScore": 20,
         "successPct": 0,
-        "teacher": "D. Říhová"
+        "submittedAt": "03. 03. 2026 14:32",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 6,
-        "submittedAt": "05. 03. 2026 13:46",
+        "maxScore": 20,
         "successPct": 30,
-        "teacher": "D. Říhová"
+        "submittedAt": "05. 03. 2026 13:46",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 3,
-        "submittedAt": "05. 03. 2026 14:13",
+        "maxScore": 20,
         "successPct": 15,
-        "teacher": "D. Říhová"
+        "submittedAt": "05. 03. 2026 14:13",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 6,
+        "maxScore": 20,
+        "successPct": 30,
         "submittedAt": "05. 03. 2026 14:29",
-        "successPct": 30,
-        "teacher": "D. Říhová"
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 6,
-        "submittedAt": "10. 03. 2026 09:09",
+        "maxScore": 20,
         "successPct": 30,
-        "teacher": "D. Říhová"
+        "submittedAt": "10. 03. 2026 09:09",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 2.25,
-        "submittedAt": "10. 03. 2026 09:34",
+        "maxScore": 20,
         "successPct": 11.25,
-        "teacher": "D. Říhová"
+        "submittedAt": "10. 03. 2026 09:34",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 6,
-        "submittedAt": "17. 03. 2026 10:31",
+        "maxScore": 20,
         "successPct": 30,
-        "teacher": "D. Říhová"
+        "submittedAt": "17. 03. 2026 10:31",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 0,
-        "submittedAt": "17. 03. 2026 11:59",
+        "maxScore": 20,
         "successPct": 0,
-        "teacher": "D. Říhová"
+        "submittedAt": "17. 03. 2026 11:59",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": -1.5,
-        "submittedAt": "17. 03. 2026 12:34",
+        "maxScore": 20,
         "successPct": 0,
-        "teacher": "D. Říhová"
+        "submittedAt": "17. 03. 2026 12:34",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 3,
+        "maxScore": 20,
+        "successPct": 15,
         "submittedAt": "17. 03. 2026 12:42",
-        "successPct": 15,
-        "teacher": "D. Říhová"
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 3,
+        "maxScore": 20,
+        "successPct": 15,
         "submittedAt": "17. 03. 2026 13:11",
-        "successPct": 15,
-        "teacher": "D. Říhová"
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 3,
-        "submittedAt": "17. 03. 2026 13:32",
+        "maxScore": 20,
         "successPct": 15,
-        "teacher": "D. Říhová"
+        "submittedAt": "17. 03. 2026 13:32",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 2,
+        "maxScore": 20,
+        "successPct": 10,
         "submittedAt": "17. 03. 2026 13:53",
-        "successPct": 10,
-        "teacher": "D. Říhová"
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 2,
-        "submittedAt": "17. 03. 2026 13:56",
+        "maxScore": 20,
         "successPct": 10,
-        "teacher": "D. Říhová"
+        "submittedAt": "17. 03. 2026 13:56",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 11,
-        "submittedAt": "31. 03. 2026 09:50",
+        "maxScore": 20,
         "successPct": 55,
-        "teacher": "D. Říhová"
+        "submittedAt": "31. 03. 2026 09:50",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 5.5,
-        "submittedAt": "31. 03. 2026 12:23",
+        "maxScore": 20,
         "successPct": 27.5,
-        "teacher": "D. Říhová"
+        "submittedAt": "31. 03. 2026 12:23",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 7.25,
-        "submittedAt": "31. 03. 2026 13:39",
+        "maxScore": 20,
         "successPct": 36.25,
-        "teacher": "D. Říhová"
+        "submittedAt": "31. 03. 2026 13:39",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 5,
-        "submittedAt": "31. 03. 2026 14:08",
+        "maxScore": 20,
         "successPct": 25,
-        "teacher": "D. Říhová"
+        "submittedAt": "31. 03. 2026 14:08",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 0,
-        "submittedAt": "09. 04. 2026 13:33",
+        "maxScore": 20,
         "successPct": 0,
-        "teacher": "D. Říhová"
+        "submittedAt": "09. 04. 2026 13:33",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 13.25,
-        "submittedAt": "09. 04. 2026 14:11",
+        "maxScore": 20,
         "successPct": 66.25,
-        "teacher": "D. Říhová"
+        "submittedAt": "09. 04. 2026 14:11",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 8,
-        "submittedAt": "14. 04. 2026 09:35",
+        "maxScore": 20,
         "successPct": 40,
-        "teacher": "D. Říhová"
+        "submittedAt": "14. 04. 2026 09:35",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 11,
-        "submittedAt": "16. 04. 2026 13:32",
+        "maxScore": 20,
         "successPct": 55,
-        "teacher": "D. Říhová"
+        "submittedAt": "16. 04. 2026 13:32",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 14,
-        "submittedAt": "16. 04. 2026 14:17",
+        "maxScore": 20,
         "successPct": 70,
-        "teacher": "D. Říhová"
+        "submittedAt": "16. 04. 2026 14:17",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 3,
-        "submittedAt": "16. 04. 2026 18:54",
+        "maxScore": 20,
         "successPct": 15,
-        "teacher": "D. Říhová"
+        "submittedAt": "16. 04. 2026 18:54",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 11.5,
-        "submittedAt": "20. 04. 2026 09:56",
+        "maxScore": 20,
         "successPct": 57.5,
-        "teacher": "D. Říhová"
+        "submittedAt": "20. 04. 2026 09:56",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 14,
-        "submittedAt": "20. 04. 2026 10:44",
+        "maxScore": 20,
         "successPct": 70,
-        "teacher": "D. Říhová"
+        "submittedAt": "20. 04. 2026 10:44",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 3.5,
-        "submittedAt": "20. 04. 2026 11:54",
+        "maxScore": 20,
         "successPct": 17.5,
-        "teacher": "D. Říhová"
+        "submittedAt": "20. 04. 2026 11:54",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 20,
-        "submittedAt": "20. 04. 2026 20:56",
+        "maxScore": 20,
         "successPct": 100,
-        "teacher": "D. Říhová"
+        "submittedAt": "20. 04. 2026 20:56",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 17,
-        "submittedAt": "20. 04. 2026 21:28",
+        "maxScore": 20,
         "successPct": 85,
-        "teacher": "D. Říhová"
+        "submittedAt": "20. 04. 2026 21:28",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 14,
-        "submittedAt": "21. 04. 2026 00:10",
+        "maxScore": 20,
         "successPct": 70,
-        "teacher": "D. Říhová"
+        "submittedAt": "21. 04. 2026 00:10",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 0,
-        "submittedAt": "21. 04. 2026 00:33",
+        "maxScore": 20,
         "successPct": 0,
-        "teacher": "D. Říhová"
+        "submittedAt": "21. 04. 2026 00:33",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 12.5,
-        "submittedAt": "21. 04. 2026 00:56",
+        "maxScore": 20,
         "successPct": 62.5,
-        "teacher": "D. Říhová"
+        "submittedAt": "21. 04. 2026 00:56",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 1.25,
-        "submittedAt": "21. 04. 2026 10:03",
+        "maxScore": 20,
         "successPct": 6.25,
-        "teacher": "D. Říhová"
+        "submittedAt": "21. 04. 2026 10:03",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 9.5,
-        "submittedAt": "21. 04. 2026 10:36",
+        "maxScore": 20,
         "successPct": 47.5,
-        "teacher": "D. Říhová"
+        "submittedAt": "21. 04. 2026 10:36",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 4.25,
-        "submittedAt": "21. 04. 2026 16:13",
+        "maxScore": 20,
         "successPct": 21.25,
-        "teacher": "D. Říhová"
+        "submittedAt": "21. 04. 2026 16:13",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 11,
-        "submittedAt": "21. 04. 2026 18:10",
+        "maxScore": 20,
         "successPct": 55,
-        "teacher": "D. Říhová"
+        "submittedAt": "21. 04. 2026 18:10",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 10,
-        "submittedAt": "22. 04. 2026 10:45",
+        "maxScore": 20,
         "successPct": 50,
-        "teacher": "D. Říhová"
+        "submittedAt": "22. 04. 2026 10:45",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 14,
-        "submittedAt": "22. 04. 2026 13:10",
+        "maxScore": 20,
         "successPct": 70,
-        "teacher": "D. Říhová"
+        "submittedAt": "22. 04. 2026 13:10",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": true,
-        "maxScore": 20,
         "name": "MT (nová) - ukázka e-testu",
         "score": 13.25,
-        "submittedAt": "22. 04. 2026 13:48",
+        "maxScore": 20,
         "successPct": 66.25,
-        "teacher": "D. Říhová"
+        "submittedAt": "22. 04. 2026 13:48",
+        "teacher": "D. Říhová",
+        "hasDetail": true
       },
       {
-        "hasDetail": false,
-        "maxScore": 20,
         "name": "Matematika - řádný termín",
         "score": 15,
-        "submittedAt": "23. 04. 2026 11:24",
+        "maxScore": 20,
         "successPct": 75,
-        "teacher": "D. Říhová"
+        "submittedAt": "23. 04. 2026 11:24",
+        "teacher": "D. Říhová",
+        "hasDetail": false
       }
-    ]
+    ],
+    "fetchedAt": 1794049200000
   }
 }

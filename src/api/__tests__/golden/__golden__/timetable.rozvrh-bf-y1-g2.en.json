@@ -3,109 +3,101 @@
     "kind": "lessons",
     "lessons": [
       {
-        "campus": "Brno - Černá Pole",
-        "courseCode": "EBC-MT",
-        "courseId": "164227",
-        "courseName": "Mathematics",
+        "isDefaultCampus": "true",
         "date": "20260921",
+        "isConsultation": "false",
+        "room": "Q03",
+        "roomStructured": {
+          "name": "Q03",
+          "id": "432"
+        },
+        "courseName": "Mathematics",
+        "courseId": "164227",
+        "campus": "Brno - Černá Pole",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          }
+        ],
+        "isSeminar": "true",
         "endTime": "16:50",
         "facultyCode": "FBE",
         "id": "1954935",
-        "isConsultation": "false",
-        "isDefaultCampus": "true",
-        "isSeminar": "true",
-        "periodId": "",
-        "room": "Q03",
-        "roomStructured": {
-          "id": "432",
-          "name": "Q03"
-        },
         "startTime": "15:00",
+        "courseCode": "EBC-MT",
         "studyId": "",
+        "periodId": ""
+      },
+      {
+        "isDefaultCampus": "true",
+        "date": "20260922",
+        "isConsultation": "false",
+        "room": "Q01",
+        "roomStructured": {
+          "name": "Q01",
+          "id": "430"
+        },
+        "courseName": "Mathematics",
+        "courseId": "164227",
+        "campus": "Brno - Černá Pole",
         "teachers": [
           {
             "fullName": "Učitel 1",
             "id": "90000",
             "shortName": "U. 1"
           }
-        ]
-      },
-      {
-        "campus": "Brno - Černá Pole",
-        "courseCode": "EBC-MT",
-        "courseId": "164227",
-        "courseName": "Mathematics",
-        "date": "20260922",
+        ],
+        "isSeminar": "false",
         "endTime": "10:50",
         "facultyCode": "FBE",
         "id": "1953591",
-        "isConsultation": "false",
-        "isDefaultCampus": "true",
-        "isSeminar": "false",
-        "periodId": "",
-        "room": "Q01",
-        "roomStructured": {
-          "id": "430",
-          "name": "Q01"
-        },
         "startTime": "09:00",
+        "courseCode": "EBC-MT",
         "studyId": "",
-        "teachers": [
-          {
-            "fullName": "Učitel 1",
-            "id": "90000",
-            "shortName": "U. 1"
-          }
-        ]
+        "periodId": ""
       },
       {
-        "campus": "Brno - Černá Pole",
-        "courseCode": "EBC-PE",
-        "courseId": "164075",
-        "courseName": "Business Economics 1",
         "date": "20260922",
+        "isConsultation": "false",
+        "room": "Q01",
+        "roomStructured": {
+          "name": "Q01",
+          "id": "430"
+        },
+        "studyId": "",
         "endTime": "08:50",
         "facultyCode": "FBE",
         "id": "1955026",
-        "isConsultation": "false",
-        "isDefaultCampus": "true",
-        "isSeminar": "false",
-        "periodId": "",
-        "room": "Q01",
-        "roomStructured": {
-          "id": "430",
-          "name": "Q01"
-        },
         "startTime": "07:00",
-        "studyId": "",
+        "isDefaultCampus": "true",
+        "courseId": "164075",
+        "courseName": "Business Economics 1",
+        "campus": "Brno - Černá Pole",
+        "isSeminar": "false",
         "teachers": [
           {
             "fullName": "Učitel 1",
             "id": "90000",
             "shortName": "U. 1"
           }
-        ]
+        ],
+        "courseCode": "EBC-PE",
+        "periodId": ""
       },
       {
-        "campus": "Brno - Černá Pole",
-        "courseCode": "EBC-DS",
-        "courseId": "163991",
-        "courseName": "Tax System",
-        "date": "20260922",
-        "endTime": "14:50",
-        "facultyCode": "FBE",
-        "id": "1955052",
-        "isConsultation": "false",
         "isDefaultCampus": "true",
-        "isSeminar": "false",
-        "periodId": "",
+        "date": "20260922",
+        "isConsultation": "false",
         "room": "Q01",
         "roomStructured": {
-          "id": "430",
-          "name": "Q01"
+          "name": "Q01",
+          "id": "430"
         },
-        "startTime": "13:00",
-        "studyId": "",
+        "courseName": "Tax System",
+        "courseId": "163991",
+        "campus": "Brno - Černá Pole",
         "teachers": [
           {
             "fullName": "Učitel 1",
@@ -117,147 +109,155 @@
             "id": "90001",
             "shortName": "U. 2"
           }
-        ]
+        ],
+        "isSeminar": "false",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1955052",
+        "startTime": "13:00",
+        "courseCode": "EBC-DS",
+        "studyId": "",
+        "periodId": ""
       },
       {
-        "campus": "Brno - Černá Pole",
-        "courseCode": "EBC-P",
-        "courseId": "164228",
-        "courseName": "Law",
+        "isDefaultCampus": "true",
         "date": "20260923",
+        "isConsultation": "false",
+        "room": "Q02",
+        "roomStructured": {
+          "name": "Q02",
+          "id": "431"
+        },
+        "courseName": "Law",
+        "courseId": "164228",
+        "campus": "Brno - Černá Pole",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          }
+        ],
+        "isSeminar": "false",
         "endTime": "10:50",
         "facultyCode": "FBE",
         "id": "1955201",
-        "isConsultation": "false",
-        "isDefaultCampus": "true",
-        "isSeminar": "false",
-        "periodId": "",
-        "room": "Q02",
-        "roomStructured": {
-          "id": "431",
-          "name": "Q02"
-        },
         "startTime": "09:00",
+        "courseCode": "EBC-P",
         "studyId": "",
+        "periodId": ""
+      },
+      {
+        "isDefaultCampus": "true",
+        "date": "20260923",
+        "isConsultation": "false",
+        "room": "Q21",
+        "roomStructured": {
+          "name": "Q21",
+          "id": "452"
+        },
+        "courseName": "English Language 1",
+        "courseId": "164231",
+        "campus": "Brno - Černá Pole",
         "teachers": [
           {
             "fullName": "Učitel 1",
             "id": "90000",
             "shortName": "U. 1"
           }
-        ]
-      },
-      {
-        "campus": "Brno - Černá Pole",
-        "courseCode": "EBA-AJ1",
-        "courseId": "164231",
-        "courseName": "English Language 1",
-        "date": "20260923",
+        ],
+        "isSeminar": "true",
         "endTime": "12:50",
         "facultyCode": "FBE",
         "id": "1955760",
-        "isConsultation": "false",
-        "isDefaultCampus": "true",
-        "isSeminar": "true",
-        "periodId": "",
-        "room": "Q21",
-        "roomStructured": {
-          "id": "452",
-          "name": "Q21"
-        },
         "startTime": "11:00",
+        "courseCode": "EBA-AJ1",
         "studyId": "",
+        "periodId": ""
+      },
+      {
+        "isDefaultCampus": "true",
+        "date": "20260923",
+        "isConsultation": "false",
+        "room": "Q45",
+        "roomStructured": {
+          "name": "Q45",
+          "id": "472"
+        },
+        "courseName": "Introduction to Economics",
+        "courseId": "164229",
+        "campus": "Brno - Černá Pole",
         "teachers": [
           {
             "fullName": "Učitel 1",
             "id": "90000",
             "shortName": "U. 1"
           }
-        ]
-      },
-      {
-        "campus": "Brno - Černá Pole",
-        "courseCode": "EBC-UDE",
-        "courseId": "164229",
-        "courseName": "Introduction to Economics",
-        "date": "20260923",
+        ],
+        "isSeminar": "true",
         "endTime": "13:50",
         "facultyCode": "FBE",
         "id": "1961808",
-        "isConsultation": "false",
-        "isDefaultCampus": "true",
-        "isSeminar": "true",
-        "periodId": "",
-        "room": "Q45",
-        "roomStructured": {
-          "id": "472",
-          "name": "Q45"
-        },
         "startTime": "13:00",
+        "courseCode": "EBC-UDE",
         "studyId": "",
+        "periodId": ""
+      },
+      {
+        "isDefaultCampus": "true",
+        "date": "20260924",
+        "isConsultation": "false",
+        "room": "Q03",
+        "roomStructured": {
+          "name": "Q03",
+          "id": "432"
+        },
+        "courseName": "Introduction to Economics",
+        "courseId": "164229",
+        "campus": "Brno - Černá Pole",
         "teachers": [
           {
             "fullName": "Učitel 1",
             "id": "90000",
             "shortName": "U. 1"
           }
-        ]
-      },
-      {
-        "campus": "Brno - Černá Pole",
-        "courseCode": "EBC-UDE",
-        "courseId": "164229",
-        "courseName": "Introduction to Economics",
-        "date": "20260924",
+        ],
+        "isSeminar": "false",
         "endTime": "10:50",
         "facultyCode": "FBE",
         "id": "1955344",
-        "isConsultation": "false",
-        "isDefaultCampus": "true",
-        "isSeminar": "false",
-        "periodId": "",
-        "room": "Q03",
-        "roomStructured": {
-          "id": "432",
-          "name": "Q03"
-        },
         "startTime": "09:00",
+        "courseCode": "EBC-UDE",
         "studyId": "",
+        "periodId": ""
+      },
+      {
+        "isDefaultCampus": "true",
+        "date": "20260924",
+        "isConsultation": "false",
+        "room": "Q25",
+        "roomStructured": {
+          "name": "Q25",
+          "id": "456"
+        },
+        "courseName": "Mathematics",
+        "courseId": "164227",
+        "campus": "Brno - Černá Pole",
         "teachers": [
           {
             "fullName": "Učitel 1",
             "id": "90000",
             "shortName": "U. 1"
           }
-        ]
-      },
-      {
-        "campus": "Brno - Černá Pole",
-        "courseCode": "EBC-MT",
-        "courseId": "164227",
-        "courseName": "Mathematics",
-        "date": "20260924",
+        ],
+        "isSeminar": "true",
         "endTime": "12:50",
         "facultyCode": "FBE",
         "id": "1954922",
-        "isConsultation": "false",
-        "isDefaultCampus": "true",
-        "isSeminar": "true",
-        "periodId": "",
-        "room": "Q25",
-        "roomStructured": {
-          "id": "456",
-          "name": "Q25"
-        },
         "startTime": "11:00",
+        "courseCode": "EBC-MT",
         "studyId": "",
-        "teachers": [
-          {
-            "fullName": "Učitel 1",
-            "id": "90000",
-            "shortName": "U. 1"
-          }
-        ]
+        "periodId": ""
       }
     ]
   }

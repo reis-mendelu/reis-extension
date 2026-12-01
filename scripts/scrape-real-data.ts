@@ -2,7 +2,8 @@ import 'dotenv/config';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createCookieFetch, installNodeRuntime } from './lib/nodeRuntime';
-import { IS_HOST, isLogin } from './lib/isLogin';
+import { IS_HOST } from './lib/isHost';
+import { isLogin } from './lib/isLogin';
 import { firstPages, laterPages, type Page } from './lib/isHtmlPages';
 
 const OUT = resolve(process.cwd(), 'public/dev-real-data.json');

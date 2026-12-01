@@ -1,12 +1,12 @@
 {
   "result": [
     {
-      "from": "2026-11-09T09:00",
       "key": "zasadka:157890",
+      "title": "Nový design UIS",
+      "text": "Vážení uživatelé,\nv průběhu listopadu bude nasazena nová podoba designu Univerzitního informačního systému. Již nyní se s ní můžete seznámit v testovací instalaci UIS na adrese https://test.is.mendelu.cz.\nOIT MENDELU",
       "link": "https://test.is.mendelu.cz",
       "severity": "info",
-      "text": "Vážení uživatelé,\nv průběhu listopadu bude nasazena nová podoba designu Univerzitního informačního systému. Již nyní se s ní můžete seznámit v testovací instalaci UIS na adrese https://test.is.mendelu.cz.\nOIT MENDELU",
-      "title": "Nový design UIS",
+      "from": "2026-11-09T09:00",
       "until": "2026-11-30T23:59"
     }
   ]

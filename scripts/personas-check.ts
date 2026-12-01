@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { createCookieFetch, installNodeRuntime } from './lib/nodeRuntime';
-import { IS_HOST, isLogin } from './lib/isLogin';
+import { IS_HOST } from './lib/isHost';
+import { isLogin } from './lib/isLogin';
 import { courseStats, personaStats, personaVerdict, type PersonaRow } from './lib/personaStats';
 
 /**

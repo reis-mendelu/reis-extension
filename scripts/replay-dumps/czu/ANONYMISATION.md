@@ -1,5 +1,10 @@
 # Anonymisation of the IS ČZU dump (2026-10-26)
 
+> **In this repository: 22 of the 47 files.** Only the pages the sync requests are committed (the
+> replay snapshot's `served` list; see `../README.md`). The rest of this record describes all 47 as
+> anonymised, including pages that are not here (`kontrola`, the portal, the people search, the
+> teacher profile and others), so their rows below have no file beside them.
+
 These 47 files are the 47 files of one student's `is-dump-is_czu_cz-2026-10-26-19-05.zip`
 (saved by `is-dump.mjs` from their own account, with their consent), with every personal value
 replaced. Each file has the same name as in the dump. Markup, tables, attribute names,
