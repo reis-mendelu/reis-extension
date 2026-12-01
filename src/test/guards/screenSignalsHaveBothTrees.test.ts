@@ -89,11 +89,17 @@ const SCREENS: Record<string, { phone: string[]; extension: string[] }> = {
     phone: ['components/mobile/screens/map/library/LibraryCard.tsx'],
     extension: [],
   },
+  // Podpořit reIS: phone/iPad only (Dominik 2026-12-01: cut the extension).
+  screen_support: {
+    phone: ['components/mobile/sheets/SupportSheet.tsx'],
+    extension: [],
+  },
 };
 
 const PHONE_ONLY: Record<string, string> = {
   screen_isic: 'src/test/guards/desktopHasNoIskam.test.ts',
   screen_library: 'src/test/guards/desktopHasNoLibraryBooking.test.ts',
+  screen_support: 'src/test/guards/supportIsPhoneOnly.test.ts',
 };
 
 /**

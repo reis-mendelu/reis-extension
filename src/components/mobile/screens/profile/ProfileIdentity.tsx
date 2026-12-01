@@ -4,6 +4,7 @@ import { usePersonPhoto } from '../../../../hooks/data/usePersonPhoto';
 import { useTranslation } from '../../../../hooks/useTranslation';
 import { personInitials } from '../../../../utils/mobile/personInitials';
 import { useLongPress } from '../../../../hooks/ui/useLongPress';
+import { SupportChip, SupporterHeart } from './SupportChip';
 
 const AVATAR =
   'flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-base-200 font-display text-base font-bold text-[var(--tone-primary)]';
@@ -76,7 +77,11 @@ export function ProfileIdentity() {
   return (
     <div className="flex-shrink-0">
       <div className="flex items-center gap-3 px-4 pb-3 pt-1">
-        {avatar()}
+        {/* Podpořit reIS: a small heart on the avatar while the badge is valid. */}
+        <span className="relative flex-shrink-0">
+          {avatar()}
+          <SupporterHeart />
+        </span>
         {/* No close button: this is a tab, not a sheet — the nav is how you
             leave.
 
@@ -101,11 +106,16 @@ export function ProfileIdentity() {
               The ID is the number every office, form and exam sheet asks for.
               `select-all` so a long-press copies the whole number rather than
               a fragment of it. */}
-          {studentId && (
-            <span className="select-all text-sm tabular-nums text-base-content/60">
-              ID {studentId}
-            </span>
-          )}
+          {/* Podpořit reIS sits on this line, beside the ID, so Profil gets no
+              new row. It wraps under the ID only at 320 px with a badge. */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            {studentId && (
+              <span className="select-all text-sm tabular-nums text-base-content/60">
+                ID {studentId}
+              </span>
+            )}
+            <SupportChip />
+          </div>
         </div>
       </div>
     </div>

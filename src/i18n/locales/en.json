@@ -1349,6 +1349,7 @@
       "signalStoreReviewAskedExam": "Store rating asked after an exam registration (mobile app only)",
       "signalStoreReviewAskedFile": "Store rating asked after reading files (mobile app only)",
       "signalScreenPopup": "Toolbar popup opened (extension only)",
+      "signalScreenSupport": "Support reIS sheet opened (mobile app only)",
       "signalPopupOpenIs": "\"Open reIS in IS\" tapped in the extension popup",
       "signalSchoolEnabled": "reIS switched on for another school from the school picker",
       "signalPageSent": "IS page reIS cannot read sent to reIS",
@@ -1792,6 +1793,23 @@
       "savedFailed": "As of {time}, could not refresh",
       "freshAt": "As of {time}",
       "unsaved": "The booking was made, but the phone could not save it. After the app restarts it will be gone from your calendar and can only be cancelled through the library (the confirmation is in your e-mail)."
+    },
+    "support": {
+      "chip": "Support",
+      "chipSupporter": "Supporter until {date}",
+      "title": "Support reIS",
+      "lead": "reIS is free and has no ads. If it saves you time, you can support it.",
+      "amounts": "Amount",
+      "buy": "Support for {price}",
+      "buying": "Waiting for the store…",
+      "note": "You get a supporter badge for 30 days. The money pays for running reIS.",
+      "restore": "Restore purchases",
+      "thanks": "Thanks for your support! Your badge lasts until {date}.",
+      "pending": "The payment is waiting for the store to confirm it.",
+      "failed": "The purchase did not go through. Try again.",
+      "restored": "Your badge lasts until {date}.",
+      "nothingToRestore": "No valid badge to restore.",
+      "badgeLabel": "reIS supporter"
     }
   },
   "session": {

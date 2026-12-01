@@ -5,6 +5,7 @@ import { createScheduleSlice } from './slices/createScheduleSlice';
 import { createExamSlice } from './slices/createExamSlice';
 import { createNewExamTermsSlice } from './slices/createNewExamTermsSlice';
 import { createAppUpdateSlice } from './slices/createAppUpdateSlice';
+import { createSupportSlice } from './slices/createSupportSlice';
 import { createReisForClaudeSlice } from './slices/createReisForClaudeSlice';
 import { createSyllabusSlice } from './slices/createSyllabusSlice';
 import { createZaznamnikSlice } from './slices/createZaznamnikSlice';
@@ -80,6 +81,7 @@ export const useAppStore = create<AppState>()(
     ...createExamSlice(...a),
     ...createNewExamTermsSlice(...a),
     ...createAppUpdateSlice(...a),
+    ...createSupportSlice(...a),
     ...createReisForClaudeSlice(...a),
     ...createSyllabusSlice(...a),
     ...createZaznamnikSlice(...a),

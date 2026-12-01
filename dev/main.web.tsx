@@ -47,6 +47,8 @@ import './snapshotUserParams';
 import './menuSeed';
 // S-klub's week, the same way. See sklubMenuSeed.ts.
 import './sklubMenuSeed';
+// Podpořit reIS behind `?support=stub`. See supportStub.ts.
+import './supportStub';
 
 // Last, and deliberately after the app: signs the harness in as a real society
 // / reIS-admin account when credentials are configured, so the admin console

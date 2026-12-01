@@ -179,7 +179,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: "Thirty-three feature counters on the random install id and the school label, one whitelisted label each: twenty feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, and an IS page sent from a screen reIS could not read) and thirteen screens opened.",
+    what: "Thirty-four feature counters on the random install id and the school label, one whitelisted label each: twenty feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, and an IS page sent from a screen reIS could not read) and fourteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase).",
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
@@ -212,8 +212,8 @@ export const FLOWS: Flow[] = [
       ],
       [
         'Screen opened',
-        'when the calendar, Zkoušky, Předměty, Studijní plán, Jídelníček, search, Vývěska, Novinky, Doklady, ISIC, the library card on the map or Stáže is shown, once per app session (again only if a send fails); stored as one row per install, per screen, per day',
-        'the random install identifier, the school and one fixed label naming the screen (`screen_calendar`, `screen_subjects`, `screen_menu`, `screen_search`, `screen_bulletin`, `screen_notifications`, `screen_internships`, `screen_exams`, `screen_study_plan`, `screen_documents`, `screen_isic`, `screen_library`) — nothing about what was on it, what you searched for or how long you stayed',
+        'when the calendar, Zkoušky, Předměty, Studijní plán, Jídelníček, search, Vývěska, Novinky, Doklady, ISIC, the library card on the map, Stáže or the Podpořit reIS sheet (mobile app) is shown, once per app session (again only if a send fails); stored as one row per install, per screen, per day',
+        'the random install identifier, the school and one fixed label naming the screen (`screen_calendar`, `screen_subjects`, `screen_menu`, `screen_search`, `screen_bulletin`, `screen_notifications`, `screen_internships`, `screen_exams`, `screen_study_plan`, `screen_documents`, `screen_isic`, `screen_library`, `screen_support`) — nothing about what was on it, whether you bought anything, what you searched for or how long you stayed',
       ],
       [
         'Study room booked',
@@ -452,6 +452,11 @@ export const PLATFORM_PERMISSIONS = {
    * job asks IS Mendelu, with the sign-in the student already gave the app, for
    * new exam terms, odevzdávárny and záznamník points while reIS is closed, and
    * shows them as notifications; nothing it reads goes anywhere else.
+   * com.android.vending.BILLING is Podpořit reIS (src/mobile/purchasesNative.ts):
+   * Google Play Billing takes the payment in Play's own sheet. It keeps its full
+   * name (not an android.permission.* one) and is declared in the app manifest
+   * by hand, because the billing AAR that also adds it is not read by
+   * privacy:check. Nothing about a purchase leaves the phone through reIS.
    */
   android: [
     'INTERNET',
@@ -461,5 +466,6 @@ export const PLATFORM_PERMISSIONS = {
     'CHANGE_WIFI_STATE',
     'RECEIVE_BOOT_COMPLETED',
     'WAKE_LOCK',
+    'com.android.vending.BILLING',
   ],
 };

@@ -124,6 +124,12 @@ export const FEATURE_SIGNALS = [
   'page_sent',
   /** A student sent every page reIS reads for their school. */
   'school_pages_sent',
+  /**
+   * Podpořit reIS's sheet opened (phone/iPad only, supportIsPhoneOnly.test.ts).
+   * An open, never a purchase: nothing about paying leaves the device, and
+   * purchase counts come from App Store Connect and Play Console.
+   */
+  'screen_support',
 ] as const;
 
 /** Each label must also be in the database whitelist (featureSignalWhitelist.test.ts). */

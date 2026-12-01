@@ -77,6 +77,12 @@
          dialog via ACTION_WIFI_ADD_NETWORKS, not by us. -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <!-- Podpořit reIS (src/mobile/purchasesNative.ts): Google Play Billing.
+         The billing library's AAR merges this in on its own, but privacy:check
+         reads no AAR (scripts/privacy/androidPermissions.ts), so it is declared
+         here too, where the check sees it. It asks the student for nothing:
+         Play's own sheet takes the payment, and reIS never sees card details. -->
+    <uses-permission android:name="com.android.vending.BILLING" />
 
     <!-- Plugin manifests merge their own permissions in; privacy:check reads them
          (scripts/privacy/androidPermissions.ts). @capacitor/local-notifications

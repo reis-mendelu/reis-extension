@@ -24,6 +24,7 @@ import { startBackgroundCheck } from '@/mobile/backgroundCheckNative';
 import { installNovinkyNotifications } from '@/mobile/novinkyNotifications';
 import { installDeadlineReminders } from '@/mobile/deadlineReminders';
 import { checkAppUpdate } from '@/mobile/appUpdate';
+import { loadSupport } from '@/mobile/support';
 import {
   askAfterFirstRegistration,
   refreshNotificationStatus,
@@ -117,6 +118,11 @@ export async function startApp({ demo }: { demo: boolean }): Promise<void> {
   // reopen too. Nothing above sets the calendar's day, so nothing races it.
   installCalendarResumeReset();
 
+  // Podpořit reIS: the kept badge and the store's products. Before the demo
+  // return: App Review signs in through the demo and must be able to find and
+  // buy the products. No products, no chip (the store is the switch).
+  void loadSupport();
+
   // Demo data is seeded, static and complete. Syncing would only produce
   // failed IS requests, and fetchWithAuth throws DemoModeError anyway.
   if (demo) return;
@@ -196,5 +202,8 @@ export async function startApp({ demo }: { demo: boolean }): Promise<void> {
     void trackDailyUsage();
     void noteAppUsedToday();
     void checkAppUpdate();
+    // Products that did not load at boot (offline, the store slow to answer)
+    // get another chance, so the Podpořit chip is not gone for the session.
+    if (!useAppStore.getState().supportProducts.length) void loadSupport();
   });
 }
