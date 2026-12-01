@@ -7,8 +7,10 @@ import { GROUP_OPTIONS_PAGE } from '../GroupOptions';
 
 // SubjectRow reads the store; a marker per row is all this test needs.
 vi.mock('../SubjectRow', () => ({
-  SubjectRow: ({ subject }: { subject: SubjectStatus }) => (
-    <div data-testid="row">{subject.code}</div>
+  SubjectRow: ({ subject, compact }: { subject: SubjectStatus; compact?: boolean }) => (
+    <div data-testid="row" data-compact={compact ? 'yes' : 'no'}>
+      {subject.code}
+    </div>
   ),
 }));
 
@@ -104,6 +106,47 @@ describe("SemesterSection: a group's other options (VŠE's InSIS)", () => {
     expect(rows()).toHaveLength(GROUP_OPTIONS_PAGE * 2);
   });
 
+  it('never draws options as past-semester failures once everything studied is passed', async () => {
+    // Every studied subject fulfilled ⇒ the block reads as "past" and studied rows go
+    // compact, where an unfulfilled subject is drawn red with an X. An option was never
+    // attempted, so it must not take that look.
+    renderBlock({
+      title: 'Skupiny předmětů pro celý plán',
+      groups: [
+        {
+          name: 'Skupina předmětů povinně volitelných (min. 18 kr.)',
+          statusDescription: 'SPLNĚNA',
+          subjects: [{ ...subject('2AJ323', false), isFulfilled: true, enrollmentCount: 1 }],
+          options: [subject('2AJ509', false)],
+        },
+      ],
+    });
+    await userEvent.click(screen.getByRole('button', { name: /\(1\)/ }));
+    const compact = screen
+      .getAllByTestId('row')
+      .map((r) => [r.textContent, r.getAttribute('data-compact')]);
+    expect(compact).toEqual([
+      ['2AJ323', 'yes'],
+      ['2AJ509', 'no'],
+    ]);
+  });
+
+  it('keeps the label of a lone group with no status text', () => {
+    renderBlock({
+      title: 'Skupiny předmětů pro celý plán',
+      groups: [
+        {
+          name: 'Skupina předmětů volitelných',
+          statusDescription: '',
+          label: 'oJ1 - Jazykový předmět - první jazyk (t: 1)',
+          subjects: [],
+          options: [subject('2AJ211', false)],
+        },
+      ],
+    });
+    expect(screen.getByText('oJ1 - Jazykový předmět - první jazyk')).toBeTruthy();
+  });
+
   it('leaves a MENDELU group (no options, no label) as it was', () => {
     renderBlock({
       title: '1. semestr',
@@ -111,5 +154,7 @@ describe("SemesterSection: a group's other options (VŠE's InSIS)", () => {
     });
     expect(rows()).toEqual(['EBC-ALG']);
     expect(screen.queryByRole('button', { name: /\(\d+\)/ })).toBeNull();
+    // A lone group with no status and no label still has no header, as before.
+    expect(screen.queryByText('Povinné předměty')).toBeNull();
   });
 });

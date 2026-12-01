@@ -119,11 +119,13 @@ export function SemesterSection({
     return group.subjects.some((s) => (subjectToZameranis.get(s.code)?.length ?? 0) > 0);
   };
 
-  const renderRow = (s: SubjectStatus) => (
+  // `compact` is the past-semester look (an unfulfilled row is drawn as failed).
+  // Never for an option: the student has not attempted it.
+  const renderRow = (s: SubjectStatus, compact = isPast) => (
     <SubjectRow
       key={s.code}
       subject={s}
-      compact={isPast}
+      compact={compact}
       hideTypeWhenGraded
       failRate={failRates?.[s.code]}
       failRates={failRates}
@@ -185,7 +187,7 @@ export function SemesterSection({
                 key={gi}
                 className={`${gi > 0 ? 'mt-3' : ''} bg-base-200/30 border border-base-300/50 rounded-xl shadow-sm overflow-hidden`}
               >
-                {(block.groups.length > 1 || statusText) && (
+                {(block.groups.length > 1 || statusText || group.label) && (
                   <div className="px-3 py-1.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 border-b border-base-300/30">
                     <span
                       className="text-[11px] md:text-xs font-bold uppercase tracking-wider text-base-content/90 truncate max-w-[65%] md:max-w-none"
@@ -220,10 +222,14 @@ export function SemesterSection({
                   </div>
                 ) : (
                   visible.length > 0 && (
-                    <div className="p-2 flex flex-col gap-0.5">{visible.map(renderRow)}</div>
+                    <div className="p-2 flex flex-col gap-0.5">
+                      {visible.map((s) => renderRow(s))}
+                    </div>
                   )
                 )}
-                {group.options && <GroupOptions options={group.options} renderRow={renderRow} />}
+                {group.options && (
+                  <GroupOptions options={group.options} renderRow={(s) => renderRow(s, false)} />
+                )}
               </div>
             );
           })}
