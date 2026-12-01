@@ -1,4 +1,5 @@
 import { assertIsOrigin, buildCookieDelivery } from './capacitorTransport';
+import { schoolOrigin } from '../utils/school';
 
 export interface PhotoDeps {
   platform: 'ios' | 'android' | 'web';
@@ -40,7 +41,7 @@ export async function fetchIsPhotoDataUrl(
 
   const delivery = buildCookieDelivery(deps.platform, token);
   if (delivery.seedNativeJar) {
-    await deps.setCookie({ url: 'https://is.mendelu.cz', key: 'UISAuth', value: token });
+    await deps.setCookie({ url: schoolOrigin(), key: 'UISAuth', value: token });
   }
 
   const res = await deps.httpGet({ url, headers: delivery.headers, responseType: 'blob' });

@@ -108,6 +108,21 @@ export const FEATURE_SIGNALS = [
    */
   'store_review_asked_exam',
   'store_review_asked_file',
+  /*
+   * reIS at every UIS school (spec 2026-12-01, "Counting"). Whitelisted with the
+   * migration that opens the count to the twelve schools; the calls come with
+   * the popup and send-page. Every one carries the school label, like the rest.
+   */
+  /** The extension's toolbar popup was opened. */
+  'screen_popup',
+  /** "Otevřít reIS v IS" tapped in the popup. */
+  'popup_open_is',
+  /** A school's IS host was granted from the popup's school picker, switching reIS on there. */
+  'school_enabled',
+  /** A student sent the IS page behind a screen reIS could not read. */
+  'page_sent',
+  /** A student sent every page reIS reads for their school. */
+  'school_pages_sent',
 ] as const;
 
 /** Each label must also be in the database whitelist (featureSignalWhitelist.test.ts). */
@@ -124,7 +139,7 @@ export type FeatureSignal = (typeof FEATURE_SIGNALS)[number];
  * than a student.
  */
 function writesAllowed(): boolean {
-  // A school without the counters (VŠE at launch) sends reIS nothing at all.
+  // A school without the counters (the per-school VŠE build) sends reIS nothing.
   if (!currentSchool.has('usageCounts')) return false;
   return !isDemoMode() && !isHarnessEnabled(import.meta.env);
 }

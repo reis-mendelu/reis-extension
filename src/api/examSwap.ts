@@ -2,6 +2,7 @@ import { fetchWithAuth } from './client';
 import { getUserParams } from '../utils/userParams';
 import { logError } from '../utils/reportError';
 import type { ExamActionResult } from './exams';
+import { schoolOrigin } from '../utils/school';
 
 // Its own file, not part of exams.ts: reIS for Claude imports exams.ts, and
 // nothing it can reach may register or change an exam (mcpStaysReadOnly.test.ts).
@@ -34,10 +35,10 @@ export async function swapExamTerm(
       odhlas_termin: oldTermId,
       odhlasit_prihlasit: 'Přihlásit na termín',
     });
-    const response = await fetchWithAuth(
-      'https://is.mendelu.cz/auth/student/terminy_prihlaseni.pl',
-      { method: 'POST', body: body.toString() }
-    );
+    const response = await fetchWithAuth(`${schoolOrigin()}/auth/student/terminy_prihlaseni.pl`, {
+      method: 'POST',
+      body: body.toString(),
+    });
     const html = await response.text();
     if (html.includes('Operace byla úspěšně provedena')) return { success: true };
     return { success: false, error: 'Změna termínu se nepodařila ověřit. Zkontrolujte v IS.' };

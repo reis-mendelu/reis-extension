@@ -21,11 +21,8 @@ describe('parsePizzeria — the Czech page', () => {
     expect(pizzeria.address).toBe('Zemědělská 1, Brno');
   });
 
-  it('keeps the opening hours as SKM words them, one line per row', () => {
-    expect(pizzeria.hours).toEqual([
-      'Po-Čt 8:00 - 15:00 výdej pizzy 10:30 - 14:30',
-      'Pá 8:00 - 13:00 výdej pizzy 10:30 - 13:00',
-    ]);
+  it("reads no opening hours: SKM's page had them wrong against the door", () => {
+    expect(pizzeria).not.toHaveProperty('hours');
   });
 
   it('lists every pizza with the STUDENT price (the "St." column)', () => {
@@ -46,12 +43,8 @@ describe('parsePizzeria — the Czech page', () => {
 describe('parsePizzeria — the English page', () => {
   const pizzeria = parsePizzeria(page('en'))!;
 
-  it('keeps the heading label out of the hours', () => {
-    expect(pizzeria.hours).toEqual([
-      'Mon-Thu 11:00 to 14:30',
-      'Friday 11:00 to 13:00',
-      'Saturday closed',
-    ]);
+  it('reads the address, whatever the language', () => {
+    expect(pizzeria.address).toBe('Zemědělská 1, Brno');
   });
 
   it('finds the student price by its header, whatever the language', () => {

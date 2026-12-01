@@ -1,0 +1,18 @@
+{
+  "result": {
+    "personId": 901037,
+    "name": "Klára Svobodová",
+    "universityEmail": "xsvobod2@node.mendelu.cz",
+    "privateEmail": null,
+    "programmeCode": "B0612P140001",
+    "programmeName": "Administrace IS/ICT B-AII",
+    "studyTypeSentence": "Bakalářský typ studia, prezenční forma",
+    "yearSemesterSentence": "1. ročník / 2. semestr studia",
+    "roles": [],
+    "officeCode": null,
+    "officeName": null,
+    "phone": null,
+    "workplace": null,
+    "consultationHours": null
+  }
+}

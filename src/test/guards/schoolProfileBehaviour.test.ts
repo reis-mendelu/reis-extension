@@ -32,8 +32,9 @@ describe("VŠE's profile, switched on", () => {
     expect(tabForThisSchool(undefined)).toBeUndefined();
   });
 
-  it('offers no report action on a failure toast', () => {
-    expect(reportToastOptions(t, 'examActionFailed').action).toBeUndefined();
+  // Reports are every school's since December 2026 (spec 2026-12-01, Q9).
+  it('offers the report action on a failure toast', () => {
+    expect(reportToastOptions(t, 'examActionFailed').action).toBeDefined();
   });
 
   it("lists Starý IS without MENDELU's own pages or menu numbering", () => {

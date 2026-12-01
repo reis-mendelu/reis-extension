@@ -3,11 +3,12 @@
 // credentials, same as file downloads). All assembly stays client-side; the
 // private key is never sent anywhere. See src/services/eduroam for the generator.
 
-const CERT_URL = 'https://is.mendelu.cz/auth/wifi/certifikat.pl';
-
 import { fetchWithAuth, fetchAuthedBytes } from './client';
 import { certNotAfter } from '../services/eduroam/certValidity';
 import { logError } from '../utils/reportError';
+import { schoolOrigin } from '../utils/school';
+
+const certUrl = (): string => `${schoolOrigin()}/auth/wifi/certifikat.pl`;
 
 export interface EduroamCertMaterial {
   /** MENDELU root CA, DER bytes (also the server-validation anchor). */
@@ -51,7 +52,7 @@ async function getText(url: string): Promise<string> {
  * show the password before the student clicks Download.
  */
 export async function fetchEduroamPassword(): Promise<string | null> {
-  return parseCertPage(await getText(`${CERT_URL}?lang=cz`)).password;
+  return parseCertPage(await getText(`${certUrl()}?lang=cz`)).password;
 }
 
 /**
@@ -73,7 +74,7 @@ export async function regenerateEduroamCert(): Promise<void> {
   // appends rather than replaces — so IS received
   // `application/x-www-form-urlencoded, application/x-www-form-urlencoded`,
   // failed to parse the body, and no certificate was ever created.
-  const res = await fetchWithAuth(CERT_URL, {
+  const res = await fetchWithAuth(certUrl(), {
     method: 'POST',
     body: `lang=cz&gen=${encodeURIComponent('Vygenerovat certifikát')}`,
   });
@@ -86,19 +87,19 @@ export async function regenerateEduroamCert(): Promise<void> {
  * cert when present so devices already using it keep working.
  */
 export async function fetchEduroamCertMaterial(): Promise<EduroamCertMaterial> {
-  let { hasCert, password } = parseCertPage(await getText(`${CERT_URL}?lang=cz`));
+  let { hasCert, password } = parseCertPage(await getText(`${certUrl()}?lang=cz`));
   let generated = false;
 
   if (!hasCert) {
     await regenerateEduroamCert();
-    ({ hasCert, password } = parseCertPage(await getText(`${CERT_URL}?lang=cz`)));
+    ({ hasCert, password } = parseCertPage(await getText(`${certUrl()}?lang=cz`)));
     generated = true;
     if (!hasCert) throw new Error('eduroam: certificate generation did not produce a certificate');
   }
 
   const [rootCaDer, clientP12, expiresAt] = await Promise.all([
-    fetchAuthedBytes(`${CERT_URL}?get=root-der;lang=cz`),
-    fetchAuthedBytes(`${CERT_URL}?get=user-p12;lang=cz`),
+    fetchAuthedBytes(`${certUrl()}?get=root-der;lang=cz`),
+    fetchAuthedBytes(`${certUrl()}?get=user-p12;lang=cz`),
     fetchExpiry(),
   ]);
 
@@ -112,7 +113,7 @@ export async function fetchEduroamCertMaterial(): Promise<EduroamCertMaterial> {
  */
 async function fetchExpiry(): Promise<Date | null> {
   try {
-    const der = await fetchAuthedBytes(`${CERT_URL}?get=user-der;lang=cz`);
+    const der = await fetchAuthedBytes(`${certUrl()}?get=user-der;lang=cz`);
     return certNotAfter(der);
   } catch (e) {
     logError('Api.fetchEduroamExpiry', e);

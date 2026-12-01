@@ -3,6 +3,7 @@ import { ExternalLink } from 'lucide-react';
 import type { SpolekNotification } from '../../services/spolky/types';
 import { useTranslation } from '../../hooks/useTranslation';
 import { NotificationItem } from './NotificationItem';
+import { currentSchool } from '../../utils/school';
 
 /**
  * A notice from the student's own IS home page, in Novinky under MENDELU
@@ -63,7 +64,7 @@ export function IsNoticeItem({
 
 function isIsLink(link: string | undefined): boolean {
   try {
-    return !!link && new URL(link).host === 'is.mendelu.cz';
+    return !!link && new URL(link).host === currentSchool.host;
   } catch {
     return false;
   }

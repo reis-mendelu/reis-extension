@@ -36,7 +36,7 @@ function sourcesUnder(dir: string): string[] {
 describe('IS phone frame placement', () => {
   it('the phone sends the frame script with every IS page it opens', () => {
     const src = read('mobile/openExternal.ts');
-    expect(src).toContain('buildPhoneFrameScript()');
+    expect(src).toContain('buildPhoneFrameScript(currentSchool.host)');
     expect(src).toContain("preShowScriptInjectionTime: 'documentStart'");
   });
 

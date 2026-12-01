@@ -1,0 +1,38 @@
+{
+  "result": {
+    "rows": [
+      {
+        "section": "open",
+        "courseId": "164077",
+        "courseCode": "EBC-PJ",
+        "courseName": "Java Programming Language",
+        "name": "Rozpracovaný projekt",
+        "type": "odevzdavarna-individualni",
+        "deadline": "11/08/2026 23:59",
+        "odevzdavarnaId": "65366",
+        "fileCount": 0,
+        "isOpen": true,
+        "uploadUrl": "https://is.mendelu.cz/auth/student/odevzdavarny_odevzdani.pl?studium=100001;obdobi=829;odevzdavarna=65366;lang=en"
+      },
+      {
+        "section": "open",
+        "courseId": "164062",
+        "courseCode": "EBA-OTII",
+        "courseName": "English Terminology: IS/ICT",
+        "name": "Projects",
+        "type": "odevzdavarna-individualni",
+        "deadline": "01/31/2027 04:27",
+        "odevzdavarnaId": "65125",
+        "fileCount": 0,
+        "isOpen": true,
+        "uploadUrl": "https://is.mendelu.cz/auth/student/odevzdavarny_odevzdani.pl?studium=100001;obdobi=829;odevzdavarna=65125;lang=en",
+        "instructions": "A document in MS Word or PDF format must be submitted by one team member at least three working days before the exam date."
+      }
+    ],
+    "periodIds": [
+      "801",
+      "812",
+      "829"
+    ]
+  }
+}

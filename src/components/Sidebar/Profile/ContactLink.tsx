@@ -4,7 +4,7 @@ import { REIS_CONTACT_EMAIL } from '../../../utils/reisContact';
 
 /**
  * "Nahlásit chybu / napsat nám" in the profile popup, where the school has no
- * report form: a build for another school (VŠE) sends reIS nothing, so a bug
+ * report form: the per-school VŠE build sends reIS nothing, so a bug
  * report is an e-mail the student writes and sends themselves. Styled like the
  * "Nahlásit chybu" row it stands in for.
  */

@@ -29,7 +29,7 @@ function setScreen(width: number, height: number) {
   Object.defineProperty(window.screen, 'height', { value: height, configurable: true });
 }
 
-const run = () => new Function(buildPhoneFrameScript())();
+const run = () => new Function(buildPhoneFrameScript('is.mendelu.cz'))();
 const viewport = () => document.querySelector('meta[name="viewport"]');
 const style = () => document.getElementById('reis-phone-frame');
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -106,6 +106,25 @@ describe('buildPhoneFrameScript', () => {
     expect(style()).toBeNull();
   });
 
+  // The host is the installed school's (openExternal passes currentSchool.host),
+  // matched exactly: the script built for one school's IS leaves another's alone.
+  it('acts on the host it is given, and only that one', () => {
+    const CZU_PAGE = 'https://is.czu.cz/auth/student/terminy_seznam.pl';
+    const runFor = (host: string) => new Function(buildPhoneFrameScript(host))();
+
+    setUrl(CZU_PAGE);
+    document.body.innerHTML = FRAME;
+    runFor('is.czu.cz');
+    expect(viewport()?.getAttribute('content')).toBe('width=device-width, initial-scale=1');
+    expect(style()?.textContent).toBe(IS_PHONE_FRAME_CSS);
+
+    document.head.innerHTML = '';
+    document.body.innerHTML = FRAME;
+    runFor('is.mendelu.cz');
+    expect(viewport()).toBeNull();
+    expect(style()).toBeNull();
+  });
+
   it('applies once the frame arrives, since it runs before the page exists', async () => {
     run();
     expect(style()).toBeNull();
@@ -141,7 +160,7 @@ describe('buildPhoneFrameScript', () => {
   });
 
   it('carries the stylesheet as data, so no CSS can end the script early', () => {
-    const script = buildPhoneFrameScript();
+    const script = buildPhoneFrameScript('is.mendelu.cz');
     expect(script).toContain(JSON.stringify(IS_PHONE_FRAME_CSS));
     expect(() => new Function(script)).not.toThrow();
   });

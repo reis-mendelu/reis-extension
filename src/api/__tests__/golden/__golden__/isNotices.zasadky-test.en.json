@@ -1,0 +1,13 @@
+{
+  "result": [
+    {
+      "key": "link:/auth/kontrola/",
+      "title": "Personal data check",
+      "text": "Dear UIS users,\nIt has become a custom each academic year to confirm your personal information in a relevant application of the University Information System.\nThank you",
+      "link": "https://is.mendelu.cz/auth/kontrola/?lang=en",
+      "severity": "crit",
+      "from": null,
+      "until": null
+    }
+  ]
+}

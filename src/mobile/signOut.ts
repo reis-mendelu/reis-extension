@@ -3,13 +3,13 @@ import { clearUserParamsCache } from '../utils/userParams';
 import { IndexedDBService } from '../services/storage';
 import { resetNewBoxes } from '../services/sync/newSubmissionBoxes';
 import { logError } from '../utils/reportError';
-import { IS_COOKIE_URL } from './inAppLoginDeps';
+import { isCookieUrl } from './inAppLoginDeps';
 import { runSignOutCleanups, SignOutBlockedError } from './signOutCleanups';
 
 export interface SignOutDeps {
   /** Removes the replayed UISAuth credential from secure storage. */
   clearToken(): Promise<void>;
-  /** Empties the WebView cookie jar for is.mendelu.cz. */
+  /** Empties the WebView cookie jar for the installed school's IS (`isCookieUrl()`). */
   clearIsCookies(): Promise<void>;
   /**
    * Second logins only the phone app has — today the WebISKAM + alibaba jar —
@@ -124,8 +124,8 @@ export function buildSignOutDeps(): SignOutDeps {
         import('@capacitor/core'),
       ]);
       const results = await Promise.allSettled([
-        InAppBrowser.clearCookies({ url: IS_COOKIE_URL }),
-        CapacitorCookies.clearCookies({ url: IS_COOKIE_URL }),
+        InAppBrowser.clearCookies({ url: isCookieUrl() }),
+        CapacitorCookies.clearCookies({ url: isCookieUrl() }),
       ]);
       const [first] = results;
       if (first?.status === 'rejected' && results.every((r) => r.status === 'rejected')) {

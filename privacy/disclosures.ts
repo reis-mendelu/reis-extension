@@ -55,7 +55,7 @@ const INSTALL_ID_APPLE: AppleType = {
 export const FLOWS: Flow[] = [
   {
     id: 'daily_count',
-    what: 'One row per install per day: random install id, school, faculty, base study-programme code, platform and app version labels.',
+    what: 'One row per install per day, from every UIS school reIS runs at: random install id, school, platform and app version labels; at MENDELU also faculty and base study-programme code, at any other school nothing else derived from the student.',
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/feedback.ts'],
@@ -64,7 +64,7 @@ export const FLOWS: Flow[] = [
       [
         'Daily count',
         'once a day',
-        'a random install identifier — a UUID that stays the same on this installation and is not derived from you; your name, student number or IS account are never sent with it. Counts **installs, not people**, plus school (e.g. MENDELU), faculty, study programme (e.g. B-OI), platform and app version (e.g. 5.4.1) as group labels. The feature counters below carry the same identifier, so in our database all of these records, on any day, can be matched to one another and to these labels per installation. Novinky questions do not.',
+        'a random install identifier — a UUID that stays the same on this installation and is not derived from you; your name, student number or IS account are never sent with it. Counts **installs, not people**, plus school (e.g. MENDELU, VŠE), platform and app version (e.g. 5.4.1) as group labels, and at MENDELU also faculty and study programme (e.g. B-OI). At any other school reIS works with, the school is the only label derived from you. The feature counters below carry the same identifier, so in our database all of these records, on any day, can be matched to one another and to these labels per installation. Novinky questions do not.',
       ],
     ],
     stores: {
@@ -76,7 +76,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'report',
-    what: 'A report the student writes: type, title, message, optional contact, screen, app version, browser, viewport, the platform and OS version it was sent from (no device model), and the school whose IS it was sent from.',
+    what: 'A report the student writes, from any UIS school reIS runs at: type, title, message, optional contact, screen, app version, browser, viewport, the platform and OS version it was sent from (no device model), and the school whose IS it was sent from.',
     when: 'student-action',
     identifier: 'contact',
     files: ['src/api/suggestions.ts'],
@@ -85,7 +85,7 @@ export const FLOWS: Flow[] = [
       [
         'Feedback',
         'you press send',
-        'your message, any contact detail you type, the screen name, app version, browser, window size, platform and OS version (no device model), and the school whose IS you sent it from (e.g. MENDELU)',
+        'your message, any contact detail you type, the screen name, app version, browser, window size, platform and OS version (no device model), and the school whose IS you sent it from (e.g. MENDELU, VŠE)',
       ],
     ],
     stores: {
@@ -381,6 +381,11 @@ export const EXEMPT: Exempt[] = [
     why: 'Admin console read, signed-in reis_admin: aggregates of data already collected, groups under 10 hidden.',
   },
   {
+    call: 'school_installs',
+    files: ['src/api/schoolInstalls.ts'],
+    why: 'Admin console read, signed-in reis_admin: installs per school today, over 7 and 30 days, from data already collected, counts under 5 hidden.',
+  },
+  {
     call: 'feature_stats',
     files: ['src/api/featureStats.ts'],
     why: 'Admin console read, signed-in reis_admin.',
@@ -416,7 +421,10 @@ export const EXEMPT: Exempt[] = [
  * rewriting its policy and redoing its store's privacy form, in the same PR.
  */
 export const SCHOOL_LISTING_FLOWS: Record<string, string[]> = {
-  // docs/privacy-policy-vse.md: "neposílá nic nikam jinam než do InSIS".
+  // docs/privacy-policy-vse.md: "neposílá nic nikam jinam než do InSIS". The
+  // per-school build only: at runtime in the one listing VŠE sends the daily
+  // count and reports like every school, under the flows above, while its own
+  // build keeps both off (perSchoolBuildFeatures in src/utils/schoolProfiles.ts).
   vse: [],
 };
 

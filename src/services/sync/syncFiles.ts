@@ -5,6 +5,7 @@
 import { IndexedDBService } from '../storage';
 import { fetchFilesFromFolder } from '../../api/documents';
 import { logError } from '../../utils/reportError';
+import { schoolOrigin } from '../../utils/school';
 
 function getIdFromUrl(url: string): string | null {
   const match = url.match(/[?&;]id=(\d+)/);
@@ -27,7 +28,7 @@ export async function syncFiles(): Promise<void> {
         continue;
       }
 
-      const folderUrl = `https://is.mendelu.cz/auth/dok_server/slozka.pl?id=${folderId}`;
+      const folderUrl = `${schoolOrigin()}/auth/dok_server/slozka.pl?id=${folderId}`;
 
       // Fetch both languages in parallel
       const [czFiles, enFiles] = await Promise.all([

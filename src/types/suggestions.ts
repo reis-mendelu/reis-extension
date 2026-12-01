@@ -46,6 +46,8 @@ export interface SuggestionRow {
   /** Sent by builds after 5.4.1. Empty or missing on a report from an older build. */
   platform?: string;
   os_version?: string;
+  /** Which UIS school's IS the report was sent from ('mendelu' for every older build). */
+  school?: string;
   status: SuggestionStatus;
   created_at: string;
   /** Counts only — the bytes load on demand. Null when the report has none. */

@@ -1,6 +1,7 @@
 import { fetchWithAuth, BASE_URL } from './client';
 import { logError } from '../utils/reportError';
 import { iconSysid } from './documents/iconSysid';
+import { schoolOrigin } from '../utils/school';
 
 export interface CvicnyTest {
   courseId: string;
@@ -67,7 +68,7 @@ async function fetchLang(studium: string, lang: 'cz' | 'en'): Promise<RawTest[] 
       let href = linkElement?.getAttribute('href') || '';
 
       if (href && !href.startsWith('http')) {
-        href = `https://is.mendelu.cz${href.startsWith('/') ? '' : '/'}${href}`;
+        href = `${schoolOrigin()}${href.startsWith('/') ? '' : '/'}${href}`;
       }
 
       if (courseName && osnovaName && href) {

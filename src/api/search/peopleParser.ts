@@ -1,13 +1,14 @@
 import type { Person } from './types';
 import { parseMendeluListResults } from './peopleParserResults';
 import { parseMendeluProfileResult } from './peopleParserProfile';
+import { schoolOrigin } from '../../utils/school';
 
 export { parseGlobalPeopleResults } from './peopleParserGlobal';
 
 export function parseMendeluResults(htmlString: string): Person[] {
   const parser = new DOMParser();
   const doc = parser.parseFromString(htmlString, 'text/html');
-  const baseUrl = 'https://is.mendelu.cz/auth/lide/';
+  const baseUrl = `${schoolOrigin()}/auth/lide/`;
 
   // Case 1: Multi-result list
   const listResults = parseMendeluListResults(doc, baseUrl);

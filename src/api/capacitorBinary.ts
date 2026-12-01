@@ -1,6 +1,7 @@
 import { assertIsOrigin, buildCookieDelivery } from './capacitorTransport';
 import { notifySessionExpired } from '../services/sessionExpiry';
 import { downloadName, rowTypeExtension, type FileRowHint } from '../utils/contentDisposition';
+import { schoolOrigin } from '../utils/school';
 
 export interface BinaryDeps {
   platform: 'ios' | 'android' | 'web';
@@ -83,7 +84,7 @@ export async function fetchIsBinary(
   assertIsOrigin(url);
   const delivery = buildCookieDelivery(deps.platform, token);
   if (delivery.seedNativeJar) {
-    await deps.setCookie({ url: 'https://is.mendelu.cz', key: 'UISAuth', value: token });
+    await deps.setCookie({ url: schoolOrigin(), key: 'UISAuth', value: token });
   }
 
   const res = await deps.httpGet({

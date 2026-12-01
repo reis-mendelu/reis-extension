@@ -16,16 +16,20 @@
  * - internships: bundled MENDELU partners, which match any faculty called "PEF";
  * - facultySearchScope: the workplace ids are MENDELU's;
  * - bulletin (Vývěska), teamsOutlook: not general enough to keep (Dominik, 2026-11-13);
- * - novinky, reports, partners, adminConsole, impersonation: Supabase rows,
- *   which a non-MENDELU build is cut off from;
+ * - novinky, partners, adminConsole, impersonation: Supabase rows that are
+ *   MENDELU's content (spec 2026-12-01, Q9);
  * - eduroam (MENDELU's RADIUS server), welcome (its eduroam set-up),
  *   studyDocuments, practiceTests: MENDELU only;
  * - storeRating ("Ohodnotit reIS"): the store listings are MENDELU's reIS;
  * - guides (Nápověda): reisapp.cz's guides describe MENDELU's IS, eduroam
  *   and ISIC;
- * - usageCounts: the daily install count and the feature counters, Supabase
- *   rows like the ones above. Off, nothing is even attempted: a VŠE build
- *   sends nothing to reIS (docs/privacy-policy-vse.md).
+ *
+ * Two features are every school's: `reports` and `usageCounts` (the daily
+ * install count and the feature counters), labelled with the school and, outside
+ * MENDELU, nothing else derived from the student (spec 2026-12-01, Q9).
+ * Per-school counts are what reIS shows partners. The per-school build
+ * (`REIS_SCHOOL=vse`, until the spec's PR 8) keeps both off: see
+ * `perSchoolBuildFeatures`.
  */
 export const ALL_FEATURES = [
   'campusMap',
@@ -52,6 +56,12 @@ export const ALL_FEATURES = [
 ] as const;
 
 export type Feature = (typeof ALL_FEATURES)[number];
+
+/**
+ * On at every school of the one listing (spec 2026-12-01, Q9): what reIS counts
+ * per school, the number partners are shown.
+ */
+export const COUNTED_AT_EVERY_SCHOOL: readonly Feature[] = ['reports', 'usageCounts'];
 
 export type SchoolId =
   | 'mendelu'
@@ -120,11 +130,10 @@ const everything = Object.fromEntries(ALL_FEATURES.map((f) => [f, true])) as Rec
   boolean
 >;
 
-/** General UIS only: every MENDELU-only feature off. */
-const generalUis = Object.fromEntries(ALL_FEATURES.map((f) => [f, false])) as Record<
-  Feature,
-  boolean
->;
+/** General UIS only: every MENDELU-only feature off, the counted ones on. */
+const generalUis = Object.fromEntries(
+  ALL_FEATURES.map((f) => [f, COUNTED_AT_EVERY_SCHOOL.includes(f)])
+) as Record<Feature, boolean>;
 
 /**
  * Another UIS school with no dump yet: general UIS, no listing, no confirmed
@@ -193,3 +202,16 @@ export const SCHOOL_PROFILES: Readonly<Record<SchoolId, SchoolProfile>> = {
 
 export const isSchoolId = (value: string): value is SchoolId =>
   Object.prototype.hasOwnProperty.call(SCHOOL_PROFILES, value);
+
+/**
+ * A per-school build's features (`REIS_SCHOOL=vse`, scripts/isHostSwap.ts):
+ * the profile's, without the counted ones. That build's Supabase host is cut
+ * off and docs/privacy-policy-vse.md promises it sends reIS nothing, so it
+ * offers no report form and attempts no count. utils/school.ts pins it with
+ * this until the spec's PR 8 removes the build.
+ */
+export function perSchoolBuildFeatures(profile: SchoolProfile): Readonly<Record<Feature, boolean>> {
+  return Object.fromEntries(
+    ALL_FEATURES.map((f) => [f, profile.features[f] && !COUNTED_AT_EVERY_SCHOOL.includes(f)])
+  ) as Record<Feature, boolean>;
+}

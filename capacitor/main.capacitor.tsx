@@ -26,7 +26,8 @@ import '@/index.css';
 import { ensureSession, LoginCancelledError } from '@/mobile/ensureSession';
 import { buildInAppLoginDeps } from '@/mobile/inAppLoginDeps';
 import { discardDeadSession } from '@/mobile/verifySession';
-import { fetchWithAuth, BASE_URL } from '@/api/client';
+import { fetchWithAuth } from '@/api/client';
+import { schoolOrigin } from '@/utils/school';
 import { IndexedDBService } from '@/services/storage';
 import { handleBackPress } from '@/mobile/backButton';
 import { purgePlaintextToken, loadStoredToken, clearStoredToken } from '@/platform/tokenStore';
@@ -129,7 +130,7 @@ async function boot(): Promise<void> {
     // container, the keychain does not — so its absence beside a token is the
     // reinstall, and its presence means skip and keep the offline cold start.
     shouldVerify: async () => (await IndexedDBService.get('meta', 'welcome_dismissed')) !== true,
-    probe: () => fetchWithAuth(`${BASE_URL}/auth/student/studium.pl`),
+    probe: () => fetchWithAuth(`${schoolOrigin()}/auth/student/studium.pl`),
     clear: () => clearStoredToken(),
   });
 

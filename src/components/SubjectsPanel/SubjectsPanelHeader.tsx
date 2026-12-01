@@ -3,6 +3,7 @@ import { useUserParams } from '@/hooks/useUserParams';
 import type { StudyPlan } from '@/types/studyPlan';
 import { GraduationCap, Layers, ClipboardList, Star, type LucideIcon } from 'lucide-react';
 import { Fragment } from 'react';
+import { schoolOrigin } from '../../utils/school';
 
 export interface ZameraniProgress {
   enrolled: number;
@@ -37,12 +38,12 @@ interface SubjectsPanelHeaderProps {
  */
 
 /**
- * Build an IS Mendelu student-section URL, degrading to the studium-less form
+ * Build a student-section URL on the installed school's IS, degrading to the studium-less form
  * when user params haven't resolved yet (IS then falls back to the active study).
  */
 function isStudentUrl(script: string, studium: string, lang: string): string {
   const studiumPart = studium ? `studium=${studium};` : '';
-  return `https://is.mendelu.cz/auth/student/${script}?${studiumPart}lang=${lang}`;
+  return `${schoolOrigin()}/auth/student/${script}?${studiumPart}lang=${lang}`;
 }
 
 interface ISShortcut {

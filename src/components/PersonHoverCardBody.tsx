@@ -2,6 +2,7 @@ import { Mail, ExternalLink, UserRound } from 'lucide-react';
 import { useTranslation } from '../hooks/useTranslation';
 import { isPersonProfileUrl } from '../utils/isPersonProfileUrl';
 import type { Person } from '../api/search/types';
+import { schoolOrigin } from '../utils/school';
 
 interface PersonHoverCardBodyProps {
   personId: string;
@@ -23,7 +24,7 @@ export function PersonHoverCardBody({
   const { t, language } = useTranslation();
   const email = profile?.email;
   const messageUrl = email
-    ? `https://is.mendelu.cz/auth/posta/nova_zprava.pl?komu=${encodeURIComponent(email)}`
+    ? `${schoolOrigin()}/auth/posta/nova_zprava.pl?komu=${encodeURIComponent(email)}`
     : null;
 
   return (

@@ -6,6 +6,7 @@ import { validateUrl } from '../../utils/validation/index';
 import { logError } from '../../utils/reportError';
 import type { ParsedFile, FileAttachment } from '../../types/documents';
 import { collapseAttachments, stableDocumentKey } from './collapseAttachments';
+import { currentSchool } from '../../utils/school';
 
 export async function fetchDocumentsForSubject(subjectCode: string): Promise<FileAttachment[]> {
   const subjectsData = await fetchSubjects();
@@ -75,7 +76,7 @@ export async function fetchFolderListing(
         ? link
         : validateUrl(
             link.startsWith('/') ? link : `/auth/dok_server/${link.replace(/^\.\//, '')}`,
-            'is.mendelu.cz'
+            currentSchool.host
           );
       if (!pageUrl) return [];
 

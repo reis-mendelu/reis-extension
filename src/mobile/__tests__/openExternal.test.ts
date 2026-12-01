@@ -382,7 +382,7 @@ describe('openExternal — the in-app browser needs the session on the request',
 
     const opts = openWebView.mock.calls[0]![0] as { preShowScript?: string };
     expect(opts.preShowScript).toContain('UISAuth');
-    expect(opts.preShowScript).toContain(buildPhoneFrameScript());
+    expect(opts.preShowScript).toContain(buildPhoneFrameScript('is.mendelu.cz'));
   });
 
   // A lapsed session lands on IS's login page, then on IS itself once the
@@ -401,7 +401,7 @@ describe('openExternal — the in-app browser needs the session on the request',
       preShowScript?: string;
       preShowScriptInjectionTime?: string;
     };
-    expect(opts.preShowScript).toBe(buildPhoneFrameScript());
+    expect(opts.preShowScript).toBe(buildPhoneFrameScript('is.mendelu.cz'));
     expect(opts.preShowScript).not.toContain('UISAuth');
     expect(opts.preShowScriptInjectionTime).toBe('documentStart');
   });

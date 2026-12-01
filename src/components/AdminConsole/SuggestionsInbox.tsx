@@ -1,3 +1,4 @@
+import { SCHOOL_PROFILES, isSchoolId } from '../../utils/schoolProfiles';
 import { Reply } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
@@ -51,6 +52,12 @@ export function SuggestionsInbox() {
               {s.body}
             </p>
             <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[10px] text-base-content/50">
+              {/* Every UIS school reports since December 2026: name any but MENDELU. */}
+              {s.school && s.school !== 'mendelu' && (
+                <span className="font-semibold text-base-content/70">
+                  {isSchoolId(s.school) ? SCHOOL_PROFILES[s.school].name : s.school}
+                </span>
+              )}
               <span>{s.screen}</span>
               <span>
                 {s.browser_name} {s.browser_version}

@@ -1,5 +1,6 @@
 import { sanitizeString, validateUrl } from '../../utils/validation/index';
 import type { Person } from './types';
+import { currentSchool } from '../../utils/school';
 
 export function parseMendeluListResults(doc: Document, baseUrl: string): Person[] {
   const personLinks = doc.querySelectorAll("a[href*='clovek.pl?zpet=']");
@@ -64,7 +65,7 @@ export function parseMendeluListResults(doc: Document, baseUrl: string): Person[
       if (!personLink.includes('lang=')) personLink += ';lang=cz';
 
       const sanitizedName = sanitizeString(name, 200);
-      const validatedLink = validateUrl(personLink, 'is.mendelu.cz');
+      const validatedLink = validateUrl(personLink, currentSchool.host);
 
       if (!sanitizedName) return null;
 

@@ -73,6 +73,21 @@ describe('submitSuggestion', () => {
     expect(args).toMatchObject({ p_school: 'vse' });
   });
 
+  // Reports run at every UIS school since December 2026 (spec Q9). A report
+  // from another school carries exactly what a MENDELU one does, its school
+  // aside: no study, faculty or programme is added for it.
+  it('sends the same fields from every school, the school id aside', async () => {
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: 'ok', error: null } as never);
+    await submitSuggestion({ type: 'bug', title: 'T', body: 'B' });
+    school.currentSchool.id = 'czu';
+    await submitSuggestion({ type: 'bug', title: 'T', body: 'B' });
+
+    const [mendelu, czu] = vi
+      .mocked(supabase.rpc)
+      .mock.calls.map((c) => c[1] as Record<string, unknown>);
+    expect(czu).toEqual({ ...mendelu, p_school: 'czu' });
+  });
+
   // No credential is stubbed and none is needed. The old edge function gated on
   // a `x-reis-extension-secret` header whose value shipped inside the bundle —
   // readable by anyone who unzipped the extension, so it was an identifier, not

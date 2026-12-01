@@ -1,5 +1,6 @@
 import { sanitizeString } from '../../utils/validation/index';
 import type { Subject } from './types';
+import { schoolOrigin } from '../../utils/school';
 
 /**
  * Parses subject results from the global search HTML.
@@ -7,7 +8,7 @@ import type { Subject } from './types';
 export function parseSubjectResults(htmlString: string): Subject[] {
   const parser = new DOMParser();
   const doc = parser.parseFromString(htmlString, 'text/html');
-  const baseUrl = 'https://is.mendelu.cz/auth/';
+  const baseUrl = `${schoolOrigin()}/auth/`;
 
   const subjects: Subject[] = [];
   const seenIds = new Set<string>();
