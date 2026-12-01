@@ -1,18 +1,19 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import ts from 'typescript';
 
 /**
  * Counts `is.mendelu.cz` where it can reach a URL: string, template, regex and
- * JSX text literals, escaped (`is\\.mendelu\\.cz`) or not. Comments are not
- * counted: "live on is.mendelu.cz, November 2026" records where a page was
- * read, it builds no URL.
+ * JSX text literals, in any case, escaped (`is\\.mendelu\\.cz`) or not. Comments
+ * are not counted: "live on is.mendelu.cz, November 2026" records where a page
+ * was read, it builds no URL. A host assembled from pieces (`'is.' + 'mendelu.cz'`)
+ * is beyond a literal counter; review catches that.
  */
-const HOST = /is(?:\\{1,2})?\.mendelu(?:\\{1,2})?\.cz/g;
+const HOST = /is(?:\\{1,2})?\.mendelu(?:\\{1,2})?\.cz/gi;
 
-const CODE = /\.(ts|tsx|mts|js|mjs)$/;
+const CODE = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$/;
 const DATA = /\.(json|html|css)$/;
-const NOT_SHIPPED = /(^|\/)(__tests__|__mocks__|test|fixtures)\/|\.(test|spec)\.[a-z]+$/;
+const NOT_SHIPPED = /^src\/test\/|(^|\/)(__tests__|__mocks__|fixtures)\/|\.(test|spec)\.[a-z]+$/;
 
 const LITERAL_KINDS = new Set([
   ts.SyntaxKind.StringLiteral,
@@ -27,7 +28,7 @@ const LITERAL_KINDS = new Set([
 const occurrences = (text: string): number => text.match(HOST)?.length ?? 0;
 
 function countInCode(file: string, source: string): number {
-  const kind = file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+  const kind = /x$/.test(file) ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
   const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, false, kind);
   let n = 0;
   const visit = (node: ts.Node): void => {
@@ -49,16 +50,17 @@ function walk(dir: string, out: string[]): string[] {
   return out;
 }
 
-/** `{ 'src/…': count }` for every shipped file under `src/` that names the host. */
+/** `{ 'src/…': count }` for every shipped file under `src/` and `capacitor/` that names the host. */
 export function countIsHostLiterals(root: string): Record<string, number> {
   const counts: Record<string, number> = {};
-  for (const path of walk(join(root, 'src'), [])) {
+  const dirs = ['src', 'capacitor'].map((d) => join(root, d)).filter((d) => existsSync(d));
+  for (const path of dirs.flatMap((d) => walk(d, []))) {
     const file = relative(root, path).split('\\').join('/');
     if (NOT_SHIPPED.test(file)) continue;
     const isCode = CODE.test(file);
     if (!isCode && !DATA.test(file)) continue;
     const source = readFileSync(path, 'utf8');
-    if (!source.includes('mendelu')) continue;
+    if (!/mendelu/i.test(source)) continue;
     const n = isCode ? countInCode(file, source) : occurrences(source);
     if (n > 0) counts[file] = n;
   }

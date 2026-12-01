@@ -38,6 +38,20 @@ describe('countIsHostLiterals', () => {
     expect(countIsHostLiterals(root)).toEqual({ 'src/a.tsx': 7 });
   });
 
+  it('counts any case, more extensions, and capacitor/', () => {
+    root = mkdtempSync(join(tmpdir(), 'is-host-'));
+    write('src/a.jsx', "const a = 'https://IS.MENDELU.CZ/';");
+    write('src/b.cjs', "module.exports = 'is.mendelu.cz';");
+    write('src/x/test/c.ts', "const c = 'is.mendelu.cz';");
+    write('capacitor/main.tsx', "const d = 'is.mendelu.cz';");
+    expect(countIsHostLiterals(root)).toEqual({
+      'src/a.jsx': 1,
+      'src/b.cjs': 1,
+      'src/x/test/c.ts': 1,
+      'capacitor/main.tsx': 1,
+    });
+  });
+
   it('counts data files and skips tests and fixtures', () => {
     root = mkdtempSync(join(tmpdir(), 'is-host-'));
     write('src/pois.json', '{"url":"https://is.mendelu.cz","b":"is.mendelu.cz"}');

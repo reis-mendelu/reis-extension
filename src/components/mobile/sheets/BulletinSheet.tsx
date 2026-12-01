@@ -7,8 +7,6 @@ import { BulletinList } from '../../Bulletin/BulletinList';
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
 import { schoolOrigin } from '../../../utils/school';
 
-const VYVESKA_URL = `${schoolOrigin()}/auth/vyveska/nove_prispevky.pl?zalozka=2`;
-
 /**
  * The vývěska, as a sheet in the shared stack.
  *
@@ -42,7 +40,7 @@ export function BulletinSheet({ onClose }: { onClose: () => void }) {
           opens IS in the in-app browser with the session attached. */}
       <div className="flex-shrink-0 px-4 pb-2">
         <a
-          href={VYVESKA_URL}
+          href={`${schoolOrigin()}/auth/vyveska/nove_prispevky.pl?zalozka=2`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"

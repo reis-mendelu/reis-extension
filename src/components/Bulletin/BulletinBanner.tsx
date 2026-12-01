@@ -7,8 +7,6 @@ import { MobileBulletinOverlay } from './MobileBulletinOverlay';
 import { useScreenSignal } from '../../hooks/useScreenSignal';
 import { schoolOrigin } from '../../utils/school';
 
-const VYVESKA_URL = `${schoolOrigin()}/auth/vyveska/nove_prispevky.pl?zalozka=2`;
-
 const DOT_COLOR: Record<string, string> = {
   Ubytování: 'bg-info',
   Housing: 'bg-info',
@@ -132,7 +130,7 @@ export function BulletinBanner({ inline = false }: { inline?: boolean }) {
             </div>
             <div className="flex items-center gap-1">
               <a
-                href={VYVESKA_URL}
+                href={`${schoolOrigin()}/auth/vyveska/nove_prispevky.pl?zalozka=2`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('bulletin.showAll')}

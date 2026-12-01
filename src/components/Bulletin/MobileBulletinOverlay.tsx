@@ -7,8 +7,6 @@ import type { BulletinPost } from '../../types/bulletin';
 import { BulletinList } from './BulletinList';
 import { schoolOrigin } from '../../utils/school';
 
-const VYVESKA_URL = `${schoolOrigin()}/auth/vyveska/nove_prispevky.pl?zalozka=2`;
-
 interface MobileBulletinOverlayProps {
   isOpen: boolean;
   onClose: () => void;
@@ -71,7 +69,7 @@ export function MobileBulletinOverlay({
           </div>
         </div>
         <a
-          href={VYVESKA_URL}
+          href={`${schoolOrigin()}/auth/vyveska/nove_prispevky.pl?zalozka=2`}
           target="_blank"
           rel="noopener noreferrer"
           className="p-2 hover:bg-base-200 rounded-lg text-base-content/70 hover:text-primary transition-colors"

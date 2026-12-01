@@ -32,7 +32,7 @@ const ALLOWED: Record<string, { count: number; why: string }> = {
   },
   'src/utils/mock/data/supef.ts': {
     count: 1,
-    why: 'Dev-webapp mock data for a MENDELU student; never fetched.',
+    why: 'Mock data for a MENDELU student, loaded only under VITE_USE_MOCK_DATA (demo mode reads a different entry); never fetched.',
   },
   'src/utils/mock/devSuggestions.ts': {
     count: 1,

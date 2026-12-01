@@ -12,8 +12,7 @@ import {
 } from 'lucide-react';
 import type { MenuItem } from '../menuConfig';
 import type { Feature } from '../../utils/schoolProfiles';
-import { currentSchool } from '../../utils/school';
-import { schoolOrigin } from '../../utils/school';
+import { currentSchool, schoolOrigin } from '../../utils/school';
 
 /** Menu entries that open a feature not every school has. */
 const MENU_FEATURE: Partial<Record<string, Feature>> = {

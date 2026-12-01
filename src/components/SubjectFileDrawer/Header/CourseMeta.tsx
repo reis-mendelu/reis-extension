@@ -9,8 +9,7 @@ import { MapHoverCard } from '../../MapHoverCard';
 import roomsIndexJson from '../../../data/map/rooms-index.json';
 import type { RoomIndexEntry } from '../../../types/campusMap';
 import { lookupRoomTarget } from '../../../utils/rooms/lookupRoomPlace';
-import { currentSchool } from '../../../utils/school';
-import { schoolOrigin } from '../../../utils/school';
+import { currentSchool, schoolOrigin } from '../../../utils/school';
 
 const INDEX = roomsIndexJson as RoomIndexEntry[];
 export function CourseMeta({
