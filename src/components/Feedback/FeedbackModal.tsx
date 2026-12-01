@@ -14,6 +14,8 @@ import { ReportAttachments } from './ReportAttachments';
 import { ReportSendButtons } from './ReportSendButtons';
 import { ReportFormFields, type ReportType } from './ReportFormFields';
 import { requestDataConsent, reportConsentCategories } from '../../utils/firefoxDataConsent';
+import { ReportPageAttachment } from './ReportPageAttachment';
+import { useReportPage } from './useReportPage';
 
 interface FeedbackModalProps {
   isOpen: boolean;
@@ -35,6 +37,7 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
   // blurred backdrop is a desktop idiom, and every other mobile surface here
   // rises from the bottom edge.
   const isPhone = useAppStore((s) => s.isTouch && s.isNarrow);
+  const isPage = useReportPage(type === 'bug');
   // No field is focused on open, on any device. The student first picks
   // Chyba/Nápad/Jiné, and on a phone a focused field raised the soft keyboard
   // mid-slide, resized the WebView and made the sheet jump.
@@ -47,7 +50,8 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
     // on a half-filled form posts an empty body, the function 400s it, and the
     // student sees the generic failure toast for input the UI should have
     // caught. Trimmed, so whitespace does not count as filled in either.
-    if (isSending || attachments.encoding || !title.trim() || !message.trim()) return;
+    if (isSending || attachments.encoding || isPage.pending || !title.trim() || !message.trim())
+      return;
     // Firefox only (a no-op everywhere else): consent for exactly what this
     // report carries. Called BEFORE any await — Firefox honours
     // permissions.request only while it is handling the click.
@@ -56,6 +60,7 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
         contact,
         screenshot: attachments.screenshot !== null,
         diagnostics: withDiagnostics,
+        page: isPage.ready,
       })
     );
     setIsSending(true);
@@ -76,13 +81,14 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
       }
       const result = await submitSuggestion(
         { type, title, body: message, contact },
-        await attachments.draft(withDiagnostics)
+        { ...(await attachments.draft(withDiagnostics)), ...isPage.draft() }
       );
 
       if (result.ok) {
         setIsSuccess(true);
         toast.success(t('feedback.toastSuccess'));
         if (result.screenshotDropped) toast.warning(t('feedback.screenshotDropped'));
+        if (result.pageDropped) toast.warning(t('sendPage.consent.pageDropped'));
       } else {
         toast.error(t(feedbackErrorKey(result.error)));
       }
@@ -104,6 +110,7 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
   const hasDraft =
     !isSuccess &&
     (attachments.screenshot !== null ||
+      isPage.checked ||
       // A screenshot still being encoded is already chosen (#622 review).
       attachments.encoding ||
       [message, contact, title === (initialTitle ?? '') ? '' : title].some((v) => v.trim()));
@@ -187,11 +194,26 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
                     showDiagnosticsBox={!isBug}
                   />
 
+                  {isBug && isPage.page && (
+                    <ReportPageAttachment
+                      page={isPage.page}
+                      checked={isPage.checked}
+                      state={isPage.state}
+                      onChange={isPage.toggle}
+                    />
+                  )}
+
                   <ReportSendButtons
                     isBug={isBug}
                     includeDiagnostics={attachments.includeDiagnostics}
                     isSending={isSending}
-                    disabled={isSending || attachments.encoding || !title.trim() || !message.trim()}
+                    disabled={
+                      isSending ||
+                      attachments.encoding ||
+                      isPage.pending ||
+                      !title.trim() ||
+                      !message.trim()
+                    }
                     onSend={(withDiagnostics) => void handleSubmit(withDiagnostics)}
                   />
 

@@ -1,10 +1,12 @@
 import { SCHOOL_PROFILES, isSchoolId, perSchoolBuildFeatures } from './schoolProfiles';
-import type { Feature, SchoolId, SchoolProfile } from './schoolProfiles';
+import type { Feature, SchoolId, SchoolProfile, SchoolTier } from './schoolProfiles';
 
 export interface School {
   id: SchoolId;
   host: string;
   name: string;
+  /** Wording only (UIS spec §1): "zatím neumíme" for a derived school, "něco se pokazilo" otherwise. */
+  tier: SchoolTier;
   has(feature: Feature): boolean;
   /** The student's school address for an IS username, or '' where the format is unknown. */
   emailFor(username: string | undefined): string;
@@ -15,6 +17,7 @@ export function schoolFor(profile: SchoolProfile): School {
     id: profile.id,
     host: profile.host,
     name: profile.name,
+    tier: profile.tier,
     has: (feature) => profile.features[feature],
     emailFor: (username) =>
       username && profile.emailDomain ? `${username}@${profile.emailDomain}` : '',
@@ -103,6 +106,9 @@ export const currentSchool: School = {
   },
   get name() {
     return profile().name;
+  },
+  get tier() {
+    return profile().tier;
   },
   has: (feature) => profile().features[feature],
   emailFor: (username) => schoolFor(profile()).emailFor(username),

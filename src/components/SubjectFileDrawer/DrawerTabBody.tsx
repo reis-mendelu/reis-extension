@@ -12,6 +12,7 @@ import type { SyllabusRequirements, ParsedFile } from '../../types/documents';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useAppStore } from '../../store/useAppStore';
 import { LoadFailed } from '../LoadFailed';
+import { SendPageButton } from '../SendPage/SendPageButton';
 import { PersonaUnavailable } from '../Impersonation/PersonaUnavailable';
 import type { BlockLesson } from '../../types/calendarTypes';
 import type { SelectedSubject } from '../../types/app';
@@ -123,7 +124,19 @@ export function DrawerTabBody({
         {showSkeleton ? (
           <FileListSkeleton />
         ) : showFailed ? (
-          <LoadFailed testId="files-error" onRetry={() => refreshFilesForSubject(courseCode)} />
+          <div className="flex flex-1 flex-col items-center">
+            <LoadFailed testId="files-error" onRetry={() => refreshFilesForSubject(courseCode)} />
+            {/* The folder page itself, for when reIS cannot read it (UIS spec
+                §4): a parse that finds nothing is an empty folder, so the
+                failure is where a student can hand us the page. */}
+            {folderUrl && (
+              <SendPageButton
+                page="files"
+                folderUrl={folderUrl}
+                className="btn btn-ghost btn-sm mb-6 gap-2 text-base-content"
+              />
+            )}
+          </div>
         ) : isEmpty && !showProgress ? (
           <div className="flex flex-1 flex-col items-center justify-center h-full p-6 text-center">
             <FileText className="w-12 h-12 text-base-content/20 mb-3" />

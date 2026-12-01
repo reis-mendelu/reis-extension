@@ -3,7 +3,7 @@ import type { SimilarSuggestion } from '../types/schemas/similarSubjects.schema'
 import type { StateCreator } from 'zustand';
 import type { BlockLesson, HiddenItems, CalendarCustomEvent } from '../types/calendarTypes';
 import type { ExamSubject } from '../types/exams';
-import type { SyncDomain } from '../types/messages/base';
+import type { IsPageId, SyncDomain } from '../types/messages/base';
 import type {
   SyllabusRequirements,
   ParsedFile,
@@ -185,6 +185,16 @@ export interface SyncSlice {
    */
   syncLoaded: Partial<Record<SyncDomain, boolean>>;
   markSyncLoaded: (domains: SyncDomain[]) => void;
+  /**
+   * Per core page, what the last sync that fetched it learned: true when IS
+   * answered with a page reIS could not read (UIS spec §4), false when it was
+   * read. A screen with no data shows "U vaší školy to zatím neumíme" only on
+   * true; with cached data it keeps showing the data.
+   */
+  unreadablePages: Partial<Record<IsPageId, boolean>>;
+  applyUnreadable: (update: Partial<Record<IsPageId, boolean>>) => void;
+  /** Boot: the stored map, for pages no sync this session has reported on yet. */
+  seedUnreadable: (stored: Partial<Record<IsPageId, boolean>>) => void;
   seedLastSync: (lastSync: number) => void;
   setSyncStatus: (status: Partial<SyncStatus>) => void;
 }

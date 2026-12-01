@@ -3,7 +3,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 const limit = vi.fn();
 const order = vi.fn(() => ({ limit }));
 const maybeSingle = vi.fn();
-const selectEq = vi.fn(() => ({ maybeSingle }));
+// Chainable: a page is read by report id AND page name.
+const selectEq: ReturnType<typeof vi.fn<(...a: unknown[]) => unknown>> = vi.fn(() => ({
+  maybeSingle,
+  eq: selectEq,
+}));
 const select = vi.fn((...args: unknown[]) => {
   void args;
   return { order, eq: selectEq };
@@ -24,11 +28,13 @@ vi.mock('@/utils/reportError', () => ({
   logError: vi.fn(),
 }));
 
+import { gzipBase64 } from '../sendPage/gzip';
 import {
   listSuggestions,
   setSuggestionStatus,
   getSuggestionAttachments,
   hexToBytes,
+  getSuggestionPage,
 } from '../suggestionsAdmin';
 import { logError } from '@/utils/reportError';
 
@@ -121,10 +127,14 @@ describe('suggestionsAdmin attachments', () => {
     vi.clearAllMocks();
   });
 
-  it('lists only the attachment counts, never the bytes, and flattens the embed', async () => {
+  it('lists only the attachment counts and page names, never the bytes, and flattens the embeds', async () => {
     limit.mockResolvedValue({
       data: [
-        { ...row(1), suggestion_attachments: { has_screenshot: true, diagnostics_count: 3 } },
+        {
+          ...row(1),
+          suggestion_attachments: { has_screenshot: true, diagnostics_count: 3 },
+          suggestion_pages: [{ page_name: 'exams' }],
+        },
         { ...row(2), suggestion_attachments: [] },
         { ...row(3), suggestion_attachments: null },
       ],
@@ -132,13 +142,18 @@ describe('suggestionsAdmin attachments', () => {
     });
     const result = await listSuggestions();
     const cols = String(vi.mocked(select).mock.calls[0]![0]);
-    expect(cols).toBe('*, suggestion_attachments(has_screenshot,diagnostics_count)');
+    expect(cols).toBe(
+      '*, suggestion_attachments(has_screenshot,diagnostics_count), suggestion_pages(page_name)'
+    );
     expect(result?.map((r) => r.attachments)).toEqual([
       { has_screenshot: true, diagnostics_count: 3 },
       null,
       null,
     ]);
     expect(result?.[0]).not.toHaveProperty('suggestion_attachments');
+    // Sent IS pages by name only; none is an empty list, never undefined.
+    expect(result?.map((r) => r.pages)).toEqual([[{ page_name: 'exams' }], [], []]);
+    expect(result?.[0]).not.toHaveProperty('suggestion_pages');
   });
 
   it('decodes a PostgREST bytea into a JPEG data URL', async () => {
@@ -188,5 +203,25 @@ describe('suggestionsAdmin attachments', () => {
 
   it('hexToBytes reads the \\x form', () => {
     expect([...hexToBytes('\\xff00a1')]).toEqual([255, 0, 161]);
+  });
+});
+
+describe('getSuggestionPage', () => {
+  const hex = (b64: string) =>
+    '\\x' + [...atob(b64)].map((c) => c.charCodeAt(0).toString(16).padStart(2, '0')).join('');
+
+  it('unzips a stored page', async () => {
+    const gz = await gzipBase64('<p>Osoba 1</p>');
+    maybeSingle.mockResolvedValue({ data: { page_gz: hex(gz!.base64) }, error: null });
+    expect(await getSuggestionPage(7, 'exams')).toBe('<p>Osoba 1</p>');
+    expect(from).toHaveBeenCalledWith('suggestion_pages');
+    expect(selectEq).toHaveBeenCalledWith('page_name', 'exams');
+  });
+
+  it("is '' once the page is pruned, and null when the read fails", async () => {
+    maybeSingle.mockResolvedValue({ data: null, error: null });
+    expect(await getSuggestionPage(7, 'exams')).toBe('');
+    maybeSingle.mockResolvedValue({ data: null, error: { message: 'x' } });
+    expect(await getSuggestionPage(7, 'exams')).toBeNull();
   });
 });

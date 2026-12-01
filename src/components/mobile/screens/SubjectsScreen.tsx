@@ -18,6 +18,8 @@ import { ReportMissingLink } from '../../Feedback/ReportMissingLink';
 import { CriticalUpdateHint } from '../CriticalUpdateHint';
 import { SubmissionBoxesSummary } from '../../SubmissionBoxes/SubmissionBoxesSummary';
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
+import { UnreadablePage } from '../../SendPage/UnreadablePage';
+import { useFirstUnreadable } from '../../SendPage/useUnreadable';
 
 function SubjectsSkeleton() {
   const { t } = useTranslation();
@@ -51,6 +53,7 @@ function EmptyState() {
 export function SubjectsScreen() {
   useScreenSignal('screen_subjects');
   const { t, language } = useTranslation();
+  const unreadable = useFirstUnreadable('studyPlan', 'subjects');
   // `plan` is the real study plan, or for an exchange student (no
   // KontrolaPlanu) the stand-in built from the subjects store — the same
   // fallback the extension draws. It waits for the plan to settle, so a
@@ -117,6 +120,11 @@ export function SubjectsScreen() {
   // distinction inside ttlGated, which is a separate change.
   // An exchange student's fallback list wins over the error, as it does in the
   // extension: what is in hand is a better answer than "it failed".
+  // reIS could not read the plan or the subject list: that, not "no subjects".
+  if (!plan && unreadable) {
+    return shell(<UnreadablePage page={unreadable} className="flex-1" />);
+  }
+
   if (!planUsable && !isFallback && syncError) {
     return shell(<ScreenError testId="subjects-error" />);
   }

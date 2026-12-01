@@ -3,9 +3,10 @@ import { getUserId } from './user';
 import { getScheduleFormat } from '../utils/date';
 import { getUserParams } from '../utils/userParams';
 import { logError } from '../utils/reportError';
+import { isLoginForm } from './isPage';
 import type { BlockLesson, ScheduleData } from '../types/schedule';
 
-const SCHEDULE_URL = `${BASE_URL}/auth/katalog/rozvrhy_view.pl`;
+export const SCHEDULE_URL = `${BASE_URL}/auth/katalog/rozvrhy_view.pl`;
 
 /**
  * IS's "this window has no lessons" sentence, in both languages it serves.
@@ -23,9 +24,47 @@ export const NO_RESULTS_MARKERS = [
   'No class match the selected criteria',
 ] as const;
 
+/**
+ * The form rozvrhy_view.pl is posted. `json` is what the sync parses; `html` is
+ * the same listing as IS shows it, which is what send-page sends (a person in
+ * it is a link the cleaning can find; in JSON a name is only text).
+ */
+export function scheduleRequestBody(
+  userId: string,
+  studiumId: string,
+  obdobiId: string,
+  start: string,
+  end: string,
+  isLang: string,
+  format: 'json' | 'html'
+): URLSearchParams {
+  return new URLSearchParams({
+    rozvrh_student: userId,
+    zpet: `../student/moje_studium.pl?_m=3110,studium=${studiumId},obdobi=${obdobiId};lang=${isLang}`,
+    rezervace: '0',
+    poznamky_base: '1',
+    poznamky_parovani: '1',
+    poznamky_jiny_areal: '1',
+    poznamky_dl_omez: '1',
+    typ_vypisu: 'konani',
+    konani_od: start,
+    konani_do: end,
+    format,
+    lang: isLang,
+    nezvol_all: '2',
+    poznamky: '1',
+    poznamky_zmeny: '1',
+    poznamky_dalsi_ucit: '1',
+    zobraz: '1',
+    zobraz2: 'Zobrazit',
+  });
+}
+
 export async function fetchWeekSchedule(
   specific?: { start: Date; end: Date },
-  lang: string = 'cz'
+  lang: string = 'cz',
+  /** Told when IS answered with a page reIS cannot read (not the login form). */
+  onUnreadable?: () => void
 ): Promise<BlockLesson[] | null> {
   const isLang = lang;
   const userId = await getUserId();
@@ -53,26 +92,7 @@ export async function fetchWeekSchedule(
     end = getScheduleFormat(weekLater);
   }
 
-  const body = new URLSearchParams({
-    rozvrh_student: userId,
-    zpet: `../student/moje_studium.pl?_m=3110,studium=${studiumId},obdobi=${obdobiId};lang=${isLang}`,
-    rezervace: '0',
-    poznamky_base: '1',
-    poznamky_parovani: '1',
-    poznamky_jiny_areal: '1',
-    poznamky_dl_omez: '1',
-    typ_vypisu: 'konani',
-    konani_od: start,
-    konani_do: end,
-    format: 'json',
-    lang: isLang,
-    nezvol_all: '2',
-    poznamky: '1',
-    poznamky_zmeny: '1',
-    poznamky_dalsi_ucit: '1',
-    zobraz: '1',
-    zobraz2: 'Zobrazit',
-  });
+  const body = scheduleRequestBody(userId, studiumId, obdobiId, start, end, isLang, 'json');
 
   try {
     const response = await fetchWithAuth(`${SCHEDULE_URL}?lang=${isLang}`, {
@@ -96,6 +116,7 @@ export async function fetchWeekSchedule(
       // [] for both is what let a broken fetch wipe a real timetable.
       // Fixtures: src/api/__tests__/fixtures/is-rozvrh-no-results{,-en}.html
       if (NO_RESULTS_MARKERS.some((marker) => text.includes(marker))) return [];
+      if (!isLoginForm(text)) onUnreadable?.();
       logError('Api.fetchWeekSchedule:nonJson', new Error('Non-JSON schedule response'), {
         lang,
         contentType,
@@ -151,15 +172,18 @@ export function mergeDualLanguageLessons(
  * that over the good cached copy. `null` is what every caller already treats as
  * "failed, keep what is cached" (see scheduleDualLanguage.test.ts).
  */
-export async function fetchDualLanguageSchedule(dateRange: {
-  start: Date;
-  end: Date;
-}): Promise<BlockLesson[] | null> {
+export async function fetchDualLanguageSchedule(
+  dateRange: {
+    start: Date;
+    end: Date;
+  },
+  onUnreadable?: () => void
+): Promise<BlockLesson[] | null> {
   try {
     // Fetch both languages in parallel
     const [czLessons, enLessons] = await Promise.all([
-      fetchWeekSchedule(dateRange, 'cz'),
-      fetchWeekSchedule(dateRange, 'en'),
+      fetchWeekSchedule(dateRange, 'cz', onUnreadable),
+      fetchWeekSchedule(dateRange, 'en', onUnreadable),
     ]);
 
     if (!czLessons || !enLessons) return null;

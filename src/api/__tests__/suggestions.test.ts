@@ -69,7 +69,7 @@ describe('submitSuggestion', () => {
     await submitSuggestion({ type: 'bug', title: 'T', body: 'B' });
 
     const [fn, args] = vi.mocked(supabase.rpc).mock.calls[0]!;
-    expect(fn).toBe('submit_suggestion_v4');
+    expect(fn).toBe('submit_suggestion_v5');
     expect(args).toMatchObject({ p_school: 'vse' });
   });
 
@@ -101,7 +101,7 @@ describe('submitSuggestion', () => {
 
     expect(r).toEqual({ ok: true });
     const [fn, args] = vi.mocked(supabase.rpc).mock.calls[0]!;
-    expect(fn).toBe('submit_suggestion_v4');
+    expect(fn).toBe('submit_suggestion_v5');
     expect(args).toMatchObject({
       p_school: 'mendelu',
       p_type: 'bug',
@@ -148,6 +148,32 @@ describe('submitSuggestion', () => {
     );
     const [, args] = vi.mocked(supabase.rpc).mock.calls[0]!;
     expect(args).toMatchObject({ p_diagnostics: diagnostics, p_screenshot: '/9j/AAAA' });
+  });
+
+  it('sends an IS page only when the student attached one', async () => {
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: 'ok', error: null } as never);
+    await submitSuggestion({ type: 'bug', title: 'T', body: 'B' });
+    expect(vi.mocked(supabase.rpc).mock.calls[0]![1]).toMatchObject({
+      p_page_name: null,
+      p_page: null,
+    });
+    await submitSuggestion(
+      { type: 'bug', title: 'T', body: 'B' },
+      { page: { name: 'exams', gzipBase64: 'H4sI' } }
+    );
+    expect(vi.mocked(supabase.rpc).mock.calls[1]![1]).toMatchObject({
+      p_page_name: 'exams',
+      p_page: 'H4sI',
+    });
+  });
+
+  it('says so when the server kept the report but not the page', async () => {
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: 'ok_without_page', error: null } as never);
+    const r = await submitSuggestion(
+      { type: 'bug', title: 'T', body: 'B' },
+      { page: { name: 'exams', gzipBase64: 'H4sI' } }
+    );
+    expect(r).toEqual({ ok: true, pageDropped: true });
   });
 
   it('says so when the server kept the report but not the screenshot', async () => {

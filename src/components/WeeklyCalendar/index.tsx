@@ -17,6 +17,8 @@ import { useIsMobile } from '../../hooks/ui/useIsMobile';
 import { useTranslation } from '../../hooks/useTranslation';
 import type { BlockLesson, CalendarCustomEvent } from '../../types/calendarTypes';
 import { useScreenSignal } from '../../hooks/useScreenSignal';
+import { UnreadablePage } from '../SendPage/UnreadablePage';
+import { useUnreadable } from '../SendPage/useUnreadable';
 
 const TOTAL_HOURS = 14;
 
@@ -50,6 +52,14 @@ export function WeeklyCalendar({
     isOutsideTeachingPeriod,
   } = useCalendarData(initialDate);
   const { t } = useTranslation();
+  // Unreadable with nothing cached: the whole term is empty, not this week.
+  const scheduleUnreadable = useUnreadable('schedule');
+  // Nothing at all to show, the student's own events included.
+  const noLessonsAtAll = useAppStore(
+    (s) => s.schedule.data.length === 0 && s.customEvents.length === 0
+  );
+  // And never over anything the week does show (an exam, an own event).
+  const unreadable = scheduleUnreadable && noLessonsAtAll && visibleScheduleData.length === 0;
   const [selected, setSelected] = useState<BlockLesson | null>(null);
   const { isSeen, markSeen } = useHintStatus('calendar_event_click');
 
@@ -92,6 +102,14 @@ export function WeeklyCalendar({
   };
 
   if (isMobile) {
+    // The narrow extension calendar: the same state, in place of the day view.
+    if (!showSkeleton && unreadable) {
+      return (
+        <div className="flex h-full items-center justify-center bg-base-100">
+          <UnreadablePage page="schedule" />
+        </div>
+      );
+    }
     return (
       <div className="flex h-full overflow-hidden flex-col font-inter bg-base-100">
         <DailyView
@@ -183,7 +201,12 @@ export function WeeklyCalendar({
             />
             <WeeklyCalendarGrid dayCount={visibleDayCount} />
             <CurrentTimeIndicator todayIndex={todayIndex} dayCount={visibleDayCount} />
-            {!showSkeleton && visibleScheduleData.length === 0 && (
+            {!showSkeleton && unreadable && (
+              <div className="absolute inset-0 z-20 flex items-center justify-center bg-base-100/95">
+                <UnreadablePage page="schedule" />
+              </div>
+            )}
+            {!showSkeleton && !unreadable && visibleScheduleData.length === 0 && (
               <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
                 <p className="text-base-content/40 text-sm font-medium">
                   {t(isOutsideTeachingPeriod ? 'calendar.outsideSemester' : 'calendar.emptyWeek')}

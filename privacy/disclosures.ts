@@ -80,7 +80,7 @@ export const FLOWS: Flow[] = [
     when: 'student-action',
     identifier: 'contact',
     files: ['src/api/suggestions.ts'],
-    calls: ['submit_suggestion_v4'],
+    calls: ['submit_suggestion_v5'],
     policyRows: [
       [
         'Feedback',
@@ -100,16 +100,21 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'report_attachments',
-    what: 'Only what the student adds to a report: a picked screenshot (re-encoded JPEG), and — only if the student chooses it (a box on an idea, the "Odeslat s technickými údaji" button on a bug) — the cleaned error/warning log with environment and sync flags. Kept 2 years, then deleted automatically; sooner on request.',
+    what: 'Only what the student adds to a report: a picked screenshot (re-encoded JPEG), and — only if the student chooses it (a box on an idea, the "Odeslat s technickými údaji" button on a bug) — the cleaned error/warning log with environment and sync flags. Kept 2 years, then deleted automatically; sooner on request. And, only when the student presses Odeslat after seeing it (the "Poslat nám tuto stránku" button on a screen reIS could not read, or a box on a bug report that starts unticked and the student ticks): the IS page behind that screen, fetched again with their session and cleaned on the device (scripts, hidden fields and link tokens removed; their name, student number, login, e-mail, study ids and date of birth replaced; other people as "Osoba N"; e-mails and phone numbers by pattern; free text is not cleaned, which the policy says; the student sees the cleaned page before sending), gzipped, with the page name and school. Pages are deleted after 30 days by their own job; the report keeps its 2 years.',
     when: 'student-action',
     identifier: 'contact',
     files: ['src/api/suggestions.ts'],
-    calls: ['submit_suggestion_v4'],
+    calls: ['submit_suggestion_v5'],
     policyRows: [
       [
         'Report attachments',
         'only what you add to a report, when you press send',
         'a **screenshot you pick** yourself, re-encoded on your device so photo metadata and location are removed; and, **only if you choose it** (tick the box, or press *Send with technical details* on a bug report), the recent reIS errors and warnings from this session, with link parameters, email addresses, long numbers and coordinates already blanked out, plus platform, OS version, language and sync status. **Not linked to the install identifier.**',
+      ],
+      [
+        'An IS page you send',
+        'only when you press *Send* after seeing it (on a screen reIS could not read, or ticked on a bug report)',
+        'the IS page behind that screen, **cleaned on your device first**: your name, student number, login, e-mail, study ids and date of birth are replaced, other people become "Osoba 1, 2, …", e-mail addresses and phone numbers are removed, and scripts and link tokens are taken out. Free text (a thesis title, a teacher\'s note) cannot be cleaned automatically, which is why you see the cleaned page before sending. Sent with the page name and school, **not linked to the install identifier**. **Deleted after 30 days** at most; the report it came with is kept 2 years.',
       ],
     ],
     stores: {
@@ -122,8 +127,10 @@ export const FLOWS: Flow[] = [
           tracking: false,
         },
         { type: 'Crash Data', purpose: 'App Functionality', linked: false, tracking: false },
+        // A sent IS page: the student's own study records, as IS shows them.
+        { type: 'Other User Content', purpose: 'App Functionality', linked: true, tracking: false },
       ],
-      play: ['PSL_PHOTOS', 'PSL_PERFORMANCE_DIAGNOSTICS', 'PSL_CRASH_LOGS'],
+      play: ['PSL_PHOTOS', 'PSL_PERFORMANCE_DIAGNOSTICS', 'PSL_CRASH_LOGS', 'PSL_FILES_AND_DOCS'],
       firefox: ['websiteContent', 'technicalAndInteraction'],
       cws: ['Website content'],
     },
@@ -172,12 +179,17 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: "Thirty-two feature counters on the random install id and the school label, one whitelisted label each: nineteen feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, and opening IS or switching reIS on at another school from the extension's toolbar popup) and thirteen screens opened.",
+    what: "Thirty-three feature counters on the random install id and the school label, one whitelisted label each: twenty feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, and an IS page sent from a screen reIS could not read) and thirteen screens opened.",
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
     calls: ['track_feature_usage_v2'],
     policyRows: [
+      [
+        'IS page sent',
+        'you send us an IS page reIS could not read, from that screen',
+        'the random install identifier, the school and the fixed `page_sent` label',
+      ],
       [
         'Map used for 3 seconds',
         'at most once a day, after three seconds on the map',
@@ -397,6 +409,11 @@ export const EXEMPT: Exempt[] = [
     call: 'suggestion_attachments',
     files: ['src/api/suggestionsAdmin.ts'],
     why: 'Admin inbox read, signed-in reis_admin.',
+  },
+  {
+    call: 'suggestion_pages',
+    files: ['src/api/suggestionsAdmin.ts'],
+    why: 'Admin inbox read of a sent IS page, signed-in reis_admin.',
   },
   {
     call: 'spolky_accounts',

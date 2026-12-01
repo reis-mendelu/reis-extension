@@ -36,9 +36,18 @@ export type ActionType =
  */
 export type SyncDomain = 'schedule' | 'exams' | 'subjects';
 
+/** The core screens' IS pages, any of which may be one reIS cannot read (UIS spec §4). */
+export type IsPageId = 'schedule' | 'exams' | 'subjects' | 'studyPlan' | 'odevzdavarny' | 'files';
+
 export interface SyncedData {
   /** Domains whose fetch has completed in this run, empty results included. */
   loaded?: SyncDomain[];
+  /**
+   * Per page fetched this run: true when IS answered with a page reIS could
+   * not read (never the login form), false when it was read. A page not
+   * fetched is absent, so the app keeps what it knew (injector/unreadableRun).
+   */
+  unreadable?: Partial<Record<IsPageId, boolean>>;
   schedule?: unknown;
   exams?: unknown;
   subjects?: unknown;

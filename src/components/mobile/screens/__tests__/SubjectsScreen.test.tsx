@@ -93,7 +93,10 @@ describe('SubjectsScreen', () => {
     useAppStore.setState({ reportOpen: false, reportPrefill: null } as never);
     render(<SubjectsScreen />);
     fireEvent.click(screen.getByRole('button', { name: 'Chybí tu něco? Nahlásit' }));
-    expect(useAppStore.getState().reportPrefill).toEqual({ title: 'Předměty: prázdný seznam' });
+    expect(useAppStore.getState().reportPrefill).toEqual({
+      title: 'Předměty: prázdný seznam',
+      page: 'subjects',
+    });
   });
 
   it('renders the empty state for an unparseable plan (blocks: []) instead of a broken 0 % ring', () => {

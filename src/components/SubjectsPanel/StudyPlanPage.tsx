@@ -15,6 +15,8 @@ import { useOpenSemesters } from './useOpenSemesters';
 import { useZameraniPicks } from './useZameraniPicks';
 import { useSubjectsData } from './useSubjectsData';
 import { getSemesterState, isZameraniCode } from './utils';
+import { UnreadablePage } from '../SendPage/UnreadablePage';
+import { useUnreadable } from '../SendPage/useUnreadable';
 
 interface StudyPlanPageProps {
   onBack: () => void;
@@ -49,6 +51,10 @@ export function StudyPlanPage({
 }: StudyPlanPageProps) {
   useScreenSignal('screen_study_plan');
   const { t } = useTranslation();
+  // Only once the plan has had its chance: the stored flag is read at boot,
+  // before the plan's own IndexedDB read and any sync.
+  const unreadable = useUnreadable('studyPlan');
+  const settled = useAppStore((s) => s.studyPlanLoaded && !s.syncStatus.isSyncing);
   const searchPrefillRef = useRef<((query: string) => void) | null>(null);
   const prefillSearch = useCallback((name: string) => {
     searchPrefillRef.current?.(name);
@@ -113,7 +119,11 @@ export function StudyPlanPage({
     return (
       <div className="h-full flex flex-col overflow-hidden">
         {header}
-        <SubjectsPanelSkeleton />
+        {unreadable && settled ? (
+          <UnreadablePage page="studyPlan" className="flex-1" />
+        ) : (
+          <SubjectsPanelSkeleton />
+        )}
       </div>
     );
   }

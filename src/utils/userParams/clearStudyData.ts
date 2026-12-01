@@ -3,6 +3,7 @@ import { NEW_POINTS_META_KEY } from '../../services/sync/zaznamnikNewPoints';
 import { resetNewBoxes } from '../../services/sync/newSubmissionBoxes';
 import { resetExamTerms } from '../../services/sync/newExamTerms';
 import { resetUnseenTerms } from '../../services/sync/examTermsUnseen';
+import { UNREADABLE_PAGES_KEY } from '../sendPage/unreadableKey';
 
 /**
  * Stores whose contents belong to ONE study. Everything else stays: the
@@ -31,6 +32,7 @@ const STUDY_META_KEYS = [
   'study_comparison',
   'current_attendance',
   NEW_POINTS_META_KEY,
+  UNREADABLE_PAGES_KEY,
 ];
 
 /**

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classifyIsPage, isLoginForm, notUnderstood } from '../isPage';
+import { classifyIsPage, isLoginForm, isUnreadable, notUnderstood } from '../isPage';
 import { cleanMessage } from '../../utils/diagnostics/diagnosticLog';
 
 /**
@@ -49,5 +49,17 @@ describe('notUnderstood', () => {
     const line = 'subjects page not understood: rows=3 loginForm=false table=true';
     expect(err.message.split('\n')[0]).toBe(line);
     expect(cleanMessage(err)).toBe(line);
+  });
+});
+
+describe('isUnreadable', () => {
+  it('an unrecognised page is unreadable; a lapsed session is not', () => {
+    expect(isUnreadable(notUnderstood('exams (cz)', { rows: 3, loginForm: false }))).toBe(true);
+    expect(isUnreadable(notUnderstood('exams (cz)', { rows: 0, loginForm: true }))).toBe(false);
+  });
+
+  it('a network failure is not unreadable', () => {
+    expect(isUnreadable(new Error('Failed to fetch'))).toBe(false);
+    expect(isUnreadable(undefined)).toBe(false);
   });
 });

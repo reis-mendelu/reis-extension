@@ -1,8 +1,11 @@
 import type { AppSlice } from '../types';
+import type { IsPageId } from '../../types/messages/base';
 
 /** Our own string only — never IS text, which can carry studium=/predmet= data. */
 export interface ReportPrefill {
   title: string;
+  /** The IS page behind the screen the report is about, for the page attachment. */
+  page?: IsPageId;
 }
 
 export interface ReportSlice {

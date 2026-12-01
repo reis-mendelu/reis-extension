@@ -13,6 +13,8 @@ import { ReportMissingLink } from '../Feedback/ReportMissingLink';
 import { SubmissionBoxesSummary } from '../SubmissionBoxes/SubmissionBoxesSummary';
 import { boxesSummaryShows } from '../../utils/submissionBoxes';
 import { useScreenSignal } from '../../hooks/useScreenSignal';
+import { UnreadablePage } from '../SendPage/UnreadablePage';
+import { useFirstUnreadable, useUnreadable } from '../SendPage/useUnreadable';
 
 interface SubjectsPanelProps {
   onOpenSubject: (
@@ -34,6 +36,7 @@ export function SubjectsPanel({
 }: SubjectsPanelProps) {
   useScreenSignal('screen_subjects');
   const { t } = useTranslation();
+  const unreadable = useFirstUnreadable('studyPlan', 'subjects');
   const studyPlanLoaded = useAppStore((s) => s.studyPlanLoaded);
   const studyStats = useAppStore((s) => s.studyStats);
   const studyComparison = useAppStore((s) => s.studyComparison);
@@ -43,9 +46,11 @@ export function SubjectsPanel({
   const obdobi = useAppStore((s) => s.obdobiId);
   // The summary renders nothing without an open or a handed-in box; the layout
   // below has to know that too, so it asks the same question the summary does.
+  // Unreadable shows in the box card's place whenever no box would show.
+  const boxesUnreadable = useUnreadable('odevzdavarny');
   const hasBoxCard = useMemo(
-    () => boxesSummaryShows(boxes, now.getTime(), obdobi),
-    [boxes, now, obdobi]
+    () => boxesUnreadable || boxesSummaryShows(boxes, now.getTime(), obdobi),
+    [boxesUnreadable, boxes, now, obdobi]
   );
   // Opens a box's subject on Záznamník, where the box is listed.
   const boxesSummary = (className: string) => (
@@ -87,6 +92,7 @@ export function SubjectsPanel({
   if (!effectivePlan) {
     if (!studyPlanLoaded || (!handshakeDone && !handshakeTimedOut) || isSyncing)
       return <SubjectsPanelSkeleton />;
+    if (unreadable) return <UnreadablePage page={unreadable} className="h-full" />;
     return (
       <div className="flex flex-col items-center justify-center gap-2 h-full text-base-content/70">
         <p>{t('subjects.noData')}</p>

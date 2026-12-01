@@ -70,14 +70,15 @@ async function currentScreen(): Promise<ReportScreen> {
 }
 
 /**
- * Writes a suggestion through the `submit_suggestion_v4` RPC: a SECURITY
+ * Writes a suggestion through the `submit_suggestion_v5` RPC: a SECURITY
  * DEFINER function granted to `anon`, because an anonymous write needs no
  * shared secret. This is the ONLY thing reIS sends that a student composed.
- * v3 adds the platform and OS the report was sent from. v1 and v2 stay
- * deployed for builds that have not updated.
+ * v3 adds the platform and OS the report was sent from, v4 the school, v5 an
+ * IS page. v1–v4 stay deployed for builds that have not updated.
  *
- * `attachments` is what the student chose to add: a screenshot they picked and,
- * only if they chose to, the cleaned diagnostics. Neither
+ * `attachments` is what the student chose to add: a screenshot they picked,
+ * only if they chose to, the cleaned diagnostics, and an IS page they saw
+ * cleaned and chose to send (UIS spec §5). None
  * is ever gathered here on its own initiative. The install id is deliberately
  * not sent, so a report cannot be joined to the daily-usage rows.
  *
@@ -88,7 +89,9 @@ async function currentScreen(): Promise<ReportScreen> {
  *
  * The RPC answers `ok`, `ok_without_screenshot` (the text and diagnostics were
  * kept but the image was refused — malformed, oversized, not a JPEG, or the
- * hourly screenshot budget is spent) or `rejected` (validation or the flood
+ * hourly screenshot budget is spent), `ok_without_page` (the report was kept
+ * but the IS page was refused: not gzip, over 2 MB, a bad name, or the hourly
+ * page budget is spent), `ok_without_page_or_screenshot` (both), or `rejected` (validation or the flood
  * guard — not distinguishable from here; 'rate_limited' is the honest guess,
  * and it is what the copy already tells the student).
  */
@@ -100,7 +103,8 @@ export async function submitSuggestion(
     const payload = buildSuggestionPayload(draft, await currentScreen());
     const env = await reportEnvironment().catch(() => ({ platform: '', os: '' }));
     const screenshot = attachments.screenshotBase64 ?? null;
-    const { data, error } = await supabase.rpc('submit_suggestion_v4', {
+    const page = attachments.page ?? null;
+    const { data, error } = await supabase.rpc('submit_suggestion_v5', {
       // Which school's IS the report is about; the build's, never the student's.
       p_school: currentSchool.id,
       p_type: payload.type,
@@ -116,12 +120,22 @@ export async function submitSuggestion(
       p_os_version: env.os,
       p_diagnostics: attachments.diagnostics ?? null,
       p_screenshot: screenshot,
+      p_page_name: page?.name ?? null,
+      p_page: page?.gzipBase64 ?? null,
     });
     if (error) {
       logError('Api.submitSuggestion', error);
       return { ok: false, error: 'upstream' };
     }
     if (data === 'ok') return { ok: true };
+    if (data === 'ok_without_page') return page ? { ok: true, pageDropped: true } : { ok: true };
+    if (data === 'ok_without_page_or_screenshot') {
+      return {
+        ok: true,
+        ...(page ? { pageDropped: true as const } : {}),
+        ...(screenshot ? { screenshotDropped: true as const } : {}),
+      };
+    }
     if (data === 'ok_without_screenshot') {
       return screenshot ? { ok: true, screenshotDropped: true } : { ok: true };
     }

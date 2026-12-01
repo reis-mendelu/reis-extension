@@ -9,5 +9,8 @@ afterEach(cleanup);
 it('offers to report a missing exam list', () => {
   render(<EmptyExamsState />);
   fireEvent.click(screen.getByRole('button', { name: 'Chybí tu něco? Nahlásit' }));
-  expect(useAppStore.getState().reportPrefill).toEqual({ title: 'Zkoušky: prázdný seznam' });
+  expect(useAppStore.getState().reportPrefill).toEqual({
+    title: 'Zkoušky: prázdný seznam',
+    page: 'exams',
+  });
 });

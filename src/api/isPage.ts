@@ -48,9 +48,28 @@ export function isLoginForm(html: string): boolean {
  * in the FIRST line of the message: the diagnostic log keeps context, status
  * and that line only, so a report sent with technical details still shows it.
  */
-export function notUnderstood(resource: string, shape: PageShape): Error {
+export function notUnderstood(resource: string, shape: PageShape): UnrecognisedPage {
   const counts = Object.entries(shape)
     .map(([k, v]) => `${k}=${String(v)}`)
     .join(' ');
-  return new Error(`${resource} page not understood: ${counts}`);
+  return new UnrecognisedPage(`${resource} page not understood: ${counts}`, shape.loginForm);
+}
+
+/**
+ * An IS page reIS could not read. `loginForm` says the session lapsed, which is
+ * not "reIS cannot read your school's page": the sync reports only the rest as
+ * unreadable (src/injector/unreadableRun.ts).
+ */
+export class UnrecognisedPage extends Error {
+  readonly loginForm: boolean;
+  constructor(message: string, loginForm: boolean) {
+    super(message);
+    this.name = 'UnrecognisedPage';
+    this.loginForm = loginForm;
+  }
+}
+
+/** True for a page reIS could not read that is not IS's login form. */
+export function isUnreadable(err: unknown): boolean {
+  return err instanceof UnrecognisedPage && !err.loginForm;
 }

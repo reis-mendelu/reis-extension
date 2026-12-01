@@ -19,6 +19,8 @@ import { PersonaUnavailable } from '../Impersonation/PersonaUnavailable';
 import { SignupGroup } from './SignupGroup';
 import { useMarkExamTermsSeen } from '../../hooks/ui/useMarkExamTermsSeen';
 import { useRefreshAtExamOpening } from '../../hooks/ui/useRefreshAtExamOpening';
+import { UnreadablePage } from '../SendPage/UnreadablePage';
+import { useUnreadable } from '../SendPage/useUnreadable';
 import { schoolOrigin } from '../../utils/school';
 
 interface RegisteredExam extends TimelineExam {
@@ -47,6 +49,7 @@ function PanelTopBar({ href }: { href: string }) {
 export function ExamPanel() {
   useScreenSignal('screen_exams');
   const { t, language } = useTranslation();
+  const unreadable = useUnreadable('exams');
   const { params } = useUserParams();
   // Mounted only as the extension's Zkoušky view: on screen = Novinky's new terms seen.
   useMarkExamTermsSeen(true);
@@ -198,6 +201,8 @@ export function ExamPanel() {
           <div className="flex items-center justify-center h-32 opacity-50">
             <span className="loading loading-spinner mr-2" /> {t('exams.loading')}
           </div>
+        ) : unreadable && (showFailed || exams.length === 0) ? (
+          <UnreadablePage page="exams" className="flex-1" />
         ) : showFailed ? (
           // The targeted refresh (refresh_exams), not a whole user sync.
           <LoadFailed

@@ -127,7 +127,9 @@ export async function fetchPastSemesterData(
  */
 export async function fetchDualLanguageSubjects(
   studium?: string,
-  obdobi?: string
+  obdobi?: string,
+  /** Told when IS answered with a page reIS cannot read (not the login form). */
+  onUnreadable?: () => void
 ): Promise<SubjectsFetchResult | null> {
   try {
     const czUrl = buildListUrl('cz', studium, obdobi);
@@ -188,6 +190,7 @@ export async function fetchDualLanguageSubjects(
     const shape = subjectsPageShape(czHtml);
     if (classifyIsPage(merged, Object.keys(merged).length, shape).kind === 'unrecognised') {
       logError('Api.fetchDualLanguageSubjects', notUnderstood('subjects', shape));
+      if (!shape.loginForm) onUnreadable?.();
       return null;
     }
 

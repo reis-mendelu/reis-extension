@@ -157,7 +157,7 @@ describe('sync tiers across consecutive runs', () => {
     for (const name of [...COLD, ...HOT]) {
       expect(api[name], `${name} after a study change`).toHaveBeenCalledTimes(2);
     }
-    expect(api.subjects).toHaveBeenLastCalledWith('st2', 'ob1');
+    expect(api.subjects).toHaveBeenLastCalledWith('st2', 'ob1', expect.any(Function));
   });
 
   // The student switched while a crawl for the previous study was still out.

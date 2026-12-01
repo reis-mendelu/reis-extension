@@ -79,7 +79,9 @@ const LANG: Record<Lang, LangConstants> = {
 };
 
 export async function fetchDualLanguageStudyPlan(
-  studium: string
+  studium: string,
+  /** Told when IS answered with a page reIS cannot read (not the login form). */
+  onUnreadable?: () => void
 ): Promise<DualLanguageStudyPlan | null> {
   try {
     const [czRes, enRes] = await Promise.all([
@@ -104,6 +106,7 @@ export async function fetchDualLanguageStudyPlan(
       const shape = studyPlanPageShape(doc, html, LANG[lang].noSubjectsMessage, plan);
       if (classifyIsPage(plan, studyPlanSubjectCount(plan), shape).kind === 'unrecognised') {
         logError('Api.fetchDualLanguageStudyPlan', notUnderstood(`study plan (${lang})`, shape));
+        if (!shape.loginForm) onUnreadable?.();
         return null;
       }
       const repeated = repeatedSemesterTitles(plan);

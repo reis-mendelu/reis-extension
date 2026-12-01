@@ -6,6 +6,7 @@ import type { SuggestionRow } from '../../types/suggestions';
 import { getPlatform } from '../../platform';
 import { buildReplyHref } from '../../utils/suggestionReply';
 import { SuggestionAttachments } from './SuggestionAttachments';
+import { SuggestionPage } from './SuggestionPage';
 
 const TYPE_BADGE: Record<SuggestionRow['type'], string> = {
   bug: 'badge-error',
@@ -69,6 +70,9 @@ export function SuggestionsInbox() {
               {s.contact && <span className="break-all">{s.contact}</span>}
             </div>
             {s.attachments && <SuggestionAttachments id={s.id} summary={s.attachments} />}
+            {s.pages?.map((p) => (
+              <SuggestionPage key={p.page_name} id={s.id} name={p.page_name} />
+            ))}
             <div className="flex gap-2 mt-2">
               {replyHref && (
                 // Native: no target, so installExternalLinkHandler leaves the

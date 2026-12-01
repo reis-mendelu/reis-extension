@@ -1500,7 +1500,12 @@
       "loadError": "Nepodařilo se načíst aktuální stav, zobrazené hodnoty můžou být zastaralé.",
       "retry": "Zkusit znovu",
       "empty": "Žádný odkaz zatím není nastavený."
-    }
+    },
+    "pageBadge": "Stránka z IS: {page}",
+    "showPage": "Zobrazit stránku",
+    "hidePage": "Skrýt stránku",
+    "pageGone": "Stránka už je smazaná (mažeme ji po 30 dnech).",
+    "pageTitle": "Stránka z IS, kterou poslal student"
   },
   "mobile": {
     "header": {
@@ -1899,6 +1904,48 @@
   },
   "guides": {
     "help": "Nápověda"
+  },
+  "sendPage": {
+    "unreadable": {
+      "title": "U vaší školy to zatím neumíme",
+      "body": "IS stránku poslal, ale reIS jí zatím nerozumí. Otevři si ji přímo v IS, nebo nám ji pošli a reIS ji naučíme číst.",
+      "titleBroken": "Tuhle stránku z IS jsme nepřečetli",
+      "bodyBroken": "IS stránku poslal, ale reIS jí tentokrát nerozuměl. Otevři si ji přímo v IS, nebo nám ji pošli a opravíme to.",
+      "openInIs": "Otevřít v IS",
+      "send": "Poslat nám tuto stránku"
+    },
+    "pages": {
+      "schedule": "Rozvrh",
+      "exams": "Zkoušky",
+      "subjects": "Předměty",
+      "studyPlan": "Studijní plán",
+      "odevzdavarny": "Odevzdávárny",
+      "files": "Soubory předmětu"
+    },
+    "consent": {
+      "title": "Poslat stránku {page}?",
+      "preparing": "Načítám stránku z IS a čistím ji…",
+      "line": "Bez tvého jména, čísla studia a jmen lidí. Smažeme ji do 30 dnů.",
+      "preview": "Zobrazit, co odešleme",
+      "hidePreview": "Skrýt náhled",
+      "previewTitle": "Vyčištěná stránka, jak ji odešleme",
+      "send": "Odeslat",
+      "sending": "Odesílám…",
+      "cancel": "Zrušit",
+      "sent": "Díky, stránku máme. Podíváme se na ni.",
+      "pageDropped": "Zprávu máme, ale stránku server nepřijal. Zkus to později.",
+      "reportTitle": "Stránka, kterou reIS nepřečetl: {page}",
+      "reportBody": "Odesláno z obrazovky „U vaší školy to zatím neumíme“."
+    },
+    "errors": {
+      "signedOut": "Přihlášení do IS vypršelo. Přihlas se znovu a zkus to pak.",
+      "failed": "Stránku se nepodařilo načíst z IS. Zkus to znovu.",
+      "tooLarge": "Stránka je na odeslání moc velká.",
+      "unsupported": "Tenhle prohlížeč neumí stránku zabalit k odeslání."
+    },
+    "attach": {
+      "label": "Přiložit stránku z IS ({page})"
+    }
   },
   "popup": {
     "open": "Otevřít reIS v IS",
