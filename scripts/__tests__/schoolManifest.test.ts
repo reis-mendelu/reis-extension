@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeAll } from 'vitest';
 import { SCHOOL_PROFILES } from '../../src/utils/schoolProfiles';
 
 /**
@@ -52,6 +52,12 @@ async function generated(env: Record<string, string>, manifestVersion: 2 | 3): P
 
 afterEach(() => vi.unstubAllEnvs());
 
+// The first import of wxt.config.ts transforms it and everything it imports,
+// which outlasted the first case's 5 s under a loaded machine. Warm it once here.
+beforeAll(async () => {
+  await import('../../wxt.config');
+}, 60_000);
+
 describe('the VŠE manifest (REIS_SCHOOL=vse)', () => {
   const VSE = { REIS_SCHOOL: 'vse', REIS_PROTOTYPE: '', REIS_IS_HOST: '' };
 
@@ -68,6 +74,9 @@ describe('the VŠE manifest (REIS_SCHOOL=vse)', () => {
     expect(m.web_accessible_resources).toEqual([
       expect.objectContaining({ matches: ['https://insis.vse.cz/*'] }),
     ]);
+    // No other schools and no popup to switch them on: that is the one listing's.
+    expect(m).not.toHaveProperty('optional_host_permissions');
+    expect(m.action).toEqual({ default_popup: 'main.html' });
   });
 
   it('names no MENDELU host, no Supabase and no other school anywhere', async () => {
@@ -108,5 +117,18 @@ describe('the other builds', () => {
     expect(mv3).toHaveProperty('declarative_net_request');
     const mv2 = await generated({ REIS_SCHOOL: '', REIS_PROTOTYPE: '', REIS_IS_HOST: '' }, 2);
     expect(mv2.permissions).toEqual(expect.arrayContaining(['webRequest', 'webRequestBlocking']));
+  });
+
+  // Spec 2026-12-01, Q12: the other UIS schools are optional, switched on from the popup.
+  it('MENDELU offers the eleven other schools as optional hosts, in both browsers', async () => {
+    const env = { REIS_SCHOOL: '', REIS_PROTOTYPE: '', REIS_IS_HOST: '' };
+    const mv3 = await generated(env, 3);
+    expect(mv3.optional_host_permissions).toHaveLength(11);
+    expect(mv3.optional_host_permissions).toContain('https://insis.vse.cz/*');
+    expect(mv3.permissions).toEqual(expect.arrayContaining(['scripting', 'activeTab']));
+    expect(mv3.action).toEqual({ default_popup: 'popup.html' });
+    const mv2 = await generated(env, 2);
+    expect(mv2).not.toHaveProperty('optional_host_permissions');
+    expect(mv2.optional_permissions).toEqual(expect.arrayContaining(['https://is.czu.cz/*']));
   });
 });

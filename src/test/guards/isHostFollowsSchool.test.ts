@@ -26,10 +26,6 @@ const ALLOWED: Record<string, { count: number; why: string }> = {
     count: 3,
     why: "The static content-script matches, which become the manifest's. They stay exactly as they are; other schools are registered at runtime from optional hosts (spec PR 4).",
   },
-  'src/entrypoints/background.ts': {
-    count: 1,
-    why: "The background poke's tab query. The background is MENDELU; covering every granted host is spec PR 4's.",
-  },
   'src/utils/mock/data/supef.ts': {
     count: 1,
     why: 'Mock data for a MENDELU student, loaded only under VITE_USE_MOCK_DATA (demo mode reads a different entry); never fetched.',
