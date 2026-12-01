@@ -30,8 +30,8 @@ describe('MenuPopoverContent — a canteen’s opening hours', () => {
     } as never);
     render(<MenuPopoverContent dayIso={DAY} onClose={vi.fn()} />);
     const hours = screen.getByTestId('outlet-hours');
-    expect(hours.textContent).toContain('Po-Čt 11:00 - 15:00');
-    expect(hours.textContent).toContain('Pá 11:00 - 13:30');
+    expect(hours.textContent).toContain('Po–Čt 11:00–15:00');
+    expect(hours.textContent).toContain('Pá 11:00–13:30');
     expect(
       screen.getByText('Jídlo X').compareDocumentPosition(hours) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();

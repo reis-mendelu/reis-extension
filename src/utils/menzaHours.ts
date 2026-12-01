@@ -78,3 +78,36 @@ export function splitHoursLines(text: string): string[] {
     .map((l) => l.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
 }
+
+const DAY = 'Po|Út|St|Čt|Pá|So|Ne|Mon|Tue|Wed|Thu|Fri|Sat|Sun';
+const ENGLISH_DAYS: Record<string, string> = {
+  monday: 'Mon',
+  tuesday: 'Tue',
+  wednesday: 'Wed',
+  thursday: 'Thu',
+  friday: 'Fri',
+  saturday: 'Sat',
+  sunday: 'Sun',
+};
+
+/**
+ * One line of opening hours written the way every canteen's should read, and
+ * S-klub's card already does: "Po–Čt 11:00–15:00". SKM writes the same thing
+ * three ways ("11:00 - 15:00" on X, "11:00-14:00" on JAK and KA, "11:00 to
+ * 15:00" in English), so the tabs looked inconsistent. Only the day ranges, the
+ * time ranges and the English day names are touched; any other words ("výdej
+ * pizzy", "closed") stay as SKM or the admin wrote them.
+ */
+export function formatHoursLine(line: string): string {
+  return line
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/gi, (d) => {
+      return ENGLISH_DAYS[d.toLowerCase()] ?? d;
+    })
+    .replace(new RegExp(`(?<!\\p{L})(${DAY})\\s*[-–—]\\s*(${DAY})(?!\\p{L})`, 'gu'), '$1–$2')
+    .replace(
+      /(?:(?<!\p{L})(?:od|from)\s+)?(?<![\d:])0?(\d{1,2}:\d{2})\s*(?:[-–—]|(?<!\p{L})(?:to|do)(?!\p{L}))\s*0?(\d{1,2}:\d{2})(?!\d)/gu,
+      '$1–$2'
+    );
+}
