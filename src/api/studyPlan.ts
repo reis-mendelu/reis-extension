@@ -253,7 +253,9 @@ export function parseStudyPlanDOM(doc: Document, lang: Lang): StudyPlan {
       continue;
     }
 
-    if (studiedOnly && row.classList.contains('predmety_vse')) continue;
+    // InSIS's studied-only view hides `predmety_vse` on load: those rows are
+    // the group's whole catalogue, kept apart as its other options.
+    const asOption = studiedOnly && row.classList.contains('predmety_vse');
 
     if (row.classList.contains('predmety_vse') || row.classList.contains('uis-hl-table')) {
       if ((row.textContent || '').includes(L.noSubjectsMessage)) continue;
@@ -313,6 +315,11 @@ export function parseStudyPlanDOM(doc: Document, lang: Lang): StudyPlan {
           fulfillmentDate,
         };
 
+        if (asOption) {
+          if (currentGroup) (currentGroup.options ??= []).push(subject);
+          continue;
+        }
+
         if (!currentGroup && currentBlock) {
           currentGroup = { name: L.fallbackGroupName, statusDescription: '', subjects: [] };
           currentBlock.groups.push(currentGroup);
@@ -324,6 +331,8 @@ export function parseStudyPlanDOM(doc: Document, lang: Lang): StudyPlan {
       }
     }
   }
+
+  if (studiedOnly) for (const block of blocks) block.groups.forEach(dropStudiedOptions);
 
   const zameranis = extractZameranis(doc, lang);
   const descriptions = extractZameraniDescriptions(doc, lang);
@@ -368,6 +377,15 @@ export function parseStudyPlanDOM(doc: Document, lang: Lang): StudyPlan {
     zameranis,
     zameraniMinimum: extractZameraniMinimum(doc, lang),
   };
+}
+
+/** An option already listed as studied is not another option; none left, no key. */
+function dropStudiedOptions(group: SubjectGroup): void {
+  if (!group.options) return;
+  const studied = new Set(group.subjects.map((s) => s.code));
+  const rest = group.options.filter((s) => !studied.has(s.code));
+  if (rest.length > 0) group.options = rest;
+  else delete group.options;
 }
 
 // Parse "(min. 2 př.)" / "(min. 6 kr.)" from group names — language-agnostic for numbers.

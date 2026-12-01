@@ -639,6 +639,8 @@
     "enrolledNow": "Aktuálně zapsáno",
     "zameraniProgress": "Zaměření: plní se {touched}, nutno splnit {min}",
     "zameraniPickPrompt": "Vyber zaměření výše →",
+    "groupOptions": "Další předměty skupiny ({count})",
+    "groupOptionsMore": "Zobrazit další ({count})",
     "zameraniPickProgress": "Vybráno {picked} / min {min}",
     "zameraniPickProgressNoMin": "Vybráno {picked}",
     "zameraniPickPick": "Vybrat zaměření",

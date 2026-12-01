@@ -1,8 +1,9 @@
 import { ChevronDown, CheckCircle2, BookOpen, Clock, Layers } from 'lucide-react';
-import type { SemesterBlock, Zamerani } from '@/types/studyPlan';
+import type { SemesterBlock, SubjectStatus, Zamerani } from '@/types/studyPlan';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { ZameraniProgress } from './SubjectsPanelHeader';
 import { SubjectRow } from './SubjectRow';
+import { GroupOptions } from './GroupOptions';
 import {
   getSemesterState,
   isSubjectVisible,
@@ -118,6 +119,23 @@ export function SemesterSection({
     return group.subjects.some((s) => (subjectToZameranis.get(s.code)?.length ?? 0) > 0);
   };
 
+  const renderRow = (s: SubjectStatus) => (
+    <SubjectRow
+      key={s.code}
+      subject={s}
+      compact={isPast}
+      hideTypeWhenGraded
+      failRate={failRates?.[s.code]}
+      failRates={failRates}
+      zamerani={zameraniLookup?.get(normalizeZameraniName(s.name)) ?? null}
+      zameraniProgress={zameraniProgress?.get(normalizeZameraniName(s.name)) ?? null}
+      subjectSemesters={subjectSemesters}
+      subjectToZameranis={subjectToZameranis}
+      onOpenSubject={onOpenSubject}
+      onSearchSubject={onSearchSubject}
+    />
+  );
+
   return (
     <div
       className={`rounded-lg border overflow-hidden transition-all ${open ? 'border-base-content/20 bg-base-100 shadow-sm' : `${cfg.border} ${state === 'current' ? 'bg-primary/12 ring-1 ring-primary/15' : ''}`} ${dimmed ? 'opacity-40' : ''} ${block.isWholePlanPool ? 'border-dashed' : ''}`}
@@ -144,7 +162,8 @@ export function SemesterSection({
           {block.groups.map((group, gi) => {
             const visible = visibleByGroup[gi];
             const showPickPrompt = visible.length === 0 && groupNeedsPrompt(group);
-            if (visible.length === 0 && !showPickPrompt) return null;
+            // A group with nothing studied still shows when it has options (InSIS).
+            if (visible.length === 0 && !showPickPrompt && !group.options) return null;
             const statusText = (group.statusDescription || '').trim();
             const statusIsFulfilled =
               /^SPLN[ĚE]N/i.test(statusText) || /^FULFILLED/i.test(statusText);
@@ -187,6 +206,11 @@ export function SemesterSection({
                         </span>
                       )}
                     </span>
+                    {group.label && (
+                      <span className="basis-full text-[11px] text-base-content/70 truncate">
+                        {group.label.replace(/\s*\(t:\s*\d+\)\s*$/, '')}
+                      </span>
+                    )}
                   </div>
                 )}
                 {showPickPrompt ? (
@@ -195,27 +219,11 @@ export function SemesterSection({
                     <span>{t('subjects.zameraniPickPrompt')}</span>
                   </div>
                 ) : (
-                  <div className="p-2 flex flex-col gap-0.5">
-                    {visible.map((s) => (
-                      <SubjectRow
-                        key={s.code}
-                        subject={s}
-                        compact={isPast}
-                        hideTypeWhenGraded
-                        failRate={failRates?.[s.code]}
-                        failRates={failRates}
-                        zamerani={zameraniLookup?.get(normalizeZameraniName(s.name)) ?? null}
-                        zameraniProgress={
-                          zameraniProgress?.get(normalizeZameraniName(s.name)) ?? null
-                        }
-                        subjectSemesters={subjectSemesters}
-                        subjectToZameranis={subjectToZameranis}
-                        onOpenSubject={onOpenSubject}
-                        onSearchSubject={onSearchSubject}
-                      />
-                    ))}
-                  </div>
+                  visible.length > 0 && (
+                    <div className="p-2 flex flex-col gap-0.5">{visible.map(renderRow)}</div>
+                  )
                 )}
+                {group.options && <GroupOptions options={group.options} renderRow={renderRow} />}
               </div>
             );
           })}

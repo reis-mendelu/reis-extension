@@ -639,6 +639,8 @@
     "enrolledNow": "Currently enrolled",
     "zameraniProgress": "Specializations: {touched} started, must complete {min}",
     "zameraniPickPrompt": "Pick a specialization above →",
+    "groupOptions": "Other courses in this group ({count})",
+    "groupOptionsMore": "Show more ({count})",
     "zameraniPickProgress": "Picked {picked} / min {min}",
     "zameraniPickProgressNoMin": "Picked {picked}",
     "zameraniPickPick": "Pick specialization",
