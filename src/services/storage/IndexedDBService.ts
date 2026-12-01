@@ -1,4 +1,6 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
+import { builtForOneSchool, currentSchool } from '../../utils/school';
+import { databaseName } from './databaseName';
 import type {
   SubjectsData,
   SyllabusRequirements,
@@ -117,14 +119,18 @@ interface ReisDB extends DBSchema {
 // real-data run would share `reis_db` — and flipping the flag off does not clean
 // up, so leftover mock (e.g. the ESN "Czech Language for Foreigners" exam) would
 // hydrate on the next real-data boot. The production extension never sets the
-// flag, so it always uses `reis_db`.
+// flag, so it always uses `reis_db` (`reis_db@<school>` at another school).
 // `import.meta.env?.` — not `.env.` — because this module is also loaded in
 // plain Node by `scripts/scrape-real-data.ts`, where `import.meta.env` is
 // undefined (it is a Vite construct). The unguarded read threw
 // "Cannot read properties of undefined" AFTER the IS login had succeeded, so
 // `npm run scrape:real` failed on every machine and the real-data snapshot
 // could never be built. Same guard as `errorReporter/reporter.ts:19`.
-const DB_NAME = import.meta.env?.VITE_USE_MOCK_DATA === 'true' ? 'reis_db_mock' : 'reis_db';
+const MOCK = import.meta.env?.VITE_USE_MOCK_DATA === 'true';
+// Per school (databaseName.ts), read when the database is first opened, which
+// is after the entry point installed the school.
+// A per-school build keeps `reis_db` (utils/school.ts, builtForOneSchool).
+const dbName = () => databaseName(builtForOneSchool ? 'mendelu' : currentSchool.id, MOCK);
 const DB_VERSION = 23;
 
 /**
@@ -171,7 +177,7 @@ class IndexedDBServiceImpl {
 
   private getDB(): Promise<IDBPDatabase<ReisDB>> {
     if (!this.dbPromise) {
-      this.dbPromise = openDB<ReisDB>(DB_NAME, DB_VERSION, {
+      this.dbPromise = openDB<ReisDB>(dbName(), DB_VERSION, {
         upgrade(db) {
           const requiredStores: (keyof ReisDB)[] = [
             'files',

@@ -1,9 +1,10 @@
-export const PARENT_ORIGIN = 'https://is.mendelu.cz';
+import { schoolOrigin } from '../../utils/school';
 
 /**
  * Which origins may resolve a pending proxy request.
  *
- * In the extension the answer is only ever the IS page hosting the iframe.
+ * In the extension the answer is only ever the IS page hosting the iframe: the
+ * installed school's IS (utils/school.ts), matched exactly.
  *
  * Capacitor has no parent page: the app IS the top-level window, and the
  * action loopback posts to itself, so replies arrive from the app's own origin
@@ -23,6 +24,6 @@ export function isTrustedProxyOrigin(
   ownOrigin: string
 ): boolean {
   if (!origin || origin === 'null') return false;
-  if (origin === PARENT_ORIGIN) return true;
+  if (origin === schoolOrigin()) return true;
   return platformKind === 'capacitor' && origin === ownOrigin;
 }

@@ -1,4 +1,6 @@
-// MUST be first: installs the Capacitor host before anything reads it.
+// FIRST: the phone apps are MENDELU (utils/installSchoolMendelu.ts).
+import '@/utils/installSchoolMendelu';
+// MUST come next: installs the Capacitor host before anything reads it.
 import './installCapacitorPlatform';
 
 import { SplashScreen } from '@capacitor/splash-screen';

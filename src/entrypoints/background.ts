@@ -1,3 +1,5 @@
+// FIRST: the background is MENDELU (utils/installSchoolMendelu.ts).
+import '@/utils/installSchoolMendelu';
 import { defineBackground } from 'wxt/utils/define-background';
 import { identifyTileRequest, OSM_TILE_ORIGINS } from '../utils/osmTileIdentity';
 

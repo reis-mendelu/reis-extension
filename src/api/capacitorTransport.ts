@@ -1,4 +1,5 @@
 import { UIS_AUTH_COOKIE } from '../platform/sessionToken';
+import { schoolOrigin } from '../utils/school';
 import { notifySessionExpired } from '../services/sessionExpiry';
 import {
   normalizeCapacitorBody,
@@ -80,9 +81,6 @@ function sessionExpired(message: string, failedToken?: string): Error {
   return err;
 }
 
-/** Kept local rather than imported from client.ts, which imports this module. */
-const IS_ORIGIN = 'https://is.mendelu.cz';
-
 /**
  * The native transports attach a live `UISAuth` to whatever URL they are given,
  * and some of those URLs come from parsed IS HTML rather than from our own code.
@@ -97,11 +95,13 @@ const IS_ORIGIN = 'https://is.mendelu.cz';
 export function assertIsOrigin(url: string): void {
   let origin: string;
   try {
-    origin = new URL(url, IS_ORIGIN).origin;
+    // The installed school's IS (utils/school.ts; the phone is MENDELU), read
+    // here rather than through client.ts, which imports this module.
+    origin = new URL(url, schoolOrigin()).origin;
   } catch {
     throw new Error('reIS: refusing to send the IS session to an unparseable URL');
   }
-  if (origin !== IS_ORIGIN) {
+  if (origin !== schoolOrigin()) {
     throw new Error(`reIS: refusing to send the IS session to ${origin}`);
   }
 }
@@ -123,7 +123,7 @@ export async function fetchViaCapacitor(
 
   if (delivery.seedNativeJar) {
     await deps.setCookie({
-      url: 'https://is.mendelu.cz',
+      url: schoolOrigin(),
       key: UIS_AUTH_COOKIE,
       value: token,
     });

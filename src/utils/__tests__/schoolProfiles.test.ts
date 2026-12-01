@@ -21,6 +21,36 @@ describe('school profiles', () => {
     expect(SCHOOL_PROFILES.vse.features).toEqual(SCHOOL_PROFILES.czu.features);
   });
 
+  // The Schools table in docs/superpowers/specs/2026-12-01-reis-on-every-uis-school-design.md.
+  it('knows the twelve UIS hosts, and only MENDELU is full', () => {
+    const hosts = Object.fromEntries(
+      Object.values(SCHOOL_PROFILES).map((p) => [p.host, p.tier] as const)
+    );
+    expect(hosts).toEqual({
+      'is.mendelu.cz': 'full',
+      'insis.vse.cz': 'derived',
+      'is.czu.cz': 'derived',
+      'is.peuni.cz': 'derived',
+      'is.vskk.cz': 'derived',
+      'is.savs.cz': 'derived',
+      'is.vso-praha.eu': 'derived',
+      'is.stuba.sk': 'derived',
+      'is.uniag.sk': 'derived',
+      'is.tuzvo.sk': 'derived',
+      'is.paneurouni.com': 'derived',
+      'uis.vssvalzbety.sk': 'derived',
+    });
+  });
+
+  it('gives every other school general UIS only, and no listing of its own but VŠE', () => {
+    for (const p of Object.values(SCHOOL_PROFILES)) {
+      if (p.id === 'mendelu') continue;
+      expect(featuresOf(p.id), p.id).toEqual([]);
+      expect(p.emailDomain, p.id).toBeNull();
+      if (p.id !== 'vse') expect(p.listing, p.id).toBeNull();
+    }
+  });
+
   it('names each school by its IS host', () => {
     expect(SCHOOL_PROFILES.mendelu.host).toBe('is.mendelu.cz');
     expect(SCHOOL_PROFILES.vse.host).toBe('insis.vse.cz');

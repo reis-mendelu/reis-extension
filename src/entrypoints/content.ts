@@ -1,3 +1,5 @@
+// FIRST: the page's host says which school this is (injector/installSchoolFromPage.ts).
+import '@/injector/installSchoolFromPage';
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { startInjection } from '@/injector/sniper';
 import { handleMessage } from '@/injector/messageHandler';

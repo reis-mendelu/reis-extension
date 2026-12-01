@@ -5,8 +5,13 @@ import { buildCapacitorRequestOptions } from './capacitorRequest';
 import { loadStoredToken } from '../platform/tokenStore';
 import { DemoModeError, isDemoMode } from '../errors/demoMode';
 import { base64ToBytes } from '../services/eduroam/base64';
+import { schoolOrigin } from '../utils/school';
 
-export const BASE_URL = 'https://is.mendelu.cz';
+/**
+ * The installed school's IS (utils/school.ts). A module constant, so the entry
+ * point installs the school before this module is evaluated.
+ */
+export const BASE_URL = schoolOrigin();
 
 export const DEFAULT_HEADERS: Record<string, string> = {
   accept:
