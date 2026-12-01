@@ -1,5 +1,7 @@
 import { IFRAME_ID } from './config';
 import { getPlatform } from '../platform';
+import { currentSchool } from '../utils/school';
+import { frameUrl } from './frameUrl';
 
 export let iframeElement: HTMLIFrameElement | null = null;
 let iframeReady = false;
@@ -22,7 +24,7 @@ export function injectIframe() {
 
   iframeElement = document.createElement('iframe');
   iframeElement.id = IFRAME_ID;
-  iframeElement.src = chrome.runtime.getURL('main.html');
+  iframeElement.src = frameUrl(chrome.runtime.getURL('main.html'), currentSchool.id);
 
   Object.assign(iframeElement.style, {
     position: 'fixed',

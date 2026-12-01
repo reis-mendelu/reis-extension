@@ -26,7 +26,7 @@ import type {
 } from '../types/documents';
 import type { ClassmatesData } from '../types/classmates';
 import type { SubjectZaznamnik } from '../types/zaznamnik';
-import { PARENT_ORIGIN } from '../api/proxy/trustedOrigin';
+import { schoolOrigin } from '../utils/school';
 import { getPlatform } from '../platform';
 import { isHarnessEnabled } from '../utils/harnessEnabled';
 import type { SyncDomain } from '../types/messages/base';
@@ -180,7 +180,7 @@ export function useAppLogic() {
       if (
         !e.origin ||
         e.origin === 'null' ||
-        (e.origin !== PARENT_ORIGIN && e.origin !== window.location.origin)
+        (e.origin !== schoolOrigin() && e.origin !== window.location.origin)
       ) {
         return;
       }

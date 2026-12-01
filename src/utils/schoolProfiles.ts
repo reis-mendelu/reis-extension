@@ -1,8 +1,9 @@
 /**
- * The schools reIS can be built for, all on the same UIS (IS4U) software, and
- * what each one has. Plain data with no imports and no `import.meta`, so the
- * build script (scripts/isHostSwap.ts, run in Node) reads the same table the
- * app does. The app asks `currentSchool` (utils/school.ts), never this table.
+ * The schools reIS runs at, all on the same UIS (IS4U) software, and what each
+ * one has: the twelve hosts of the 2026-12-01 spec. Plain data with no imports
+ * and no `import.meta`: it is in the content script's graph, and the build
+ * script (scripts/isHostSwap.ts, run in Node) reads the same table the app
+ * does. The app asks `currentSchool` (utils/school.ts), never this table.
  *
  * A feature is named for the capability, not for the school that has it, so a
  * third school that differs from VŠE is one more row, not a new kind of check.
@@ -52,7 +53,27 @@ export const ALL_FEATURES = [
 
 export type Feature = (typeof ALL_FEATURES)[number];
 
-export type SchoolId = 'mendelu' | 'vse' | 'czu';
+export type SchoolId =
+  | 'mendelu'
+  | 'vse'
+  | 'czu'
+  | 'peuni'
+  | 'vskk'
+  | 'savs'
+  | 'vso'
+  | 'stuba'
+  | 'uniag'
+  | 'tuzvo'
+  | 'paneurouni'
+  | 'vssvalzbety';
+
+/**
+ * How much reIS knows a school's IS. `full`: MENDELU, everything. `verified`:
+ * a real dump from one of its students passes the replay tests. `derived`: it
+ * runs the shared UIS logic as is. The tier changes nothing that is fetched or
+ * shown, only wording and which replay tests CI runs (spec 2026-12-01, Q4).
+ */
+export type SchoolTier = 'full' | 'verified' | 'derived';
 
 /**
  * A school with its own store listing. The manifest name and description come
@@ -83,6 +104,7 @@ export interface SchoolProfile {
   /** The IS host every `is.mendelu.cz` in the bundle and manifest becomes. */
   host: string;
   name: string;
+  tier: SchoolTier;
   features: Readonly<Record<Feature, boolean>>;
   /**
    * The domain of a student's school address, `<IS username>@<domain>`. Null
@@ -104,11 +126,20 @@ const generalUis = Object.fromEntries(ALL_FEATURES.map((f) => [f, false])) as Re
   boolean
 >;
 
+/**
+ * Another UIS school with no dump yet: general UIS, no listing, no confirmed
+ * address format. Its id is the school's own label in its IS host.
+ */
+function derived(id: SchoolId, host: string, name: string): SchoolProfile {
+  return { id, host, name, tier: 'derived', features: generalUis, emailDomain: null, listing: null };
+}
+
 export const SCHOOL_PROFILES: Readonly<Record<SchoolId, SchoolProfile>> = {
   mendelu: {
     id: 'mendelu',
     host: 'is.mendelu.cz',
     name: 'MENDELU',
+    tier: 'full',
     features: everything,
     emailDomain: 'mendelu.cz',
     listing: null,
@@ -117,6 +148,8 @@ export const SCHOOL_PROFILES: Readonly<Record<SchoolId, SchoolProfile>> = {
     id: 'vse',
     host: 'insis.vse.cz',
     name: 'VŠE',
+    // Derived until a current dump passes replay (parser fixes #683–#687 are in).
+    tier: 'derived',
     features: generalUis,
     // Not confirmed by a VŠE student yet (no VŠE account on the team).
     emailDomain: null,
@@ -133,10 +166,21 @@ export const SCHOOL_PROFILES: Readonly<Record<SchoolId, SchoolProfile>> = {
     id: 'czu',
     host: 'is.czu.cz',
     name: 'ČZU',
+    // Derived until a current dump passes replay (the October dump had no exams).
+    tier: 'derived',
     features: generalUis,
     emailDomain: null,
     listing: null,
   },
+  peuni: derived('peuni', 'is.peuni.cz', 'Panevropská univerzita'),
+  vskk: derived('vskk', 'is.vskk.cz', 'VŠ kreativní komunikace'),
+  savs: derived('savs', 'is.savs.cz', 'ŠKODA AUTO VŠ'),
+  vso: derived('vso', 'is.vso-praha.eu', 'VŠ obchodní v Praze'),
+  stuba: derived('stuba', 'is.stuba.sk', 'STU Bratislava'),
+  uniag: derived('uniag', 'is.uniag.sk', 'SPU Nitra'),
+  tuzvo: derived('tuzvo', 'is.tuzvo.sk', 'TU Zvolen'),
+  paneurouni: derived('paneurouni', 'is.paneurouni.com', 'Paneurópska VŠ'),
+  vssvalzbety: derived('vssvalzbety', 'uis.vssvalzbety.sk', 'VŠZaSP sv. Alžbety'),
 };
 
 export const isSchoolId = (value: string): value is SchoolId =>

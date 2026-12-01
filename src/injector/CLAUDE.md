@@ -91,6 +91,15 @@ clear the other. Consequences that have already cost a bug:
 
 ## Adding a host
 
+**Another UIS school is not a new host.** VŠE, ČZU and the other UIS schools in
+`utils/schoolProfiles.ts` run this same app at another origin: one more profile
+row, nothing below. The content script installs the school from the page's host
+(`injector/installSchoolFromPage.ts`), the iframe from `?school=`
+(`injector/frameUrl.ts` → `entrypoints/main/installSchoolFromUrl.ts`), and
+`BASE_URL`, the origin checks and the IndexedDB name (`reis_db@<id>`) follow
+the installed school. What follows is for a different system (WebISKAM was
+one), which needs its own family of everything.
+
 Create `injector/<host>Injector.ts`, `injector/<host>SyncService.ts` and
 `injector/<host>MessageHandler.ts`, a `<HOST>_*` message-type family in
 `types/messages/`, a store separate from `useAppStore`, and iframe bootstrap

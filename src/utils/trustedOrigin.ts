@@ -1,3 +1,5 @@
+import { schoolOrigin } from './school';
+
 /**
  * Origins allowed to postMessage into the iframe app.
  *
@@ -7,8 +9,10 @@
  * both that the sender is the parent window and that the parent's origin is
  * one of these, or a hostile frame can drive the UI by posting our own
  * message shapes at us.
+ *
+ * The host is the installed school's IS (utils/school.ts), and only that one:
+ * an iframe told the wrong school trusts no parent at all.
  */
-const TRUSTED_HOST_ORIGINS = ['https://is.mendelu.cz'];
 
 /** Extension pages (the app posting to itself) — Chrome and Firefox schemes. */
 const EXTENSION_SCHEMES = ['chrome-extension://', 'moz-extension://'];
@@ -19,7 +23,7 @@ const EXTENSION_SCHEMES = ['chrome-extension://', 'moz-extension://'];
  * the localhost harness.
  */
 export function isTrustedHostOrigin(origin: string, isDev: boolean): boolean {
-  if (TRUSTED_HOST_ORIGINS.includes(origin)) return true;
+  if (origin === schoolOrigin()) return true;
   if (EXTENSION_SCHEMES.some((scheme) => origin.startsWith(scheme))) return true;
   // The dev webapp harness (npm run dev:web) runs the app as a plain page on
   // a port the harness may reassign, so the port is not pinned — but this is

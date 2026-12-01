@@ -21,15 +21,80 @@ export function schoolFor(profile: SchoolProfile): School {
   };
 }
 
+/**
+ * A per-school build (`REIS_SCHOOL=vse`, scripts/isHostSwap.ts) is that school
+ * on whatever page it runs, until the spec's PR 8 removes it. Its host is
+ * written as MENDELU's on purpose: the build's text swap turns this literal
+ * into the build's own IS host, which for a `REIS_PROTOTYPE=1` build is still
+ * is.mendelu.cz. Every other build defines `'mendelu'` here and reads the
+ * school at runtime.
+ */
 const built: string = import.meta.env.VITE_REIS_SCHOOL ?? 'mendelu';
+const pinned: SchoolProfile | null =
+  isSchoolId(built) && built !== 'mendelu'
+    ? { ...SCHOOL_PROFILES[built], host: 'is.mendelu.cz' }
+    : null;
+
+let installed: SchoolProfile = pinned ?? SCHOOL_PROFILES.mendelu;
+/** Set by the first read: from then on, constants built from the school are frozen. */
+let read = false;
+
+/** The school whose IS is at `hostname`, matched exactly. Unknown is MENDELU. */
+export function schoolIdForHost(hostname: string | null | undefined): SchoolId {
+  const host = (hostname ?? '').toLowerCase();
+  const found = Object.values(SCHOOL_PROFILES).find((p) => p.host === host);
+  return found ? found.id : 'mendelu';
+}
+
+/** The iframe's `?school=` value as a school id. Anything else is MENDELU. */
+export function schoolIdFromParam(value: string | null | undefined): SchoolId {
+  return value && isSchoolId(value) ? value : 'mendelu';
+}
 
 /**
- * The school this build is for. `VITE_REIS_SCHOOL` is set at build time by
- * `REIS_SCHOOL=vse|czu` (scripts/isHostSwap.ts); unset, it is MENDELU. Each
- * school ships as its own build. Gate a school-specific capability on
+ * Makes `id` the school this context runs for. Each entry point does this in
+ * its FIRST import (`installSchoolFromPage`, the iframe's `frame.ts`,
+ * `installSchoolMendelu`), before any module builds a URL from the school:
+ * `BASE_URL` and the URLs built from it are module constants.
+ *
+ * Throws if a different school is installed after the school was read, since
+ * those constants would then disagree with `currentSchool`.
+ */
+export function installSchool(id: SchoolId): void {
+  if (pinned || id === installed.id) return;
+  if (read) {
+    throw new Error(
+      `reIS: installSchool('${id}') ran after the school was read as '${installed.id}'. ` +
+        'Install it in the entry point before anything else is imported.'
+    );
+  }
+  installed = SCHOOL_PROFILES[id];
+}
+
+function profile(): SchoolProfile {
+  read = true;
+  return installed;
+}
+
+/**
+ * The school this context runs for: the one `installSchool` installed,
+ * otherwise MENDELU. Gate a school-specific capability on
  * `currentSchool.has(feature)`, never on the id: the profile table in
  * utils/schoolProfiles.ts is the one place that says what a school has.
  */
-export const currentSchool: School = schoolFor(
-  SCHOOL_PROFILES[isSchoolId(built) ? built : 'mendelu']
-);
+export const currentSchool: School = {
+  get id() {
+    return profile().id;
+  },
+  get host() {
+    return profile().host;
+  },
+  get name() {
+    return profile().name;
+  },
+  has: (feature) => profile().features[feature],
+  emailFor: (username) => schoolFor(profile()).emailFor(username),
+};
+
+/** `https://<the school's IS host>`: what every origin check compares with, exactly. */
+export const schoolOrigin = (): string => `https://${currentSchool.host}`;

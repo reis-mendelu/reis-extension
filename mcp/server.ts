@@ -1,6 +1,9 @@
 // FIRST import: installs DOM/IndexedDB globals and the delegating fetch before
 // any src/api module is evaluated.
 import { nativeFetch, setSessionFetch } from './globals';
+// Next: reIS for Claude is MENDELU (utils/installSchoolMendelu.ts), before any
+// src/api module builds its URLs.
+import '../src/utils/installSchoolMendelu';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { createIsSession, noLoginFetch, NO_LOGIN_MESSAGE } from './session';
