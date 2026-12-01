@@ -1,17 +1,16 @@
-import { Clock, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { formatPrice } from '../../utils/venues/venueText';
 import type { PizzeriaMenu } from '../../types/menuTypes';
 
-const TIME_RANGE = /(\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2})/;
-
 /**
  * The pizzeria as a tab of the Jídelníček, on both trees (student suggestion
- * #39): when it is open first — the question before "what" — then the pizzas
- * with the student price, as SKM's "Pizzerie" tab lists them.
+ * #39): where it is, then the pizzas with the student price, as SKM's
+ * "Pizzerie" tab lists them.
  *
- * The hours are SKM's own lines, shown as written: the page words them freely
- * and differently per language, so reIS does not parse them into "open now".
+ * No opening hours, on purpose (1 December 2026): SKM's page had them wrong
+ * against the door and reIS cannot know the true ones, so students go by the
+ * door rather than by a wrong time.
  */
 export function PizzeriaMenuTab({
   pizzeria,
@@ -29,38 +28,14 @@ export function PizzeriaMenuTab({
 
   return (
     <div data-testid="menu-pizzeria" className={`flex flex-col gap-2 ${sheet ? '' : 'p-3'}`}>
-      <div className={`${card} ${sheet ? 'text-sm' : 'text-xs'} text-base-content`}>
-        <p className="flex items-center gap-2 font-bold">
-          <Clock
-            size={sheet ? 16 : 14}
-            className="flex-shrink-0 text-base-content/40"
-            aria-hidden
-          />
-          {t('menu.pizzeriaHours')}
+      {pizzeria.address && (
+        <p
+          className={`${card} ${sheet ? 'text-sm' : 'text-xs'} flex items-center gap-2 text-base-content/70`}
+        >
+          <MapPin size={sheet ? 16 : 14} className="flex-shrink-0 text-primary" aria-hidden />
+          {pizzeria.address}
         </p>
-        <ul className="mt-1 space-y-0.5 pl-6">
-          {pizzeria.hours.map((line) => (
-            <li key={line} className="break-words">
-              {/* A time range stays whole: "10:30 - 14:30" broke after the dash. */}
-              {line.split(TIME_RANGE).map((part, i) =>
-                i % 2 ? (
-                  <span key={i} className="whitespace-nowrap">
-                    {part}
-                  </span>
-                ) : (
-                  part
-                )
-              )}
-            </li>
-          ))}
-        </ul>
-        {pizzeria.address && (
-          <p className="mt-1.5 flex items-center gap-2 text-base-content/70">
-            <MapPin size={sheet ? 16 : 14} className="flex-shrink-0 text-primary" aria-hidden />
-            {pizzeria.address}
-          </p>
-        )}
-      </div>
+      )}
 
       {/* 24 pizzas would make the sheet's one grid cell (MenuOutletPanel) as tall as
           the list for EVERY tab, leaving the canteens a screen of blank. The list
