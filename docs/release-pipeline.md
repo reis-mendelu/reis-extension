@@ -208,7 +208,7 @@ imported into a temporary keychain.
   purchase only together with an app version, and `scripts/lib/iosSubmit.ts`
   refuses a review submission that holds anything but this version (an IAP
   included), on purpose: it ships nothing it did not create. So the release
-  that first carries the products `cz.reis.support.49`, `.99` and `.249` is
+  that first carries the products `cz.reis.app.support.49`, `.99` and `.249` is
   submitted **by hand**: let the run upload the build, then in App Store
   Connect open the version, add the three products under *In-App Purchases and
   Subscriptions*, and press *Submit for Review*. Once they are approved,

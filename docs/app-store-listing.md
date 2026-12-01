@@ -864,7 +864,7 @@ Apple asked for exactly this):
 >
 > ONE OPTIONAL PURCHASE, NO REGISTRATION, NO USER-TO-USER CONTENT. The app is
 > free. Profil → "♡ Podpořit" (the chip under the name) sells a 30-day supporter
-> badge (non-renewing subscriptions cz.reis.support.49 / .99 / .249) that only
+> badge (non-renewing subscriptions cz.reis.app.support.49 / .99 / .249) that only
 > the student sees and that unlocks nothing; "Obnovit nákupy" in the same sheet
 > restores it, and it works in the demo. It creates no account of its own, so there is nothing to
 > register or delete; signing out clears the Keychain token and all local data.

@@ -15,7 +15,7 @@ import { priceLabel } from '../supportPrice';
 import { useAppStore } from '../../../../store/useAppStore';
 
 const product = (amount: number) => ({
-  id: `cz.reis.support.${amount}`,
+  id: `cz.reis.app.support.${amount}`,
   price: amount,
   priceString: `${amount},00 Kč`,
   currencyCode: 'CZK',
@@ -62,7 +62,7 @@ describe('SupportSheet', () => {
     renderSheet();
     fireEvent.click(screen.getByTestId('support-buy'));
     await waitFor(() => expect(useAppStore.getState().mobileSheets).toEqual([]));
-    expect(buySupport).toHaveBeenCalledWith('cz.reis.support.99');
+    expect(buySupport).toHaveBeenCalledWith('cz.reis.app.support.99');
     expect(toast.success).toHaveBeenCalledWith('Díky za podporu! Odznak máš do 1. 1.');
   });
 

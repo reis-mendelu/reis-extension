@@ -17,13 +17,13 @@ export const BADGE_DAYS = 30;
  * and in ios/App/App/Support.storekit. Their prices live in the stores.
  */
 export const SUPPORT_PRODUCT_IDS = [
-  'cz.reis.support.49',
-  'cz.reis.support.99',
-  'cz.reis.support.249',
+  'cz.reis.app.support.49',
+  'cz.reis.app.support.99',
+  'cz.reis.app.support.249',
 ] as const;
 
 /** The amount the sheet selects first (Dominik, 2026-12-02). */
-export const PRESELECTED_PRODUCT_ID = 'cz.reis.support.99';
+export const PRESELECTED_PRODUCT_ID = 'cz.reis.app.support.99';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

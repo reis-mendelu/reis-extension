@@ -261,8 +261,8 @@ Category: **Utility / Productivity / Communication**. Truthful answers:
 - Allows purchases: **Yes** (since Podpořit reIS, 2026-12: an optional 49, 99 or
   249 Kč in-app product, a supporter badge for 30 days that only the student
   sees; it unlocks nothing). Change it in Play Console before the release that
-  ships it, with the products `cz.reis.support.49`, `cz.reis.support.99` and
-  `cz.reis.support.249` (managed products, consumable). Data safety does not
+  ships it, with the products `cz.reis.app.support.49`, `cz.reis.app.support.99` and
+  `cz.reis.app.support.249` (one-time consumable products). Data safety does not
   change: nothing about a purchase reaches reIS; Google processes the payment.
 - Expected outcome: **PEGI 3 / Everyone**.
 

@@ -15,7 +15,7 @@ export function devStubStore(): SupportStore | null {
   if (mode !== 'stub' && mode !== 'restore') return null;
   const bought: SupportPurchaseRecord[] = [];
   const product = (amount: number) => ({
-    id: `cz.reis.support.${amount}`,
+    id: `cz.reis.app.support.${amount}`,
     price: amount,
     priceString: `${amount},00 Kč`,
     currencyCode: 'CZK',

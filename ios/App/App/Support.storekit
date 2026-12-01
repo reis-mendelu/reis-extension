@@ -27,7 +27,7 @@
           "locale": "en_US"
         }
       ],
-      "productID": "cz.reis.support.49",
+      "productID": "cz.reis.app.support.49",
       "referenceName": "Odznak podporovatele (30 dní) 49 Kč",
       "type": "NonRenewingSubscription"
     },
@@ -47,7 +47,7 @@
           "locale": "en_US"
         }
       ],
-      "productID": "cz.reis.support.99",
+      "productID": "cz.reis.app.support.99",
       "referenceName": "Odznak podporovatele (30 dní) 99 Kč",
       "type": "NonRenewingSubscription"
     },
@@ -67,7 +67,7 @@
           "locale": "en_US"
         }
       ],
-      "productID": "cz.reis.support.249",
+      "productID": "cz.reis.app.support.249",
       "referenceName": "Odznak podporovatele (30 dní) 249 Kč",
       "type": "NonRenewingSubscription"
     }

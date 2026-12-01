@@ -21,7 +21,7 @@ import { useAppStore } from '../../store/useAppStore';
 
 const DAY = 24 * 60 * 60 * 1000;
 const product = (amount: number) => ({
-  id: `cz.reis.support.${amount}`,
+  id: `cz.reis.app.support.${amount}`,
   price: amount,
   priceString: `${amount} Kč`,
   currencyCode: 'CZK',
@@ -60,7 +60,7 @@ describe('Podpořit reIS on the phone', () => {
 
   it('on iOS reads the badge back from the store history after a reinstall, quietly', async () => {
     const history = vi.fn(async () => [
-      { productIdentifier: 'cz.reis.support.99', purchaseDate: '2026-12-01T00:00:00Z' },
+      { productIdentifier: 'cz.reis.app.support.99', purchaseDate: '2026-12-01T00:00:00Z' },
     ]);
     setSupportStore(fakeStore({ restorable: true, history }));
     await loadSupport();
@@ -72,7 +72,7 @@ describe('Podpořit reIS on the phone', () => {
 
   it('a purchase sets the badge to 30 days and keeps it on the device', async () => {
     setSupportStore(fakeStore());
-    const r = await buySupport('cz.reis.support.99');
+    const r = await buySupport('cz.reis.app.support.99');
     expect(r.kind).toBe('bought');
     const end = useAppStore.getState().supporterUntil!;
     expect(Date.parse(end)).toBe(Date.parse('2026-12-02T10:00:00Z') + 30 * DAY);
@@ -90,13 +90,13 @@ describe('Podpořit reIS on the phone', () => {
         })),
       })
     );
-    await buySupport('cz.reis.support.49');
+    await buySupport('cz.reis.app.support.49');
     expect(Date.parse(useAppStore.getState().supporterUntil!)).toBe(Date.parse(current) + 30 * DAY);
   });
 
   it('a cancelled purchase changes nothing', async () => {
     setSupportStore(fakeStore({ buy: vi.fn(async () => ({ kind: 'cancelled' as const })) }));
-    expect((await buySupport('cz.reis.support.99')).kind).toBe('cancelled');
+    expect((await buySupport('cz.reis.app.support.99')).kind).toBe('cancelled');
     expect(useAppStore.getState().supporterUntil).toBeNull();
     expect(db.has('supporter_until')).toBe(false);
   });
@@ -105,7 +105,7 @@ describe('Podpořit reIS on the phone', () => {
     const { IndexedDBService } = await import('../../services/storage/IndexedDBService');
     vi.mocked(IndexedDBService.set).mockRejectedValueOnce(new Error('quota'));
     setSupportStore(fakeStore());
-    expect((await buySupport('cz.reis.support.99')).kind).toBe('bought');
+    expect((await buySupport('cz.reis.app.support.99')).kind).toBe('bought');
     expect(useAppStore.getState().supporterUntil).not.toBeNull();
     expect(logError).toHaveBeenCalled();
   });
@@ -123,7 +123,7 @@ describe('Podpořit reIS on the phone', () => {
       fakeStore({
         restorable: true,
         history: vi.fn(async () => [
-          { productIdentifier: 'cz.reis.support.249', purchaseDate: recent },
+          { productIdentifier: 'cz.reis.app.support.249', purchaseDate: recent },
         ]),
       })
     );

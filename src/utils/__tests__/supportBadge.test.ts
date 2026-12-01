@@ -19,9 +19,9 @@ describe('the supporter badge', () => {
 
   it('three products, one per amount', () => {
     expect(SUPPORT_PRODUCT_IDS).toEqual([
-      'cz.reis.support.49',
-      'cz.reis.support.99',
-      'cz.reis.support.249',
+      'cz.reis.app.support.49',
+      'cz.reis.app.support.99',
+      'cz.reis.app.support.249',
     ]);
   });
 
@@ -47,11 +47,11 @@ describe('the supporter badge', () => {
 
   it('folds the store history in date order, ignoring other products and refunds', () => {
     const end = badgeEndFromPurchases([
-      { productIdentifier: 'cz.reis.support.99', purchaseDate: '2026-12-10T00:00:00Z' },
-      { productIdentifier: 'cz.reis.support.49', purchaseDate: '2026-12-01T00:00:00Z' },
+      { productIdentifier: 'cz.reis.app.support.99', purchaseDate: '2026-12-10T00:00:00Z' },
+      { productIdentifier: 'cz.reis.app.support.49', purchaseDate: '2026-12-01T00:00:00Z' },
       { productIdentifier: 'something.else', purchaseDate: '2026-12-05T00:00:00Z' },
       {
-        productIdentifier: 'cz.reis.support.249',
+        productIdentifier: 'cz.reis.app.support.249',
         purchaseDate: '2026-12-11T00:00:00Z',
         revocationDate: '2026-12-12T00:00:00Z',
       },
