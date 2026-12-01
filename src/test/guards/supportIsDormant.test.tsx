@@ -20,6 +20,7 @@ vi.mock('../../platform', () => ({ getPlatform: () => ({ kind }) }));
 vi.mock('../../hooks/data/usePersonPhoto', () => ({ usePersonPhoto: () => null }));
 vi.mock('../../services/storage/IndexedDBService', () => ({
   SUPPORTER_UNTIL_KEY: 'supporter_until',
+  SUPPORT_GRANTED_KEY: 'supporter_granted',
   IndexedDBService: { get: vi.fn(async () => undefined), set: vi.fn(async () => {}) },
 }));
 

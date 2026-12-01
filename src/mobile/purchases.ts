@@ -25,7 +25,8 @@ export interface SupportProduct {
 }
 
 export type BuyResult =
-  | { kind: 'bought'; purchaseDate: string }
+  /** `token`: Play's purchase token (Android), so a grant is never repeated. */
+  | { kind: 'bought'; purchaseDate: string; token?: string }
   /** The student closed the store's sheet. Nothing to say. */
   | { kind: 'cancelled' }
   /** Ask to Buy, a slow card: the store will finish it later, or never. */
@@ -42,6 +43,21 @@ export interface SupportStore {
   /** The support purchases the store remembers. `sync` asks the store to
    *  refresh first (Obnovit nákupy), which may ask for the Apple ID password. */
   history(opts: { sync: boolean }): Promise<SupportPurchaseRecord[]>;
+  /**
+   * Android: paid support purchases Play still holds unconsumed, e.g. a
+   * pending payment approved later, the app killed before the purchase call
+   * answered, or a consume that failed. Play refunds them after three days
+   * unless they are consumed. [] on iOS, where StoreKit finishes them.
+   */
+  unfinished(): Promise<UnfinishedSupportPurchase[]>;
+  /** Android: consume a purchase so the same amount can be bought again. */
+  finish(token: string): Promise<void>;
+}
+
+export interface UnfinishedSupportPurchase {
+  token: string;
+  productIdentifier: string;
+  purchaseDate: string;
 }
 
 let injected: SupportStore | null = null;

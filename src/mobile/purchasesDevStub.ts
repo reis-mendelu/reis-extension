@@ -29,5 +29,7 @@ export function devStubStore(): SupportStore | null {
       return { kind: 'bought', purchaseDate };
     },
     history: async () => [...bought],
+    unfinished: async () => [],
+    finish: async () => {},
   };
 }

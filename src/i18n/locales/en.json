@@ -1809,6 +1809,7 @@
       "failed": "The purchase did not go through. Try again.",
       "restored": "Your badge lasts until {date}.",
       "nothingToRestore": "No valid badge to restore.",
+      "restoreFailed": "Restoring did not work. Try again.",
       "badgeLabel": "reIS supporter"
     }
   },

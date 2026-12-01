@@ -165,12 +165,20 @@ export const CRITICAL_POPUP_KEY = 'critical_update_popup';
  */
 export const SUPPORTER_UNTIL_KEY = 'supporter_until';
 
+/**
+ * The `meta` key holding the Play purchase tokens Podpořit reIS has already
+ * turned into badge days (Android), so a purchase Play still holds unconsumed
+ * is never granted twice. Spared by `clearAll` for the same reason as the end.
+ */
+export const SUPPORT_GRANTED_KEY = 'supporter_granted';
+
 /** The `meta` keys that outlive a sign-out. */
 const PER_INSTALL_META_KEYS = [
   INSTALL_ID_KEY,
   STORE_REVIEW_KEY,
   CRITICAL_POPUP_KEY,
   SUPPORTER_UNTIL_KEY,
+  SUPPORT_GRANTED_KEY,
 ];
 
 // True for the "database connection is closing" / InvalidStateError family that

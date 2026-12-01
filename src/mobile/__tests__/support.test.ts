@@ -7,6 +7,7 @@ vi.mock('../../utils/reportError', () => ({ logError }));
 const db = vi.hoisted(() => new Map<string, unknown>());
 vi.mock('../../services/storage/IndexedDBService', () => ({
   SUPPORTER_UNTIL_KEY: 'supporter_until',
+  SUPPORT_GRANTED_KEY: 'supporter_granted',
   IndexedDBService: {
     get: vi.fn(async (_s: string, key: string) => db.get(key)),
     set: vi.fn(async (_s: string, key: string, value: unknown) => {
@@ -15,7 +16,7 @@ vi.mock('../../services/storage/IndexedDBService', () => ({
   },
 }));
 
-import { buySupport, loadSupport, restoreSupport } from '../support';
+import { buySupport, loadSupport, recoverSupportPurchases, restoreSupport } from '../support';
 import { setSupportStore } from '../purchases';
 import { useAppStore } from '../../store/useAppStore';
 
@@ -33,6 +34,8 @@ function fakeStore(over: Partial<SupportStore> = {}): SupportStore {
     products: vi.fn(async () => [product(49), product(99), product(249)]),
     buy: vi.fn(async () => ({ kind: 'bought' as const, purchaseDate: '2026-12-02T10:00:00Z' })),
     history: vi.fn(async () => []),
+    unfinished: vi.fn(async () => []),
+    finish: vi.fn(async () => {}),
     ...over,
   };
 }
@@ -142,5 +145,60 @@ describe('Podpořit reIS on the phone', () => {
       })
     );
     expect(await restoreSupport()).toEqual({ kind: 'failed' });
+  });
+
+  describe('Android: purchases Play still holds', () => {
+    const paid = {
+      token: 'tok-1',
+      productIdentifier: 'cz.reis.app.support.99',
+      purchaseDate: new Date(Date.now() - DAY).toISOString(),
+    };
+
+    it('a purchase that finished outside the call is granted once and consumed', async () => {
+      const finish = vi.fn(async () => {});
+      setSupportStore(fakeStore({ unfinished: vi.fn(async () => [paid]), finish }));
+      await recoverSupportPurchases();
+      const end = useAppStore.getState().supporterUntil!;
+      expect(Date.parse(end)).toBe(Date.parse(paid.purchaseDate) + 30 * DAY);
+      expect(finish).toHaveBeenCalledWith('tok-1');
+      expect(db.get('supporter_granted')).toEqual(['tok-1']);
+      // Still unconsumed on the next start (the consume failed): never granted twice.
+      await recoverSupportPurchases();
+      expect(useAppStore.getState().supporterUntil).toBe(end);
+    });
+
+    it('a purchase granted by the buy call is consumed later but not granted again', async () => {
+      setSupportStore(
+        fakeStore({
+          buy: vi.fn(async () => ({
+            kind: 'bought' as const,
+            purchaseDate: paid.purchaseDate,
+            token: 'tok-1',
+          })),
+          unfinished: vi.fn(async () => [paid]),
+        })
+      );
+      await buySupport('cz.reis.app.support.99');
+      const end = useAppStore.getState().supporterUntil;
+      await recoverSupportPurchases();
+      expect(useAppStore.getState().supporterUntil).toBe(end);
+    });
+
+    it('a failed consume is logged and retried at the next start', async () => {
+      const finish = vi.fn(async () => {
+        throw new Error('offline');
+      });
+      setSupportStore(fakeStore({ unfinished: vi.fn(async () => [paid]), finish }));
+      await recoverSupportPurchases();
+      expect(useAppStore.getState().supporterUntil).not.toBeNull();
+      expect(logError).toHaveBeenCalled();
+    });
+
+    it('loadSupport runs the recovery', async () => {
+      const unfinished = vi.fn(async () => []);
+      setSupportStore(fakeStore({ unfinished }));
+      await loadSupport();
+      expect(unfinished).toHaveBeenCalled();
+    });
   });
 });

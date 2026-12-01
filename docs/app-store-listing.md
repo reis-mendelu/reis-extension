@@ -304,7 +304,7 @@ Keep it short. Reviewer notes are skimmed, and the first two sentences carry
 almost all the weight.
 
 > reIS is a free, open-source app made by students of Mendel University in
-> Brno, with one optional in-app purchase (see SUPPORT below). **It is not an official university app and is not
+> Brno, with one optional in-app purchase (see *Paid content* below). **It is not an official university app and is not
 > operated by or affiliated with the university.**
 >
 > WHAT IT IS: a client that helps a student read and act on **their own**

@@ -59,7 +59,7 @@ export function SupportSheet({ onClose }: { onClose: () => void }) {
     if (r.kind === 'restored')
       toast.success(t('mobile.support.restored', { date: formatBadgeDate(r.end, language) }));
     else if (r.kind === 'none') toast(t('mobile.support.nothingToRestore'));
-    else toast.error(t('mobile.support.failed'));
+    else toast.error(t('mobile.support.restoreFailed'));
   };
 
   const close = busy ? () => undefined : onClose;

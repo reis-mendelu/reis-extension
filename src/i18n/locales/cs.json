@@ -1809,6 +1809,7 @@
       "failed": "Nákup se nepovedl. Zkus to znovu.",
       "restored": "Odznak máš do {date}",
       "nothingToRestore": "Žádný platný odznak k obnovení.",
+      "restoreFailed": "Obnovení se nepovedlo. Zkus to znovu.",
       "badgeLabel": "Podporovatel reIS"
     }
   },

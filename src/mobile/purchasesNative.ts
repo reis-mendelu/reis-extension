@@ -18,16 +18,26 @@ import { logError } from '../utils/reportError';
 
 const load = () => import('@capgo/native-purchases');
 
+const codeOf = (e: unknown) => (e as { code?: unknown } | null)?.code;
+const messageOf = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/** Android says USER_CANCELED; iOS rejects with "User cancelled". */
 function isCancel(e: unknown): boolean {
-  const code = (e as { code?: unknown } | null)?.code;
-  const msg = e instanceof Error ? e.message : String(e);
-  return code === 'USER_CANCELED' || /user cancel/i.test(msg);
+  return codeOf(e) === 'USER_CANCELED' || /user cancel/i.test(messageOf(e));
 }
 
+/**
+ * Android says PURCHASE_PENDING; iOS rejects with "Transaction pending". Every
+ * other Android failure (offline, billing unavailable, already owned) is
+ * "Purchase is not purchased" with its own code, and is a failure, not pending.
+ */
 function isPending(e: unknown): boolean {
-  const msg = e instanceof Error ? e.message : String(e);
-  return /pending|not purchased/i.test(msg);
+  if (codeOf(e) === 'PURCHASE_PENDING') return true;
+  return codeOf(e) === undefined && /transaction pending/i.test(messageOf(e));
 }
+
+const isOurs = (id: string | null | undefined) =>
+  !!id && (SUPPORT_PRODUCT_IDS as readonly string[]).includes(id);
 
 export function nativeSupportStore(): SupportStore {
   const android = Capacitor.getPlatform() === 'android';
@@ -44,7 +54,7 @@ export function nativeSupportStore(): SupportStore {
           productType: PURCHASE_TYPE.INAPP,
         });
         return products
-          .filter((p) => (SUPPORT_PRODUCT_IDS as readonly string[]).includes(p.identifier))
+          .filter((p) => isOurs(p.identifier))
           .map((p) => ({
             id: p.identifier,
             price: p.price,
@@ -69,7 +79,11 @@ export function nativeSupportStore(): SupportStore {
           // Android: consume it, so the same amount can be bought again.
           isConsumable: true,
         });
-        return { kind: 'bought', purchaseDate: tx.purchaseDate };
+        return {
+          kind: 'bought',
+          purchaseDate: tx.purchaseDate,
+          ...(tx.purchaseToken ? { token: tx.purchaseToken } : {}),
+        };
       } catch (e) {
         if (isCancel(e)) return { kind: 'cancelled' };
         if (isPending(e)) return { kind: 'pending' };
@@ -88,6 +102,28 @@ export function nativeSupportStore(): SupportStore {
         purchaseDate: p.purchaseDate,
         ...(p.revocationDate ? { revocationDate: p.revocationDate } : {}),
       }));
+    },
+
+    async unfinished() {
+      if (!android) return [];
+      const { NativePurchases, PURCHASE_TYPE } = await load();
+      const { purchases } = await NativePurchases.getPurchases({
+        productType: PURCHASE_TYPE.INAPP,
+      });
+      // "1" is PURCHASED; a PENDING one ("2") is not paid yet and waits.
+      return purchases
+        .filter((p) => isOurs(p.productIdentifier) && p.purchaseState === '1' && p.purchaseToken)
+        .map((p) => ({
+          token: p.purchaseToken!,
+          productIdentifier: p.productIdentifier,
+          purchaseDate: p.purchaseDate,
+        }));
+    },
+
+    async finish(token) {
+      if (!android) return;
+      const { NativePurchases } = await load();
+      await NativePurchases.consumePurchase({ purchaseToken: token });
     },
   };
 }

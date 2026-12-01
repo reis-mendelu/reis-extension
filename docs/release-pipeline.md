@@ -207,17 +207,23 @@ imported into a temporary keychain.
 - **The first in-app purchase (Podpořit reIS).** Apple takes a first in-app
   purchase only together with an app version, and `scripts/lib/iosSubmit.ts`
   refuses a review submission that holds anything but this version (an IAP
-  included), on purpose: it ships nothing it did not create. So the release
-  that first carries the products `cz.reis.app.support.49`, `.99` and `.249` is
-  submitted **by hand**: let the run upload the build, then in App Store
-  Connect open the version, add the three products under *In-App Purchases and
-  Subscriptions*, and press *Submit for Review*. Once they are approved,
-  later releases go through the pipeline unchanged (an approved product is not
-  an item on the submission). Play needs no such step: its products are live
-  once activated in Play Console, which requires a build with the billing
-  library to have been uploaded at least once (a `PLAY_TRACK=alpha` run is
-  enough).
+  included), on purpose: it ships nothing it did not create. The `ship.yml`
+  App Store job uploads, attaches the build and submits in one run, so the
+  release that first carries `cz.reis.app.support.49`, `.99` and `.249` goes
+  like this:
+  1. Before merging the release PR, in App Store Connect: create the version
+     (X.Y.Z) and add the three products to it under *In-App Purchases and
+     Subscriptions*, which puts them on its review submission.
+  2. Merge. The run uploads the build and attaches it, then stops at the
+     guard ("already holds items that are not X.Y.Z"). That red App Store row
+     is expected; Play, Chrome and Firefox go out as usual.
+  3. In App Store Connect, press *Submit for Review* on the version by hand.
 
+  Once the products are approved, later releases go through the pipeline
+  unchanged (an approved product is not an item on the submission). Play
+  needs no such step: its products work once activated in Play Console, which
+  requires a build with the billing library to have been uploaded at least
+  once (a `PLAY_TRACK=alpha` run is enough).
 - **Staged rollout.** Production goes to 100% at once. A bad build is stopped
   in Play Console (halt the rollout), not by this pipeline.
 - **The Play Data safety form.** Still `play-data-safety.yml`.
