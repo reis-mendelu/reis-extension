@@ -1,5 +1,3 @@
-import type { MenzaHoursOverrides } from '../utils/menzaHours';
-
 export interface DayMenu {
   date: string;
   soup: string | null;
@@ -8,12 +6,6 @@ export interface DayMenu {
 
 export interface OutletMenu {
   outlet: string;
-  /**
-   * The canteen's opening hours: SKM's own lines, as written, or the ones a
-   * reIS admin set in their place (api/menzaHours.ts). Empty when the page
-   * gives none; absent on a menu stored before this field existed.
-   */
-  hours?: string[];
   days: DayMenu[];
 }
 
@@ -40,9 +32,4 @@ export interface PizzeriaMenu {
 export interface MenuPage {
   outlets: OutletMenu[];
   pizzeria: PizzeriaMenu | null;
-  /**
-   * The hours a reIS admin set in place of SKM's, or null when that answer is
-   * unknown (a failed request): the store then keeps the ones it had.
-   */
-  overrides?: MenzaHoursOverrides | null;
 }

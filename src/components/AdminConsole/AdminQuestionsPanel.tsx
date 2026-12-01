@@ -5,7 +5,6 @@ import { useAppStore } from '../../store/useAppStore';
 import { QuestionForm } from './QuestionForm';
 import { QuestionResultsCard } from './QuestionResultsCard';
 import { IsNoticesPanel } from './IsNoticesPanel';
-import { MenzaHoursPanel } from './MenzaHoursPanel';
 import { StudyAidsPanel } from './StudyAidsPanel';
 
 /**
@@ -51,10 +50,6 @@ export function AdminQuestionsPanel() {
       {/* Also something students are shown, set the same way, in the same tab. */}
       <div className="mt-4 border-t border-base-300 pt-4">
         <StudyAidsPanel />
-      </div>
-      {/* And the canteens' opening hours: students see them in the Jídelníček. */}
-      <div className="mt-4 border-t border-base-300 pt-4">
-        <MenzaHoursPanel />
       </div>
     </div>
   );

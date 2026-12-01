@@ -122,10 +122,6 @@ const SUPABASE_CALLERS = new Set([
   // own IS shows them; those are read from IS and never leave the device
   // (test/guards/isNoticesStayOnDevice.test.tsx).
   'src/api/isNoticeMutes.ts',
-  // The opening hours a reIS admin set for a canteen or the pizzeria in place of
-  // SKM's (December 2026): an anonymous select of the whole `menza_hours` table,
-  // applied on the device. Nothing goes up.
-  'src/api/menzaHours.ts',
   // Who is shown the study-aids link under Předměty (November 2026): an
   // anonymous select of the active `study_aids` rows, matched on the device
   // against the student's own faculty and programme. Nothing goes up.
@@ -153,9 +149,6 @@ const ADMIN_CALLERS = new Set([
   // Mutes an IS notice for everyone: the notice's key and title as the
   // ADMIN's own IS shows them. reis_admin only, by RLS.
   'src/api/isNoticeMutesAdmin.ts',
-  // Sets or clears a canteen's opening hours for everyone: the hours the ADMIN
-  // typed. reis_admin only, by RLS.
-  'src/api/menzaHoursAdmin.ts',
   'src/api/schoolStats.ts',
   'src/api/societiesAdmin.ts',
   'src/api/societyAccounts.ts',

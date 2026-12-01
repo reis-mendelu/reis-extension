@@ -7,7 +7,6 @@ import { menuForDay } from '../../utils/menuForDay';
 import { menuTabs } from '../../utils/menuTabs';
 import { VenueMenuTab } from '../Jidelnicek/VenueMenuTab';
 import { PizzeriaMenuTab } from '../Jidelnicek/PizzeriaMenuTab';
-import { OutletHours } from '../Jidelnicek/OutletHours';
 
 /**
  * The extension's jídelníček for one day, under a weekly-header chef hat: the
@@ -123,7 +122,6 @@ export function MenuPopoverContent({
               <span className="text-xs leading-snug text-base-content/80">{dish}</span>
             </div>
           ))}
-          <OutletHours hours={current.menu.hours} variant="popover" />
         </div>
       )}
     </div>

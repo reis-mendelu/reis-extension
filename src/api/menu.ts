@@ -2,8 +2,6 @@ import type { DayMenu, MenuPage, OutletMenu } from '../types/menuTypes';
 import type { Language } from '../store/types';
 import { fetchPublic } from './publicPage';
 import { parsePizzeria } from './menuPizzeria';
-import { parseOutletHours } from './skmBoard';
-import { fetchMenzaHoursOverrides } from './menzaHours';
 
 const LANG_CONFIG: Record<
   Language,
@@ -79,12 +77,7 @@ export async function fetchMenu(lang: Language): Promise<MenuPage> {
   // fetchPublic, not fetchViaProxy: on Capacitor there is no content script to
   // answer REIS_FETCH, so the proxy call hung for the full 30s timeout and the
   // jídelníček simply never appeared on the iPad. See api/publicPage.ts.
-  // The admin's override rides along: it is one more public read, and it
-  // never fails the menu (null when unknown).
-  const [html, overrides] = await Promise.all([
-    fetchPublic(config.url),
-    fetchMenzaHoursOverrides(),
-  ]);
+  const html = await fetchPublic(config.url);
   const doc = new DOMParser().parseFromString(html, 'text/html');
 
   const result: OutletMenu[] = [];
@@ -92,14 +85,10 @@ export async function fetchMenu(lang: Language): Promise<MenuPage> {
   for (const [id, label] of Object.entries(config.outlets)) {
     const container = doc.getElementById(id);
     if (!container) continue;
-    result.push({
-      outlet: label,
-      hours: parseOutletHours(container),
-      days: parseOutlet(container, config),
-    });
+    result.push({ outlet: label, days: parseOutlet(container, config) });
   }
 
   // The pizzeria is a tab of the same page, so it costs no second request. A page
   // that no longer has it, or that changed shape, is no pizzeria, not a failure.
-  return { outlets: result, pizzeria: parsePizzeria(doc), overrides };
+  return { outlets: result, pizzeria: parsePizzeria(doc) };
 }

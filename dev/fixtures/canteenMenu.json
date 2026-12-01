@@ -1,9 +1,8 @@
 {
-  "_comment": "Real SKM canteen menu captured 2026-09-04 (the outlets' opening hours: 2026-12-01) from the public jídelní lístek — no personal data. Days are authored as dayOffset from 'now' and materialised by dev/menuFixture.ts, so the jídelníček card and sheet stay verifiable at localhost forever. The extension gets the real page through the content-script proxy; the dev webapp has no content script, so fetchViaProxy hangs and this stands in. The capture day was a Friday, so offsets 1-2 were the weekend SKM publishes nothing for and the capture has no rows there; rebasing pins offset 0 to today whatever weekday that is, which slid that hole onto whichever two days followed today and made the card look broken. Offsets 0-7 are therefore all filled — keep every offset in that range populated.",
+  "_comment": "Real SKM canteen menu captured 2026-09-04 from the public jídelní lístek — no personal data. Days are authored as dayOffset from 'now' and materialised by dev/menuFixture.ts, so the jídelníček card and sheet stay verifiable at localhost forever. The extension gets the real page through the content-script proxy; the dev webapp has no content script, so fetchViaProxy hangs and this stands in. The capture day was a Friday, so offsets 1-2 were the weekend SKM publishes nothing for and the capture has no rows there; rebasing pins offset 0 to today whatever weekday that is, which slid that hole onto whichever two days followed today and made the card look broken. Offsets 0-7 are therefore all filled — keep every offset in that range populated.",
   "outlets": [
     {
       "outlet": "X",
-      "hours": ["Po-Čt 11:00 - 15:00", "Pá 11:00 - 13:30"],
       "days": [
         {
           "dayOffset": 0,
@@ -132,7 +131,6 @@
     },
     {
       "outlet": "KA",
-      "hours": ["Po-Čt 11:30-14:00", "Pá 11:30-13:30"],
       "days": [
         {
           "dayOffset": 0,
@@ -220,7 +218,6 @@
     },
     {
       "outlet": "JAK",
-      "hours": ["Po-Čt 11:00-14:00", "Pá 11:00-13:30"],
       "days": [
         {
           "dayOffset": 0,

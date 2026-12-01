@@ -1,5 +1,6 @@
 import type { PizzaItem, PizzeriaMenu } from '../types/menuTypes';
-import { boardHours, clean } from './skmBoard';
+
+const clean = (s: string | null | undefined) => (s ?? '').replace(/\s+/g, ' ').trim();
 
 /**
  * SKM prints the pizzas in capitals ("04. PIZZA ČTYŘI DRUHY SÝRŮ"), while every
@@ -22,6 +23,14 @@ export function sentenceCase(name: string): string {
 function price(cell: Element | undefined): number | null {
   const n = parseFloat(clean(cell?.textContent).replace(',', '.'));
   return Number.isFinite(n) ? n : null;
+}
+
+/** The text of the notice board, one entry per `<br>`/paragraph/line. */
+function boardLines(board: Element): string[] {
+  const copy = board.cloneNode(true) as Element;
+  copy.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+  copy.querySelectorAll('p').forEach((p) => p.append('\n'));
+  return (copy.textContent ?? '').split('\n').map(clean).filter(Boolean);
 }
 
 /**
@@ -58,6 +67,8 @@ export function parsePizzeria(doc: Document): PizzeriaMenu | null {
   if (pizzas.length === 0) return null;
 
   const board = root.querySelector('.notice-board');
-  const { address, hours } = board ? boardHours(board) : { address: '', hours: [] };
+  // First line is the title ("Pizzerie"), second the address, the rest hours.
+  const [, address = '', ...rest] = board ? boardLines(board) : [];
+  const hours = rest.filter((line) => !/:$/.test(line)).map((line) => line.replace(/[,.]$/, ''));
   return { address, hours, pizzas };
 }

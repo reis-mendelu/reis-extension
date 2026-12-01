@@ -7,7 +7,6 @@ interface FixtureDay {
 }
 interface FixtureOutlet {
   outlet?: string;
-  hours?: string[];
   days?: FixtureDay[];
 }
 
@@ -31,7 +30,6 @@ export function rebaseMenuFixture(fixture: unknown, now: Date): OutletMenu[] {
     const days = Array.isArray(o.days) ? o.days : [];
     return {
       outlet: o.outlet ?? '',
-      hours: Array.isArray(o.hours) ? o.hours : [],
       // Filtered before mapping: `menuSeed` runs this at startup, so one null
       // entry in the fixture would throw on `d.dayOffset` and take the whole
       // dev boot with it.
