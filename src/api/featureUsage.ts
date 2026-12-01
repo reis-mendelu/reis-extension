@@ -6,6 +6,7 @@ import { logError } from '../utils/reportError';
 import { hasDataConsent } from '../utils/firefoxDataConsent';
 import { claimFirstOpen, confirmOpen, releaseOpen } from '../services/spolky/countedOpens';
 import { currentSchool } from '../utils/school';
+import type { School } from '../utils/school';
 
 /**
  * The counters reIS keeps about its own features, and the per-event map view
@@ -123,9 +124,9 @@ export type FeatureSignal = (typeof FEATURE_SIGNALS)[number];
  * all 164 rows ever labelled `platform = 'web'` written by a harness rather
  * than a student.
  */
-function writesAllowed(): boolean {
+function writesAllowed(school: School = currentSchool): boolean {
   // A school without the counters (VŠE at launch) sends reIS nothing at all.
-  if (!currentSchool.has('usageCounts')) return false;
+  if (!school.has('usageCounts')) return false;
   return !isDemoMode() && !isHarnessEnabled(import.meta.env);
 }
 
@@ -158,8 +159,17 @@ export function __resetFeatureSignalsForTests(): void {
  * other outcome, including a build that never writes and declined consent, is
  * settled and resolves `true`.
  */
-export async function trackFeatureSignal(signal: FeatureSignal): Promise<boolean> {
-  if (!writesAllowed()) return true;
+export async function trackFeatureSignal(
+  signal: FeatureSignal,
+  /**
+   * The school to label the count with. Only the toolbar popup and the
+   * background pass one: they run outside any school's page, so `currentSchool`
+   * is MENDELU there (utils/installSchoolMendelu.ts) whatever school the count
+   * is about.
+   */
+  school: School = currentSchool
+): Promise<boolean> {
+  if (!writesAllowed(school)) return true;
   if (sentSignals.has(signal)) return true;
   sentSignals.add(signal);
   // Latched before the await so two concurrent calls cannot both send; released
@@ -172,7 +182,7 @@ export async function trackFeatureSignal(signal: FeatureSignal): Promise<boolean
     const { error } = await supabase.rpc('track_feature_usage_v2', {
       p_install_id: await getInstallId(),
       p_feature: signal,
-      p_school: currentSchool.id,
+      p_school: school.id,
     });
     if (error) {
       sentSignals.delete(signal);

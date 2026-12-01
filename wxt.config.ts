@@ -10,6 +10,16 @@ import {
   isHostSwapPlugin,
   swapManifest,
 } from './scripts/isHostSwap';
+import { SCHOOL_PROFILES } from './src/utils/schoolProfiles';
+import { OPTIONAL_SCHOOL_IDS, originPattern } from './src/utils/schoolPermissions';
+
+// The other UIS schools' IS hosts (spec 2026-12-01, Q12). OPTIONAL, granted
+// from the toolbar popup: a new REQUIRED host disables every existing Chrome
+// install on update until the student accepts (lab 2026-11-14). A per-school
+// build's own host is required already (scripts/isHostSwap.ts), so it is left out.
+const otherSchoolHosts = OPTIONAL_SCHOOL_IDS.map((id) => SCHOOL_PROFILES[id].host).filter(
+  (host) => host !== IS_HOST
+);
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
@@ -90,7 +100,19 @@ export default defineConfig({
     // review than blanket request-blocking would.
     //
     // MV3 only — the Firefox build is MV2 and the hook above strips it.
-    permissions: ['storage', 'unlimitedStorage', 'alarms', 'declarativeNetRequestWithHostAccess'],
+    //
+    // `scripting` registers the content script at a school the student switched
+    // reIS on for (src/background/schoolScripts.ts); `activeTab` lets the popup
+    // read the tab in front to preselect the school. Neither has an install
+    // warning, so neither disables reIS on update (scripts/lib/manifestPermissions.ts).
+    permissions: [
+      'storage',
+      'unlimitedStorage',
+      'alarms',
+      'declarativeNetRequestWithHostAccess',
+      'scripting',
+      'activeTab',
+    ],
     // The campus map's basemap comes from OpenStreetMap, whose tile usage
     // policy blocks traffic it cannot attribute to a named app — and the block
     // is silent: every tile returns a 403 "not following the tile usage policy"
@@ -138,8 +160,12 @@ export default defineConfig({
       'https://hei.api.uni-foundation.eu/*',
       'https://photon.komoot.io/*',
     ],
+    // WXT moves these into `optional_permissions` for Firefox's MV2 build.
+    optional_host_permissions: otherSchoolHosts.map(originPattern),
     action: {
-      default_popup: 'main.html',
+      // Its own small page (src/entrypoints/popup), not the app: main.html in a
+      // popup rendered as an empty square.
+      default_popup: 'popup.html',
     },
     browser_specific_settings: {
       gecko: {
@@ -184,7 +210,9 @@ export default defineConfig({
           'reIS_logo.svg',
           'fonts/*',
         ],
-        matches: ['https://is.mendelu.cz/*'],
+        // Not a permission (Chrome builds no PermissionSet from it), so the
+        // other schools' hosts here cannot disable reIS on update.
+        matches: ['https://is.mendelu.cz/*', ...otherSchoolHosts.map(originPattern)],
       },
     ],
   },

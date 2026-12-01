@@ -1886,5 +1886,12 @@
   },
   "guides": {
     "help": "Help"
+  },
+  "popup": {
+    "open": "Open reIS in IS",
+    "yourSchool": "Your school",
+    "otherSchool": "Another school",
+    "enable": "Turn on reIS for {school}",
+    "enableHint": "Your browser will ask whether reIS may use {host}."
   }
 }

@@ -48,6 +48,8 @@ import {
   __resetCountedOpensForTests,
   __forgetCountedOpensMemoryForTests,
 } from '../../services/spolky/countedOpens';
+import { schoolFor } from '../../utils/school';
+import { SCHOOL_PROFILES } from '../../utils/schoolProfiles';
 import {
   trackFeatureSignal,
   trackMapEventView,
@@ -73,6 +75,22 @@ describe('featureUsage', () => {
       p_install_id: 'install-1',
       p_feature: 'map_dwell_3s',
       p_school: 'vse',
+    });
+  });
+
+  // The popup and the background run as MENDELU; the count is about the
+  // school they name.
+  it('labels the count with the school passed in, and asks that school about counts', async () => {
+    const czu = { ...schoolFor(SCHOOL_PROFILES.czu), has: () => false };
+
+    await trackFeatureSignal('map_dwell_3s', czu);
+    expect(rpc).not.toHaveBeenCalled();
+
+    await trackFeatureSignal('map_dwell_3s', { ...czu, has: () => true });
+    expect(rpc).toHaveBeenCalledWith('track_feature_usage_v2', {
+      p_install_id: 'install-1',
+      p_feature: 'map_dwell_3s',
+      p_school: 'czu',
     });
   });
 
