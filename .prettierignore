@@ -45,3 +45,15 @@ docs/design/*.html
 # who does is whoever just built an APK, on gates that are otherwise at zero.
 android/app/build
 android/capacitor-cordova-android-plugins/build
+
+# A school's anonymised IS dump, replayed byte for byte by scripts/lib/replayFetch.ts.
+# Same reason as the IS fixtures above: what IS sent, not code we maintain.
+scripts/replay-dumps/**
+# Golden snapshots (MENDELU parser output, school replays). Written by the tests
+# in exactly the form they compare (src/test/golden/goldenJson.ts); reformatted,
+# every one of them would fail.
+**/__golden__/**
+# Written by `npm run check:manifest -- --write` in the form the check reads.
+scripts/manifest-baseline.json
+# Real built manifests of past releases (manifestPermissions.test.ts), kept as wxt wrote them.
+scripts/lib/__tests__/fixtures/manifests/**

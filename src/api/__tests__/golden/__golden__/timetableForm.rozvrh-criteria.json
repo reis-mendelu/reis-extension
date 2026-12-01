@@ -1,0 +1,80 @@
+{
+  "result": {
+    "criteria": {
+      "programmes": [
+        {
+          "programId": "1892",
+          "shortCode": "B-EAM",
+          "name": "Ekonomika a management"
+        },
+        {
+          "programId": "3066",
+          "shortCode": "B-EM",
+          "name": "Ekonomika a management"
+        },
+        {
+          "programId": "1889",
+          "shortCode": "B-F",
+          "name": "Finance"
+        },
+        {
+          "programId": "1888",
+          "shortCode": "B-FS",
+          "name": "Finanční služby"
+        },
+        {
+          "programId": "2686",
+          "shortCode": "N-F",
+          "name": "Finance"
+        }
+      ],
+      "years": [
+        1,
+        2,
+        3
+      ]
+    },
+    "courses": [
+      {
+        "code": "EBC-FT",
+        "name": "Finanční trhy",
+        "predmetId": "164066"
+      },
+      {
+        "code": "EBC-MT",
+        "name": "Matematika",
+        "predmetId": "164227"
+      },
+      {
+        "code": "EBA-OTF",
+        "name": "Odborná terminologie v AJ: Finance",
+        "predmetId": "164068"
+      },
+      {
+        "code": "EBA-MAR",
+        "name": "Marketing 1 v AJ",
+        "predmetId": "164024"
+      },
+      {
+        "code": "EBA-MI",
+        "name": "Mikroekonomie 1 v AJ",
+        "predmetId": "164120"
+      },
+      {
+        "code": "EBA-MT",
+        "name": "Matematika v AJ",
+        "predmetId": "164118"
+      },
+      {
+        "code": "EBA-PE",
+        "name": "Podniková ekonomika 1 v AJ",
+        "predmetId": "164119"
+      },
+      {
+        "code": "EBA-FT",
+        "name": "Finanční trhy v AJ",
+        "predmetId": "164023"
+      }
+    ]
+  }
+}

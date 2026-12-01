@@ -128,3 +128,16 @@ jobs:
         run: |
           set -euo pipefail
           test ! -f dist-web/dev-real-data.json
+
+      # The browser extension's permissions (spec 2026-12-01 §2). A new required
+      # host or static content-script match disables reIS on update for every
+      # default Chrome Web Store install until the student accepts it, and holds
+      # the Firefox update (v5.7.0 did it with sklubpixie.cz). Here, in a job
+      # branch protection requires and the release gate reads per SHA, because no
+      # other PR job builds the extension: a separate job would not block a merge.
+      - name: Build the extension (Chrome MV3, Firefox MV2)
+        env:
+          WXT_RUNNER_DISABLED: 'true'
+        run: npx wxt build && npx wxt build --browser firefox
+      - name: Extension permissions match the last release
+        run: npm run check:manifest

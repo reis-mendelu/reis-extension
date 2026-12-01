@@ -3,7 +3,13 @@ import { parseRequiredInt, parseOptionalInt, ParserError } from '../utils/parser
 import { logError } from '../utils/reportError';
 import { STUDY_PLAN_SORT_PARAM, repeatedSemesterTitles } from './studyPlanSortMode';
 import { boldSpans, rowHeadingText } from './studyPlanHeading';
-import { hasStudiedOnlyView, labelledGroupHeading } from './studyPlanGroupLayout';
+import {
+  addGroupOption,
+  dropStudiedOptions,
+  hasStudiedOnlyView,
+  isGroupOptionRow,
+  labelledGroupHeading,
+} from './studyPlanGroupLayout';
 import { studyPlanPageShape, studyPlanSubjectCount } from './studyPlanPageShape';
 import { classifyIsPage, notUnderstood } from './isPage';
 import type {
@@ -253,7 +259,7 @@ export function parseStudyPlanDOM(doc: Document, lang: Lang): StudyPlan {
       continue;
     }
 
-    if (studiedOnly && row.classList.contains('predmety_vse')) continue;
+    const asOption = isGroupOptionRow(row, studiedOnly);
 
     if (row.classList.contains('predmety_vse') || row.classList.contains('uis-hl-table')) {
       if ((row.textContent || '').includes(L.noSubjectsMessage)) continue;
@@ -313,6 +319,11 @@ export function parseStudyPlanDOM(doc: Document, lang: Lang): StudyPlan {
           fulfillmentDate,
         };
 
+        if (asOption) {
+          addGroupOption(currentGroup, subject);
+          continue;
+        }
+
         if (!currentGroup && currentBlock) {
           currentGroup = { name: L.fallbackGroupName, statusDescription: '', subjects: [] };
           currentBlock.groups.push(currentGroup);
@@ -324,6 +335,8 @@ export function parseStudyPlanDOM(doc: Document, lang: Lang): StudyPlan {
       }
     }
   }
+
+  if (studiedOnly) dropStudiedOptions(blocks);
 
   const zameranis = extractZameranis(doc, lang);
   const descriptions = extractZameraniDescriptions(doc, lang);

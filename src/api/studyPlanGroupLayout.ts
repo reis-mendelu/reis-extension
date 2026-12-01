@@ -14,7 +14,11 @@
  *    (studied only). InSIS's script hides `.predmety_vse` on load, and the page
  *    has "Zobrazit všechny předměty skupiny" toggles for it. MENDELU's page has
  *    no toggle and prints only `predmety_vse` rows, which are its whole plan.
+ *    In the studied-only view the `predmety_vse` rows are kept apart as the
+ *    group's other options (`SubjectGroup.options`), never as its subjects.
  */
+
+import type { SemesterBlock, SubjectGroup, SubjectStatus } from '../types/studyPlan';
 
 const SUBJECT_ROW_CLASSES = ['predmety_vse', 'predmety', 'uis-hl-table'];
 
@@ -49,4 +53,26 @@ export function labelledGroupHeading(
 /** True when the page offers InSIS's studied-only view next to the all-subjects one. */
 export function hasStudiedOnlyView(doc: Document): boolean {
   return doc.querySelector('[id^="zobraz_vse_"], .zobraz_zapsane') !== null;
+}
+
+/** A row of the group's whole catalogue, in InSIS's studied-only view only. */
+export function isGroupOptionRow(row: Element, studiedOnly: boolean): boolean {
+  return studiedOnly && row.classList.contains('predmety_vse');
+}
+
+/** Keep a catalogue row as one of the group's other options. */
+export function addGroupOption(group: SubjectGroup | null, subject: SubjectStatus): void {
+  if (group) (group.options ??= []).push(subject);
+}
+
+/** An option already listed as studied is not another option; none left, no key. */
+export function dropStudiedOptions(blocks: SemesterBlock[]): void {
+  for (const block of blocks)
+    for (const group of block.groups) {
+      if (!group.options) continue;
+      const studied = new Set(group.subjects.map((s) => s.code));
+      const rest = group.options.filter((s) => !studied.has(s.code));
+      if (rest.length > 0) group.options = rest;
+      else delete group.options;
+    }
 }

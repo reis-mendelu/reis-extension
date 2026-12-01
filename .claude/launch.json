@@ -63,6 +63,13 @@
       "runtimeArgs": ["run", "dev:web:short-exam"],
       "port": 3000,
       "autoPort": true
+    },
+    {
+      "name": "reis-webapp-vse",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": ["REIS_FIXTURE=vseStudyPlan", "npx", "vite", "--config", "vite.web.config.ts"],
+      "port": 3000,
+      "autoPort": true
     }
   ]
 }

@@ -51,6 +51,12 @@ release PR is the last gate: walk its checklist before merging.
      `release-tag.yml` refuses to tag
    - `release-notes/<version>.cs.txt` with the agreed text — the Release gate
      fails the PR without it
+   - `npx wxt build && npx wxt build --browser firefox && npm run check:manifest -- --write`:
+     `scripts/manifest-baseline.json` becomes this release's permissions. CI's
+     `check:manifest` compares every later PR with it. If the file changes for
+     any reason other than the `release` line or a warning-free permission (in
+     `WARNING_FREE`, `scripts/lib/manifestPermissions.ts`), stop: a required host
+     or static match changed, and that disables reIS for existing Chrome installs.
    - Commit `chore: bump to X.Y.Z - <description>`, PR into `test`, merge it
 
 5. **Re-run `npm run release:preflight -- --version X.Y.Z`**, then **open the

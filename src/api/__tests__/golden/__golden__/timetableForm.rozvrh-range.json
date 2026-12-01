@@ -1,0 +1,37 @@
+{
+  "result": [
+    {
+      "id": "5770",
+      "z": "20260921",
+      "k": "20261213",
+      "label": "Kombinovaná forma",
+      "period": "ZS 2026/2027",
+      "faculty": "PEF",
+      "form": "kombinovaná",
+      "start": "14.09.2026",
+      "end": "20.12.2026"
+    },
+    {
+      "id": "5766",
+      "z": "20260921",
+      "k": "20261213",
+      "label": "Prezenční forma FRRMS",
+      "period": "ZS 2026/2027",
+      "faculty": "FRRMS",
+      "form": "prezenční",
+      "start": "21.09.2026",
+      "end": "20.12.2026"
+    },
+    {
+      "id": "5769",
+      "z": "20260921",
+      "k": "20261213",
+      "label": "Prezenční forma",
+      "period": "ZS 2026/2027",
+      "faculty": "PEF",
+      "form": "prezenční",
+      "start": "21.09.2026",
+      "end": "20.12.2026"
+    }
+  ]
+}
