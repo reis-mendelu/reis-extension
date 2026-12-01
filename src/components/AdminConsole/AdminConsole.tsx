@@ -15,6 +15,7 @@ import { SocietyAccountsPanel } from './SocietyAccountsPanel';
 import { SocietiesPanel } from './SocietiesPanel';
 import { ChangeMyPasswordForm } from './ChangeMyPasswordForm';
 import { AdminStatsPanel } from './AdminStatsPanel';
+import { SchoolInstallsCard } from './SchoolInstallsCard';
 import { AdminQuestionsPanel } from './AdminQuestionsPanel';
 
 /**
@@ -156,7 +157,13 @@ export function AdminConsole() {
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto p-2">
             {isReisAdmin && pane === 'suggestions' && <SuggestionsInbox />}
-            {isReisAdmin && pane === 'stats' && <AdminStatsPanel />}
+            {/* Installs per school on top: desktop only (schoolInstallsIsDesktopOnly.test.ts). */}
+            {isReisAdmin && pane === 'stats' && (
+              <>
+                <SchoolInstallsCard />
+                <AdminStatsPanel />
+              </>
+            )}
             {isReisAdmin && pane === 'questions' && (
               <div className="mx-auto w-full max-w-2xl">
                 <AdminQuestionsPanel />

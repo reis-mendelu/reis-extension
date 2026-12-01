@@ -1,7 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ALL_FEATURES, SCHOOL_PROFILES, type Feature } from '../../utils/schoolProfiles';
+import {
+  ALL_FEATURES,
+  COUNTED_AT_EVERY_SCHOOL,
+  SCHOOL_PROFILES,
+  type Feature,
+} from '../../utils/schoolProfiles';
 
 /**
  * A build for another UIS school (`REIS_SCHOOL=vse|czu`, scripts/isHostSwap.ts)
@@ -16,10 +21,17 @@ import { ALL_FEATURES, SCHOOL_PROFILES, type Feature } from '../../utils/schoolP
 const read = (p: string) => readFileSync(resolve(process.cwd(), 'src', p), 'utf8');
 
 describe('school profiles in the build', () => {
-  it("VŠE's profile has none of MENDELU's own features, the map first", () => {
-    expect(SCHOOL_PROFILES.vse.features.campusMap).toBe(false);
-    expect(ALL_FEATURES.filter((f) => SCHOOL_PROFILES.vse.features[f])).toEqual([]);
-  });
+  // The daily count and reports are every school's since December 2026
+  // (everySchoolCounts.test.ts); everything else stays MENDELU's.
+  it.each(Object.values(SCHOOL_PROFILES).filter((p) => p.id !== 'mendelu'))(
+    "$id's profile has none of MENDELU's own features, the map first",
+    (profile) => {
+      expect(profile.features.campusMap).toBe(false);
+      expect(
+        ALL_FEATURES.filter((f) => profile.features[f] && !COUNTED_AT_EVERY_SCHOOL.includes(f))
+      ).toEqual([]);
+    }
+  );
 
   /**
    * Every gate, by file. A feature listed twice is gated in two places: removing
@@ -63,7 +75,7 @@ describe('school profiles in the build', () => {
     // events, pins and venues (novinky or campusMap, one helper).
     'store/useAppStore.ts': ['novinky', 'novinky', 'novinky', 'campusMap'],
     // Nothing is sent to reIS at all without the counts: the daily count and
-    // every feature counter (VŠE at launch, docs/privacy-policy-vse.md).
+    // every feature counter (the per-school VŠE build, docs/privacy-policy-vse.md).
     'api/feedback.ts': ['usageCounts'],
     'api/featureUsage.ts': ['usageCounts'],
     'components/SearchBar/useSearch.ts': ['facultySearchScope'],

@@ -175,6 +175,26 @@ describe('AdminConsole', () => {
     expect(container.querySelector('aside')!.className).toContain('w-full');
   });
 
+  // Spec 2026-12-01, Q26: one card, daily installs per school, on top of the
+  // page. Desktop console only (schoolInstallsIsDesktopOnly.test.ts).
+  it('shows installs per school at the top of Statistiky', () => {
+    loggedIn({
+      adminRole: 'reis_admin',
+      adminAssociationId: null,
+      adminActiveAssociationId: null,
+      adminSchoolInstalls: {
+        schools: [{ school: 'czu', today: 12, d7: 40, d30: 77 }],
+      },
+    } as never);
+    render(<AdminConsole />);
+    expect(screen.queryByRole('region', { name: 'Instalace podle školy' })).toBeNull();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Statistiky' }));
+
+    expect(screen.getByRole('region', { name: 'Instalace podle školy' })).toBeInTheDocument();
+    expect(screen.getByText('ČZU')).toBeInTheDocument();
+  });
+
   it('gives the width back when leaving Statistiky', () => {
     loggedIn({ adminRole: 'reis_admin', adminAssociationId: null, adminActiveAssociationId: null });
     const { container } = render(<AdminConsole />);

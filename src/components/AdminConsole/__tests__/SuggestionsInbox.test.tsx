@@ -54,6 +54,21 @@ describe('SuggestionsInbox', () => {
   // This pins the class that makes it possible: without min-w-0 the flex item's
   // default min-width:auto holds it at the width of an unbreakable title and
   // the row scrolls sideways, pushing the type badge off screen.
+  // Reports come from every UIS school since December 2026 (spec 2026-12-01,
+  // Q9): a VŠE or ČZU bug must not read as a MENDELU one. MENDELU, the default
+  // and nearly every report, stays unlabelled.
+  it("names the school a report came from, unless it is MENDELU's", () => {
+    useAppStore.setState({
+      suggestions: [
+        { ...row, id: 1, title: 'From MENDELU', school: 'mendelu' },
+        { ...row, id: 2, title: 'From ČZU', school: 'czu' },
+      ],
+    });
+    render(<SuggestionsInbox />);
+    expect(screen.getByText('ČZU')).toBeInTheDocument();
+    expect(screen.queryByText('MENDELU')).toBeNull();
+  });
+
   it('lets the title shrink so a long unbroken title can wrap', () => {
     useAppStore.setState({ suggestions: [{ ...row, title: 'A'.repeat(120) }] });
     render(<SuggestionsInbox />);

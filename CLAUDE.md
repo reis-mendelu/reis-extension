@@ -11,8 +11,9 @@ React app into IS Mendelu pages), an **iOS app** and an **Android app** (both
 Capacitor, same React app). A fourth, headless one, **reIS for Claude** (`mcp/`),
 is described below. All processing is client-side: academic records stay on
 the device and are never intercepted, sent to or stored by reIS anywhere else;
-the only things derived from the student that reach Supabase are the faculty
-and base programme labels on the daily count (see "What reIS still sends").
+the only things derived from the student that reach Supabase are the school,
+and at MENDELU the faculty and base programme labels, on the daily count (see
+"What reIS still sends").
 The one recipient beyond IS is Claude
 (Anthropic) in reIS for Claude: the IS data a student asks about goes into
 their own Claude chat, by their choice; it never passes through reIS.
@@ -418,10 +419,12 @@ Only these, all disclosed in `docs/privacy-policy-app.md`:
    from the student. Deliberately counts installs, not people. The UUID is stable, so daily rows link
    across days, and the same UUID is on the survey and the feature counters (4), so those rows
    join per install to school, faculty, platform, programme and app version. The policy says so; none of it carries
-   a name, student number or IS account. The school (`mendelu`/`vse`/`czu`, November 2026) is a
+   a name, student number or IS account. The school (one of the 12 UIS ids in `SCHOOL_PROFILES`
+   since December 2026; every school sends the count and reports) is a
    column with default `'mendelu'`, so released builds' v1 calls land as MENDELU;
-   `track_daily_usage_v2` takes it explicitly and stores faculty and programme for MENDELU only.
-   Every admin/stats function counts `school = 'mendelu'` only.
+   `track_daily_usage_v2` takes it explicitly and stores faculty and programme for MENDELU only
+   (the client sends neither from another school). Every admin/stats function counts
+   `school = 'mendelu'` only, except `school_installs`, the console's per-school card.
 2. **Feedback the student typed** — via the `submit_suggestion` RPC (`src/api/suggestions.ts`),
    with screen name, app version, browser, viewport and the school (`submit_suggestion_v4`).
 3. **Society event view/click counters** — a post row id and nothing else. Views are

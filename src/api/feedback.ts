@@ -83,8 +83,9 @@ function pragueDay(): string {
  */
 export function trackDailyUsage(): Promise<void> {
   if (isDemoMode()) return Promise.resolve();
-  // A school without the count (VŠE at launch) sends reIS nothing at all, so
-  // nothing is attempted, not even against the build's cut-off Supabase host.
+  // A school without the count (the per-school VŠE build, utils/school.ts)
+  // sends reIS nothing at all, so nothing is attempted, not even against that
+  // build's cut-off Supabase host.
   if (!currentSchool.has('usageCounts')) return Promise.resolve();
 
   // A dev server and the deployed preview are not installs, and counting them
@@ -126,10 +127,18 @@ async function writeDailyUsage(): Promise<boolean> {
   // totals until 2026-10-13. The student number is read as a gate only and is
   // never sent.
   if (!params?.studentId) return false;
-  const faculty = params?.facultyLabel ?? null;
+  // Faculty and programme are MENDELU's labels. Every other UIS school sends
+  // the count with its school and nothing else derived from the student (spec
+  // 2026-12-01, Q9): a ČZU "PEF" is not MENDELU's PEF. The database drops them
+  // for another school too; they are not sent in the first place.
+  // By id, not a feature: these are MENDELU's own labels by definition (the
+  // database whitelists MENDELU's faculties and stores them for 'mendelu' only),
+  // not a capability another school could be given.
+  const mendelu = currentSchool.id === 'mendelu';
+  const faculty = mendelu ? (params.facultyLabel ?? null) : null;
   // The base code only ('B-OI', never 'B-OI-ZBOI'): an aggregate label like
   // faculty, disclosed in privacy/disclosures.ts and sent nowhere else.
-  const programme = baseProgramme(params?.studyProgram);
+  const programme = mendelu ? baseProgramme(params.studyProgram) : null;
   const kind = getPlatform().kind;
   // @capacitor/core imported lazily, and only on the capacitor branch, so the
   // extension bundle never pulls it in — the same reason client.ts's
@@ -147,8 +156,8 @@ async function writeDailyUsage(): Promise<boolean> {
   // getAppVersion's fallback for "unknown", not a release.
   const version = getAppVersion();
 
-  // The school this build is for: one more group label, the same on every
-  // install of the build. Faculty and programme are stored for MENDELU only.
+  // The school whose IS this runs on: one more group label, the same for
+  // every student there.
   const { error } = await supabase.rpc('track_daily_usage_v2', {
     p_student_id: await getInstallId(),
     p_school: currentSchool.id,
