@@ -6,23 +6,8 @@ import { useAppStore } from '../../../store/useAppStore';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
 import { buySupport, restoreSupport } from '../../../mobile/support';
-import type { SupportProduct } from '../../../mobile/purchases';
 import { formatBadgeDate, PRESELECTED_PRODUCT_ID } from '../../../utils/supportBadge';
-
-/** "99 Kč" from the store's amount; the store's own text when it is not whole. */
-export function priceLabel(p: SupportProduct, language: string): string {
-  if (!Number.isInteger(p.price)) return p.priceString;
-  try {
-    return new Intl.NumberFormat(language === 'cz' ? 'cs-CZ' : 'en-GB', {
-      style: 'currency',
-      currency: p.currencyCode,
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(p.price);
-  } catch {
-    return p.priceString;
-  }
-}
+import { priceLabel } from './supportPrice';
 
 /**
  * Podpořit reIS (spec docs/superpowers/specs/2026-12-01-podporit-reis-design.md):

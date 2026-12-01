@@ -40,7 +40,10 @@ async function merge(end: string | null, where: string): Promise<void> {
 export async function loadSupport(): Promise<void> {
   try {
     const kept = (await IndexedDBService.get('meta', SUPPORTER_UNTIL_KEY)) as string | undefined;
-    if (kept) useAppStore.getState().setSupporterUntil(laterEnd(useAppStore.getState().supporterUntil, kept));
+    if (kept)
+      useAppStore
+        .getState()
+        .setSupporterUntil(laterEnd(useAppStore.getState().supporterUntil, kept));
   } catch (e) {
     logError('Mobile.support.load', e);
   }
@@ -51,13 +54,17 @@ export async function loadSupport(): Promise<void> {
   try {
     // Quietly: the history this Apple ID already has, with no sign-in prompt.
     // It is how a reinstalled iPhone gets its badge back without a tap.
-    await merge(badgeEndFromPurchases(await store.history({ sync: false })), 'Mobile.support.history');
+    await merge(
+      badgeEndFromPurchases(await store.history({ sync: false })),
+      'Mobile.support.history'
+    );
   } catch (e) {
     logError('Mobile.support.history', e);
   }
 }
 
-export type SupportBuyResult = Exclude<BuyResult, { kind: 'bought' }> | { kind: 'bought'; end: string };
+export type SupportBuyResult =
+  Exclude<BuyResult, { kind: 'bought' }> | { kind: 'bought'; end: string };
 
 /** Chip → "Podpořit za 99 Kč" → the store's own confirm. */
 export async function buySupport(productId: string): Promise<SupportBuyResult> {
@@ -71,16 +78,17 @@ export async function buySupport(productId: string): Promise<SupportBuyResult> {
 }
 
 export type SupportRestoreResult =
-  | { kind: 'restored'; end: string }
-  | { kind: 'none' }
-  | { kind: 'failed' };
+  { kind: 'restored'; end: string } | { kind: 'none' } | { kind: 'failed' };
 
 /** Obnovit nákupy (iOS): the store syncs, and a valid badge comes back. */
 export async function restoreSupport(): Promise<SupportRestoreResult> {
   const store = await supportStore();
   if (!store?.restorable) return { kind: 'none' };
   try {
-    await merge(badgeEndFromPurchases(await store.history({ sync: true })), 'Mobile.support.restore');
+    await merge(
+      badgeEndFromPurchases(await store.history({ sync: true })),
+      'Mobile.support.restore'
+    );
   } catch (e) {
     logError('Mobile.support.restore', e);
     return { kind: 'failed' };

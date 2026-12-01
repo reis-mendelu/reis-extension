@@ -50,7 +50,9 @@ function walk(dir: string): string[] {
 
 const rel = (p: string) => relative(root, p);
 const phoneTree = (p: string) =>
-  p.startsWith('src/components/mobile/') || p.startsWith('src/mobile/') || p.startsWith('capacitor/');
+  p.startsWith('src/components/mobile/') ||
+  p.startsWith('src/mobile/') ||
+  p.startsWith('capacitor/');
 
 describe('Podpořit reIS is phone-only', () => {
   it('the phone has the chip in Profil and the sheet on the stack', () => {
@@ -102,7 +104,9 @@ describe('Podpořit reIS is phone-only', () => {
     ]
       .map(rel)
       .filter((p) =>
-        /stripe\.com|ko-fi\.com|buymeacoffee|paypal\.(me|com)|patreon\.com|revolut\.me/i.test(read(p))
+        /stripe\.com|ko-fi\.com|buymeacoffee|paypal\.(me|com)|patreon\.com|revolut\.me/i.test(
+          read(p)
+        )
       );
     expect(offenders).toEqual([]);
   });

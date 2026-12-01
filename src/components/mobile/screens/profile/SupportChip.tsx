@@ -75,7 +75,12 @@ export function SupporterHeart() {
       aria-label={t('mobile.support.badgeLabel')}
       className="absolute -bottom-0.5 -right-0.5 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-base-100"
     >
-      <Heart size={11} strokeWidth={2.5} aria-hidden className="fill-current text-[var(--tone-error)]" />
+      <Heart
+        size={11}
+        strokeWidth={2.5}
+        aria-hidden
+        className="fill-current text-[var(--tone-error)]"
+      />
     </span>
   );
 }

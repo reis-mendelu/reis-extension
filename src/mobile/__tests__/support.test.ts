@@ -84,7 +84,10 @@ describe('Podpořit reIS on the phone', () => {
     useAppStore.setState({ supporterUntil: current });
     setSupportStore(
       fakeStore({
-        buy: vi.fn(async () => ({ kind: 'bought' as const, purchaseDate: new Date().toISOString() })),
+        buy: vi.fn(async () => ({
+          kind: 'bought' as const,
+          purchaseDate: new Date().toISOString(),
+        })),
       })
     );
     await buySupport('cz.reis.support.49');
@@ -119,7 +122,9 @@ describe('Podpořit reIS on the phone', () => {
     setSupportStore(
       fakeStore({
         restorable: true,
-        history: vi.fn(async () => [{ productIdentifier: 'cz.reis.support.249', purchaseDate: recent }]),
+        history: vi.fn(async () => [
+          { productIdentifier: 'cz.reis.support.249', purchaseDate: recent },
+        ]),
       })
     );
     const r = await restoreSupport();

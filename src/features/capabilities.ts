@@ -69,6 +69,14 @@ export const CAPABILITIES = {
     },
     mobile: 'present',
   },
+  /** Podpořit reIS: the Profil chip, the support sheet and the store purchase. */
+  support: {
+    desktop: {
+      omitted:
+        'Dominik 2026-12-01: cut the extension for now. The phones sell a 30-day badge through App Store / Google Play billing; the extension has no store and gets no link (src/test/guards/supportIsPhoneOnly.test.ts).',
+    },
+    mobile: 'present',
+  },
   erasmus: {
     desktop: 'present',
     mobile: {

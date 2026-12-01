@@ -25,7 +25,12 @@ vi.mock('../../services/storage/IndexedDBService', () => ({
 
 const plugin = vi.hoisted(() => ({
   loaded: 0,
-  products: [] as { identifier: string; price: number; priceString: string; currencyCode: string }[],
+  products: [] as {
+    identifier: string;
+    price: number;
+    priceString: string;
+    currencyCode: string;
+  }[],
 }));
 vi.mock('@capgo/native-purchases', () => {
   plugin.loaded++;

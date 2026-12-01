@@ -10,7 +10,8 @@ const buySupport = vi.hoisted(() => vi.fn());
 const restoreSupport = vi.hoisted(() => vi.fn());
 vi.mock('../../../../mobile/support', () => ({ buySupport, restoreSupport }));
 
-import { SupportSheet, priceLabel } from '../SupportSheet';
+import { SupportSheet } from '../SupportSheet';
+import { priceLabel } from '../supportPrice';
 import { useAppStore } from '../../../../store/useAppStore';
 
 const product = (amount: number) => ({
