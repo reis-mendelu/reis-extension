@@ -67,8 +67,8 @@ export function parsePizzeria(doc: Document): PizzeriaMenu | null {
   if (pizzas.length === 0) return null;
 
   const board = root.querySelector('.notice-board');
-  // First line is the title ("Pizzerie"), second the address, the rest hours.
-  const [, address = '', ...rest] = board ? boardLines(board) : [];
-  const hours = rest.filter((line) => !/:$/.test(line)).map((line) => line.replace(/[,.]$/, ''));
-  return { address, hours, pizzas };
+  // First line is the title ("Pizzerie"), second the address. The rest is SKM's
+  // opening hours, deliberately not read.
+  const [, address = ''] = board ? boardLines(board) : [];
+  return { address, pizzas };
 }
