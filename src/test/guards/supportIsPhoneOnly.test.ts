@@ -22,6 +22,7 @@ const PHONE_FILES = [
   'src/components/mobile/screens/profile/SupportChip.tsx',
   'src/components/mobile/screens/profile/ProfileIdentity.tsx',
   'src/components/mobile/sheets/SupportSheet.tsx',
+  'src/components/mobile/sheets/supportPrice.ts',
   'src/components/mobile/sheets/SheetHost.tsx',
   'src/mobile/support.ts',
   'src/mobile/purchases.ts',
