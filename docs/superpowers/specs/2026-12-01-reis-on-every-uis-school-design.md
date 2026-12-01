@@ -25,7 +25,7 @@ schools come along because they cost little once the first two work.
 | Q7 | There is no `reIS pro VŠE` listing (store search finds none, `CWS_VSE_ITEM_ID` is unset). The per-school build is removed. | Replaced by Q2. |
 | Q9 | The daily install count runs at every school with the `school` label only (no faculty or programme outside MENDELU). Reports run at every school. Content (Novinky, societies, map events, venues) stays MENDELU-only. | Per-school counts are the partner number. Released builds read content tables with no school filter. |
 | Q11, Q15 | Name stays "reIS". The description stays "Modernizovaný reIS rozšířený pro IS Mendelu" until the counts show other schools use it. | Dominik: don't advertise it before we see traction. |
-| Q12 | **Other schools' IS hosts are optional permissions.** MENDELU stays the only required host. A student at another school switches reIS on once from the popup. Dominik asked first for reIS to start on its own; accepted by "agreed with the rest" after the lab result below, to be confirmed before PR 4. | Lab, 2026-11-14: a new **required** host installs the update but disables reIS for every default Web Store install until the student accepts (`disable_reasons: [2]`; unpacked and site-restricted installs are exempt); an optional host plus `scripting` updated silently. |
+| Q12 | **Other schools' IS hosts are optional permissions.** MENDELU stays the only required host. A student at another school switches reIS on once from the popup. Dominik asked first for reIS to start on its own; after the lab result below he chose "One click (optional)" (2026-12-01). | Lab, 2026-11-14: a new **required** host installs the update but disables reIS for every default Web Store install until the student accepts (`disable_reasons: [2]`; unpacked and site-restricted installs are exempt); an optional host plus `scripting` updated silently. |
 | Q14 | Firefox gets the same build and the same hosts. | No extra cost. |
 | Q16–Q19, Q27, Q28 | **Send-page**: a student can send us the IS page behind a broken screen, or every page reIS reads for their school, cleaned on the device, shown to them first, sent only on an explicit choice, kept 30 days at most. At every school, MENDELU included. | The student's own page is the only reliable evidence for a school we cannot log in to. |
 | Q20, Q21 | 12 hosts (table below). EUBA and UKF are left out. | Their students study in AiS2, not UIS. |
@@ -230,7 +230,6 @@ IndexedDB problem found by the popup research (its own task); a Slovak UI; EUBA 
 
 ## Dominik's part
 
-- Confirm Q12 (optional hosts) before PR 4 starts.
 - Approve the popup, the unreadable state and the consent screen from screenshots before merge.
 - Approve each PR with a migration (5, 6) before merge: merging to `test` applies it.
 - Message Lukáš Hájek and the VŠE tester for dumps (drafts provided).
