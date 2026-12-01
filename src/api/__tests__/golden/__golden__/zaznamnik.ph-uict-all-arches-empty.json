@@ -1,0 +1,24 @@
+{
+  "result": {
+    "sections": [
+      {
+        "label": "Archy ze cvičení - všichni studenti",
+        "arches": [
+          {
+            "name": "Zápočet",
+            "empty": true,
+            "columns": [],
+            "values": []
+          },
+          {
+            "name": "Duplicitní studia",
+            "empty": true,
+            "columns": [],
+            "values": []
+          }
+        ]
+      }
+    ],
+    "fetchedAt": 1794049200000
+  }
+}

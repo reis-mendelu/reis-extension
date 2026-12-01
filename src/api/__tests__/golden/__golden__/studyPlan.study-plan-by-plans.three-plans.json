@@ -1,0 +1,201 @@
+{
+  "result": {
+    "cz": {
+      "title": "B-EAM prez - ZS 2024/2025",
+      "isFulfilled": true,
+      "creditsAcquired": 0,
+      "creditsRequired": 0,
+      "blocks": [
+        {
+          "title": "1. semestr ZS 2024/2025 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "2. semestr LS 2024/2025 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "3. semestr ZS 2025/2026 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "4. semestr LS 2025/2026 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "5. semestr ZS 2026/2027 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "6. semestr LS 2026/2027 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "1. semestr ZS 2024/2025 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "2. semestr LS 2024/2025 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "3. semestr ZS 2025/2026 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "4. semestr LS 2025/2026 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "5. semestr ZS 2026/2027 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "6. semestr LS 2026/2027 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "4. semestr LS 2025/2026 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "5. semestr ZS 2026/2027 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "6. semestr LS 2026/2027 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "Skupina předmětů povinných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "Skupiny předmětů pro celý plán",
+          "groups": [
+            {
+              "name": "Skupina předmětů volitelných",
+              "statusDescription": "Skupina předmětů volitelných",
+              "subjects": []
+            }
+          ],
+          "isWholePlanPool": true
+        },
+        {
+          "title": "Volitelné předměty za celé období daného studia",
+          "groups": [
+            {
+              "name": "Skupina předmětů volitelných (min. 0 kr.)",
+              "statusDescription": "",
+              "subjects": [],
+              "minCredits": 0
+            }
+          ],
+          "isWholePlanPool": true
+        }
+      ],
+      "zameranis": []
+    }
+  }
+}

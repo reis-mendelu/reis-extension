@@ -15,7 +15,7 @@ describe('parsePersonProfile', () => {
     expect(r).not.toBeNull();
     expect(r!.name).toMatch(/Dvořák/);
     expect(r!.universityEmail).toBe('xdvorak@node.mendelu.cz');
-    expect(r!.privateEmail).toBe('jakubdvorak@protonmail.com');
+    expect(r!.privateEmail).toBe('jakub.dvorak@example.org');
     expect(r!.programmeCode).toBe('B0613A140025');
     expect(r!.programmeName).toMatch(/Otevřená informatika/);
     expect(r!.studyTypeSentence).toMatch(/Bakalářský/);

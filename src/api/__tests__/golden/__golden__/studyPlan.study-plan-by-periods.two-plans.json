@@ -1,0 +1,1746 @@
+{
+  "result": {
+    "cz": {
+      "title": "B-OI prez - ZS 2025/2026",
+      "isFulfilled": true,
+      "creditsAcquired": 59,
+      "creditsRequired": 180,
+      "blocks": [
+        {
+          "title": "1. semestr ZS 2025/2026 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "SPLNĚNA",
+              "subjects": [
+                {
+                  "id": "159410",
+                  "code": "EBC-ALG",
+                  "name": "Algoritmizace",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (05.01.2026)",
+                  "fulfillmentDate": "05.01.2026"
+                },
+                {
+                  "id": "159411",
+                  "code": "EBC-AP",
+                  "name": "Architektura počítačů",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (14.01.2026)",
+                  "fulfillmentDate": "14.01.2026"
+                },
+                {
+                  "id": "158216",
+                  "code": "EBC-KOM",
+                  "name": "Komunikace",
+                  "type": "záp",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (11.12.2025)",
+                  "fulfillmentDate": "11.12.2025"
+                },
+                {
+                  "id": "159412",
+                  "code": "EBC-TZI",
+                  "name": "Teoretické základy informatiky",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (08.01.2026)",
+                  "fulfillmentDate": "08.01.2026"
+                },
+                {
+                  "id": "159413",
+                  "code": "EBC-UICT",
+                  "name": "Úvod do ICT",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (09.01.2026)",
+                  "fulfillmentDate": "09.01.2026"
+                },
+                {
+                  "id": "159414",
+                  "code": "EBC-ZOO",
+                  "name": "Základy objektového návrhu",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (10.01.2026)",
+                  "fulfillmentDate": "10.01.2026"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "2. semestr LS 2025/2026 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "NESPLNĚNA chybí 1 předmět",
+              "subjects": [
+                {
+                  "id": "162570",
+                  "code": "EBA-AJII",
+                  "name": "Angličtina pro IS/ICT",
+                  "type": "záp",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (04.06.2026)",
+                  "fulfillmentDate": "04.06.2026"
+                },
+                {
+                  "id": "162527",
+                  "code": "EBC-AOS",
+                  "name": "Architektura operačních systémů",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "NESPLNĚNO"
+                },
+                {
+                  "id": "162528",
+                  "code": "EBC-DSND",
+                  "name": "Databázové systémy a návrh databází",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (29.05.2026)",
+                  "fulfillmentDate": "29.05.2026"
+                },
+                {
+                  "id": "162571",
+                  "code": "EBC-IV",
+                  "name": "Internet věcí",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (19.05.2026)",
+                  "fulfillmentDate": "19.05.2026"
+                },
+                {
+                  "id": "162572",
+                  "code": "EBC-MT",
+                  "name": "Matematika",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (11.06.2026)",
+                  "fulfillmentDate": "11.06.2026"
+                },
+                {
+                  "id": "162573",
+                  "code": "EBC-PYT",
+                  "name": "Programovací jazyk Python",
+                  "type": "záp",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (17.05.2026)",
+                  "fulfillmentDate": "17.05.2026"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "3. semestr ZS 2026/2027 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "NESPLNĚNA chybí 5 předmětů",
+              "subjects": [
+                {
+                  "id": "164073",
+                  "code": "EBC-M",
+                  "name": "Matlab",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ZAPSÁNO"
+                },
+                {
+                  "id": "164062",
+                  "code": "EBA-OTII",
+                  "name": "Odborná terminologie v AJ: IS/ICT",
+                  "type": "zk",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ZAPSÁNO"
+                },
+                {
+                  "id": "164074",
+                  "code": "EBC-PS",
+                  "name": "Počítačové sítě",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ZAPSÁNO"
+                },
+                {
+                  "id": "164075",
+                  "code": "EBC-PE",
+                  "name": "Podniková ekonomika 1",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ZAPSÁNO"
+                },
+                {
+                  "id": "164063",
+                  "code": "EBC-VWA",
+                  "name": "Vývoj webových aplikací",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ZAPSÁNO"
+                }
+              ]
+            },
+            {
+              "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
+              "statusDescription": "NESPLNĚNA chybí 1 předmět",
+              "subjects": [
+                {
+                  "id": "164076",
+                  "code": "EBC-PCP",
+                  "name": "Programovací jazyk C++",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "164077",
+                  "code": "EBC-PJ",
+                  "name": "Programovací jazyk Java",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ZAPSÁNO"
+                }
+              ],
+              "minCount": 1
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "4. semestr LS 2026/2027 - PEF",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "NESPLNĚNA chybí 2 předměty",
+              "subjects": [
+                {
+                  "id": "167307",
+                  "code": "EBC-FJP",
+                  "name": "Formální jazyky a překladače",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "166916",
+                  "code": "EBC-ST",
+                  "name": "Statistika",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ]
+            },
+            {
+              "name": "Skupina předmětů povinně volitelných (min. 2 př.)",
+              "statusDescription": "NESPLNĚNA chybí 2 předměty",
+              "subjects": [
+                {
+                  "id": "167309",
+                  "code": "EBC-ZBRP",
+                  "name": "Zaměření: řízení podniku",
+                  "type": "zk",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167311",
+                  "code": "EBC-ZBVMA",
+                  "name": "Zaměření: vývoj mobilních aplikací",
+                  "type": "zk",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167310",
+                  "code": "EBC-ZBVVS",
+                  "name": "Zaměření: vývoj vestavěných systémů",
+                  "type": "zk",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167312",
+                  "code": "EBC-ZBVWA",
+                  "name": "Zaměření: vývoj webových aplikací",
+                  "type": "zk",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167308",
+                  "code": "EBA-ZBZM",
+                  "name": "Zaměření: zahraniční mobilita",
+                  "type": "zk",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ],
+              "minCount": 2
+            },
+            {
+              "name": "Skupina předmětů povinně volitelných (min. 4 př.)",
+              "statusDescription": "NESPLNĚNA chybí 3 předměty",
+              "subjects": [
+                {
+                  "id": "167345",
+                  "code": "EBC-AR",
+                  "name": "Automatizace a řízení",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "166922",
+                  "code": "EBC-EKON",
+                  "name": "Ekonomie",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167343",
+                  "code": "EBC-PIS",
+                  "name": "Právo informačních systémů",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167279",
+                  "code": "EXA-UP01",
+                  "name": "Uznaný předmět ze zahraničního výjezdu 1",
+                  "type": "záp",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (27.03.2026)",
+                  "fulfillmentDate": "27.03.2026"
+                },
+                {
+                  "id": "167286",
+                  "code": "EXA-UP02",
+                  "name": "Uznaný předmět ze zahraničního výjezdu 2",
+                  "type": "záp",
+                  "credits": 999,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167344",
+                  "code": "EBC-VIL",
+                  "name": "Virtuální instrumentace v LabVIEW",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167347",
+                  "code": "EBC-VA1",
+                  "name": "Vývoj aplikací pro Android 1",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167346",
+                  "code": "EBC-VI1",
+                  "name": "Vývoj aplikací pro iOS 1",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167349",
+                  "code": "EBC-WGD",
+                  "name": "Webová grafika a design",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "167348",
+                  "code": "EBC-WAF",
+                  "name": "Webové aplikace: frontend",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ],
+              "minCount": 4
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "5. semestr (dosud neaktivní)",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "NESPLNĚNA chybí 5 předmětů",
+              "subjects": [
+                {
+                  "id": "",
+                  "code": "EBC-AIS",
+                  "name": "Architektury informačních systémů",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-BSII",
+                  "name": "Bakalářský seminář IS/ICT",
+                  "type": "záp",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-P6II",
+                  "name": "Odborná praxe IS/ICT",
+                  "type": "záp",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-TP",
+                  "name": "Technologický projekt",
+                  "type": "záp",
+                  "credits": 4,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-ZUI",
+                  "name": "Základy umělé inteligence",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ]
+            },
+            {
+              "name": "Skupina předmětů povinně volitelných (min. 2 př.)",
+              "statusDescription": "NESPLNĚNA chybí 2 předměty",
+              "subjects": [
+                {
+                  "id": "",
+                  "code": "EBC-MAR",
+                  "name": "Marketing 1",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-MPP",
+                  "name": "Měření parametrů prostředí",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EXA-UP03",
+                  "name": "Uznaný předmět ze zahraničního výjezdu 3",
+                  "type": "záp",
+                  "credits": 999,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-VA2",
+                  "name": "Vývoj aplikací pro Android 2",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-VI2",
+                  "name": "Vývoj aplikací pro iOS 2",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-WAB",
+                  "name": "Webové aplikace: backend",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ],
+              "minCount": 2
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "6. semestr (dosud neaktivní)",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "NESPLNĚNA chybí 2 předměty",
+              "subjects": [
+                {
+                  "id": "",
+                  "code": "EBC-BPR",
+                  "name": "Bakalářský projekt",
+                  "type": "záp",
+                  "credits": 10,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-SBZ",
+                  "name": "Státní závěrečná zkouška",
+                  "type": "Bzk",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ]
+            },
+            {
+              "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
+              "statusDescription": "NESPLNĚNA chybí 1 předmět",
+              "subjects": [
+                {
+                  "id": "",
+                  "code": "EBC-EA",
+                  "name": "Enterprise aplikace",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-KIII",
+                  "name": "Koncepce a inovace v IS/ICT",
+                  "type": "záp",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-RTP",
+                  "name": "Řízení technologických procesů",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EXA-UP04",
+                  "name": "Uznaný předmět ze zahraničního výjezdu 4",
+                  "type": "záp",
+                  "credits": 999,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ],
+              "minCount": 1
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "Skupiny předmětů pro celý plán",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
+              "statusDescription": "NESPLNĚNA chybí 1 předmět",
+              "subjects": [
+                {
+                  "id": "",
+                  "code": "EBC-EKM",
+                  "name": "Ekonometrie 1",
+                  "type": "zk",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-FT",
+                  "name": "Finanční trhy",
+                  "type": "zk",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-MNG",
+                  "name": "Management",
+                  "type": "záp",
+                  "credits": 4,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ZAPSÁNO"
+                }
+              ],
+              "minCount": 1
+            }
+          ],
+          "isWholePlanPool": true
+        },
+        {
+          "title": "Volitelné předměty za celé období daného studia",
+          "groups": [
+            {
+              "name": "Skupina předmětů volitelných (min. 0 kr.)",
+              "statusDescription": "SPLNĚNA",
+              "subjects": [
+                {
+                  "id": "163071",
+                  "code": "BĚH",
+                  "name": "Běh - outdoor running",
+                  "type": "zak",
+                  "credits": 0,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (12.05.2026)",
+                  "fulfillmentDate": "12.05.2026"
+                },
+                {
+                  "id": "165788",
+                  "code": "EXC-KPSIT",
+                  "name": "Kroužek počítačových sítí a infrastrukturních technologií",
+                  "type": "záp",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ZAPSÁNO"
+                },
+                {
+                  "id": "162873",
+                  "code": "EXC-KTMA",
+                  "name": "Kroužek textminingové aplikace",
+                  "type": "záp",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (15.05.2026)",
+                  "fulfillmentDate": "15.05.2026"
+                },
+                {
+                  "id": "163088",
+                  "code": "KRED2",
+                  "name": "Sport - Kredit 2",
+                  "type": "zak",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (13.05.2026)",
+                  "fulfillmentDate": "13.05.2026"
+                },
+                {
+                  "id": "160338",
+                  "code": "KRED",
+                  "name": "Sport - kredit",
+                  "type": "zak",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (08.01.2026)",
+                  "fulfillmentDate": "08.01.2026"
+                },
+                {
+                  "id": "160335",
+                  "code": "PLA",
+                  "name": "Plavání",
+                  "type": "zak",
+                  "credits": 0,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (07.01.2026)",
+                  "fulfillmentDate": "07.01.2026"
+                },
+                {
+                  "id": "163269",
+                  "code": "Z-ENG",
+                  "name": "Erasmus+ English",
+                  "type": "zak",
+                  "credits": 0,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (14.05.2026)",
+                  "fulfillmentDate": "14.05.2026"
+                }
+              ],
+              "minCredits": 0
+            }
+          ],
+          "isWholePlanPool": true
+        }
+      ],
+      "zameranis": [
+        {
+          "name": "Řízení podniku",
+          "subjects": []
+        },
+        {
+          "name": "Vývoj mobilních aplikací",
+          "subjects": []
+        },
+        {
+          "name": "Vývoj vestavěných systémů",
+          "subjects": []
+        },
+        {
+          "name": "Vývoj webových aplikací",
+          "subjects": []
+        },
+        {
+          "name": "Zahraniční mobilita",
+          "subjects": []
+        }
+      ]
+    },
+    "en": {
+      "title": "B-OI pres - WS 2025/2026",
+      "isFulfilled": true,
+      "creditsAcquired": 59,
+      "creditsRequired": 180,
+      "blocks": [
+        {
+          "title": "1st semester WS 2025/2026 - FBE",
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "FULFILLED",
+              "subjects": [
+                {
+                  "id": "159410",
+                  "code": "EBC-ALG",
+                  "name": "Algorithmization",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (01/05/2026)",
+                  "fulfillmentDate": "01/05/2026"
+                },
+                {
+                  "id": "159414",
+                  "code": "EBC-ZOO",
+                  "name": "Basics of Object Oriented Design",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (01/10/2026)",
+                  "fulfillmentDate": "01/10/2026"
+                },
+                {
+                  "id": "158216",
+                  "code": "EBC-KOM",
+                  "name": "Communications",
+                  "type": "PassCD",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (12/11/2025)",
+                  "fulfillmentDate": "12/11/2025"
+                },
+                {
+                  "id": "159411",
+                  "code": "EBC-AP",
+                  "name": "Computer Architecture",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (01/14/2026)",
+                  "fulfillmentDate": "01/14/2026"
+                },
+                {
+                  "id": "159413",
+                  "code": "EBC-UICT",
+                  "name": "Introduction to ICT",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (01/09/2026)",
+                  "fulfillmentDate": "01/09/2026"
+                },
+                {
+                  "id": "159412",
+                  "code": "EBC-TZI",
+                  "name": "Theoretical Foundations of Informatics",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (01/08/2026)",
+                  "fulfillmentDate": "01/08/2026"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "2nd semester SS 2025/2026 - FBE",
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "NOT ACCOMPLISHED missing 1 course",
+              "subjects": [
+                {
+                  "id": "162528",
+                  "code": "EBC-DSND",
+                  "name": "Database Systems and Database Design",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (05/29/2026)",
+                  "fulfillmentDate": "05/29/2026"
+                },
+                {
+                  "id": "162570",
+                  "code": "EBA-AJII",
+                  "name": "English Language for IS/ICT",
+                  "type": "PassCD",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (06/04/2026)",
+                  "fulfillmentDate": "06/04/2026"
+                },
+                {
+                  "id": "162571",
+                  "code": "EBC-IV",
+                  "name": "Internet of Things",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (05/19/2026)",
+                  "fulfillmentDate": "05/19/2026"
+                },
+                {
+                  "id": "162572",
+                  "code": "EBC-MT",
+                  "name": "Mathematics",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (06/11/2026)",
+                  "fulfillmentDate": "06/11/2026"
+                },
+                {
+                  "id": "162527",
+                  "code": "EBC-AOS",
+                  "name": "Operating Systems Architecture",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "NOT FULFILLED"
+                },
+                {
+                  "id": "162573",
+                  "code": "EBC-PYT",
+                  "name": "Python Programming Language",
+                  "type": "PassCD",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (05/17/2026)",
+                  "fulfillmentDate": "05/17/2026"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "3rd semester WS 2026/2027 - FBE",
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "NOT ACCOMPLISHED missing 5 courses",
+              "subjects": [
+                {
+                  "id": "164075",
+                  "code": "EBC-PE",
+                  "name": "Business Economics 1",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ENROLLED"
+                },
+                {
+                  "id": "164074",
+                  "code": "EBC-PS",
+                  "name": "Computer Networks",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ENROLLED"
+                },
+                {
+                  "id": "164062",
+                  "code": "EBA-OTII",
+                  "name": "English Terminology: IS/ICT",
+                  "type": "Exm",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ENROLLED"
+                },
+                {
+                  "id": "164073",
+                  "code": "EBC-M",
+                  "name": "Matlab",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ENROLLED"
+                },
+                {
+                  "id": "164063",
+                  "code": "EBC-VWA",
+                  "name": "Web Applications Development",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 1 cours.)",
+              "statusDescription": "NOT ACCOMPLISHED missing 1 course",
+              "subjects": [
+                {
+                  "id": "164077",
+                  "code": "EBC-PJ",
+                  "name": "Java Programming Language",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ENROLLED"
+                },
+                {
+                  "id": "164076",
+                  "code": "EBC-PCP",
+                  "name": "Programming Language C++",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "4th semester SS 2026/2027 - FBE",
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "NOT ACCOMPLISHED missing 2 courses",
+              "subjects": [
+                {
+                  "id": "167307",
+                  "code": "EBC-FJP",
+                  "name": "Formal Languages and Compilers",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "166916",
+                  "code": "EBC-ST",
+                  "name": "Statistics",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 2 cours.)",
+              "statusDescription": "NOT ACCOMPLISHED missing 2 courses",
+              "subjects": [
+                {
+                  "id": "167309",
+                  "code": "EBC-ZBRP",
+                  "name": "Scope: Business Management",
+                  "type": "Exm",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167310",
+                  "code": "EBC-ZBVVS",
+                  "name": "Scope: Development of Integrated Systems",
+                  "type": "Exm",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167308",
+                  "code": "EBA-ZBZM",
+                  "name": "Scope: International Mobility",
+                  "type": "Exm",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167311",
+                  "code": "EBC-ZBVMA",
+                  "name": "Scope: Mobile Applications Development",
+                  "type": "Exm",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167312",
+                  "code": "EBC-ZBVWA",
+                  "name": "Scope: Web Application Development",
+                  "type": "Exm",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 4 cours.)",
+              "statusDescription": "NOT ACCOMPLISHED missing 3 courses",
+              "subjects": [
+                {
+                  "id": "167347",
+                  "code": "EBC-VA1",
+                  "name": "Application Development for Android",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167346",
+                  "code": "EBC-VI1",
+                  "name": "Application Development for iOS",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167345",
+                  "code": "EBC-AR",
+                  "name": "Automation and Control",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "166922",
+                  "code": "EBC-EKON",
+                  "name": "Economics",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167343",
+                  "code": "EBC-PIS",
+                  "name": "Information Systems Law",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167279",
+                  "code": "EXA-UP01",
+                  "name": "Recognized International Mobility Course 1",
+                  "type": "PassCD",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (03/27/2026)",
+                  "fulfillmentDate": "03/27/2026"
+                },
+                {
+                  "id": "167286",
+                  "code": "EXA-UP02",
+                  "name": "Recognized International Mobility Course 2",
+                  "type": "PassCD",
+                  "credits": 999,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167344",
+                  "code": "EBC-VIL",
+                  "name": "Virtual Instrumentation in LabVIEW",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167348",
+                  "code": "EBC-WAF",
+                  "name": "Web Applications: Frontend",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "167349",
+                  "code": "EBC-WGD",
+                  "name": "Web Graphics and Design",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "5th semester (has not been activated)",
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "NOT ACCOMPLISHED missing 5 courses",
+              "subjects": [
+                {
+                  "id": "",
+                  "code": "EBC-BSII",
+                  "name": "Bachelor's Thesis Seminar IS/ICT",
+                  "type": "PassCD",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-AIS",
+                  "name": "Information Systems Architectures",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-ZUI",
+                  "name": "Introduction to Artificial Intelligence",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-P6II",
+                  "name": "Practical Training IS/ICT",
+                  "type": "PassCD",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-TP",
+                  "name": "Technological Project",
+                  "type": "PassCD",
+                  "credits": 4,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 2 cours.)",
+              "statusDescription": "NOT ACCOMPLISHED missing 2 courses",
+              "subjects": [
+                {
+                  "id": "",
+                  "code": "EBC-VA2",
+                  "name": "Application Development for Android 2",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-VI2",
+                  "name": "Application Development for iOS 2",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-MAR",
+                  "name": "Marketing 1",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-MPP",
+                  "name": "Measurement of Environmental Parameters",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EXA-UP03",
+                  "name": "Recognized International Mobility Course 3",
+                  "type": "PassCD",
+                  "credits": 999,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-WAB",
+                  "name": "Web Applications: Backend",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "6th semester (has not been activated)",
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "NOT ACCOMPLISHED missing 2 courses",
+              "subjects": [
+                {
+                  "id": "",
+                  "code": "EBC-BPR",
+                  "name": "Bachelor project",
+                  "type": "PassCD",
+                  "credits": 10,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-SBZ",
+                  "name": "State Final Examination",
+                  "type": "B.Sc. exm",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 1 cours.)",
+              "statusDescription": "NOT ACCOMPLISHED missing 1 course",
+              "subjects": [
+                {
+                  "id": "",
+                  "code": "EBC-KIII",
+                  "name": "Concepts and Innovations in IS/ICT",
+                  "type": "PassCD",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-RTP",
+                  "name": "Control of Technological Processes",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-EA",
+                  "name": "Enterprise Applications",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EXA-UP04",
+                  "name": "Recognized International Mobility Course 4",
+                  "type": "PassCD",
+                  "credits": 999,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false
+        },
+        {
+          "title": "Groups of courses for the entire plan",
+          "groups": [
+            {
+              "name": "A group of elective courses (min. 1 cours.)",
+              "statusDescription": "NOT ACCOMPLISHED missing 1 course",
+              "subjects": [
+                {
+                  "id": "",
+                  "code": "EBC-EKM",
+                  "name": "Econometrics 1",
+                  "type": "Exm",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-FT",
+                  "name": "Financial Markets",
+                  "type": "Exm",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "",
+                  "code": "EBC-MNG",
+                  "name": "Management",
+                  "type": "PassCD",
+                  "credits": 4,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ENROLLED"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": true
+        },
+        {
+          "title": "Optional courses for the whole period of the given study",
+          "groups": [
+            {
+              "name": "A group of optional courses (min. 0 crd.)",
+              "statusDescription": "FULFILLED",
+              "subjects": [
+                {
+                  "id": "163071",
+                  "code": "BĚH",
+                  "name": "Běh - outdoor running",
+                  "type": "compl",
+                  "credits": 0,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (05/12/2026)",
+                  "fulfillmentDate": "05/12/2026"
+                },
+                {
+                  "id": "165788",
+                  "code": "EXC-KPSIT",
+                  "name": "Computer Networks and Infrastructure Technologies Club",
+                  "type": "PassCD",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ENROLLED"
+                },
+                {
+                  "id": "162873",
+                  "code": "EXC-KTMA",
+                  "name": "Textmining applications",
+                  "type": "PassCD",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (05/15/2026)",
+                  "fulfillmentDate": "05/15/2026"
+                },
+                {
+                  "id": "163088",
+                  "code": "KRED2",
+                  "name": "Sport - Kredit 2",
+                  "type": "compl",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (05/13/2026)",
+                  "fulfillmentDate": "05/13/2026"
+                },
+                {
+                  "id": "160338",
+                  "code": "KRED",
+                  "name": "Sport - kredit",
+                  "type": "compl",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (01/08/2026)",
+                  "fulfillmentDate": "01/08/2026"
+                },
+                {
+                  "id": "160335",
+                  "code": "PLA",
+                  "name": "Swimming",
+                  "type": "compl",
+                  "credits": 0,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (01/07/2026)",
+                  "fulfillmentDate": "01/07/2026"
+                },
+                {
+                  "id": "163269",
+                  "code": "Z-ENG",
+                  "name": "Erasmus+ English",
+                  "type": "compl",
+                  "credits": 0,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (05/14/2026)",
+                  "fulfillmentDate": "05/14/2026"
+                }
+              ],
+              "minCredits": 0
+            }
+          ],
+          "isWholePlanPool": true
+        }
+      ],
+      "zameranis": [
+        {
+          "name": "Scope: Business Management",
+          "subjects": []
+        },
+        {
+          "name": "Scope: Development of Integrated Systems",
+          "subjects": []
+        },
+        {
+          "name": "Scope: International Mobility",
+          "subjects": []
+        },
+        {
+          "name": "Scope: Mobile Applications Development",
+          "subjects": []
+        },
+        {
+          "name": "Scope: Web Application Development",
+          "subjects": []
+        }
+      ]
+    }
+  }
+}

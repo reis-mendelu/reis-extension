@@ -1,0 +1,18 @@
+{
+  "result": {
+    "personId": 900349,
+    "name": "Jakub Dvořák",
+    "universityEmail": "xdvorak@node.mendelu.cz",
+    "privateEmail": null,
+    "programmeCode": "B0613A140025",
+    "programmeName": "Open Informatics B-OI",
+    "studyTypeSentence": null,
+    "yearSemesterSentence": null,
+    "roles": [],
+    "officeCode": null,
+    "officeName": null,
+    "phone": null,
+    "workplace": null,
+    "consultationHours": null
+  }
+}

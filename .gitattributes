@@ -1,0 +1,4 @@
+# Saved IS pages replayed byte for byte (scripts/lib/replayFetch.ts). IS sends
+# CRLF in places; a line-ending conversion on checkout would replay pages IS
+# never sent and make the committed snapshot disagree between machines.
+scripts/replay-dumps/** -text
