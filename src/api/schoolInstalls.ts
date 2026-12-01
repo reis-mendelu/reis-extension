@@ -17,7 +17,7 @@ const Schema = z.object({
  */
 export type SchoolInstalls = z.infer<typeof Schema>;
 
-/** Admin-only aggregate read, defined in supabase/migrations/20261201120000_school_every_uis.sql. */
+/** Admin-only aggregate read, defined in supabase/migrations/20261201120200_school_installs.sql. */
 export async function fetchSchoolInstalls(): Promise<SchoolInstalls | null> {
   if (DEV_SOCIETY) return null;
   const { data, error } = await adminAuthClient.rpc('school_installs');

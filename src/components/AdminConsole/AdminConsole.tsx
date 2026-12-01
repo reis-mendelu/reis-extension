@@ -38,6 +38,7 @@ export function AdminConsole() {
   const isReisAdmin = useAppStore((s) => s.adminRole === 'reis_admin');
   const unread = useAppStore((s) => s.suggestionsUnread);
   const loadAdminStats = useAppStore((s) => s.loadAdminStats);
+  const loadAdminSchoolInstalls = useAppStore((s) => s.loadAdminSchoolInstalls);
   const loadAdminQuestions = useAppStore((s) => s.loadAdminQuestions);
   const loadAdminStudyAids = useAppStore((s) => s.loadAdminStudyAids);
   const [pane, setPane] = useState<'events' | 'suggestions' | 'accounts' | 'stats' | 'questions'>(
@@ -123,6 +124,7 @@ export function AdminConsole() {
                 aria-selected={pane === 'stats'}
                 onClick={() => {
                   void loadAdminStats();
+                  void loadAdminSchoolInstalls();
                   setPane('stats');
                 }}
                 className={`tab flex-1 ${pane === 'stats' ? 'tab-active font-semibold' : 'text-base-content'}`}

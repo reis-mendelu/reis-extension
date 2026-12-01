@@ -1,4 +1,4 @@
--- 20261201120000_school_every_uis.sql: the twelve UIS schools are accepted, the
+-- 20261201120000_school_every_uis.sql and the two after it: the twelve UIS schools are accepted, the
 -- new feature labels are whitelisted, and the admin-only school_installs card.
 --
 --   psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 \
@@ -41,11 +41,11 @@ begin
   if v_s is distinct from 'stuba' then raise exception 'stuba row: %', v_s; end if;
   select count(*) into v_n from public.feature_usage
    where install_id = '11111111-0000-0000-0000-000000000001' and feature = 'screen_popup' and school = 'peuni';
-  if v_n <> 1 then raise exception 'screen_popup from peuni stored % rows', v_n; end if;
+  if v_n is distinct from 1 then raise exception 'screen_popup from peuni stored % rows', v_n; end if;
   select school into v_s from public.suggestions where title = 'every-uis';
   if v_s is distinct from 'paneurouni' then raise exception 'report school %', v_s; end if;
   select count(*) into v_n from public.suggestions where title = 'every-uis-bad';
-  if v_n <> 0 then raise exception 'a report from muni was stored'; end if;
+  if v_n is distinct from 0 then raise exception 'a report from muni was stored'; end if;
 end $$;
 
 -- the five new labels are stored by both feature writers; the column check takes them
@@ -60,7 +60,7 @@ begin
   perform public.track_feature_usage_v2('22222222-0000-0000-0000-000000000001', 'internship_click_ey_brno', 'mendelu');
   reset role;
   select count(*) into v_n from public.feature_usage where install_id like '22222222-%';
-  if v_n <> 7 then raise exception 'expected 7 label rows, found %', v_n; end if;
+  if v_n is distinct from 7 then raise exception 'expected 7 label rows, found %', v_n; end if;
   insert into public.feature_usage (install_id, usage_date, feature, school)
   values ('22222222-0000-0000-0000-000000000003', current_date, 'school_pages_sent', 'tuzvo');
   begin
@@ -148,23 +148,24 @@ begin
 
   v_j := public.school_installs_unchecked()::jsonb;
   -- largest first, MENDELU, ČZU, VŠE; a school with no rows is left out
-  if jsonb_array_length(v_j -> 'schools') <> 3 then raise exception 'schools: %', v_j; end if;
-  if v_j #>> '{schools,0,school}' <> 'mendelu' or v_j #>> '{schools,1,school}' <> 'czu'
-     or v_j #>> '{schools,2,school}' <> 'vse' then
+  if jsonb_array_length(v_j -> 'schools') is distinct from 3 then raise exception 'schools: %', v_j; end if;
+  if v_j #>> '{schools,0,school}' is distinct from 'mendelu'
+     or v_j #>> '{schools,1,school}' is distinct from 'czu'
+     or v_j #>> '{schools,2,school}' is distinct from 'vse' then
     raise exception 'order: %', v_j;
   end if;
 
   v_row := v_j #> '{schools,0}';
-  if v_row <> '{"school":"mendelu","today":8,"d7":8,"d30":8}'::jsonb then
+  if v_row is distinct from '{"school":"mendelu","today":8,"d7":8,"d30":8}'::jsonb then
     raise exception 'mendelu: %', v_row;
   end if;
   -- under 5 is -1; zero would be zero
   v_row := v_j #> '{schools,1}';
-  if v_row <> '{"school":"czu","today":-1,"d7":5,"d30":6}'::jsonb then
+  if v_row is distinct from '{"school":"czu","today":-1,"d7":5,"d30":6}'::jsonb then
     raise exception 'czu: %', v_row;
   end if;
   v_row := v_j #> '{schools,2}';
-  if v_row <> '{"school":"vse","today":-1,"d7":-1,"d30":-1}'::jsonb then
+  if v_row is distinct from '{"school":"vse","today":-1,"d7":-1,"d30":-1}'::jsonb then
     raise exception 'vse: %', v_row;
   end if;
 
@@ -183,7 +184,7 @@ begin
   set local role authenticated;
   v_j := public.school_installs()::jsonb;
   reset role;
-  if v_j #>> '{schools,0,school}' <> 'mendelu' then raise exception 'admin read: %', v_j; end if;
+  if v_j #>> '{schools,0,school}' is distinct from 'mendelu' then raise exception 'admin read: %', v_j; end if;
 end $$;
 
 rollback;

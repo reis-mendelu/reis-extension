@@ -42,6 +42,8 @@ export interface AdminStatsSlice {
   /** Installs per UIS school, the desktop console's card — its own RPC, like retention. */
   adminSchoolInstalls: SchoolInstalls | null;
   loadAdminStats: () => Promise<void>;
+  /** Apart from loadAdminStats, which the phone console shares: only the desktop shows the card. */
+  loadAdminSchoolInstalls: () => Promise<void>;
   selectAdminStatsDay: (day: string | null) => Promise<void>;
 }
 
@@ -98,12 +100,6 @@ async function loadSchool(set: Set): Promise<void> {
   if (school) set({ adminSchoolStats: school });
 }
 
-/** Same contract as `loadRetention`: independent, and a failure keeps what is shown. */
-async function loadSchoolInstalls(set: Set): Promise<void> {
-  const installs = await fetchSchoolInstalls();
-  if (installs) set({ adminSchoolInstalls: installs });
-}
-
 export const createAdminStatsSlice: AppSlice<AdminStatsSlice> = (set, get) => ({
   adminStats: null,
   adminStatsLoading: false,
@@ -119,8 +115,12 @@ export const createAdminStatsSlice: AppSlice<AdminStatsSlice> = (set, get) => ({
     void loadRetention(set);
     void loadProgrammes(set);
     void loadSchool(set);
-    void loadSchoolInstalls(set);
     return load(set, get, get().adminStatsDay);
   },
   selectAdminStatsDay: (day) => load(set, get, day),
+  // A failure keeps what is shown, like the loaders above.
+  loadAdminSchoolInstalls: async () => {
+    const installs = await fetchSchoolInstalls();
+    if (installs) set({ adminSchoolInstalls: installs });
+  },
 });
