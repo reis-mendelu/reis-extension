@@ -25,7 +25,7 @@ schools come along because they cost little once the first two work.
 | Q7 | There is no `reIS pro VŠE` listing (store search finds none, `CWS_VSE_ITEM_ID` is unset). The per-school build is removed. | Replaced by Q2. |
 | Q9 | The daily install count runs at every school with the `school` label only (no faculty or programme outside MENDELU). Reports run at every school. Content (Novinky, societies, map events, venues) stays MENDELU-only. | Per-school counts are the partner number. Released builds read content tables with no school filter. |
 | Q11, Q15 | Name stays "reIS". The description stays "Modernizovaný reIS rozšířený pro IS Mendelu" until the counts show other schools use it. | Dominik: don't advertise it before we see traction. |
-| Q12 | **Other schools' IS hosts are optional permissions.** MENDELU stays the only required host. A student at another school switches reIS on once from the popup. | Lab, 2026-11-14: a new **required** host installs the update but disables reIS for every existing Chrome user until they accept (`disable_reasons: [2]`); an optional host plus `scripting` updated silently. |
+| Q12 | **Other schools' IS hosts are optional permissions.** MENDELU stays the only required host. A student at another school switches reIS on once from the popup. Dominik asked first for reIS to start on its own; accepted by "agreed with the rest" after the lab result below, to be confirmed before PR 4. | Lab, 2026-11-14: a new **required** host installs the update but disables reIS for every default Web Store install until the student accepts (`disable_reasons: [2]`; unpacked and site-restricted installs are exempt); an optional host plus `scripting` updated silently. |
 | Q14 | Firefox gets the same build and the same hosts. | No extra cost. |
 | Q16–Q19, Q27, Q28 | **Send-page**: a student can send us the IS page behind a broken screen, or every page reIS reads for their school, cleaned on the device, shown to them first, sent only on an explicit choice, kept 30 days at most. At every school, MENDELU included. | The student's own page is the only reliable evidence for a school we cannot log in to. |
 | Q20, Q21 | 12 hosts (table below). EUBA and UKF are left out. | Their students study in AiS2, not UIS. |
@@ -43,8 +43,8 @@ Checked live on 2026-12-01: `/system/login.pl` 200, `/auth/` 403 with the login 
 | School | Country | Host | Tier at launch |
 |---|---|---|---|
 | MENDELU | CZ | `is.mendelu.cz` | full (required host) |
-| VŠE Praha | CZ | `insis.vse.cz` | verified (needs a current dump, see PR 6) |
-| ČZU Praha | CZ | `is.czu.cz` | verified (needs a current dump, see PR 6) |
+| VŠE Praha | CZ | `insis.vse.cz` | derived until a current dump passes replay (parser fixes #683–#687 already in) |
+| ČZU Praha | CZ | `is.czu.cz` | derived until a current dump passes replay (October dump audited, no exams in it) |
 | Panevropská univerzita (PEUNI, formerly VŠPP) | CZ | `is.peuni.cz` | derived |
 | VŠ kreativní komunikace | CZ | `is.vskk.cz` | derived |
 | ŠKODA AUTO Vysoká škola | CZ | `is.savs.cz` | derived (Dominik confirmed UIS in a browser; bot check blocks curl) |
@@ -66,9 +66,13 @@ Replaces the build-time `VITE_REIS_SCHOOL` (`src/utils/school.ts`) and the bundl
 (`scripts/isHostSwap.ts`).
 
 - `SchoolProfile` (today `src/utils/schoolProfiles.ts`) gets one row per host above and a
-  `tier: 'full' | 'verified' | 'derived'`. Derived rows use the existing `generalUis` feature set;
-  `reports` and `usageCounts` turn on for every school (Q9). A row stays plain data with no
-  imports: it is in the content script's graph.
+  `tier: 'full' | 'verified' | 'derived'`. Verified and derived rows use the existing `generalUis`
+  feature set; `reports` and `usageCounts` turn on for every school (Q9). A row stays plain data
+  with no imports: it is in the content script's graph.
+- What the tier changes at runtime: nothing in what is fetched or shown. It decides only (a) the
+  wording of the unreadable state ("zatím neumíme" vs "něco se pokazilo") and whether Profil
+  offers "Pomozte reIS s vaší školou" (derived only), and (b) which schools have a replay test that
+  CI runs. A school moves from derived to verified in a PR that adds its anonymised dump.
 - `installSchool()` runs first in every entry point, like `capacitor/main.capacitor.tsx:1-2`:
   the content script from `location.hostname`, the iframe from a `?school=` parameter added where
   the iframe URL is built (`src/injector/iframeManager.ts`), the phone and `mcp/` as MENDELU.
@@ -81,25 +85,34 @@ Replaces the build-time `VITE_REIS_SCHOOL` (`src/utils/school.ts`) and the bundl
   ratchet guard. A missed one still works for MENDELU, so a mistake can only hurt another school.
 - The iframe's IndexedDB is per school: `reis_db` for MENDELU, `reis_db@<id>` for the others, so
   a browser with two schools never wipes one for the other (`src/utils/userParams.ts` wipes on a
-  student-id change).
+  student-id change). Dependency: the popup research found that Brave (default) and Chrome with
+  third-party cookies blocked deny the iframe IndexedDB at all; that fix is its own task and this
+  naming applies to whatever store it lands on.
 - The background poke (`src/entrypoints/background.ts`) covers every granted host.
 
 ### 2. Manifest and switching reIS on
 
 - `host_permissions` and the static content-script `matches` stay exactly as they are.
 - Add `optional_host_permissions` (Firefox MV2: `optional_permissions`) for the 11 other hosts,
-  `scripting`, and the hosts in `web_accessible_resources.matches`. Per the lab, none of these
-  disables an existing install.
+  `scripting`, `activeTab` (no warning; lets the picker read the current tab's host to preselect
+  the school), and the hosts in `web_accessible_resources.matches`.
+- **What the lab has and has not shown.** Tested: optional hosts plus `scripting` update silently.
+  Not tested: the `web_accessible_resources.matches` change (inferred harmless: it is not a
+  permission), `activeTab`, and the `permissions.request()` grant from reIS's own popup. The lab
+  is re-run on the PR 4 build, covering all three, before it merges.
 - A **CI check** compares the built manifest (Chrome MV3 and Firefox MV2) with the last `v*` tag:
   required hosts and static matches must be equal; `permissions` may grow only by an allowlisted,
-  warning-free entry. Run the update lab again before the release that adds them.
+  warning-free entry (`scripting`, `activeTab`), each with its source cited.
 - **The popup** gets its own small page instead of `main.html` (which renders as an empty square:
   the app root is full height). It has:
   - "Otevřít reIS v IS": switch to an open IS tab, or open the school's IS.
-  - A school picker when reIS does not know the school. Picking a non-MENDELU school calls
-    `permissions.request({ origins: [host] })` from that click, then
-    `scripting.registerContentScripts` with the same `/auth/` patterns. Re-register from
-    `permissions.getAll()` in `onInstalled` and `onStartup`.
+  - A school picker when reIS does not know the school, preselected from the current tab.
+    Picking a non-MENDELU school calls `permissions.request({ origins: [host] })` from that click
+    and does nothing after the `await`: the prompt can close the popup, which kills its code.
+  - The background registers the content script (`scripting.registerContentScripts`, the same
+    `/auth/` patterns) on `permissions.onAdded`, and injects it into IS tabs of that host that are
+    already open (`scripting.executeScript`), since registered scripts apply to future loads only.
+    It re-registers from `permissions.getAll()` in `onInstalled` and `onStartup`.
 - A guard test records that the popup is extension-only (the phone has no toolbar).
 
 ### 3. Parsers
@@ -140,7 +153,8 @@ phone shows it for MENDELU.
    (`noStudentDataLeaves.test.ts`) allows it through `src/api/suggestions.ts` only.
 6. **Our side:** the admin console shows the page with its report. A script turns it into an
    anonymised fixture (a human checks it once more). The page is deleted when the fixture is made,
-   or by pg_cron after 30 days, or sooner on request.
+   or after 30 days by its **own** pg_cron prune aimed at the page attachment, or sooner on
+   request. The report around it keeps the existing 2-year retention, so the policy states both.
 
 **Limit, stated in the consent text and the policy:** cleaning cannot catch free text (a thesis
 title, a teacher's note). The preview and the human check are the defence.
@@ -151,6 +165,11 @@ title, a teacher's note). The preview and the human check are the defence.
   faculty and programme for MENDELU only. Other schools send the count with `school` and nothing
   else derived from the student.
 - Reports from every school carry `school` (`submit_suggestion_v4` already does).
+- **#688 knows three schools only.** `daily_active_usage`, `feature_usage` and `suggestions` have
+  `CHECK (school in ('mendelu', 'vse', 'czu'))`
+  (`supabase/migrations/20261117130000_school_columns.sql:50,56,62`) and the v2/v4 writers reject
+  any other id (`20261117130100_school_writers.sql:33,65,120`). PR 6 widens both to the 12 ids
+  (drop and re-add the constraint, additive for released builds).
 - No other-school content is written until every build in use reads content through a
   school-filtered RPC or view.
 - Admin: one card, daily installs per school (a migration with a read RPC). Every existing stats
@@ -162,7 +181,9 @@ title, a teacher's note). The preview and the human check are the defence.
   reIS works with other UIS schools' IS; the daily count carries the school; send-page as a new
   consent-based attachment with its 30-day retention. Firefox `data_collection_permissions`
   already lists `websiteContent` as optional.
-- Store forms (CWS, AMO) are updated by Claude at release (`/release`).
+- Store forms (CWS, AMO) are updated by Claude at release (`/release`). The CWS permission
+  justification must explain the 11 optional hosts and `scripting` / `activeTab`, since the public
+  description names only IS Mendelu; AMO reviewer notes likewise.
 - The listing name and description do not change (Q15).
 
 ### 8. Removed
@@ -186,14 +207,17 @@ Each PR is small, based on `test`, and leaves MENDELU unchanged.
 2. **Runtime school** — profiles for the 12 hosts with tiers; `installSchool()` in every entry
    point; `BASE_URL` and the four origin checks; per-school IndexedDB name.
 3. **Host refactor** — the `is.mendelu.cz` sites onto the profile, in slices, with the ratchet.
-4. **Remove the per-school build** (section 8).
-5. **Popup and switching on** — optional hosts, `scripting`, the popup page, registration, the
-   background poke, counters, the guard. Run the update lab before merging.
-6. **Unreadable state and send-page** — the state on both trees; cleaning, consent and preview;
-   `submit_suggestion_v5` with retention; admin view; then the whole-school mode. Disclosures in
-   the same PR.
-7. **Per-school counts** — `usageCounts` and `reports` on for all schools; the admin card.
-8. **Policy and release** — policy text and gist, store forms, the release.
+4. **Popup and switching on** — optional hosts, `scripting`, `activeTab`, the popup page,
+   background registration and injection, the background poke, counters, the guard. The update
+   lab re-run (section 2) before merging.
+5. **Unreadable state and send-page** — the state on both trees; cleaning, consent and preview;
+   `submit_suggestion_v5` with its 30-day page prune; admin view; then the whole-school mode.
+   Disclosures in the same PR.
+6. **Per-school counts** — widen #688's school CHECKs and writers to the 12 ids; `usageCounts` and
+   `reports` on for all schools; the admin card.
+7. **Policy and release** — policy text and gist, store forms, the release.
+8. **Remove the per-school build** (section 8), last: the current VŠE tester runs that build until
+   the release in PR 7 reaches him.
 
 In parallel, outside the PRs: the VŠE study-plan fix (other options of a group, in its own
 session today); a fresh VŠE dump from the current tester and a ČZU dump from Lukáš, each
@@ -206,7 +230,9 @@ IndexedDB problem found by the popup research (its own task); a Slovak UI; EUBA 
 
 ## Dominik's part
 
+- Confirm Q12 (optional hosts) before PR 4 starts.
 - Approve the popup, the unreadable state and the consent screen from screenshots before merge.
+- Approve each PR with a migration (5, 6) before merge: merging to `test` applies it.
 - Message Lukáš Hájek and the VŠE tester for dumps (drafts provided).
-- Unpublish the VŠE privacy gist when PR 4 lands.
+- Unpublish the VŠE privacy gist when PR 8 lands.
 - Merge the release PR.
