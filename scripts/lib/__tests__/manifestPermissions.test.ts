@@ -118,7 +118,10 @@ describe('missingOptionalHosts', () => {
   // WXT drops optional_host_permissions from Firefox's MV2 build; wxt.config.ts
   // moves the hosts into optional_permissions.
   it('reads MV2 optional_permissions', () => {
-    const mv2 = { manifest_version: 2, optional_permissions: [...wanted, 'https://tile.example/*'] };
+    const mv2 = {
+      manifest_version: 2,
+      optional_permissions: [...wanted, 'https://tile.example/*'],
+    };
     expect(missingOptionalHosts(mv2, wanted)).toEqual([]);
     expect(missingOptionalHosts({ manifest_version: 2 }, wanted)).toEqual(wanted);
   });

@@ -39,9 +39,9 @@ describe('the popup knows the school', () => {
 
 describe('the picker', () => {
   it('is preselected from the tab when reIS is not on at that school', () => {
-    expect(popupView({ ...none, tabUrl: 'https://is.czu.cz/auth/', seenSchool: 'mendelu' })).toEqual(
-      { kind: 'pick', preselected: 'czu' }
-    );
+    expect(
+      popupView({ ...none, tabUrl: 'https://is.czu.cz/auth/', seenSchool: 'mendelu' })
+    ).toEqual({ kind: 'pick', preselected: 'czu' });
   });
 
   it('starts on MENDELU when nothing is known, so the main button still works in one click', () => {

@@ -172,7 +172,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: 'Thirty-two feature counters on the random install id and the school label, one whitelisted label each: nineteen feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, and opening IS or switching reIS on at another school from the extension\'s toolbar popup) and thirteen screens opened.',
+    what: "Thirty-two feature counters on the random install id and the school label, one whitelisted label each: nineteen feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, and opening IS or switching reIS on at another school from the extension's toolbar popup) and thirteen screens opened.",
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
@@ -245,7 +245,7 @@ export const FLOWS: Flow[] = [
       ],
       [
         'Toolbar popup used',
-        "you open reIS's toolbar popup in the browser extension, tap its \"Otevřít reIS v IS\", or switch reIS on at a school other than MENDELU by letting it use that school's IS, once per app session for each; stored as one row per install per day",
+        'you open reIS\'s toolbar popup in the browser extension, tap its "Otevřít reIS v IS", or switch reIS on at a school other than MENDELU by letting it use that school\'s IS, once per app session for each; stored as one row per install per day',
         'the random install identifier, the school the popup is about and one fixed label (`screen_popup`, `popup_open_is`, `school_enabled`). We cannot see which page you were on',
       ],
     ],
