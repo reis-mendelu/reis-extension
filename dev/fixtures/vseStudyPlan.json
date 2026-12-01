@@ -1,0 +1,714 @@
+{
+  "_comment": "VŠE's InSIS study plan (Kontrola plánu by groups), parsed from the trimmed, anonymised fixtures src/api/__tests__/fixtures/studijni-povinnosti.vse.{cz,en}.html. Each group carries its other options (the catalogue rows behind InSIS's 'Zobrazit všechny předměty skupiny'). Serve with: REIS_FIXTURE=vseStudyPlan npm run dev:web",
+  "studyPlan": {
+    "cz": {
+      "title": "Study Plan",
+      "isFulfilled": false,
+      "creditsAcquired": 145,
+      "creditsRequired": 180,
+      "blocks": [
+        {
+          "title": "Skupiny předmětů pro celý plán",
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "NESPLNĚNA chybí 2 předměty",
+              "subjects": [
+                {
+                  "id": "700013",
+                  "code": "5OBP",
+                  "name": "Obhajoba bakalářské práce",
+                  "type": "zk E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "700026",
+                  "code": "5EKB",
+                  "name": "Státní zkouška ze studijního programu",
+                  "type": "zk E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ],
+              "label": "oSZ - Předměty státní závěrečné zkoušky (t: 1)"
+            },
+            {
+              "name": "Skupina předmětů povinně volitelných (min. 18 kr.)",
+              "statusDescription": "SPLNĚNA",
+              "subjects": [
+                {
+                  "id": "700052",
+                  "code": "2AJ323",
+                  "name": "Příprava na CPE I (C2)",
+                  "type": "záp E",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (10.01.2025)",
+                  "fulfillmentDate": "10.01.2025"
+                },
+                {
+                  "id": "700065",
+                  "code": "2AJ324",
+                  "name": "Příprava na CPE II (C2)",
+                  "type": "zk E",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (11.01.2025)",
+                  "fulfillmentDate": "11.01.2025"
+                },
+                {
+                  "id": "700078",
+                  "code": "UP05",
+                  "name": "Uznaný předmět (Fiktivní kurz A)",
+                  "type": "zk E",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (12.01.2025)",
+                  "fulfillmentDate": "12.01.2025"
+                }
+              ],
+              "label": "cVB - Celošk. volně volit. předmět (t: 3)",
+              "minCredits": 18,
+              "options": [
+                {
+                  "id": "70013",
+                  "code": "2AJ509",
+                  "name": "Academic Writing - odborný písemný projev (C1)",
+                  "type": "zk E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "700039",
+                  "code": "3PO320",
+                  "name": "Adminguru: Jak vyzrát na administrativu v podnikání",
+                  "type": "zk E",
+                  "credits": 4,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ]
+            },
+            {
+              "name": "Skupina předmětů povinně volitelných (min. 17 kr.)",
+              "statusDescription": "SPLNĚNA",
+              "subjects": [
+                {
+                  "id": "7039",
+                  "code": "5IE430",
+                  "name": "Ekonomické učení F. A. Hayeka",
+                  "type": "zk E",
+                  "credits": 4,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ZAPSÁNO"
+                },
+                {
+                  "id": "700091",
+                  "code": "5HP311",
+                  "name": "Hospodářská politika pro země bohaté na přírodní zdroje",
+                  "type": "zk E",
+                  "credits": 4,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (13.01.2025)",
+                  "fulfillmentDate": "13.01.2025"
+                },
+                {
+                  "id": "700104",
+                  "code": "UP02",
+                  "name": "Uznaný předmět (Fiktivní kurz B)",
+                  "type": "zk E",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (12.01.2025)",
+                  "fulfillmentDate": "12.01.2025"
+                }
+              ],
+              "label": "oV - Volitelný předmět programu/oboru (t: 2)",
+              "minCredits": 17,
+              "options": [
+                {
+                  "id": "7026",
+                  "code": "5HD213",
+                  "name": "Dějiny mezinárodních vztahů 19. a 20. století",
+                  "type": "zk E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "70026",
+                  "code": "5IE412",
+                  "name": "Ekonomie a psychologie I",
+                  "type": "zk E",
+                  "credits": 4,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ]
+            },
+            {
+              "name": "Skupina předmětů povinně volitelných (min. 28 př.)",
+              "statusDescription": "NESPLNĚNA chybí 9 předmětů",
+              "subjects": [
+                {
+                  "id": "70039",
+                  "code": "5EN306",
+                  "name": "Aplikované kvantitativní metody I",
+                  "type": "zk E",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ZAPSÁNO"
+                },
+                {
+                  "id": "70052",
+                  "code": "1BP210",
+                  "name": "Bankovnictví a finanční instituce",
+                  "type": "zk E",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (14.01.2025)",
+                  "fulfillmentDate": "14.01.2025"
+                },
+                {
+                  "id": "7052",
+                  "code": "5EN200",
+                  "name": "Dějiny ekonomického myšlení",
+                  "type": "zk E",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "SPLNĚNO (15.01.2025)",
+                  "fulfillmentDate": "15.01.2025"
+                }
+              ],
+              "label": "oP - Povinný předmět programu/oboru (t: 1)",
+              "minCount": 28,
+              "options": [
+                {
+                  "id": "700117",
+                  "code": "5EN310",
+                  "name": "Bakalářský seminář",
+                  "type": "zk E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ]
+            },
+            {
+              "name": "Skupina předmětů volitelných",
+              "statusDescription": "",
+              "subjects": [],
+              "label": "cTVS2 - Tělesná výchova - volitelné (t: 3)",
+              "options": [
+                {
+                  "id": "70065",
+                  "code": "TVSAER",
+                  "name": "Aerobik plus",
+                  "type": "záp E",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "7065",
+                  "code": "TVSAQU",
+                  "name": "Aqua aerobik",
+                  "type": "záp E",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ]
+            },
+            {
+              "name": "Skupina předmětů volitelných",
+              "statusDescription": "",
+              "subjects": [],
+              "label": "cVOR - Předmět inženýrského studia (t: 3)",
+              "options": [
+                {
+                  "id": "7078",
+                  "code": "6JA496",
+                  "name": "AJ - Doing Business",
+                  "type": "zk E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "7091",
+                  "code": "6JA495",
+                  "name": "AJ - Management - Teorie řízení úzkých míst",
+                  "type": "zk E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ]
+            },
+            {
+              "name": "Skupina předmětů volitelných",
+              "statusDescription": "",
+              "subjects": [],
+              "label": "oJ1 - Jazykový předmět - první jazyk (t: 1)",
+              "options": [
+                {
+                  "id": "70078",
+                  "code": "2AJ211",
+                  "name": "Angličtina pro ekonomická studia 1 (B2)",
+                  "type": "záp E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "70091",
+                  "code": "2AJ212",
+                  "name": "Angličtina pro ekonomická studia 2 (B2)",
+                  "type": "zk E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ]
+            },
+            {
+              "name": "Skupina předmětů volitelných",
+              "statusDescription": "",
+              "subjects": [],
+              "label": "oJ2 - Jazykový předmět - druhý jazyk (t: 1)",
+              "options": [
+                {
+                  "id": "7104",
+                  "code": "2AJ202",
+                  "name": "Angličtina pro ekonomy - pokročilá úroveň 2",
+                  "type": "záp E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                },
+                {
+                  "id": "7117",
+                  "code": "2AJ203",
+                  "name": "Angličtina pro ekonomy - pokročilá úroveň 3",
+                  "type": "záp E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NEZAPSÁNO"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": true
+        }
+      ],
+      "zameranis": []
+    },
+    "en": {
+      "title": "Study Plan",
+      "isFulfilled": false,
+      "creditsAcquired": 145,
+      "creditsRequired": 180,
+      "blocks": [
+        {
+          "title": "Groups of courses for the entire plan",
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "NOT ACCOMPLISHED missing 2 courses",
+              "subjects": [
+                {
+                  "id": "700013",
+                  "code": "5OBP",
+                  "name": "Bachelor Thesis Defence",
+                  "type": "Exm E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "700026",
+                  "code": "5EKB",
+                  "name": "Major Field State Exam",
+                  "type": "Exm E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ],
+              "label": "oSZ - Final State Examination (t: 1)"
+            },
+            {
+              "name": "A group of elective courses (min. 18 crd.)",
+              "statusDescription": "FULFILLED",
+              "subjects": [
+                {
+                  "id": "700052",
+                  "code": "2AJ323",
+                  "name": "Preparation for CPE I (C2)",
+                  "type": "PassCD E",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (10/01/2025)",
+                  "fulfillmentDate": "10/01/2025"
+                },
+                {
+                  "id": "700065",
+                  "code": "2AJ324",
+                  "name": "Preparation for CPE II (C2)",
+                  "type": "Exm E",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (11/01/2025)",
+                  "fulfillmentDate": "11/01/2025"
+                },
+                {
+                  "id": "700078",
+                  "code": "UP05",
+                  "name": "Transfer credit (Fictional course A)",
+                  "type": "Exm E",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (12/01/2025)",
+                  "fulfillmentDate": "12/01/2025"
+                }
+              ],
+              "label": "cVB - General electives Bachelor (t: 3)",
+              "minCredits": 18,
+              "options": [
+                {
+                  "id": "700039",
+                  "code": "3PO320",
+                  "name": "Adminguru: How to master administration in business",
+                  "type": "Exm E",
+                  "credits": 4,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "70013",
+                  "code": "2AJ509",
+                  "name": "Anglo-American Academic Writing (C1)",
+                  "type": "Exm E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 17 crd.)",
+              "statusDescription": "FULFILLED",
+              "subjects": [
+                {
+                  "id": "700091",
+                  "code": "5HP311",
+                  "name": "Economic Policy for Resource-Rich Countries",
+                  "type": "Exm E",
+                  "credits": 4,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (13/01/2025)",
+                  "fulfillmentDate": "13/01/2025"
+                },
+                {
+                  "id": "7039",
+                  "code": "5IE430",
+                  "name": "F. A. Hayek Economic Teaching",
+                  "type": "Exm E",
+                  "credits": 4,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ENROLLED"
+                },
+                {
+                  "id": "700104",
+                  "code": "UP02",
+                  "name": "Transfer Credit (Fictional course B)",
+                  "type": "Exm E",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (12/01/2025)",
+                  "fulfillmentDate": "12/01/2025"
+                }
+              ],
+              "label": "oV - Electives bachelor (t: 2)",
+              "minCredits": 17,
+              "options": [
+                {
+                  "id": "70026",
+                  "code": "5IE412",
+                  "name": "Economics and Psychology I",
+                  "type": "Exm E",
+                  "credits": 4,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "7026",
+                  "code": "5HD213",
+                  "name": "History of the International Relations in the 19th and 20th Centuries",
+                  "type": "Exm E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 28 cours.)",
+              "statusDescription": "NOT ACCOMPLISHED missing 9 courses",
+              "subjects": [
+                {
+                  "id": "70039",
+                  "code": "5EN306",
+                  "name": "Applied Quantitative Methods I",
+                  "type": "Exm E",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "rawStatusText": "ENROLLED"
+                },
+                {
+                  "id": "70052",
+                  "code": "1BP210",
+                  "name": "Banking and Financial Institutions",
+                  "type": "Exm E",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (14/01/2025)",
+                  "fulfillmentDate": "14/01/2025"
+                },
+                {
+                  "id": "7052",
+                  "code": "5EN200",
+                  "name": "History of Economic Thought",
+                  "type": "Exm E",
+                  "credits": 6,
+                  "enrollmentCount": 1,
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "rawStatusText": "FULFILLED (15/01/2025)",
+                  "fulfillmentDate": "15/01/2025"
+                }
+              ],
+              "label": "oP - Compulsory course bachelor (t: 1)",
+              "options": [
+                {
+                  "id": "700117",
+                  "code": "5EN310",
+                  "name": "Bachelor Seminar",
+                  "type": "Exm E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of optional courses",
+              "statusDescription": "",
+              "subjects": [],
+              "label": "cTVS2 - Physical Education - Elective (t: 3)",
+              "options": [
+                {
+                  "id": "70065",
+                  "code": "TVSAER",
+                  "name": "Aerobics plus",
+                  "type": "PassCD E",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "7065",
+                  "code": "TVSAQU",
+                  "name": "Aqua aerobics",
+                  "type": "PassCD E",
+                  "credits": 0,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of optional courses",
+              "statusDescription": "",
+              "subjects": [],
+              "label": "cVOR - Master program course (t: 3)",
+              "options": [
+                {
+                  "id": "7091",
+                  "code": "6JA495",
+                  "name": "English - Management - Theory of Constraints",
+                  "type": "Exm E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "7078",
+                  "code": "6JA496",
+                  "name": "English Doing Business",
+                  "type": "Exm E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of optional courses",
+              "statusDescription": "",
+              "subjects": [],
+              "label": "oJ1 - Language Subject (t: 1)",
+              "options": [
+                {
+                  "id": "70078",
+                  "code": "2AJ211",
+                  "name": "English for Economics studies 1 (B2)",
+                  "type": "PassCD E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "70091",
+                  "code": "2AJ212",
+                  "name": "English for Economics Studies 2 (B2)",
+                  "type": "Exm E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            },
+            {
+              "name": "A group of optional courses",
+              "statusDescription": "",
+              "subjects": [],
+              "label": "oJ2 - Language Subject (t: 1)",
+              "options": [
+                {
+                  "id": "7104",
+                  "code": "2AJ202",
+                  "name": "English for Economists 2",
+                  "type": "PassCD E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                },
+                {
+                  "id": "7117",
+                  "code": "2AJ203",
+                  "name": "English for Economists 3",
+                  "type": "PassCD E",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "rawStatusText": "NOT ENROLLED"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": true
+        }
+      ],
+      "zameranis": []
+    }
+  }
+}

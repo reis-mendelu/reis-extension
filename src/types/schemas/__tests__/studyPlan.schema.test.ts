@@ -43,6 +43,27 @@ describe('StudyPlanSchema', () => {
     expect(StudyPlanSchema.safeParse(realPlan).success).toBe(true);
   });
 
+  it("accepts a group's other options (InSIS) and keeps them", () => {
+    const group0 = realPlan.blocks[0]!.groups[0]!;
+    const option = { ...group0.subjects[0]!, code: 'EBC-OPT', isFulfilled: false };
+    const withOptions = {
+      ...realPlan,
+      blocks: [{ ...realPlan.blocks[0]!, groups: [{ ...group0, options: [option] }] }],
+    };
+    const parsed = StudyPlanSchema.safeParse(withOptions);
+    expect(parsed.success).toBe(true);
+    expect(parsed.data?.blocks[0]?.groups[0]?.options?.[0]?.code).toBe('EBC-OPT');
+  });
+
+  it('rejects options that are not a list of subjects', () => {
+    const group0 = realPlan.blocks[0]!.groups[0]!;
+    const broken = {
+      ...realPlan,
+      blocks: [{ ...realPlan.blocks[0]!, groups: [{ ...group0, options: [{ code: 1 }] }] }],
+    };
+    expect(StudyPlanSchema.safeParse(broken).success).toBe(false);
+  });
+
   it('accepts unknown/future fields via passthrough', () => {
     const withExtra = {
       ...realPlan,

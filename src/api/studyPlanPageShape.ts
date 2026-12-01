@@ -8,7 +8,7 @@ import type { StudyPlan } from '../types/studyPlan';
  *
  * A row counts as an offered subject exactly when the parser would try to read
  * one from it: a `uis-hl-table` or `predmety_vse` row in `#tmtab_1` (or the
- * whole page without it), `predmety_vse` skipped in InSIS's studied-only view,
+ * whole page without it), `predmety_vse` skipped in InSIS's studied-only view (read as group options, not subjects),
  * the "no recommended subjects" row skipped, and at least six visible cells.
  * The parser then drops every subject row that comes before a recognised
  * semester heading, so a heading IS rewords leaves offered rows and nothing

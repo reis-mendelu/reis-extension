@@ -102,6 +102,21 @@ const STUDIED = [
   [],
 ];
 
+// The rest of each group's catalogue: `predmety_vse_<group>` rows whose subject
+// is not already among the studied ones. InSIS reveals them with "Zobrazit
+// všechny předměty skupiny"; reIS folds them under the group. A group whose
+// catalogue is all studied (oSZ) carries no `options` key at all.
+const OPTIONS = [
+  null,
+  ['2AJ509', '3PO320'],
+  ['5HD213', '5IE412'],
+  ['5EN310'],
+  ['TVSAER', 'TVSAQU'],
+  ['6JA495', '6JA496'],
+  ['2AJ211', '2AJ212'],
+  ['2AJ202', '2AJ203'],
+];
+
 describe('InSIS (VŠE) study plan laid out by groups', () => {
   for (const { lang, block, groups, minimums } of CASES) {
     const plan = parse(`studijni-povinnosti.vse.${lang}.html`, lang);
@@ -126,6 +141,25 @@ describe('InSIS (VŠE) study plan laid out by groups', () => {
       const codes = got.map((g) => g.subjects.map((s) => s.code).sort());
       expect(codes).toEqual(STUDIED.map((c) => [...c].sort()));
       expect(got.map((g) => g.subjects.length)).toEqual([2, 3, 3, 3, 0, 0, 0, 0]);
+    });
+
+    it(`${lang}: keeps the rest of each group's catalogue as its other options`, () => {
+      const got = plan.blocks[0]?.groups ?? [];
+      const codes = got.map((g) => (g.options ? g.options.map((s) => s.code).sort() : null));
+      expect(codes).toEqual(OPTIONS);
+      for (const g of got) {
+        expect('options' in g).toBe(g.options !== undefined);
+        const studied = new Set(g.subjects.map((s) => s.code));
+        expect((g.options ?? []).filter((s) => studied.has(s.code))).toEqual([]);
+      }
+    });
+
+    it(`${lang}: reads an option like any subject row`, () => {
+      const oP = plan.blocks[0]?.groups[3];
+      const option = oP?.options?.[0];
+      expect(option).toMatchObject({ code: '5EN310', id: '700117', isFulfilled: false });
+      expect(option?.name).not.toBe('');
+      expect(option?.credits).toBeGreaterThan(0);
     });
   }
 });

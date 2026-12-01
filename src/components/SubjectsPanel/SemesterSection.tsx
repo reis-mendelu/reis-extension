@@ -1,8 +1,9 @@
 import { ChevronDown, CheckCircle2, BookOpen, Clock, Layers } from 'lucide-react';
-import type { SemesterBlock, Zamerani } from '@/types/studyPlan';
+import type { SemesterBlock, SubjectStatus, Zamerani } from '@/types/studyPlan';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { ZameraniProgress } from './SubjectsPanelHeader';
 import { SubjectRow } from './SubjectRow';
+import { GroupOptions } from './GroupOptions';
 import {
   getSemesterState,
   isSubjectVisible,
@@ -118,6 +119,25 @@ export function SemesterSection({
     return group.subjects.some((s) => (subjectToZameranis.get(s.code)?.length ?? 0) > 0);
   };
 
+  // `compact` is the past-semester look (an unfulfilled row is drawn as failed).
+  // Never for an option: the student has not attempted it.
+  const renderRow = (s: SubjectStatus, compact = isPast) => (
+    <SubjectRow
+      key={s.code}
+      subject={s}
+      compact={compact}
+      hideTypeWhenGraded
+      failRate={failRates?.[s.code]}
+      failRates={failRates}
+      zamerani={zameraniLookup?.get(normalizeZameraniName(s.name)) ?? null}
+      zameraniProgress={zameraniProgress?.get(normalizeZameraniName(s.name)) ?? null}
+      subjectSemesters={subjectSemesters}
+      subjectToZameranis={subjectToZameranis}
+      onOpenSubject={onOpenSubject}
+      onSearchSubject={onSearchSubject}
+    />
+  );
+
   return (
     <div
       className={`rounded-lg border overflow-hidden transition-all ${open ? 'border-base-content/20 bg-base-100 shadow-sm' : `${cfg.border} ${state === 'current' ? 'bg-primary/12 ring-1 ring-primary/15' : ''}`} ${dimmed ? 'opacity-40' : ''} ${block.isWholePlanPool ? 'border-dashed' : ''}`}
@@ -144,7 +164,8 @@ export function SemesterSection({
           {block.groups.map((group, gi) => {
             const visible = visibleByGroup[gi];
             const showPickPrompt = visible.length === 0 && groupNeedsPrompt(group);
-            if (visible.length === 0 && !showPickPrompt) return null;
+            // A group with nothing studied still shows when it has options (InSIS).
+            if (visible.length === 0 && !showPickPrompt && !group.options) return null;
             const statusText = (group.statusDescription || '').trim();
             const statusIsFulfilled =
               /^SPLN[ĚE]N/i.test(statusText) || /^FULFILLED/i.test(statusText);
@@ -166,7 +187,7 @@ export function SemesterSection({
                 key={gi}
                 className={`${gi > 0 ? 'mt-3' : ''} bg-base-200/30 border border-base-300/50 rounded-xl shadow-sm overflow-hidden`}
               >
-                {(block.groups.length > 1 || statusText) && (
+                {(block.groups.length > 1 || statusText || group.label) && (
                   <div className="px-3 py-1.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 border-b border-base-300/30">
                     <span
                       className="text-[11px] md:text-xs font-bold uppercase tracking-wider text-base-content/90 truncate max-w-[65%] md:max-w-none"
@@ -187,6 +208,11 @@ export function SemesterSection({
                         </span>
                       )}
                     </span>
+                    {group.label && (
+                      <span className="basis-full text-[11px] text-base-content/70 truncate">
+                        {group.label.replace(/\s*\(t:\s*\d+\)\s*$/, '')}
+                      </span>
+                    )}
                   </div>
                 )}
                 {showPickPrompt ? (
@@ -195,26 +221,14 @@ export function SemesterSection({
                     <span>{t('subjects.zameraniPickPrompt')}</span>
                   </div>
                 ) : (
-                  <div className="p-2 flex flex-col gap-0.5">
-                    {visible.map((s) => (
-                      <SubjectRow
-                        key={s.code}
-                        subject={s}
-                        compact={isPast}
-                        hideTypeWhenGraded
-                        failRate={failRates?.[s.code]}
-                        failRates={failRates}
-                        zamerani={zameraniLookup?.get(normalizeZameraniName(s.name)) ?? null}
-                        zameraniProgress={
-                          zameraniProgress?.get(normalizeZameraniName(s.name)) ?? null
-                        }
-                        subjectSemesters={subjectSemesters}
-                        subjectToZameranis={subjectToZameranis}
-                        onOpenSubject={onOpenSubject}
-                        onSearchSubject={onSearchSubject}
-                      />
-                    ))}
-                  </div>
+                  visible.length > 0 && (
+                    <div className="p-2 flex flex-col gap-0.5">
+                      {visible.map((s) => renderRow(s))}
+                    </div>
+                  )
+                )}
+                {group.options && (
+                  <GroupOptions options={group.options} renderRow={(s) => renderRow(s, false)} />
                 )}
               </div>
             );

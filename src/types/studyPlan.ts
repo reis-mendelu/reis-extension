@@ -18,6 +18,11 @@ export interface SubjectGroup {
   /** The school's own name for the group, where IS prints one before the heading
    *  (VŠE's InSIS: "oSZ - Předměty státní závěrečné zkoušky (t: 1)"). MENDELU has none. */
   label?: string;
+  /** The rest of the group's catalogue, subjects not in `subjects`, where IS
+   *  prints it apart from the studied ones (VŠE's InSIS: the `predmety_vse` rows
+   *  behind "Zobrazit všechny předměty skupiny"). Absent on MENDELU, whose plan
+   *  is the whole catalogue, and on a group with nothing more to pick. */
+  options?: SubjectStatus[];
   /** Minimum number of subjects required from this group (parsed from "min. N př."). */
   minCount?: number;
   /** Minimum total credits required from this group (parsed from "min. N kr."). */
