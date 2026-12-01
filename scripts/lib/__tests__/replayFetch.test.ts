@@ -174,6 +174,16 @@ describe('createReplayFetch', () => {
     expect(res.headers.get('content-type')).toBe('text/plain; charset=ISO-8859-2');
   });
 
+  // The repo is public: a page in a dump folder that index.json leaves out is
+  // never replayed, so nothing would notice it was never cleaned.
+  it('refuses a dump folder holding a file index.json does not list', () => {
+    const d = dump([{ file: 'a.html', path: '/a.pl', body: 'a' }]);
+    writeFileSync(join(d, 'ANONYMISATION.md'), '# record');
+    expect(() => createReplayFetch(d)).not.toThrow();
+    writeFileSync(join(d, 'kontrola.cz.html'), '<p>unlisted</p>');
+    expect(() => createReplayFetch(d)).toThrow(/kontrola\.cz\.html/);
+  });
+
   it('refuses a dump with two pages for one request', () => {
     const d = dump([
       { file: 'a.html', path: '/p.pl?a=1;lang=cz', body: 'a' },

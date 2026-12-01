@@ -8,7 +8,8 @@ with a committed snapshot under `scripts/lib/__tests__/__golden__/`.
 
 This repository is public. A folder holds only pages that were anonymised (see its `ANONYMISATION.md`) and
 only the pages the sync actually requests: `index.json` lists exactly the snapshot's `served` files, and the
-replay test fails otherwise. Before adding a page, audit it for every kind of personal data, in the visible
+folder holds nothing else besides `index.json` and `ANONYMISATION.md` (`createReplayFetch` refuses the dump
+otherwise), so no page can sit here unreplayed and unchecked. Before adding a page, audit it for every kind of personal data, in the visible
 text, in attributes (`title`, `aria-label`, `value`, `data-*`), in scripts and inline JSON, in URLs, and in
 every decoded `back=` (base64) link. At least:
 

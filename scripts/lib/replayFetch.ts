@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
@@ -84,6 +84,21 @@ function closestPage(pages: DumpPage[], method: string, url: string): DumpPage |
   return best.length === 1 ? best[0] : undefined;
 }
 
+/** Files a dump folder may hold besides the pages its index lists. */
+const DUMP_DOCS = new Set(['index.json', 'ANONYMISATION.md']);
+
+/**
+ * The repo is public, and a page that index.json leaves out is never replayed,
+ * so no test would ever notice it was not cleaned. Every file in the folder is
+ * a listed page or one of DUMP_DOCS.
+ */
+function assertNothingUnlisted(dir: string, index: DumpIndex): void {
+  const listed = new Set(index.pages.map((p) => p.file));
+  const extra = readdirSync(dir).filter((f) => !listed.has(f) && !DUMP_DOCS.has(f));
+  if (extra.length)
+    throw new Error(`replay: ${dir} holds files index.json does not list: ${extra.join(', ')}`);
+}
+
 export function readDumpIndex(dir: string): DumpIndex {
   return JSON.parse(readFileSync(join(dir, 'index.json'), 'utf8')) as DumpIndex;
 }
@@ -100,6 +115,7 @@ export function createReplayFetch(
   } = {}
 ): ReplayFetch {
   const index = readDumpIndex(dir);
+  assertNothingUnlisted(dir, index);
   const hosts = new Set([index.host, ...(opts.alsoServe ?? [])]);
   const byKey = new Map<string, DumpPage>();
   for (const p of index.pages) {
