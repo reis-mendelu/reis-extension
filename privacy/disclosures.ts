@@ -179,12 +179,17 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: 'Twenty-nine feature counters on the random install id and the school label, one whitelisted label each: seventeen feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, and the mobile app asking your phone for its store-rating dialog) and twelve screens opened.',
+    what: 'Thirty feature counters on the random install id and the school label, one whitelisted label each: eighteen feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, and an IS page sent from a screen reIS could not read) and twelve screens opened.',
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
     calls: ['track_feature_usage_v2'],
     policyRows: [
+      [
+        'IS page sent',
+        'you send us an IS page reIS could not read, from that screen',
+        'the random install identifier, the school and the fixed `page_sent` label',
+      ],
       [
         'Map used for 3 seconds',
         'at most once a day, after three seconds on the map',

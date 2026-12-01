@@ -61,10 +61,12 @@ describe('school id whitelist', () => {
     }
   );
 
-  it.each(['track_daily_usage_v2', 'track_feature_usage_v2', 'submit_suggestion_v4'])(
-    '%s accepts every school',
-    (fn) => {
-      expect(writer(fn)).toEqual(schools);
-    }
-  );
+  it.each([
+    'track_daily_usage_v2',
+    'track_feature_usage_v2',
+    'submit_suggestion_v4',
+    'submit_suggestion_v5',
+  ])('%s accepts every school', (fn) => {
+    expect(writer(fn)).toEqual(schools);
+  });
 });

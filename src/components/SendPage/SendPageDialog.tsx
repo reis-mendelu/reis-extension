@@ -12,6 +12,7 @@ import { PageConsentSummary } from './PageConsentSummary';
 import { useDialogFocus } from '../mobile/useDialogFocus';
 import type { SendPageState } from './useSendPage';
 import type { IsPageId } from '../../types/messages/base';
+import { trackFeatureSignal } from '../../api/featureUsage';
 
 interface Props {
   page: IsPageId;
@@ -66,7 +67,11 @@ export function SendPageDialog({ page, state, onRetry, onClose }: Props) {
         return;
       }
       if (result.pageDropped) toast.warning(t('sendPage.consent.pageDropped'));
-      else toast.success(t('sendPage.consent.sent'));
+      else {
+        toast.success(t('sendPage.consent.sent'));
+        // A page that arrived, from this sheet; per install, with the school.
+        void trackFeatureSignal('page_sent');
+      }
       onClose();
     } catch (err) {
       logError('SendPageDialog.send', err);

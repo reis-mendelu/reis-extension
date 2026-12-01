@@ -14,6 +14,11 @@ vi.mock('../../../api/sendPage/preparePage', () => ({
   preparePage: (p: unknown) => preparePage(p),
 }));
 
+const trackFeatureSignal = vi.fn();
+vi.mock('../../../api/featureUsage', () => ({
+  trackFeatureSignal: (s: unknown) => trackFeatureSignal(s),
+}));
+
 const requestDataConsent = vi.fn();
 vi.mock('../../../utils/firefoxDataConsent', async (orig) => ({
   ...(await orig<typeof import('../../../utils/firefoxDataConsent')>()),
@@ -85,6 +90,8 @@ describe('UnreadablePage', () => {
     const [draft, attachments] = submitSuggestion.mock.calls[0]!;
     expect(draft).toMatchObject({ type: 'bug' });
     expect(attachments).toEqual({ page: { name: 'exams', gzipBase64: 'H4sIAAAA' } });
+    // Counted once the page arrived (Count what you ship).
+    await waitFor(() => expect(trackFeatureSignal).toHaveBeenCalledWith('page_sent'));
   });
 
   it('Firefox consent declined: nothing is sent', async () => {
@@ -95,6 +102,7 @@ describe('UnreadablePage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Odeslat' }));
     await waitFor(() => expect(requestDataConsent).toHaveBeenCalled());
     expect(submitSuggestion).not.toHaveBeenCalled();
+    expect(trackFeatureSignal).not.toHaveBeenCalled();
   });
 
   it('Zrušit sends nothing', async () => {
