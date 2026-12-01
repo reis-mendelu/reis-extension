@@ -1,6 +1,6 @@
 # Privacy Policy for reIS
 
-**Last Updated: 18 November 2026**
+**Last Updated: 2 December 2026**
 
 reIS is a student-built project that simplifies the Mendel University in Brno
 Information System (IS Mendelu). It is a browser extension (Chrome, Edge,
@@ -125,6 +125,17 @@ Microsoft e-mails you the confirmation or the cancellation. The app keeps the
 booking's cancellation key and a calendar entry on your device only. Looking at
 which rooms are free sends the room and the dates, nothing about you.
 
+**Supporting reIS (mobile app only).** On a phone or an iPad you can pay reIS a
+small amount (49, 99 or 249 Kč) for a supporter badge that lasts 30 days and that
+only you see, on your own Profil. Apple (App Store) or Google (Google Play) takes
+the payment in its own sheet, under its own privacy policy; reIS never sees your
+card, your name or your store account. The app keeps only the date the badge
+ends, on your device. Nothing about the purchase is sent to reIS: no "this
+install paid", no amount, no receipt. The only counter is that the Podpořit reIS
+sheet was opened (the feature counters above). On iPhone and iPad the store
+remembers the purchase, so "Obnovit nákupy" brings the badge back after a
+reinstall; on Android the badge is stored only on that phone.
+
 We do **not** sell or trade your personal information, and transfer it to no one
 else.
 
@@ -137,6 +148,8 @@ and a finished download); network state, so the background check below runs
 only while the phone is online; running at startup and keeping the device awake
 briefly, which come with the same notifications library; Wi-Fi state, only for
 optional one-tap eduroam, where Android's own dialog saves the network.
+Google Play Billing (`com.android.vending.BILLING`), only so you can buy the
+supporter badge; it asks you for nothing, and Play's own sheet takes the payment.
 
 **Android background check:** at most every 15 minutes (less often when the
 phone saves battery), while reIS is closed and the phone is online, the app asks IS Mendelu — with the sign-in you already gave

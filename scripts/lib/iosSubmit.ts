@@ -151,6 +151,8 @@ export async function submitIosVersion(a: SubmitArgs): Promise<SubmitResult> {
   const isMine = (i: AscResource) => i.relationships?.appStoreVersion?.data?.id === versionId;
   // Submitting sends EVERYTHING on the submission to Apple. Something else on it
   // (another version, an in-app purchase) is not ours to ship: stop and say so.
+  // The first Podpořit reIS products therefore go to review by hand, with the
+  // version, in App Store Connect (docs/release-pipeline.md, "What it does not do").
   if (items.some((i) => !isMine(i))) {
     throw new Error(
       `Review submission ${submissionId} already holds items that are not ${a.version}. ` +

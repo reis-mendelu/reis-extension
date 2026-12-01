@@ -128,6 +128,12 @@ third-party data, and there is no advertising SDK. Consequence worth knowing —
   decision and resting on the same abuse-prevention reasoning. The same
   counter-argument recorded in `play-store-listing.md` applies here. If Apple
   queries it, amend; do not defend.
+- **Purchases — not collected** (Podpořit reIS, 2026-12). Apple processes the
+  in-app purchase; the app keeps only the badge's end date on the device and
+  sends nothing about a purchase anywhere (`src/mobile/support.ts`). Data that
+  stays on the device is not "collected" in Apple's sense. The only counter is
+  `screen_support`, the sheet being opened, already covered by Product
+  Interaction.
 
 ### 2.3 Apple's optional-disclosure exception — considered and declined
 
@@ -297,8 +303,8 @@ framing rather than with an authorisation claim it cannot make.
 Keep it short. Reviewer notes are skimmed, and the first two sentences carry
 almost all the weight.
 
-> reIS is a free, non-commercial, open-source app made by students of Mendel
-> University in Brno. **It is not an official university app and is not
+> reIS is a free, open-source app made by students of Mendel University in
+> Brno, with one optional in-app purchase (see SUPPORT below). **It is not an official university app and is not
 > operated by or affiliated with the university.**
 >
 > WHAT IT IS: a client that helps a student read and act on **their own**
@@ -464,6 +470,8 @@ mendelu,uis,is mendelu,rozvrh,zkoušky,známky,studium,univerzita,brno,kampus,st
 ### Description — Czech (primary)
 
 ```
+Neoficiální aplikace, není spojena s MENDELU.
+
 reIS je studentský projekt. NENÍ to oficiální aplikace Mendelovy univerzity a
 univerzita ji neprovozuje ani nezaštiťuje.
 
@@ -494,12 +502,19 @@ stejně, jako by sis je otevřel v prohlížeči, a ukládá je jen lokálně.
 Přihlašovací token je uložený v iOS Keychain a nikdy se nesynchronizuje na
 iCloud.
 
+PODPOŘ reIS
+
+reIS je zdarma a bez reklam. Kdo chce, může ho v Profilu podpořit malou
+částkou a dostane odznak podporovatele na 30 dní. Nic se tím neodemyká.
+
 reIS je otevřený projekt studentů MENDELU.
 ```
 
 ### Description — English
 
 ```
+Unofficial app, not affiliated with MENDELU.
+
 reIS is a student project. It is NOT an official Mendel University app, and the
 university neither operates nor endorses it.
 
@@ -528,6 +543,11 @@ PRIVACY
 Your academic data stays on your device. reIS reads it from IS exactly as your
 browser would and stores it locally only. Your session token is kept in the iOS
 Keychain and is never synchronised to iCloud.
+
+SUPPORT reIS
+
+reIS is free and has no ads. If you like, you can support it with a small
+amount in Profil and get a supporter badge for 30 days. Nothing is unlocked.
 
 reIS is an open-source project by MENDELU students.
 ```
@@ -685,8 +705,14 @@ size, an unlisted link is accepted.
 > - *Account deletion:* there is no reIS account to delete. "Odhlásit se"
 >   (Sign out) is shown: it removes the session token from the iOS Keychain and
 >   clears all locally cached data from the device.
-> - *Paid content:* none anywhere in the app. It is free, with no in-app
->   purchases, no subscriptions, no paid tier and no advertising.
+> - *Paid content:* one optional in-app purchase, and nothing locked behind it.
+>   Profil → the "♡ Podpořit" chip under the student's name → three amounts
+>   (49, 99, 249 Kč) → "Podpořit za 99 Kč" → the App Store sheet. It buys a
+>   supporter badge for 30 days, shown only to that student on their own
+>   Profil. The products are non-renewing subscriptions; "Obnovit nákupy"
+>   (Restore purchases) in the same sheet restores them through StoreKit. It
+>   works in the demo. No auto-renewing subscription, no paid tier, no
+>   advertising.
 > - *User-generated content:* the app has no user-to-user content and no way to
 >   create content inside it. Two adjacent things exist and both are shown: the
 >   campus map can display event listings published by recognised university
@@ -713,8 +739,8 @@ size, an unlisted link is accepted.
 > The deployment target is iOS 15.0 and the app is built for both iPhone and
 > iPad.
 >
-> **3. What the app does, and for whom.** reIS is a free, non-commercial,
-> open-source app written by students of Mendel University in Brno, Czech
+> **3. What the app does, and for whom.** reIS is a free, open-source app (one
+> optional supporter badge aside, see §1) written by students of Mendel University in Brno, Czech
 > Republic, for the roughly eight thousand students of that university. It is
 > not an official university app and is not operated or endorsed by the
 > university — stated in the opening line of the App Store description and on
@@ -771,7 +797,8 @@ size, an unlisted link is accepted.
 > - **OpenStreetMap tiles** — the background of the campus map.
 >
 > To be explicit about what is *not* used: no third-party authentication
-> provider, no payment processor, no advertising network or SDK, no third-party
+> provider, no payment processor other than Apple's own in-app purchase, no
+> advertising network or SDK, no third-party
 > analytics SDK, no AI or machine-learning service, and no data brokers. The
 > only usage metric is a once-a-day counter keyed to a SHA-256 hash of the
 > student's university ID, stored in our own Supabase and declared in the
@@ -781,14 +808,15 @@ size, an unlisted link is accepted.
 >
 > **6. Regional differences.** There are none. The app behaves identically in
 > every region: the same features, the same content, the same servers, free
-> everywhere, with no geo-gating and nothing region-specific. It serves one
+> everywhere (the optional supporter badge priced per storefront by Apple), with no geo-gating and nothing region-specific. It serves one
 > university in the Czech Republic, so what a user sees depends on their own
 > university account and not on where they are. The only variation is the
 > interface language, which is a manual switch between Czech and English.
 >
 > **7. Regulated industry and third-party material.** reIS is in no regulated
 > industry: no financial services, no health or medical data, no gambling, no
-> cryptocurrency. It is free and non-commercial.
+> cryptocurrency. It is free; the one optional in-app purchase buys a 30-day
+> supporter badge and unlocks nothing.
 >
 > On third-party material, stated plainly: reIS is an unofficial, student-made
 > client for our university's information system, and we hold no written
@@ -831,10 +859,14 @@ Apple asked for exactly this):
 > listings, feedback form, optional crash reports — no academic data);
 > jsDelivr serving our open dataset (subject pass-rate statistics, campus room
 > data); OpenStreetMap tiles for the map. No advertising, no third-party
-> analytics, no payment processor, no AI service, no tracking.
+> analytics, no payment processor beyond Apple's in-app purchase, no AI service,
+> no tracking.
 >
-> NO PURCHASES, NO REGISTRATION, NO USER-TO-USER CONTENT. The app is free with
-> no in-app purchases. It creates no account of its own, so there is nothing to
+> ONE OPTIONAL PURCHASE, NO REGISTRATION, NO USER-TO-USER CONTENT. The app is
+> free. Profil → "♡ Podpořit" (the chip under the name) sells a 30-day supporter
+> badge (non-renewing subscriptions cz.reis.support.49 / .99 / .249) that only
+> the student sees and that unlocks nothing; "Obnovit nákupy" in the same sheet
+> restores it, and it works in the demo. It creates no account of its own, so there is nothing to
 > register or delete; signing out clears the Keychain token and all local data.
 > Users cannot create content in the app. Identical in every region.
 

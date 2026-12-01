@@ -204,6 +204,20 @@ imported into a temporary keychain.
 
 ## What it does not do
 
+- **The first in-app purchase (Podpořit reIS).** Apple takes a first in-app
+  purchase only together with an app version, and `scripts/lib/iosSubmit.ts`
+  refuses a review submission that holds anything but this version (an IAP
+  included), on purpose: it ships nothing it did not create. So the release
+  that first carries the products `cz.reis.support.49`, `.99` and `.249` is
+  submitted **by hand**: let the run upload the build, then in App Store
+  Connect open the version, add the three products under *In-App Purchases and
+  Subscriptions*, and press *Submit for Review*. Once they are approved,
+  later releases go through the pipeline unchanged (an approved product is not
+  an item on the submission). Play needs no such step: its products are live
+  once activated in Play Console, which requires a build with the billing
+  library to have been uploaded at least once (a `PLAY_TRACK=alpha` run is
+  enough).
+
 - **Staged rollout.** Production goes to 100% at once. A bad build is stopped
   in Play Console (halt the rollout), not by this pipeline.
 - **The Play Data safety form.** Still `play-data-safety.yml`.
