@@ -23,7 +23,7 @@ describe('countIsHostLiterals', () => {
     write(
       'src/a.tsx',
       [
-        "// read on is.mendelu.cz, 2026",
+        '// read on is.mendelu.cz, 2026',
         '/* is.mendelu.cz */',
         "const a = 'https://is.mendelu.cz/auth/';",
         'const b = `https://is.mendelu.cz/${a}`;',

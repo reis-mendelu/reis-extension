@@ -135,7 +135,9 @@ export function scrapeNavMenu(
 export async function fetchOtherLanguage(currentLang: 'cz' | 'en'): Promise<RawCategory[] | null> {
   const otherLang = currentLang === 'cz' ? 'en' : 'cz';
   try {
-    const res = await fetch(`${schoolOrigin()}/auth/?lang=${otherLang}`, { credentials: 'include' });
+    const res = await fetch(`${schoolOrigin()}/auth/?lang=${otherLang}`, {
+      credentials: 'include',
+    });
     if (!res.ok) return null;
     const html = await res.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');

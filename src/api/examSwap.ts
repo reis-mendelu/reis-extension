@@ -35,10 +35,10 @@ export async function swapExamTerm(
       odhlas_termin: oldTermId,
       odhlasit_prihlasit: 'Přihlásit na termín',
     });
-    const response = await fetchWithAuth(
-      `${schoolOrigin()}/auth/student/terminy_prihlaseni.pl`,
-      { method: 'POST', body: body.toString() }
-    );
+    const response = await fetchWithAuth(`${schoolOrigin()}/auth/student/terminy_prihlaseni.pl`, {
+      method: 'POST',
+      body: body.toString(),
+    });
     const html = await response.text();
     if (html.includes('Operace byla úspěšně provedena')) return { success: true };
     return { success: false, error: 'Změna termínu se nepodařila ověřit. Zkontrolujte v IS.' };
