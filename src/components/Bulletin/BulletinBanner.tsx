@@ -5,8 +5,7 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { useEscapeLayer } from '../../hooks/ui/useEscapeLayer';
 import { MobileBulletinOverlay } from './MobileBulletinOverlay';
 import { useScreenSignal } from '../../hooks/useScreenSignal';
-
-const VYVESKA_URL = 'https://is.mendelu.cz/auth/vyveska/nove_prispevky.pl?zalozka=2';
+import { schoolOrigin } from '../../utils/school';
 
 const DOT_COLOR: Record<string, string> = {
   Ubytování: 'bg-info',
@@ -131,7 +130,7 @@ export function BulletinBanner({ inline = false }: { inline?: boolean }) {
             </div>
             <div className="flex items-center gap-1">
               <a
-                href={VYVESKA_URL}
+                href={`${schoolOrigin()}/auth/vyveska/nove_prispevky.pl?zalozka=2`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t('bulletin.showAll')}

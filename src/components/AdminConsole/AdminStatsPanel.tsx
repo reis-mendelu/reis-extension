@@ -128,7 +128,13 @@ export function AdminStatsPanel({ onReload }: { onReload?: () => void } = {}) {
           <StatsBars groups={stats.byFaculty} labelFor={label} under5={t('admin.stats.under5')} />
         </section>
       </div>
+    </>
+  );
 
+  return (
+    <div className="flex flex-col gap-4 p-3">
+      {usage}
+      {/* Outside the usage branch: a failed read is when a retry is needed. */}
       <button
         type="button"
         className="btn btn-ghost btn-xs self-end"
@@ -138,12 +144,6 @@ export function AdminStatsPanel({ onReload }: { onReload?: () => void } = {}) {
       >
         ↻
       </button>
-    </>
-  );
-
-  return (
-    <div className="flex flex-col gap-4 p-3">
-      {usage}
       {/* Its own RPC too: renders nothing until `school_stats` answers. */}
       <SchoolStatsCard />
       {/* Its own RPC like the feature signals below, so outside the usage

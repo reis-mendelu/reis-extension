@@ -11,10 +11,6 @@ const MENU: OutletMenu[] = ['X', 'KA', 'JAK'].map((outlet) => ({
   days: [{ date: '9. 11. 2026', soup: null, mainDishes: [`Jídlo ${outlet}`] }],
 }));
 
-/** A whole hours row: the time ranges are their own spans, so match the row's text. */
-const line = (text: string) => (_: string, el: Element | null) =>
-  el?.tagName === 'LI' && el.textContent === text;
-
 const tabs = () =>
   within(screen.getByRole('group', { name: 'Výdejna' }))
     .getAllByRole('button')
@@ -39,13 +35,11 @@ describe('MenuPopoverContent — the pizzeria', () => {
     expect(tabs()).toEqual(['X', 'JAK', 'KA', 'Pizza']);
   });
 
-  it('shows the hours and the pizzas with student prices', () => {
+  it('shows the pizzas with student prices, and no opening hours', () => {
     render(<MenuPopoverContent dayIso={DAY} onClose={vi.fn()} />);
     fireEvent.click(screen.getByRole('button', { name: 'Pizza' }));
     const panel = screen.getByTestId('menu-pizzeria');
-    expect(
-      within(panel).getByText(line('Po-Čt 8:00 - 15:00 výdej pizzy 10:30 - 14:30'))
-    ).toBeInTheDocument();
+    expect(panel.textContent).not.toMatch(/\d{1,2}:\d{2}/);
     expect(within(panel).getByText('02. Pizza americana')).toBeInTheDocument();
     expect(within(panel).getByText('80 Kč')).toBeInTheDocument();
   });

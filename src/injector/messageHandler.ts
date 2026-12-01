@@ -14,6 +14,7 @@ import { switchStudyOnHost } from './switchStudyOnHost';
 import { readBytesBody } from './readBytesBody';
 import { fetchFileForIframe } from './fetchFileForIframe';
 import { getDiagnostics } from '../utils/diagnostics/diagnosticLog';
+import { schoolOrigin } from '../utils/school';
 
 let topUpPopupRef: Window | null = null;
 
@@ -110,7 +111,7 @@ async function handleFetchRequest(
         credentials: 'include',
       });
       if (response.status === 401 || response.status === 403) {
-        window.location.href = 'https://is.mendelu.cz/system/login.pl?lang=cz';
+        window.location.href = `${schoolOrigin()}/system/login.pl?lang=cz`;
         throw new Error(`HTTP ${response.status}`);
       }
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -201,7 +202,7 @@ async function handleAction(id: string, action: string, payload: unknown) {
           };
         } catch (e) {
           if ((e as { sessionExpired?: boolean } | null)?.sessionExpired) {
-            window.location.href = 'https://is.mendelu.cz/system/login.pl?lang=cz';
+            window.location.href = `${schoolOrigin()}/system/login.pl?lang=cz`;
           }
           throw e;
         }

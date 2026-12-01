@@ -1,6 +1,5 @@
 import type { PageCategory, PageItem } from '../data/pages/types';
-
-const BASE_URL = 'https://is.mendelu.cz';
+import { schoolOrigin } from '../utils/school';
 
 const ICON_MAP: Record<string, string> = {
   info: 'Info',
@@ -38,7 +37,7 @@ function slugify(href: string): string {
 }
 
 function resolveHref(raw: string): string {
-  const url = raw.startsWith('/') ? `${BASE_URL}${raw}` : raw;
+  const url = raw.startsWith('/') ? `${schoolOrigin()}${raw}` : raw;
   return url.replace(/[?;&]_m=\d+/g, '').replace(/\?$/, '');
 }
 
@@ -136,7 +135,9 @@ export function scrapeNavMenu(
 export async function fetchOtherLanguage(currentLang: 'cz' | 'en'): Promise<RawCategory[] | null> {
   const otherLang = currentLang === 'cz' ? 'en' : 'cz';
   try {
-    const res = await fetch(`${BASE_URL}/auth/?lang=${otherLang}`, { credentials: 'include' });
+    const res = await fetch(`${schoolOrigin()}/auth/?lang=${otherLang}`, {
+      credentials: 'include',
+    });
     if (!res.ok) return null;
     const html = await res.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');

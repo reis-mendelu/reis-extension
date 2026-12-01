@@ -1,10 +1,11 @@
 import { sanitizeString } from '../../utils/validation/index';
 import type { Person } from './types';
+import { schoolOrigin } from '../../utils/school';
 
 export function parseGlobalPeopleResults(htmlString: string): Person[] {
   const parser = new DOMParser();
   const doc = parser.parseFromString(htmlString, 'text/html');
-  const baseUrl = 'https://is.mendelu.cz/auth/lide/';
+  const baseUrl = `${schoolOrigin()}/auth/lide/`;
 
   // Not the redesigned header's own link to the signed-in student
   // (`#menu-popup .user-info`, on every page since 2026-11-15). Pages from

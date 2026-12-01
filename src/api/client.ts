@@ -95,7 +95,7 @@ export async function fetchWithAuth(url: string, options: RequestInit = {}): Pro
 
   if (!response.ok) {
     if (response.status === 401 || response.status === 403) {
-      window.location.href = 'https://is.mendelu.cz/system/login.pl?lang=cz';
+      window.location.href = `${schoolOrigin()}/system/login.pl?lang=cz`;
       throw new Error('Authentication required');
     }
     throw new Error(`Request failed with status ${response.status}`);

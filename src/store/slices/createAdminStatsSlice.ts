@@ -41,6 +41,8 @@ export interface AdminStatsSlice {
   adminSchoolStats: SchoolStats | null;
   /** Installs per UIS school, the desktop console's card — its own RPC, like retention. */
   adminSchoolInstalls: SchoolInstalls | null;
+  /** Like adminStatsRequestId, for the installs read alone: the tab and ↻ both start one. */
+  adminSchoolInstallsRequestId: number;
   loadAdminStats: () => Promise<void>;
   /** Apart from loadAdminStats, which the phone console shares: only the desktop shows the card. */
   loadAdminSchoolInstalls: () => Promise<void>;
@@ -110,6 +112,7 @@ export const createAdminStatsSlice: AppSlice<AdminStatsSlice> = (set, get) => ({
   adminProgrammes: null,
   adminSchoolStats: null,
   adminSchoolInstalls: null,
+  adminSchoolInstallsRequestId: 0,
   loadAdminStats: () => {
     void loadFeatures(set);
     void loadRetention(set);
@@ -118,9 +121,14 @@ export const createAdminStatsSlice: AppSlice<AdminStatsSlice> = (set, get) => ({
     return load(set, get, get().adminStatsDay);
   },
   selectAdminStatsDay: (day) => load(set, get, day),
-  // A failure keeps what is shown, like the loaders above.
+  // A failure keeps what is shown, like the loaders above, and only the newest
+  // read may publish, like `load`.
   loadAdminSchoolInstalls: async () => {
+    const request = get().adminSchoolInstallsRequestId + 1;
+    set({ adminSchoolInstallsRequestId: request });
     const installs = await fetchSchoolInstalls();
-    if (installs) set({ adminSchoolInstalls: installs });
+    if (installs && get().adminSchoolInstallsRequestId === request) {
+      set({ adminSchoolInstalls: installs });
+    }
   },
 });

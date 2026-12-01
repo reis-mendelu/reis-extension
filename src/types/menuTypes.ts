@@ -19,12 +19,12 @@ export interface PizzaItem {
 /**
  * The pizzeria at Zemědělská 1, the "Pizzerie" tab of SKM's jídelní lístek.
  * Unlike the canteens it has no days: it is the standing offer, so it is one
- * menu. `hours` are SKM's own lines, not parsed: the page words them freely
- * and differently per language.
+ * menu. It carries no opening hours: SKM's page words them freely, gets them
+ * wrong (December 2026: the door said otherwise) and reIS has no way to know,
+ * so students go by the door.
  */
 export interface PizzeriaMenu {
   address: string;
-  hours: string[];
   pizzas: PizzaItem[];
 }
 

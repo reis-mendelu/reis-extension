@@ -68,6 +68,24 @@ describe('createAdminStatsSlice', () => {
     expect(useAppStore.getState().adminSchoolInstalls).toBe(installs);
   });
 
+  // The tab and the ↻ both load it: an older answer landing last must not
+  // replace a newer one.
+  it('keeps the newest installs answer when two reads overlap', async () => {
+    let answerFirst: (v: unknown) => void = () => {};
+    const older = { schools: [{ school: 'vse', today: 1, d7: 1, d30: 1 }] };
+    const newer = { schools: [{ school: 'vse', today: 7, d7: 7, d30: 7 }] };
+    fetchSchoolInstalls
+      .mockImplementationOnce(() => new Promise((r) => (answerFirst = r)))
+      .mockResolvedValueOnce(newer);
+
+    const first = useAppStore.getState().loadAdminSchoolInstalls();
+    await useAppStore.getState().loadAdminSchoolInstalls();
+    answerFirst(older);
+    await first;
+
+    expect(useAppStore.getState().adminSchoolInstalls).toBe(newer);
+  });
+
   it('asks for today when no day is picked', async () => {
     await useAppStore.getState().loadAdminStats();
 

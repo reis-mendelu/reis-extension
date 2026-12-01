@@ -11,10 +11,6 @@ const MENU: OutletMenu[] = ['X', 'KA', 'JAK'].map((outlet) => ({
   days: [{ date: '9. 11. 2026', soup: null, mainDishes: [`Jídlo ${outlet}`] }],
 }));
 
-/** A whole hours row: the time ranges are their own spans, so match the row's text. */
-const line = (text: string) => (_: string, el: Element | null) =>
-  el?.tagName === 'LI' && el.textContent === text;
-
 const tabs = () =>
   within(screen.getByRole('group', { name: 'Výdejna' }))
     .getAllByRole('button')
@@ -22,7 +18,7 @@ const tabs = () =>
 
 /**
  * The pizzeria in the phone/iPad Jídelníček (student suggestion #39): one more
- * tab after the canteens, with its opening hours first and the pizzas under
+ * tab after the canteens, with its address first and the pizzas under
  * them. The desktop popover has the same tab: MenuPopoverContent.pizzeria.test.
  */
 describe('MenuSheet — the pizzeria', () => {
@@ -47,39 +43,25 @@ describe('MenuSheet — the pizzeria', () => {
     expect(tabs()).toEqual(['X', 'JAK', 'KA']);
   });
 
-  it('shows the opening hours and the address', () => {
+  it('shows the address and no opening hours', () => {
     render(<MenuSheet dayIso={DAY} onClose={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: 'Pizza' }));
     const panel = screen.getByTestId('menu-pizzeria');
-    expect(within(panel).getByText('Otevírací doba')).toBeInTheDocument();
-    expect(
-      within(panel).getByText(line('Po-Čt 8:00 - 15:00 výdej pizzy 10:30 - 14:30'))
-    ).toBeInTheDocument();
-    expect(
-      within(panel).getByText(line('Pá 8:00 - 13:00 výdej pizzy 10:30 - 13:00'))
-    ).toBeInTheDocument();
     expect(within(panel).getByText('Zemědělská 1, Brno')).toBeInTheDocument();
+    expect(within(panel).queryByText('Otevírací doba')).not.toBeInTheDocument();
+    expect(panel.textContent).not.toMatch(/\d{1,2}:\d{2}/);
   });
 
-  it('lists each pizza with the student price, hours before pizzas', () => {
+  it('lists each pizza with the student price, address before pizzas', () => {
     render(<MenuSheet dayIso={DAY} onClose={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: 'Pizza' }));
     const panel = screen.getByTestId('menu-pizzeria');
     expect(within(panel).getByText('01. Pizza pollo')).toBeInTheDocument();
     expect(within(panel).getByText('86 Kč')).toBeInTheDocument();
     expect(within(panel).getByText('99 Kč')).toBeInTheDocument();
-    const hours = within(panel).getByText('Otevírací doba');
+    const address = within(panel).getByText('Zemědělská 1, Brno');
     const first = within(panel).getByText('01. Pizza pollo');
-    expect(hours.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
-  it('says so in English', () => {
-    useAppStore.setState({ language: 'en' } as never);
-    render(<MenuSheet dayIso={DAY} onClose={() => {}} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Pizza' }));
-    expect(
-      within(screen.getByTestId('menu-pizzeria')).getByText('Opening hours')
-    ).toBeInTheDocument();
+    expect(address.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('the scrolling pizza list can be focused, so a keyboard reaches every pizza', () => {

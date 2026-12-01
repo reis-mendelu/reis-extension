@@ -6,6 +6,7 @@ import { logError } from '../utils/reportError';
 import { mergeDualLanguageExams } from './mergeDualLanguageExams';
 import { examsPageShape } from './examsPageShape';
 import { classifyIsPage, notUnderstood } from './isPage';
+import { schoolOrigin } from '../utils/school';
 
 /**
  * Result of exam registration/unregistration.
@@ -24,9 +25,9 @@ async function getExamListUrl(lang: string = 'cz'): Promise<string> {
   const isLang = lang;
   const params = await getUserParams();
   if (!params?.studium) {
-    return `https://is.mendelu.cz/auth/student/terminy_seznam.pl?lang=${isLang}`;
+    return `${schoolOrigin()}/auth/student/terminy_seznam.pl?lang=${isLang}`;
   }
-  return `https://is.mendelu.cz/auth/student/terminy_seznam.pl?studium=${params.studium};lang=${isLang}`;
+  return `${schoolOrigin()}/auth/student/terminy_seznam.pl?studium=${params.studium};lang=${isLang}`;
 }
 
 /**
@@ -153,7 +154,7 @@ export async function registerExam(termId: string): Promise<ExamActionResult> {
       return { success: false, error: 'Chybí údaje o studiu. Zkuste obnovit stránku.' };
     }
 
-    const url = `https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=${termId};studium=${params.studium};obdobi=${params.obdobi};prihlasit_ihned=1;lang=cz`;
+    const url = `${schoolOrigin()}/auth/student/terminy_seznam.pl?termin=${termId};studium=${params.studium};obdobi=${params.obdobi};prihlasit_ihned=1;lang=cz`;
     const response = await fetchWithAuth(url);
     const html = await response.text();
 
@@ -208,7 +209,7 @@ export async function unregisterExam(termId: string): Promise<ExamActionResult> 
       return { success: false, error: 'Chybí údaje o studiu. Zkuste obnovit stránku.' };
     }
 
-    const url = `https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=${termId};studium=${params.studium};obdobi=${params.obdobi};odhlasit_ihned=1;lang=cz`;
+    const url = `${schoolOrigin()}/auth/student/terminy_seznam.pl?termin=${termId};studium=${params.studium};obdobi=${params.obdobi};odhlasit_ihned=1;lang=cz`;
     const response = await fetchWithAuth(url);
     const html = await response.text();
 

@@ -1,3 +1,5 @@
+import { schoolOrigin } from './school';
+
 /**
  * A subject's syllabus page in IS — the page both trees open from the
  * subject's title, and the syllabus tab links as its source.
@@ -7,5 +9,5 @@
  */
 export function syllabusUrl(courseId: string, language: string): string {
   const lang = language === 'cz' ? 'cz' : 'en';
-  return `https://is.mendelu.cz/auth/katalog/syllabus.pl?predmet=${courseId};lang=${lang}`;
+  return `${schoolOrigin()}/auth/katalog/syllabus.pl?predmet=${courseId};lang=${lang}`;
 }

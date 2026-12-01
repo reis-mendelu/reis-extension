@@ -8,7 +8,7 @@ import { PizzeriaMenuTab } from '../../Jidelnicek/PizzeriaMenuTab';
 /**
  * One canteen on one day: the canteen tabs for that day, then its dishes —
  * or, on S-klub's tab, the café's lunch and a way to its card on the map, or,
- * on the pizzeria's, its hours and pizzas.
+ * on the pizzeria's, its address and pizzas.
  * The order of the tabs is `menuTabs`'.
  *
  * MenuSheet stacks one of these per day×canteen in a single grid cell and shows

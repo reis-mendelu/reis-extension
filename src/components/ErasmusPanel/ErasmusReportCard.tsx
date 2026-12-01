@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ExternalLink } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { ErasmusReport } from '@/types/erasmus';
+import { schoolOrigin } from '../../utils/school';
 
 const FACULTY_NAME_TO_ABBREV: Record<string, string> = {
   'Provozně ekonomická fakulta': 'PEF',
@@ -115,7 +116,7 @@ export function ErasmusReportCard({ report }: Props) {
 
           {/* External link */}
           <a
-            href={`https://is.mendelu.cz/auth/int/zavzpr.pl?akce=1;zobrazit=${report.reportId};lang=${lang === 'en' ? 'en' : 'cz'}`}
+            href={`${schoolOrigin()}/auth/int/zavzpr.pl?akce=1;zobrazit=${report.reportId};lang=${lang === 'en' ? 'en' : 'cz'}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs text-[var(--tone-primary)] hover:text-primary-focus transition-colors"
