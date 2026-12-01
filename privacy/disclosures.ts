@@ -245,7 +245,7 @@ export const FLOWS: Flow[] = [
       ],
       [
         'Toolbar popup used',
-        'you open reIS\'s toolbar popup in the browser extension, tap its "Otevřít reIS v IS", or switch reIS on at a school other than MENDELU by letting it use that school\'s IS, once per app session for each; stored as one row per install per day',
+        "you open reIS's toolbar popup in the browser extension, tap its \"Otevřít reIS v IS\", or switch reIS on at a school other than MENDELU by letting it use that school's IS, at most once while reIS's background stays awake; stored as one row per install per day for each label, with a count of how often",
         'the random install identifier, the school the popup is about and one fixed label (`screen_popup`, `popup_open_is`, `school_enabled`). We cannot see which page you were on',
       ],
     ],

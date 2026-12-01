@@ -10,16 +10,11 @@ import {
   isHostSwapPlugin,
   swapManifest,
 } from './scripts/isHostSwap';
-import { SCHOOL_PROFILES } from './src/utils/schoolProfiles';
-import { OPTIONAL_SCHOOL_IDS, originPattern } from './src/utils/schoolPermissions';
-
-// The other UIS schools' IS hosts (spec 2026-12-01, Q12). OPTIONAL, granted
-// from the toolbar popup: a new REQUIRED host disables every existing Chrome
-// install on update until the student accepts (lab 2026-11-14). A per-school
-// build's own host is required already (scripts/isHostSwap.ts), so it is left out.
-const otherSchoolHosts = OPTIONAL_SCHOOL_IDS.map((id) => SCHOOL_PROFILES[id].host).filter(
-  (host) => host !== IS_HOST
-);
+import {
+  OTHER_SCHOOL_ORIGINS,
+  otherSchoolsForMv2,
+  withoutOtherSchools,
+} from './scripts/manifestSchools';
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
@@ -56,19 +51,8 @@ export default defineConfig({
     // the release fails with "Could not find manifest.version". Learned the
     // hard way, twice, in one release.
     'build:manifestGenerated'(wxt, manifest) {
-      // A per-school build (until the spec's PR 8 removes it) is one school's
-      // listing: it keeps the manifest it always had, without the other
-      // schools, the permissions that switch them on, or the popup for it.
       if (isHostSwapped) {
-        delete manifest.optional_host_permissions;
-        manifest.permissions = manifest.permissions?.filter(
-          (p: string) => p !== 'scripting' && p !== 'activeTab'
-        );
-        for (const war of manifest.web_accessible_resources ?? []) {
-          if (typeof war === 'object') war.matches = ['https://is.mendelu.cz/*'];
-        }
-        const action = manifest.action ?? manifest.browser_action;
-        if (action) action.default_popup = 'main.html';
+        withoutOtherSchools(manifest);
         swapManifest(manifest);
       }
       if (wxt.config.manifestVersion === 3) return;
@@ -84,15 +68,7 @@ export default defineConfig({
         manifest.host_permissions = manifest.host_permissions.filter(
           (p: string) => !dropped.includes(p)
         );
-      // MV2 has no `optional_host_permissions` and WXT drops it, so the other
-      // schools' hosts go where MV2 keeps optional hosts.
-      if (!isHostSwapped) {
-        manifest.optional_permissions = [
-          ...(manifest.optional_permissions ?? []),
-          ...otherSchoolHosts.map(originPattern),
-        ];
-      }
-      delete manifest.optional_host_permissions;
+      otherSchoolsForMv2(manifest, isHostSwapped);
       // The rest is for the map's tiles, which a school without it never loads.
       if (!SCHOOL.features.campusMap) return;
       // Firefox's half of the tile identity instead: a blocking webRequest
@@ -184,7 +160,7 @@ export default defineConfig({
       'https://photon.komoot.io/*',
     ],
     // WXT moves these into `optional_permissions` for Firefox's MV2 build.
-    optional_host_permissions: otherSchoolHosts.map(originPattern),
+    optional_host_permissions: OTHER_SCHOOL_ORIGINS,
     action: {
       // Its own small page (src/entrypoints/popup), not the app: main.html in a
       // popup rendered as an empty square.
@@ -235,7 +211,7 @@ export default defineConfig({
         ],
         // Not a permission (Chrome builds no PermissionSet from it), so the
         // other schools' hosts here cannot disable reIS on update.
-        matches: ['https://is.mendelu.cz/*', ...otherSchoolHosts.map(originPattern)],
+        matches: ['https://is.mendelu.cz/*', ...OTHER_SCHOOL_ORIGINS],
       },
     ],
   },

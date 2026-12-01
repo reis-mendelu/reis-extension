@@ -26,6 +26,12 @@ describe('rememberSchool', () => {
     expect(store.get('reis_school_seen')).toBe('mendelu');
   });
 
+  it('replaces a school recorded earlier', async () => {
+    store.set('reis_school_seen', 'vse');
+    await rememberSchool();
+    expect(store.get('reis_school_seen')).toBe('mendelu');
+  });
+
   it('writes nothing when the record is already right', async () => {
     store.set('reis_school_seen', 'mendelu');
     await rememberSchool();

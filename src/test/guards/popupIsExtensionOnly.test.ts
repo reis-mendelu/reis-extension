@@ -35,8 +35,11 @@ function grep(pattern: string, paths: string[]): string[] {
     })
       .split('\n')
       .filter(Boolean);
-  } catch {
-    return []; // git grep exits 1 when nothing matches
+  } catch (e) {
+    // git grep exits 1 when nothing matches; anything else must fail the guard,
+    // or it would pass without having searched.
+    if ((e as { status?: number }).status === 1) return [];
+    throw e;
   }
 }
 
@@ -64,7 +67,7 @@ describe('the toolbar popup is extension-only', () => {
       (f) =>
         f !== 'src/popup/startPopup.tsx' &&
         f !== 'src/api/featureUsage.ts' &&
-        f !== 'src/popup/popupBrowser.ts' && // the type of the popup's signals
+        f !== 'src/background/popupCounts.ts' && // the labels the background accepts
         !f.startsWith('src/test/') &&
         !f.includes('__tests__')
     );

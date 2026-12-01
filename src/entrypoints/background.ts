@@ -9,6 +9,7 @@ import { trackFeatureSignal } from '../api/featureUsage';
 import { schoolFor } from '../utils/school';
 import { SCHOOL_PROFILES } from '../utils/schoolProfiles';
 import { grantedSchoolIds } from '../utils/schoolPermissions';
+import { popupCountRequest } from '../background/popupCounts';
 
 const POKE_ALARM = 'reis-bg-poke';
 const POKE_PERIOD_MINUTES = 15;
@@ -59,14 +60,22 @@ export default defineBackground(() => {
   // popup (background/schoolScripts.ts). Re-registered on install, update and
   // browser start, and whenever a host is granted or revoked anywhere.
   const scriptsApi = browser as unknown as SchoolScriptsApi;
-  const sync = () => syncSchoolScripts(scriptsApi).catch(() => {});
+  /** True once the registered scripts match the grants. */
+  const sync = () =>
+    syncSchoolScripts(scriptsApi).then(
+      () => true,
+      () => false
+    );
   browser.runtime.onInstalled.addListener(() => void sync());
   browser.runtime.onStartup.addListener(() => void sync());
   browser.permissions.onRemoved.addListener(() => void sync());
   browser.permissions.onAdded.addListener((added) => {
     const schools = grantedSchoolIds(added.origins ?? []);
     if (schools.length === 0) return;
-    void sync().then(() => {
+    void sync().then((registered) => {
+      // A school whose script did not register would be counted as on and
+      // never run; the next start or grant retries the registration.
+      if (!registered) return;
       for (const id of schools) {
         void injectIntoOpenTabs(scriptsApi, id).catch(() => {});
         // Here, not in the popup: the grant is certain only now, and the
@@ -74,6 +83,14 @@ export default defineBackground(() => {
         void trackFeatureSignal('school_enabled', schoolFor(SCHOOL_PROFILES[id]));
       }
     });
+  });
+
+  // The toolbar popup's counts (background/popupCounts.ts): the popup may
+  // close before a count of its own would reach the network.
+  chrome.runtime.onMessage.addListener((message, sender) => {
+    const count = popupCountRequest(message, sender, chrome.runtime.id, chrome.runtime.getURL(''));
+    if (count) void trackFeatureSignal(count.signal, schoolFor(SCHOOL_PROFILES[count.school]));
+    return false;
   });
 
   chrome.alarms.onAlarm.addListener((alarm) => {

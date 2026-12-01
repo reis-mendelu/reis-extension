@@ -25,7 +25,8 @@ export function isSchoolOn(id: SchoolId, grantedOrigins: readonly string[]): boo
 /**
  * Which school the popup is about. The IS tab in front decides first; then
  * where reIS last ran; then a school granted but not visited yet. Otherwise
- * the picker, on MENDELU, where nearly every student is.
+ * the picker: on the school reIS last ran at if its grant was since revoked,
+ * else on MENDELU, where nearly every student is.
  */
 export function popupView(facts: PopupFacts): PopupView {
   const on = (id: SchoolId) => isSchoolOn(id, facts.grantedOrigins);

@@ -15,8 +15,13 @@ export async function startPopup(
   options: { language: 'cz' | 'en'; logoUrl: string }
 ): Promise<void> {
   const root = createRoot(element);
+  // Permission events can come in a burst; a slower read must not paint over
+  // a newer one.
+  let latest = 0;
   const render = async () => {
+    const mine = ++latest;
     const facts = await browser.facts();
+    if (mine !== latest) return facts;
     root.render(
       <StrictMode>
         <PopupApp facts={facts} browser={browser} {...options} />

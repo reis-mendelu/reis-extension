@@ -1,14 +1,13 @@
 import { browser } from 'wxt/browser';
-import { trackFeatureSignal } from '../api/featureUsage';
+import { POPUP_COUNT_MESSAGE } from '../background/popupCounts';
+import type { PopupSignal } from '../background/popupCounts';
 import { ChromeAsyncStorage } from '../services/storage/ChromeAsyncStorage';
-import { schoolFor } from '../utils/school';
+import { logError } from '../utils/reportError';
+import { isReisOff } from '../utils/reisOff';
 import { SCHOOL_PROFILES, isSchoolId } from '../utils/schoolProfiles';
 import type { SchoolId } from '../utils/schoolProfiles';
-import { SEEN_SCHOOL_KEY, originPattern } from '../utils/schoolPermissions';
+import { SEEN_SCHOOL_KEY, authMatches, originPattern } from '../utils/schoolPermissions';
 import type { PopupFacts } from './popupView';
-
-/** The popup's three counters (spec 2026-12-01, "Counting"). */
-export type PopupSignal = 'screen_popup' | 'popup_open_is';
 
 /**
  * Everything the popup asks of the browser, so the dev webapp can render it
@@ -18,13 +17,14 @@ export interface PopupBrowser {
   facts(): Promise<PopupFacts>;
   /** Re-read the facts when a host is granted or revoked while the popup is open. */
   onPermissionsChange(listener: () => void): void;
-  /** Switch to an open IS tab of the school, or open its IS. Closes the popup. */
+  /** Switch to an open reIS tab of the school, or open its IS. Closes the popup. */
   openIs(school: SchoolId): void;
   /**
    * The browser's prompt for the school's host. Must be the first call in the
    * click handler (a user gesture), and nothing may follow its `await`: the
    * prompt can close the popup, and with it this page's code. The background
    * takes over on `permissions.onAdded` (background/schoolScripts.ts).
+   * Resolves false instead of rejecting.
    */
   requestHost(school: SchoolId): Promise<boolean>;
   count(signal: PopupSignal, school: SchoolId): void;
@@ -54,24 +54,48 @@ export const extensionPopupBrowser: PopupBrowser = {
   openIs(school) {
     const host = SCHOOL_PROFILES[school].host;
     void (async () => {
-      const [open] = await browser.tabs.query({ url: originPattern(host) }).catch(() => []);
-      if (open?.id !== undefined) {
-        await browser.tabs.update(open.id, { active: true });
-        if (open.windowId !== undefined) {
-          await browser.windows.update(open.windowId, { focused: true });
+      try {
+        // Only a page reIS runs on, and not one the student opened as plain IS.
+        const tabs = await browser.tabs.query({ url: authMatches(host) });
+        const open = tabs.find((t) => t.id !== undefined && !isReisOff(hashOf(t.url)));
+        if (open?.id !== undefined) {
+          await browser.tabs.update(open.id, { active: true });
+          if (open.windowId !== undefined) {
+            await browser.windows.update(open.windowId, { focused: true });
+          }
+        } else {
+          await browser.tabs.create({ url: `https://${host}/auth/` });
         }
-      } else {
-        await browser.tabs.create({ url: `https://${host}/auth/` });
+      } catch (e) {
+        logError('Popup.openIs', e);
       }
       window.close();
     })();
   },
 
   requestHost(school) {
-    return browser.permissions.request({ origins: [originPattern(SCHOOL_PROFILES[school].host)] });
+    try {
+      return browser.permissions
+        .request({ origins: [originPattern(SCHOOL_PROFILES[school].host)] })
+        .then(
+          (ok) => ok === true,
+          () => false
+        );
+    } catch {
+      return Promise.resolve(false);
+    }
   },
 
   count(signal, school) {
-    void trackFeatureSignal(signal, schoolFor(SCHOOL_PROFILES[school]));
+    // Through the background, which outlives the popup (background/popupCounts.ts).
+    browser.runtime.sendMessage({ type: POPUP_COUNT_MESSAGE, signal, school }).catch(() => {});
   },
 };
+
+function hashOf(url: string | undefined): string {
+  try {
+    return url ? new URL(url).hash : '';
+  } catch {
+    return '';
+  }
+}

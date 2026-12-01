@@ -60,7 +60,7 @@ if (process.argv.includes('--write')) {
     for (const h of missing) {
       process.stderr.write(`check:manifest: ${build}: school host not optional: ${h}\n`);
     }
-    if (missing.length > 0) process.exit(1);
+    failed ||= missing.length > 0;
   }
   if (failed) {
     process.stderr.write(

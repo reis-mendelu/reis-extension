@@ -9,7 +9,7 @@ import '@fontsource/inter/latin-ext-600.css';
 import '@/index.css';
 import type { PopupBrowser } from '@/popup/popupBrowser';
 import type { PopupFacts } from '@/popup/popupView';
-import { popupLanguage, popupTheme, startPopup } from '@/popup/startPopup';
+import { popupTheme, startPopup } from '@/popup/startPopup';
 import { IndexedDBService } from '@/services/storage/IndexedDBService';
 
 // For verify:ui only: it seeds the app's IndexedDB before it measures and
@@ -45,6 +45,7 @@ const theme = params.get('theme');
 document.documentElement.dataset.theme = popupTheme(
   theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
 );
-const language = params.get('lang') === 'en' ? 'en' : popupLanguage(params.get('lang') ?? 'cs');
+// `?lang=` takes the app's codes (`cz`, `en`), not a browser locale.
+const language = params.get('lang') === 'en' ? 'en' : 'cz';
 
 void startPopup(document.getElementById('root')!, stub, { language, logoUrl: '/reIS_logo.svg' });
