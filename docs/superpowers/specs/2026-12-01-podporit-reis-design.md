@@ -1,0 +1,68 @@
+# Podpořit reIS: design
+
+Students on the phone apps can pay reIS a small amount through the App Store or Google Play and get
+a supporter badge for 30 days, modelled on Signal's donations. This document is the project's
+glossary, decision log, open questions and step queue. Rows marked *(proposed)* are not yet agreed
+with Dominik.
+
+Research, outside the repo, in `~/Documents/reis/research/` and Drive `Výzkum/`:
+- `reports/Podpora reIS od studentů.md` ([Drive](https://docs.google.com/document/d/1TF5jJeB1xLp1wEP496YVkqZwzCypgOTvp5JEiJDF_s8/edit)): Signal's flow, other apps, store rules, Czech tax and law.
+- `research_notes/Podpora reIS od studentů/repo_recon.md`: where each piece goes in this repo, and the traps.
+
+## Sources, in order of authority
+
+1. Dominik's decisions (decision log below).
+2. The research report and the repo recon above.
+3. Signal's live behaviour (server config and source, read 2026-12-01).
+
+## Glossary
+
+| Term (cz / en) | What it is | Why it exists | Avoid |
+|---|---|---|---|
+| **Podpora** / support purchase | One payment through the store. It buys 30 days of the Odznak. It does not unlock any feature. | The student's way to say "reIS is worth something to me". Store rules require the store's own billing on phones. | "dar", "donation", "sbírka", "příspěvek": it is a sale, not a gift (tax and the law on public collections). "předplatné": nothing renews. |
+| **Odznak podporovatele** / supporter badge | A mark on the student's own Profil, shown while the badge is valid. Only the student on this device sees it. Nothing about it leaves the device. | The thank-you, and the reason to come back when it lapses (Signal's Boost). | "premium", "VIP". |
+| **Platnost** / valid until | The date the badge ends: the purchase date + 30 days. A purchase while it is valid adds 30 days to the current end, not to today. | Two purchases must not overlap and waste days. | |
+| **Podporovatel** / supporter | A device whose badge is valid now. It is a device, not a person: reIS has no accounts. An iPhone's badge comes back with the Apple ID (restore); an Android reinstall loses it. | The appeal is never shown to a supporter. | "uživatel", "člen". |
+| **Výzva** / appeal | The ask, as a Novinky row made on the device, in two windows a year (see the decision log). | Students who would support reIS never open Profil to find the row. | "reklama", "notifikace". |
+| **Konec odznaku** / expiry notice | One Novinky row on the first open after the badge ends, with "Obnovit". Shown once per purchase. | Signal's second payment comes from this moment. | |
+| **Obnovit nákupy** / restore purchases | The iOS button that reads the store's purchase record again. | Apple requires a restore path for restorable purchases. | |
+
+## Decision log
+
+| Date | Decision | Source |
+|---|---|---|
+| 2026-12-01 | Build Podpořit reIS, Signal-style: a payment buys a badge that lapses. Goodwill first; expected money is small (1.5–10k Kč a year). | Dominik, hub session, after the research report |
+| 2026-12-01 | **Phones only** (iPhone, iPad, Android). The extension gets nothing for now. A guard pins that the desktop tree has no Podpořit. | Dominik: "cut the extension for now, keep only phone" |
+| 2026-12-01 | **2–3 taps** from the entry to paid: the entry → "Podpořit za 99 Kč" → the store's own confirm. A choice that would add a tap is cut. | Dominik: "super simple, just two or three clicks" |
+| 2026-12-01 | Store billing: iOS **non-renewing subscription** products (a badge that lapses, restorable through StoreKit 2 without a server); Android **consumable** products with the end date stored on the device. Plugin `@capgo/native-purchases` 8.11.2. *(proposed)* | Research report, store rules section |
+| 2026-12-01 | No monthly tier at launch: an auto-renewing subscription that unlocks only a badge risks App Review 3.1.2(a). *(proposed)* | Research report |
+| 2026-12-02 | **Entry: a chip beside the student's name at the top of Profil**, "♡ Podpořit" without a badge and the badge itself with one. No new Profil row (the 375×667 budget in `storeRatingByTree.test.ts` holds). Taps: chip → "Podpořit za 99 Kč" → the store's confirm. | Dominik, grilling Q1 ("sounds good" to the recommendations) |
+| 2026-12-02 | **Three amounts, 49 / 99 / 249 Kč, 99 preselected.** | Dominik, grilling Q2 |
+| 2026-12-02 | **The money goes to Dominik Holek as OSVČ**, said in one line on the sheet: "Peníze jdou na provoz reIS (poplatky Apple a Google, domény)." Dominik and Tonda settle between themselves. | Dominik, grilling Q3 |
+| 2026-12-02 | **Build and ship right away; there is no accountant and there will not be one.** Merge into `test` when green. The store is the switch: with no products returned, nothing shows. Dominik owns the tax side himself. | Dominik, grilling Q4: "I would start right away, we have and will not have any accountant" |
+| 2026-12-02 | **The badge ending is a one-time Novinky row with "Obnovit"**, not a pop-up sheet; the critical-update pop-up stays the only message outside Novinky. | Dominik, grilling Q6 |
+| 2026-12-02 | The appeal asks more often than once a year: Dominik recalls Signal asking "maybe once in two weeks". Cadence settled in round 2. | Dominik, grilling Q5 |
+| 2026-12-02 | **Appeal cadence: two windows a year**, at the start of each semester (October, March). Within a window the row returns 7, then 14, then 14 days after "Teď ne", so at most 4 asks a semester. Never in the exam period (January, June), never in the first 7 days after install, never while a badge is valid. | Dominik, grilling Q7 (Signal's 5/7/9-day ladder, read from its source) |
+| 2026-12-02 | **Launch: one Novinky row at release ("reIS teď můžeš podpořit"), no ladder.** After "Teď ne" the next ask is the March window. | Dominik, grilling Q8 |
+| 2026-12-02 | Revolut affiliate stopped: it runs on Impact at £5 per active account (~4–5k Kč a year) and every ad needs Revolut's written approval. | Dominik, grilling Q9 |
+| 2026-12-02 | **The sheet says only "Dostaneš odznak podporovatele na 30 dní. Peníze jdou na provoz reIS."** No OSVČ name, no "není to dar", no MENDELU disclaimer on the sheet: the seller's name is on the store's own confirm sheet, and "neoficiální, není spojena s MENDELU" belongs in the store listing. Supersedes the longer money line of Q3. | Dominik: "this is too much information" |
+| 2026-12-01 | Nothing about a purchase is sent anywhere by reIS. Purchase counts come from App Store Connect and Play Console; the counters count only screen opens. *(proposed)* | CLAUDE.md "What reIS still sends" |
+
+## Open questions (grilling)
+
+Each names the step it blocks.
+
+None left. Reversible details (the badge art, counter labels, demo mode for App Review) are the building session's calls, recorded in its PR under "Claude's calls".
+
+## Steps
+
+| # | Step | PR | State |
+|---|---|---|---|
+| 1 | A student on the phone can buy a 30-day badge in three taps and sees it on Profil. | — | Defining |
+| 2 | The phone shows the yearly appeal and the expiry notice in Novinky. | — | Defining |
+| 3 | Dominik: register as identifikovaná osoba before the first sale (§6l), then a souhrnné hlášení by the 25th after each month with a sale; Paid Apps Agreement + Small Business Program, the Play payments profile, the products in both consoles, the trader declarations, then the release. | — | Not started (hard line) |
+
+## Not in this version
+
+The extension (Stripe or Ko-fi link), a monthly tier, a badge other students can see, gift badges,
+an alternate app icon for supporters.
