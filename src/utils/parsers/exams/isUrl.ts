@@ -1,7 +1,5 @@
 import { schoolOrigin } from '../../school';
 
-const IS_BASE = schoolOrigin();
-
 /**
  * An IS Mendelu URL from whatever an anchor in the terms tables carries.
  *
@@ -13,6 +11,6 @@ const IS_BASE = schoolOrigin();
 export function absoluteIsUrl(href: string | null | undefined): string | undefined {
   if (!href) return undefined;
   if (href.startsWith('http')) return href;
-  if (href.startsWith('/')) return `${IS_BASE}${href}`;
-  return `${IS_BASE}/auth/student/${href}`;
+  if (href.startsWith('/')) return `${schoolOrigin()}${href}`;
+  return `${schoolOrigin()}/auth/student/${href}`;
 }

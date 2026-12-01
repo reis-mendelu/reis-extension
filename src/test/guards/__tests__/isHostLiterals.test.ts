@@ -30,9 +30,12 @@ describe('countIsHostLiterals', () => {
         'const c = `${a}https://is.mendelu.cz/x/${a}`;',
         'const d = /is.mendelu.cz/;',
         'const e = <p>is.mendelu.cz</p>;',
+        'const f = /^is\\.mendelu\\.cz$/i;',
+        "const g = new RegExp('is\\\\.mendelu\\\\.cz');",
+        "const h = 'webiskam.mendelu.cz';",
       ].join('\n')
     );
-    expect(countIsHostLiterals(root)).toEqual({ 'src/a.tsx': 5 });
+    expect(countIsHostLiterals(root)).toEqual({ 'src/a.tsx': 7 });
   });
 
   it('counts data files and skips tests and fixtures', () => {

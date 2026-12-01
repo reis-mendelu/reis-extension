@@ -1,8 +1,6 @@
 import type { Language } from '../store/types';
 import { schoolOrigin } from './school';
 
-const PROFILE_BASE = `${schoolOrigin()}/auth/lide/clovek.pl`;
-
 /**
  * A person's own page in IS (`clovek.pl`), for a student to open — the
  * extension's hover card and the phone's person sheet both link here.
@@ -15,5 +13,5 @@ const PROFILE_BASE = `${schoolOrigin()}/auth/lide/clovek.pl`;
  * vocabulary IS's `lang=` takes.
  */
 export function isPersonProfileUrl(personId: string | number, language: Language): string {
-  return `${PROFILE_BASE}?id=${personId};lang=${language}`;
+  return `${schoolOrigin()}/auth/lide/clovek.pl?id=${personId};lang=${language}`;
 }

@@ -5,6 +5,7 @@ import { DemoModeError, isDemoMode } from '../errors/demoMode';
 import { useAppStore } from '../store/useAppStore';
 import { BROWSING_TOOLBAR, armOpenInBrowser, type HandoffBrowser } from './openInBrowser';
 import { handToSystem } from './handToSystem';
+import { currentSchool } from '../utils/school';
 
 /**
  * Opening external links without escaping to the system browser.
@@ -21,14 +22,16 @@ import { handToSystem } from './handToSystem';
 const OPENABLE_PROTOCOL = /^https?:$/;
 
 /**
- * The one host whose pages need the session the app holds.
+ * The one host whose pages need the session the app holds: the installed
+ * school's IS (utils/school.ts; the phone installs MENDELU), matched exactly.
  *
  * Only this host is given the session, and only this host gets a WebView that
  * shares the app's own cookie store. Any third-party link gains nothing from
  * staying inside the app, is better off in the browser the student actually
  * uses, and must never be handed a view that can read an IS session.
  */
-const NEEDS_APP_SESSION = /^is\.mendelu\.cz$/i;
+const isAppSessionHost = (hostname: string): boolean =>
+  hostname.toLowerCase() === currentSchool.host;
 
 /**
  * Hosts whose links open in their own app. In the in-app browser Instagram is
@@ -49,7 +52,7 @@ function hasOwnApp(url: string): boolean {
 
 export function needsAppSession(url: string): boolean {
   try {
-    return NEEDS_APP_SESSION.test(new URL(url).hostname);
+    return isAppSessionHost(new URL(url).hostname);
   } catch {
     return false;
   }

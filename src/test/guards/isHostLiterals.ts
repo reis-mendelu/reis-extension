@@ -4,10 +4,11 @@ import ts from 'typescript';
 
 /**
  * Counts `is.mendelu.cz` where it can reach a URL: string, template, regex and
- * JSX text literals. Comments are not counted: "live on is.mendelu.cz,
- * November 2026" records where a page was read, it builds no URL.
+ * JSX text literals, escaped (`is\\.mendelu\\.cz`) or not. Comments are not
+ * counted: "live on is.mendelu.cz, November 2026" records where a page was
+ * read, it builds no URL.
  */
-export const LITERAL = 'is.mendelu.cz';
+const HOST = /is(?:\\{1,2})?\.mendelu(?:\\{1,2})?\.cz/g;
 
 const CODE = /\.(ts|tsx|mts|js|mjs)$/;
 const DATA = /\.(json|html|css)$/;
@@ -23,7 +24,7 @@ const LITERAL_KINDS = new Set([
   ts.SyntaxKind.JsxText,
 ]);
 
-const occurrences = (text: string): number => text.split(LITERAL).length - 1;
+const occurrences = (text: string): number => text.match(HOST)?.length ?? 0;
 
 function countInCode(file: string, source: string): number {
   const kind = file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
@@ -57,7 +58,7 @@ export function countIsHostLiterals(root: string): Record<string, number> {
     const isCode = CODE.test(file);
     if (!isCode && !DATA.test(file)) continue;
     const source = readFileSync(path, 'utf8');
-    if (!source.includes(LITERAL)) continue;
+    if (!source.includes('mendelu')) continue;
     const n = isCode ? countInCode(file, source) : occurrences(source);
     if (n > 0) counts[file] = n;
   }

@@ -20,8 +20,6 @@ import { schoolOrigin } from '../utils/school';
  * IS separates query params with `;` (occasionally `&`), which is why this
  * cannot use URLSearchParams directly.
  */
-const DOK_SERVER = `${schoolOrigin()}/auth/dok_server`;
-
 function readParam(query: string, name: string): string | null {
   const m = query.match(new RegExp(`(?:^|[;&?])${name}=([^;&]+)`));
   return m?.[1] ?? null;
@@ -43,5 +41,5 @@ export function toDirectDownloadUrl(url: string): string | null {
   if (!dok || !id) return null;
 
   const lang = readParam(query, 'lang') ?? 'cz';
-  return `${DOK_SERVER}/slozka.pl?download=${dok};id=${id};z=1;lang=${lang}`;
+  return `${schoolOrigin()}/auth/dok_server/slozka.pl?download=${dok};id=${id};z=1;lang=${lang}`;
 }

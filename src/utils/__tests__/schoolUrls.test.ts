@@ -1,10 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// UIS PR 3 moved every IS URL onto the installed school. Several are module
-// constants (the Starý IS page list, the exam and person-profile bases), which
-// freeze when their module is first evaluated: these cases load a fresh graph
-// with ČZU installed first, the way an entry point does, and check that what
-// they build is ČZU's IS. MENDELU's own strings are pinned by the existing
+// UIS PR 3 moved every IS URL onto the installed school. Some are module
+// constants (the Starý IS page list), which freeze when their module is first
+// evaluated: these cases load a fresh graph with ČZU installed first, the way
+// an entry point does, and check that what they build is ČZU's IS. MENDELU's own strings are pinned by the existing
 // tests of each module, which run with the default school.
 beforeEach(async () => {
   vi.resetModules();
@@ -22,7 +21,7 @@ describe('IS URLs at another school', () => {
     expect(hrefs.filter((h) => !h.startsWith(`${CZU}/`))).toEqual([]);
   });
 
-  it('module-constant bases', async () => {
+  it('exam, profile and document helpers', async () => {
     const { absoluteIsUrl } = await import('../parsers/exams/isUrl');
     const { isPersonProfileUrl } = await import('../isPersonProfileUrl');
     const { toDirectDownloadUrl } = await import('../../api/isDocumentUrl');
