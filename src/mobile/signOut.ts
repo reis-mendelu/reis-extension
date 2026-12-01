@@ -9,7 +9,7 @@ import { runSignOutCleanups, SignOutBlockedError } from './signOutCleanups';
 export interface SignOutDeps {
   /** Removes the replayed UISAuth credential from secure storage. */
   clearToken(): Promise<void>;
-  /** Empties the WebView cookie jar for is.mendelu.cz. */
+  /** Empties the WebView cookie jar for the installed school's IS (`isCookieUrl()`). */
   clearIsCookies(): Promise<void>;
   /**
    * Second logins only the phone app has — today the WebISKAM + alibaba jar —

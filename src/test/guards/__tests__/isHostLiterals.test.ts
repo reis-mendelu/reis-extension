@@ -60,6 +60,12 @@ describe('countIsHostLiterals', () => {
     write('src/x/fixtures/a.ts', "const a = 'is.mendelu.cz';");
     write('src/test/guards/a.ts', "const a = 'is.mendelu.cz';");
     write('src/notes.md', 'is.mendelu.cz');
-    expect(countIsHostLiterals(root)).toEqual({ 'src/pois.json': 2 });
+    write('src/a.svg', '<a href="https://is.mendelu.cz"/>');
+    write('src/b.webmanifest', '{"start_url":"https://is.mendelu.cz"}');
+    expect(countIsHostLiterals(root)).toEqual({
+      'src/pois.json': 2,
+      'src/a.svg': 1,
+      'src/b.webmanifest': 1,
+    });
   });
 });

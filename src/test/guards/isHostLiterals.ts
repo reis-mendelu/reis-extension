@@ -12,7 +12,7 @@ import ts from 'typescript';
 const HOST = /is(?:\\{1,2})?\.mendelu(?:\\{1,2})?\.cz/gi;
 
 const CODE = /\.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$/;
-const DATA = /\.(json|html|css)$/;
+const DATA = /\.(json|html|css|xml|svg|txt|ya?ml|webmanifest)$/;
 const NOT_SHIPPED = /^src\/test\/|(^|\/)(__tests__|__mocks__|fixtures)\/|\.(test|spec)\.[a-z]+$/;
 
 const LITERAL_KINDS = new Set([

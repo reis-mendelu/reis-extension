@@ -313,7 +313,7 @@ export async function openExternal(url: string): Promise<void> {
       // lapsed session's login page needs it as much as any other.
       preShowScript: [
         isPlausibleToken(token) ? buildRestoreScript(token) : '',
-        buildPhoneFrameScript(),
+        buildPhoneFrameScript(currentSchool.host),
       ]
         .filter(Boolean)
         .join('\n'),

@@ -1,6 +1,5 @@
 import { IS_PHONE_FRAME_CSS } from './isPhoneFrameCss';
 import { PHONE_TABLES_JS } from './isPhoneTablesScript';
-import { currentSchool } from '../utils/school';
 
 /**
  * Makes an old IS page readable on a phone.
@@ -18,7 +17,8 @@ import { currentSchool } from '../utils/school';
  * it only ever ADDS: two elements to `<head>`, and classes and labels on IS's
  * tables. Where it does that:
  *
- * - **Only is.mendelu.cz**, and only the top page, never a frame inside it.
+ * - **Only the installed school's IS host** (passed in; MENDELU on the phone),
+ *   and only the top page, never a frame inside it.
  * - **Only a phone**: the shorter screen side under 600. That is where Android
  *   itself starts calling a screen a tablet (sw600dp), and it is below every
  *   iPad (the mini's shorter side is 744, the app's test iPad's 810). A tablet
@@ -49,13 +49,18 @@ import { currentSchool } from '../utils/school';
 const TABLET_MIN_SIDE = 600;
 export const PHONE_FRAME_STYLE_ID = 'reis-phone-frame';
 
-export function buildPhoneFrameScript(): string {
+/**
+ * `isHost` is the installed school's IS host (`currentSchool.host`), passed in
+ * rather than imported: scripts/check-phone-frame.ts loads this module in plain
+ * Node, where utils/school's `import.meta.env` does not exist.
+ */
+export function buildPhoneFrameScript(isHost: string): string {
   // JSON.stringify, not a template literal: the stylesheet is embedded as data,
   // so no quote or backslash in it can end the string and run as code.
   const css = JSON.stringify(IS_PHONE_FRAME_CSS);
   return `(function(){try{
 if(window.top!==window)return;
-if(location.hostname!==${JSON.stringify(currentSchool.host)})return;
+if(location.hostname!==${JSON.stringify(isHost)})return;
 if(Math.min(screen.width,screen.height)>=${TABLET_MIN_SIDE})return;
 var d=document,done=false,applied=false,obs=null,lastW=-1,me={};
 ${PHONE_TABLES_JS}

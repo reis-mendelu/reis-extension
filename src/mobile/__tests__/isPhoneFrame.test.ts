@@ -29,7 +29,7 @@ function setScreen(width: number, height: number) {
   Object.defineProperty(window.screen, 'height', { value: height, configurable: true });
 }
 
-const run = () => new Function(buildPhoneFrameScript())();
+const run = () => new Function(buildPhoneFrameScript('is.mendelu.cz'))();
 const viewport = () => document.querySelector('meta[name="viewport"]');
 const style = () => document.getElementById('reis-phone-frame');
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -141,7 +141,7 @@ describe('buildPhoneFrameScript', () => {
   });
 
   it('carries the stylesheet as data, so no CSS can end the script early', () => {
-    const script = buildPhoneFrameScript();
+    const script = buildPhoneFrameScript('is.mendelu.cz');
     expect(script).toContain(JSON.stringify(IS_PHONE_FRAME_CSS));
     expect(() => new Function(script)).not.toThrow();
   });

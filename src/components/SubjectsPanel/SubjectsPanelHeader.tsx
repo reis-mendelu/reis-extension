@@ -38,7 +38,7 @@ interface SubjectsPanelHeaderProps {
  */
 
 /**
- * Build an IS Mendelu student-section URL, degrading to the studium-less form
+ * Build a student-section URL on the installed school's IS, degrading to the studium-less form
  * when user params haven't resolved yet (IS then falls back to the active study).
  */
 function isStudentUrl(script: string, studium: string, lang: string): string {
