@@ -39,6 +39,7 @@ export function AdminConsole() {
   const loadAdminStats = useAppStore((s) => s.loadAdminStats);
   const loadAdminQuestions = useAppStore((s) => s.loadAdminQuestions);
   const loadAdminStudyAids = useAppStore((s) => s.loadAdminStudyAids);
+  const fetchMenu = useAppStore((s) => s.fetchMenu);
   const [pane, setPane] = useState<'events' | 'suggestions' | 'accounts' | 'stats' | 'questions'>(
     'events'
   );
@@ -137,6 +138,7 @@ export function AdminConsole() {
                 onClick={() => {
                   void loadAdminQuestions();
                   void loadAdminStudyAids();
+                  void fetchMenu();
                   setPane('questions');
                 }}
                 className={`tab flex-1 ${pane === 'questions' ? 'tab-active font-semibold' : 'text-base-content'}`}

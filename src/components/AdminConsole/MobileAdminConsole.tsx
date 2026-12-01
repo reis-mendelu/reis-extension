@@ -44,6 +44,7 @@ export function MobileAdminConsole() {
   const unread = useAppStore((s) => s.suggestionsUnread);
   const loadAdminStats = useAppStore((s) => s.loadAdminStats);
   const loadAdminQuestions = useAppStore((s) => s.loadAdminQuestions);
+  const fetchMenu = useAppStore((s) => s.fetchMenu);
   const loadAdminStudyAids = useAppStore((s) => s.loadAdminStudyAids);
   const [tab, setTab] = useState<Tab>('list');
   const draftFocus = useAppStore((s) => s.draftFocusRequest);
@@ -78,6 +79,7 @@ export function MobileAdminConsole() {
         if (key === 'questions') {
           void loadAdminQuestions();
           void loadAdminStudyAids();
+          void fetchMenu();
         }
         setTab(key);
       }}

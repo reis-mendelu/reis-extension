@@ -6,7 +6,12 @@ import type { OutletDayMenu } from '../menuForDay';
 import type { SocietyPin } from '../../types/campusMap';
 import type { PizzeriaMenu } from '../../types/menuTypes';
 
-const outlet = (name: string): OutletDayMenu => ({ outlet: name, soup: null, mainDishes: ['x'] });
+const outlet = (name: string): OutletDayMenu => ({
+  outlet: name,
+  soup: null,
+  mainDishes: ['x'],
+  hours: [],
+});
 // SKM's page order, which is not the order reIS shows.
 const SKM = [outlet('X'), outlet('KA'), outlet('JAK')];
 const SKLUB = venueRowToPin(SKLUB_VENUE_ROW)!;

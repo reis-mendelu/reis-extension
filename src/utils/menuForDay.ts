@@ -5,6 +5,8 @@ export interface OutletDayMenu {
   outlet: string;
   soup: string | null;
   mainDishes: string[];
+  /** The canteen's opening hours, as SKM or a reIS admin worded them. */
+  hours: string[];
 }
 
 /**
@@ -42,7 +44,12 @@ export function menuForDay(menu: OutletMenu[] | null, date: Date): OutletDayMenu
     const day = outlet.days.find((d) => menuDateKey(d.date) === key);
     if (!day) continue;
     if (!day.soup && day.mainDishes.length === 0) continue;
-    out.push({ outlet: outlet.outlet, soup: day.soup, mainDishes: day.mainDishes });
+    out.push({
+      outlet: outlet.outlet,
+      soup: day.soup,
+      mainDishes: day.mainDishes,
+      hours: outlet.hours ?? [],
+    });
   }
   return out;
 }

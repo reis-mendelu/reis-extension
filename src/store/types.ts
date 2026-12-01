@@ -20,6 +20,7 @@ import type { SyncStatus } from '../services/sync';
 import type { ErasmusCountryData, ErasmusConfig, University } from '../types/erasmus';
 import type { BulletinPost } from '../types/bulletin';
 import type { OutletMenu, PizzeriaMenu } from '../types/menuTypes';
+import type { MenzaHoursOverride, MenzaHoursOverrides, ScrapedHours } from '../utils/menzaHours';
 import type { PageCategory } from '../data/pages/types';
 import type { SpolekNotification } from '../services/spolky/types';
 import type { SubjectZaznamnik } from '../types/zaznamnik';
@@ -376,6 +377,12 @@ export interface MenuSlice {
   menuLanguage: Language | null;
   /** When `menu` last arrived (ms epoch); null before the first success. */
   menuFetchedAt: number | null;
+  /** What SKM's page says for each outlet and the pizzeria, in `menuLanguage`, before any override. */
+  menuScrapedHours: ScrapedHours;
+  /** Hours a reIS admin set in place of SKM's, by Jídelníček tab label. */
+  menzaHoursOverrides: MenzaHoursOverrides;
+  /** reIS admin only. Resolves false when the write failed. */
+  setMenzaHours: (outlet: string, hours: MenzaHoursOverride | null) => Promise<boolean>;
   fetchMenu: () => Promise<void>;
   /** Capacitor resume: retry a failed or missing menu, refresh one older than `minGapMs`. */
   refreshMenuIfStale: (minGapMs: number) => Promise<void>;

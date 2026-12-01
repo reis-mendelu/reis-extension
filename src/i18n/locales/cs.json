@@ -1472,6 +1472,21 @@
       "notInYourIs": "Už není ve tvém IS",
       "error": "Nepodařilo se uložit. Zkus to znovu."
     },
+    "menzaHours": {
+      "title": "Otevírací doby",
+      "note": "Výdejny a pizzerie ukazují otevírací dobu, jak ji píše SKM, a SKM ji nemá vždy správně. Co tu napíšeš, uvidí všichni studenti místo ní, dokud se nevrátíš k SKM. Jeden řádek na jednu řádku, nejvýš šest.",
+      "notLoaded": "Jídelníček se ještě nenačetl, otevři tuto kartu znovu za chvíli.",
+      "skm": "SKM teď píše:",
+      "skmNone": "nic",
+      "custom": "Tvoje znění",
+      "cz": "Česky",
+      "en": "Anglicky (nepovinné, jinak se ukáže česky)",
+      "save": "Uložit",
+      "useSkm": "Vrátit znění SKM",
+      "saved": "Uloženo. Studenti to uvidí při dalším načtení jídelníčku.",
+      "cleared": "Vráceno na znění SKM.",
+      "error": "Nepodařilo se uložit. Zkus to znovu."
+    },
     "studyAids": {
       "title": "Studijní opory",
       "note": "Odkazy pro vybrané studenty: mendelu.app pod Předměty a Discord programu v profilu. Ukáže se jen studentům vybraných fakult a programů, a to až po zapnutí.",

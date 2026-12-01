@@ -1472,6 +1472,21 @@
       "notInYourIs": "No longer in your IS",
       "error": "Could not save. Try again."
     },
+    "menzaHours": {
+      "title": "Opening hours",
+      "note": "The canteens and the pizzeria show their hours as SKM's page words them, and SKM does not always have them right. What you write here replaces them for every student until you go back to SKM's. One line per row, at most six.",
+      "notLoaded": "The menu has not loaded yet; open this tab again in a moment.",
+      "skm": "SKM says now:",
+      "skmNone": "nothing",
+      "custom": "Your wording",
+      "cz": "Czech",
+      "en": "English (optional, Czech is shown otherwise)",
+      "save": "Save",
+      "useSkm": "Use SKM's wording again",
+      "saved": "Saved. Students see it the next time their menu loads.",
+      "cleared": "Back to SKM's wording.",
+      "error": "Could not save. Try again."
+    },
     "studyAids": {
       "title": "Study aids",
       "note": "Links for some students: mendelu.app under Subjects and a programme's Discord in the profile. Shown only to students of the chosen faculties and programmes, and only once switched on.",

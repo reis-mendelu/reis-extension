@@ -1,6 +1,12 @@
 import type { MenuSlice, AppSlice, Language } from '../types';
 import { fetchMenu } from '../../api/menu';
 import { currentSchool } from '../../utils/school';
+import { saveMenzaHours, clearMenzaHours } from '../../api/menzaHoursAdmin';
+import {
+  applyHoursOverrides,
+  scrapedHoursOf,
+  type MenzaHoursOverrides,
+} from '../../utils/menzaHours';
 
 /**
  * Which request is the newest. Module-scoped rather than store state because
@@ -31,14 +37,26 @@ export const createMenuSlice: AppSlice<MenuSlice> = (set, get) => {
     const keptLanguage = get().menuLanguage;
     set({ menuLoading: true, menuError: false, menuLanguage: lang });
     try {
-      const { outlets, pizzeria } = await fetchMenu(lang);
+      const page = await fetchMenu(lang);
       // Something started a newer request while this was in flight, so this
       // body is for a question nobody is asking any more. Dropping it matters
       // in both directions: committing it would show a menu the student has
       // moved on from AND clear `menuLoading` out from under the request that
       // is still pending. The newest request owns the flags from here.
       if (id !== latestRequest) return;
-      set({ menu: outlets, pizzeria, menuLoading: false, menuFetchedAt: Date.now() });
+      // An unknown answer (null) keeps the overrides already in hand: a bad
+      // connection must not turn a corrected set of hours back into SKM's.
+      const overrides: MenzaHoursOverrides = page.overrides ?? get().menzaHoursOverrides;
+      const scraped = scrapedHoursOf(page.outlets, page.pizzeria);
+      const shown = applyHoursOverrides(page.outlets, page.pizzeria, scraped, overrides, lang);
+      set({
+        menu: shown.outlets,
+        pizzeria: shown.pizzeria,
+        menuScrapedHours: scraped,
+        menzaHoursOverrides: overrides,
+        menuLoading: false,
+        menuFetchedAt: Date.now(),
+      });
       await recheck();
     } catch {
       // The same, and this is the half that bites hardest: a stale rejection
@@ -93,6 +111,26 @@ export const createMenuSlice: AppSlice<MenuSlice> = (set, get) => {
     menuError: false,
     menuLanguage: null,
     menuFetchedAt: null,
+    menuScrapedHours: {},
+    menzaHoursOverrides: {},
+
+    setMenzaHours: async (outlet, hours) => {
+      const ok = hours ? await saveMenzaHours(outlet, hours) : await clearMenzaHours(outlet);
+      if (!ok) return false;
+      const { [outlet]: _dropped, ...rest } = get().menzaHoursOverrides;
+      const overrides = hours ? { ...rest, [outlet]: hours } : rest;
+      const { menu, pizzeria, menuScrapedHours, menuLanguage, language } = get();
+      const shown = applyHoursOverrides(
+        menu,
+        pizzeria,
+        menuScrapedHours,
+        overrides,
+        menuLanguage ?? language
+      );
+      set({ menzaHoursOverrides: overrides, menu: shown.outlets, pizzeria: shown.pizzeria });
+      return true;
+    },
+
     fetchMenu: async () => {
       // The menu comes from skm.mendelu.cz through the content-script proxy, and
       // in demo mode there is nothing behind that proxy: `fetchViaProxy` posts

@@ -2,8 +2,7 @@ import { Clock, MapPin } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { formatPrice } from '../../utils/venues/venueText';
 import type { PizzeriaMenu } from '../../types/menuTypes';
-
-const TIME_RANGE = /(\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2})/;
+import { HoursLines } from './HoursLines';
 
 /**
  * The pizzeria as a tab of the Jídelníček, on both trees (student suggestion
@@ -38,22 +37,7 @@ export function PizzeriaMenuTab({
           />
           {t('menu.pizzeriaHours')}
         </p>
-        <ul className="mt-1 space-y-0.5 pl-6">
-          {pizzeria.hours.map((line) => (
-            <li key={line} className="break-words">
-              {/* A time range stays whole: "10:30 - 14:30" broke after the dash. */}
-              {line.split(TIME_RANGE).map((part, i) =>
-                i % 2 ? (
-                  <span key={i} className="whitespace-nowrap">
-                    {part}
-                  </span>
-                ) : (
-                  part
-                )
-              )}
-            </li>
-          ))}
-        </ul>
+        <HoursLines lines={pizzeria.hours} className="mt-1 space-y-0.5 pl-6" />
         {pizzeria.address && (
           <p className="mt-1.5 flex items-center gap-2 text-base-content/70">
             <MapPin size={sheet ? 16 : 14} className="flex-shrink-0 text-primary" aria-hidden />

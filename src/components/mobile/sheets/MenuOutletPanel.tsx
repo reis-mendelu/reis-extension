@@ -4,6 +4,7 @@ import type { MenuTab } from '../../../utils/menuTabs';
 import type { SocietyPin } from '../../../types/campusMap';
 import { VenueMenuTab } from '../../Jidelnicek/VenueMenuTab';
 import { PizzeriaMenuTab } from '../../Jidelnicek/PizzeriaMenuTab';
+import { OutletHours } from '../../Jidelnicek/OutletHours';
 
 /**
  * One canteen on one day: the canteen tabs for that day, then its dishes —
@@ -96,6 +97,7 @@ export function MenuOutletPanel({
               <span className="text-md text-base-content">{current.menu.soup}</span>
             </div>
           )}
+          <OutletHours hours={current.menu.hours} variant="sheet" />
         </div>
       )}
     </div>

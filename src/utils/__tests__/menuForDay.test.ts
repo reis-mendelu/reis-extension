@@ -49,8 +49,18 @@ describe('menuForDay', () => {
       outlet: 'X',
       soup: 'Kuřecí vývar',
       mainDishes: ['Svíčková', 'Rizoto'],
+      hours: [],
     });
-    expect(out[1]).toEqual({ outlet: 'KA', soup: null, mainDishes: ['Guláš'] });
+    expect(out[1]).toEqual({ outlet: 'KA', soup: null, mainDishes: ['Guláš'], hours: [] });
+  });
+
+  it('carries the outlet’s opening hours to the day it serves', () => {
+    const withHours = MENU.map((o) =>
+      o.outlet === 'X' ? { ...o, hours: ['Po-Čt 11:00 - 15:00'] } : o
+    );
+    const out = menuForDay(withHours, new Date(2026, 8, 8));
+    expect(out[0]!.hours).toEqual(['Po-Čt 11:00 - 15:00']);
+    expect(out[1]!.hours).toEqual([]);
   });
 
   // An outlet with a heading for the day but nothing under it is closed, not

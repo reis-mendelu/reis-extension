@@ -3,6 +3,7 @@ import { rebaseMenuFixture } from './menuFixture';
 import { useAppStore } from '../src/store/useAppStore';
 import { IndexedDBService } from '../src/services/storage';
 import type { Language } from '../src/store/types';
+import { scrapedHoursOf } from '../src/utils/menzaHours';
 
 /**
  * Give the dev webapp a canteen menu.
@@ -44,6 +45,9 @@ if (import.meta.env.DEV) {
     useAppStore.setState({
       menu,
       pizzeria: canteenMenu.pizzeria,
+      // What the console's opening-hours panel needs to start from.
+      menuScrapedHours: scrapedHoursOf(menu, canteenMenu.pizzeria),
+      menuFetchedAt: Date.now(),
       menuLoading: false,
       menuError: false,
       menuLanguage,
