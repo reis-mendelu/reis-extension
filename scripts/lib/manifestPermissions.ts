@@ -29,9 +29,10 @@ export const WARNING_FREE: Record<string, string> = {
   // hosts plus `scripting` updated a Web Store install silently.
   scripting:
     'no warning: https://developer.chrome.com/docs/extensions/reference/permissions-list ; not in Firefox’s prompt list: https://support.mozilla.org/kb/permission-request-messages-firefox-extensions ; lab 2026-11-14: update stayed enabled',
-  // Not in the lab yet: spec 2026-12-01 §2 re-runs it on the PR 4 build.
+  // Lab, 2026-12-01 (UIS PR 4, Chrome for Testing 156): v5.8.1 to the PR 4
+  // build, packed install, stayed enabled with `disable_reasons: []`.
   activeTab:
-    'no warning: https://developer.chrome.com/docs/extensions/reference/permissions-list ; not in Firefox’s prompt list: https://support.mozilla.org/kb/permission-request-messages-firefox-extensions',
+    'no warning: https://developer.chrome.com/docs/extensions/reference/permissions-list ; not in Firefox’s prompt list: https://support.mozilla.org/kb/permission-request-messages-firefox-extensions ; lab 2026-12-01: update stayed enabled',
 };
 
 type Manifest = {
