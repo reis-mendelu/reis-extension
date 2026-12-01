@@ -15,7 +15,7 @@ vi.mock('@/utils/reportError', () => ({ logError: vi.fn() }));
 import { API_CASES } from './apiCases';
 import { OTHER_CASES } from './otherCases';
 import { read, readFixtures } from './goldenCase';
-import { NOT_MENDELU_IS, fixtureFiles } from './goldenCoverage';
+import { NOT_MENDELU_IS, fixtureFiles, toRepoPath } from './goldenCoverage';
 
 /**
  * MENDELU's golden output (spec 2026-12-01 §3, PR plan item 1).
@@ -64,6 +64,13 @@ describe('MENDELU golden parser output', () => {
     );
     const gone = Object.keys(NOT_MENDELU_IS).filter((f) => !files.includes(f));
     expect(gone, 'remove deleted files from NOT_MENDELU_IS').toEqual([]);
+  });
+
+  it('compares fixture paths with / on every OS', () => {
+    expect(toRepoPath('src\\api\\__tests__\\fixtures\\a.cz.html')).toBe(
+      'src/api/__tests__/fixtures/a.cz.html'
+    );
+    expect(fixtureFiles().every((f) => !f.includes('\\'))).toBe(true);
   });
 
   it('keeps no snapshot without a case', () => {

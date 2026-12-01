@@ -27,6 +27,9 @@ export const NOT_MENDELU_IS: Record<string, string> = {
   'src/test/fixtures/sklubVenueRow.ts': 'a Supabase venue row, not a page',
 };
 
+/** A repo-relative path with `/` separators, whatever the OS (Windows' `relative` gives `\\`). */
+export const toRepoPath = (p: string): string => p.replace(/\\/g, '/');
+
 /** Every file under a fixture directory (`fixtures/`, `__fixtures__/`, `testdata/`) in src/. */
 export function fixtureFiles(dir = resolve(process.cwd(), 'src'), inFixtures = false): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -35,7 +38,8 @@ export function fixtureFiles(dir = resolve(process.cwd(), 'src'), inFixtures = f
       return name === 'node_modules'
         ? []
         : fixtureFiles(path, inFixtures || FIXTURE_DIRS.includes(name));
-    return inFixtures ? [relative(process.cwd(), path)] : [];
+    // Forward slashes on every OS: the case table and NOT_MENDELU_IS are written that way.
+    return inFixtures ? [toRepoPath(relative(process.cwd(), path))] : [];
   });
 }
 
