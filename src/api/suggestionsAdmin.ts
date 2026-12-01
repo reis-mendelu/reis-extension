@@ -8,7 +8,9 @@ import type {
   SuggestionStatus,
   SuggestionAttachment,
   SuggestionAttachmentSummary,
+  SuggestionPageSummary,
 } from '@/types/suggestions';
+import { gunzipText } from '@/api/sendPage/gzip';
 
 // Reads run under the admin session, so RLS ("Admin read suggestions") is the
 // gate — no service-role key is ever in the client. In dev:web the seeded
@@ -24,21 +26,25 @@ export async function listSuggestions(): Promise<SuggestionRow[] | null> {
   // until an admin opens a report — 200 rows of screenshots would be ~100 MB.
   const { data, error } = await adminAuthClient
     .from('suggestions')
-    .select('*, suggestion_attachments(has_screenshot,diagnostics_count)')
+    .select(
+      '*, suggestion_attachments(has_screenshot,diagnostics_count), suggestion_pages(page_name)'
+    )
     .order('created_at', { ascending: false })
     .limit(200);
   if (error) {
     logError('Api.listSuggestions', error);
     return null;
   }
-  return ((data ?? []) as RawRow[]).map(({ suggestion_attachments, ...r }) => ({
+  return ((data ?? []) as RawRow[]).map(({ suggestion_attachments, suggestion_pages, ...r }) => ({
     ...r,
     attachments: flattenEmbed(suggestion_attachments),
+    pages: suggestion_pages ?? [],
   }));
 }
 
-type RawRow = Omit<SuggestionRow, 'attachments'> & {
+type RawRow = Omit<SuggestionRow, 'attachments' | 'pages'> & {
   suggestion_attachments?: SuggestionAttachmentSummary | SuggestionAttachmentSummary[] | null;
+  suggestion_pages?: SuggestionPageSummary[] | null;
 };
 
 // PostgREST embeds a one-to-one relation as an object, but older versions and
@@ -87,6 +93,28 @@ export async function getSuggestionAttachments(id: number): Promise<SuggestionAt
       : null,
     diagnostics: parseDiagnostics(row.diagnostics),
   };
+}
+
+/**
+ * One sent IS page, unzipped. Null when the read fails; '' when the page is
+ * gone (pruned after 30 days). The HTML is untrusted: anyone can call the anon
+ * RPC, so it is only ever shown in a sandboxed iframe (PagePreview).
+ */
+export async function getSuggestionPage(id: number, name: string): Promise<string | null> {
+  if (DEV_SOCIETY) return devSuggestionsStore.page(id);
+  const { data, error } = await adminAuthClient
+    .from('suggestion_pages')
+    .select('page_gz')
+    .eq('suggestion_id', id)
+    .eq('page_name', name)
+    .maybeSingle();
+  if (error) {
+    logError('Api.getSuggestionPage', error);
+    return null;
+  }
+  const row = data as { page_gz: string } | null;
+  if (!row) return '';
+  return gunzipText(hexToBytes(row.page_gz));
 }
 
 // Only `status` is grantable to authenticated (see the migration), so any other

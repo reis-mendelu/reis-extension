@@ -3,6 +3,7 @@ import {
   listSuggestions,
   setSuggestionStatus as apiSetStatus,
   getSuggestionAttachments,
+  getSuggestionPage,
 } from '../../api/suggestionsAdmin';
 import type {
   SuggestionAttachment,
@@ -30,6 +31,9 @@ export interface SuggestionsSlice {
   suggestionAttachments: Record<number, SuggestionAttachment | 'loading' | 'error'>;
   loadSuggestions: () => Promise<void>;
   loadSuggestionAttachments: (id: number) => Promise<void>;
+  /** Opened IS pages by `${id}:${name}`: the HTML, '' when pruned. */
+  suggestionPages: Record<string, string | 'loading' | 'error'>;
+  loadSuggestionPage: (id: number, name: string) => Promise<void>;
   updateSuggestionStatus: (id: number, status: SuggestionStatus) => Promise<void>;
 }
 
@@ -44,6 +48,7 @@ export const createSuggestionsSlice: AppSlice<SuggestionsSlice> = (set, get) => 
   markSuggestionsAnnounced: (email) => set({ suggestionsAnnouncedFor: email }),
   suggestionsPending: [],
   suggestionAttachments: {},
+  suggestionPages: {},
 
   loadSuggestions: async () => {
     const rows = await listSuggestions();
@@ -60,6 +65,15 @@ export const createSuggestionsSlice: AppSlice<SuggestionsSlice> = (set, get) => 
     set({ suggestionAttachments: { ...get().suggestionAttachments, [id]: 'loading' } });
     const a = await getSuggestionAttachments(id);
     set({ suggestionAttachments: { ...get().suggestionAttachments, [id]: a ?? 'error' } });
+  },
+
+  loadSuggestionPage: async (id, name) => {
+    const key = `${id}:${name}`;
+    const current = get().suggestionPages[key];
+    if (current !== undefined && current !== 'error') return;
+    set({ suggestionPages: { ...get().suggestionPages, [key]: 'loading' } });
+    const html = await getSuggestionPage(id, name);
+    set({ suggestionPages: { ...get().suggestionPages, [key]: html ?? 'error' } });
   },
 
   updateSuggestionStatus: async (id, status) => {

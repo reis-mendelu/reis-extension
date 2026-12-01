@@ -1487,7 +1487,12 @@
       "loadError": "Could not load the current state, the values shown may be out of date.",
       "retry": "Try again",
       "empty": "No link is set up yet."
-    }
+    },
+    "pageBadge": "IS page: {page}",
+    "showPage": "Show page",
+    "hidePage": "Hide page",
+    "pageGone": "The page is gone (deleted after 30 days).",
+    "pageTitle": "The IS page a student sent"
   },
   "mobile": {
     "header": {

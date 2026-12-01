@@ -1487,7 +1487,12 @@
       "loadError": "Nepodařilo se načíst aktuální stav, zobrazené hodnoty můžou být zastaralé.",
       "retry": "Zkusit znovu",
       "empty": "Žádný odkaz zatím není nastavený."
-    }
+    },
+    "pageBadge": "Stránka z IS: {page}",
+    "showPage": "Zobrazit stránku",
+    "hidePage": "Skrýt stránku",
+    "pageGone": "Stránka už je smazaná (mažeme ji po 30 dnech).",
+    "pageTitle": "Stránka z IS, kterou poslal student"
   },
   "mobile": {
     "header": {

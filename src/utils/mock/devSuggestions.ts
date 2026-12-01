@@ -100,16 +100,29 @@ const attachments: Record<number, SuggestionAttachment> = {
   },
 };
 
-// Row 1 carries both, row 2 a screenshot only, to exercise every badge.
+// Row 1 carries both and an IS page, row 2 a screenshot only, to exercise every badge.
 rows = rows.map((r) =>
   r.id === 1
-    ? { ...r, attachments: { has_screenshot: true, diagnostics_count: ENTRY_MSGS.length } }
+    ? {
+        ...r,
+        attachments: { has_screenshot: true, diagnostics_count: ENTRY_MSGS.length },
+        pages: [{ page_name: 'exams' }],
+      }
     : r.id === 2
       ? { ...r, attachments: { has_screenshot: true, diagnostics_count: 0 } }
       : { ...r, attachments: null }
 );
 
+// A cleaned page as send-page would leave it: made-up content, people as Osoba N.
+const PAGE_HTML =
+  '<!DOCTYPE html><html><head><title>Přehled zkoušek</title></head><body>' +
+  '<h1>Přehled zkoušek</h1><table class="data"><thead><tr><th>Předmět</th><th>Termín</th>' +
+  '<th>Zkoušející</th></tr></thead><tbody><tr><td>EBC-ALG Algoritmizace</td>' +
+  '<td>12.01.2027 9:00</td><td><a href="/auth/lide/clovek.pl?id=1">Osoba 1</a></td></tr>' +
+  '</tbody></table><p>Přihlášen: Student</p></body></html>';
+
 export const devSuggestionsStore = {
+  page: (id: number): string => (rows.find((r) => r.id === id)?.pages?.length ? PAGE_HTML : ''),
   list: (): SuggestionRow[] => [...rows],
   setStatus: (id: number, status: SuggestionStatus): void => {
     // Attachments outlive the status, as on the server (2 years).

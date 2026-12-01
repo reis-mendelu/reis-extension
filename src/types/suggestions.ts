@@ -50,6 +50,8 @@ export interface SuggestionRow {
   created_at: string;
   /** Counts only — the bytes load on demand. Null when the report has none. */
   attachments?: SuggestionAttachmentSummary | null;
+  /** Sent IS pages, by name; the bytes load on demand. Gone after 30 days. */
+  pages?: SuggestionPageSummary[];
 }
 
 export interface SuggestionAttachmentSummary {
