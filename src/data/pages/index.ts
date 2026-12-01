@@ -33,5 +33,3 @@ const allPages: PageCategory[] = [
  */
 export const pagesData: PageCategory[] =
   currentSchool.id === 'mendelu' ? allPages : pagesForOtherSchool(allPages);
-
-export const BASE_URL = 'https://is.mendelu.cz';
