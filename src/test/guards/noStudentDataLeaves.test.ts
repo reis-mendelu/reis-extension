@@ -72,8 +72,9 @@ const SUPABASE_CALLERS = new Set([
   // Random install id only, since the privacy refactor. Since September 2026
   // the daily-usage event also carries two GROUP labels (faculty, platform) —
   // counts over thousands of installs, not per-student data. Since November
-  // 2026 (track_daily_usage_v2) also the school the BUILD is for, the same on
-  // every install of it. Disclosed in
+  // 2026 (track_daily_usage_v2) also the school whose IS it runs on, the same
+  // for every student there; from December 2026 every UIS school sends it, and
+  // outside MENDELU without faculty or programme (feedback.test.ts). Disclosed in
   // PRIVACY.md ("Daily Usage") and docs/privacy-policy-app.md. The NPS rating
   // that also lived here was retired in October 2026 for the questions below.
   'src/api/feedback.ts',
@@ -149,6 +150,8 @@ const ADMIN_CALLERS = new Set([
   // Mutes an IS notice for everyone: the notice's key and title as the
   // ADMIN's own IS shows them. reis_admin only, by RLS.
   'src/api/isNoticeMutesAdmin.ts',
+  // Installs per UIS school (December 2026): a read, no argument, aggregates only.
+  'src/api/schoolInstalls.ts',
   'src/api/schoolStats.ts',
   'src/api/societiesAdmin.ts',
   'src/api/societyAccounts.ts',

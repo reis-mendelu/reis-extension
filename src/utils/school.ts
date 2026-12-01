@@ -1,4 +1,4 @@
-import { SCHOOL_PROFILES, isSchoolId } from './schoolProfiles';
+import { SCHOOL_PROFILES, isSchoolId, perSchoolBuildFeatures } from './schoolProfiles';
 import type { Feature, SchoolId, SchoolProfile } from './schoolProfiles';
 
 export interface School {
@@ -32,7 +32,12 @@ export function schoolFor(profile: SchoolProfile): School {
 const built: string = import.meta.env.VITE_REIS_SCHOOL ?? 'mendelu';
 const pinned: SchoolProfile | null =
   isSchoolId(built) && built !== 'mendelu'
-    ? { ...SCHOOL_PROFILES[built], host: 'is.mendelu.cz' }
+    ? {
+        ...SCHOOL_PROFILES[built],
+        host: 'is.mendelu.cz',
+        // Its Supabase is cut off and its policy says it sends nothing.
+        features: perSchoolBuildFeatures(SCHOOL_PROFILES[built]),
+      }
     : null;
 
 /**

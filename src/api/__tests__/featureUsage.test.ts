@@ -94,12 +94,18 @@ describe('featureUsage', () => {
     });
   });
 
+  it('sends nothing from a build whose own school has no counts, whatever school it names', async () => {
+    school.s.counts = false;
+    await trackFeatureSignal('map_dwell_3s', schoolFor(SCHOOL_PROFILES.czu));
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
   afterEach(() => {
     vi.clearAllMocks();
     useAppStore.setState({ demoMode: false });
   });
 
-  // VŠE at launch: the school sends reIS nothing, a screen signal included.
+  // The per-school VŠE build: it sends reIS nothing, a screen signal included.
   it('sends nothing for a school without usage counts', async () => {
     school.s.counts = false;
 

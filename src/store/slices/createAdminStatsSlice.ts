@@ -4,6 +4,7 @@ import { fetchFeatureStats, type FeatureStats } from '../../api/featureStats';
 import { fetchUsageRetention, type UsageRetention } from '../../api/usageRetention';
 import { fetchUsageProgrammes } from '../../api/usageProgrammes';
 import { fetchSchoolStats, type SchoolStats } from '../../api/schoolStats';
+import { fetchSchoolInstalls, type SchoolInstalls } from '../../api/schoolInstalls';
 import type { UsageGroup } from '../../api/usageStats';
 
 const WINDOW_DAYS = 30;
@@ -38,7 +39,11 @@ export interface AdminStatsSlice {
   adminProgrammes: UsageGroup[] | null;
   /** The "Pro školu" card — its own RPC, like retention. */
   adminSchoolStats: SchoolStats | null;
+  /** Installs per UIS school, the desktop console's card — its own RPC, like retention. */
+  adminSchoolInstalls: SchoolInstalls | null;
   loadAdminStats: () => Promise<void>;
+  /** Apart from loadAdminStats, which the phone console shares: only the desktop shows the card. */
+  loadAdminSchoolInstalls: () => Promise<void>;
   selectAdminStatsDay: (day: string | null) => Promise<void>;
 }
 
@@ -104,6 +109,7 @@ export const createAdminStatsSlice: AppSlice<AdminStatsSlice> = (set, get) => ({
   adminRetention: null,
   adminProgrammes: null,
   adminSchoolStats: null,
+  adminSchoolInstalls: null,
   loadAdminStats: () => {
     void loadFeatures(set);
     void loadRetention(set);
@@ -112,4 +118,9 @@ export const createAdminStatsSlice: AppSlice<AdminStatsSlice> = (set, get) => ({
     return load(set, get, get().adminStatsDay);
   },
   selectAdminStatsDay: (day) => load(set, get, day),
+  // A failure keeps what is shown, like the loaders above.
+  loadAdminSchoolInstalls: async () => {
+    const installs = await fetchSchoolInstalls();
+    if (installs) set({ adminSchoolInstalls: installs });
+  },
 });

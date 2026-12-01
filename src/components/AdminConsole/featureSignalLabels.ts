@@ -32,4 +32,9 @@ export const SIGNAL_LABEL_KEY: Record<FeatureSignal, string> = {
   project_data_opened: 'signalProjectDataOpened',
   store_review_asked_exam: 'signalStoreReviewAskedExam',
   store_review_asked_file: 'signalStoreReviewAskedFile',
+  screen_popup: 'signalScreenPopup',
+  popup_open_is: 'signalPopupOpenIs',
+  school_enabled: 'signalSchoolEnabled',
+  page_sent: 'signalPageSent',
+  school_pages_sent: 'signalSchoolPagesSent',
 };
