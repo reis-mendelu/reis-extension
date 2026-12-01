@@ -153,7 +153,9 @@ describe('fetchOdevzdavarny — a page reIS cannot read', () => {
   beforeEach(() => vi.mocked(fetchWithAuth).mockReset());
 
   it('says so, and keeps the cache (null)', async () => {
-    vi.mocked(fetchWithAuth).mockResolvedValue(respond('<html><body><p>Nová stránka</p></body></html>'));
+    vi.mocked(fetchWithAuth).mockResolvedValue(
+      respond('<html><body><p>Nová stránka</p></body></html>')
+    );
     const onUnreadable = vi.fn();
     expect(await fetchOdevzdavarny('100001', '829', onUnreadable)).toBeNull();
     expect(onUnreadable).toHaveBeenCalled();
