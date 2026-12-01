@@ -153,7 +153,8 @@ function writesAllowed(school: School = currentSchool): boolean {
  * campus wi-fi does not cost this install its place in the day's count. Same
  * reasoning as the in-flight promise in `api/feedback.ts`.
  */
-const sentSignals = new Set<FeatureSignal>();
+/** Keyed `signal@school`: the background can count `school_enabled` for two schools. */
+const sentSignals = new Set<string>();
 const viewedEvents = new Set<string>();
 
 /** Test-only: drop the once-per-session latches. */
@@ -187,12 +188,13 @@ export async function trackFeatureSignal(
   school: School = currentSchool
 ): Promise<boolean> {
   if (!writesAllowed(school)) return true;
-  if (sentSignals.has(signal)) return true;
-  sentSignals.add(signal);
+  const latch = `${signal}@${school.id}`;
+  if (sentSignals.has(latch)) return true;
+  sentSignals.add(latch);
   // Latched before the await so two concurrent calls cannot both send; released
   // when Firefox's technical-data toggle is off, so turning it on counts again.
   if (!(await hasDataConsent('technicalAndInteraction'))) {
-    sentSignals.delete(signal);
+    sentSignals.delete(latch);
     return true;
   }
   try {
@@ -202,13 +204,13 @@ export async function trackFeatureSignal(
       p_school: school.id,
     });
     if (error) {
-      sentSignals.delete(signal);
+      sentSignals.delete(latch);
       logError('Api.trackFeatureSignal', new Error(error.message));
       return false;
     }
     return true;
   } catch (err) {
-    sentSignals.delete(signal);
+    sentSignals.delete(latch);
     logError('Api.trackFeatureSignal', err);
     return false;
   }

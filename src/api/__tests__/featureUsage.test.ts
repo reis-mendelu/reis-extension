@@ -94,6 +94,13 @@ describe('featureUsage', () => {
     });
   });
 
+  it('counts the same signal once per school, so two schools switched on both count', async () => {
+    await trackFeatureSignal('map_dwell_3s', schoolFor(SCHOOL_PROFILES.czu));
+    await trackFeatureSignal('map_dwell_3s', schoolFor(SCHOOL_PROFILES.vse));
+    await trackFeatureSignal('map_dwell_3s', schoolFor(SCHOOL_PROFILES.vse));
+    expect(rpc).toHaveBeenCalledTimes(2);
+  });
+
   it('sends nothing from a build whose own school has no counts, whatever school it names', async () => {
     school.s.counts = false;
     await trackFeatureSignal('map_dwell_3s', schoolFor(SCHOOL_PROFILES.czu));
