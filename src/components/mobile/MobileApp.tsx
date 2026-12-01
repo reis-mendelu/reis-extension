@@ -14,6 +14,7 @@ import { SheetHost } from './sheets/SheetHost';
 import { FeedbackModalHost } from '../Feedback/FeedbackModalHost';
 import { WelcomeScreen } from './WelcomeScreen';
 import { CriticalUpdateDialog } from './CriticalUpdateDialog';
+import { SchoolPagesDialog } from '../SendPage/SchoolPagesDialog';
 
 /**
  * Root of the phone UI. Takes no props: `useAppLogic()` returns desktop-local
@@ -102,6 +103,7 @@ export function MobileApp() {
       <BottomNav />
       <SheetHost />
       <FeedbackModalHost />
+      <SchoolPagesDialog />
       <CriticalUpdateDialog />
       {/* Last child and z-50: an IS link is most often tapped from inside a
           sheet (the vývěska, notifications), and the scrim has to cover that

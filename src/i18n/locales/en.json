@@ -1951,7 +1951,6 @@
     },
     "school": {
       "row": "Help reIS with your school",
-      "rowHint": "Send us the IS pages reIS reads, and we'll teach it to read them.",
       "title": "Send your school's pages?",
       "preparing": "Loading the pages from IS and cleaning them… {done} of {total}",
       "pages": "Pages: {list}.",

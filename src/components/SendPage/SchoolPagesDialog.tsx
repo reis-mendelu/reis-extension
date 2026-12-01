@@ -17,13 +17,15 @@ import { PagePreview } from './PageConsentSummary';
  * for the school, fetched and cleaned on the device, listed by name, readable
  * one by one, sent only on Odeslat. Nothing preselected (Planet49). The sheet
  * is the store's (createSchoolPagesSlice), so it outlives the Profil popup.
- * Extension only: see src/test/guards/schoolPagesAreExtensionOnly.test.ts.
+ * Mounted by both trees (AppOverlays, MobileApp); the row that opens it shows
+ * at a derived school only.
  */
 export function SchoolPagesDialog() {
   const { t } = useTranslation();
   const state = useAppStore((s) => s.schoolPages);
   const closeStore = useAppStore((s) => s.closeSchoolPages);
   const retry = useAppStore((s) => s.openSchoolPages);
+  const isPhone = useAppStore((s) => s.isTouch && s.isNarrow);
   const [sending, setSending] = useState(false);
   const [shown, setShown] = useState<number | null>(null);
   const firstRef = useRef<HTMLButtonElement>(null);
@@ -79,14 +81,22 @@ export function SchoolPagesDialog() {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center px-4 text-left"
+      className={`fixed inset-0 z-[60] flex justify-center text-left ${
+        isPhone ? 'items-end' : 'items-center px-4'
+      }`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="school-pages-title"
       data-testid="school-pages-dialog"
     >
       <div className="absolute inset-0 bg-black/60" onClick={close} />
-      <div className="relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-base-300 bg-base-100 shadow-2xl">
+      <div
+        className={`relative z-10 w-full overflow-y-auto border-base-300 bg-base-100 shadow-2xl ${
+          isPhone
+            ? 'max-h-[85dvh] rounded-t-[20px] border-t pb-[env(safe-area-inset-bottom)]'
+            : 'max-h-[90dvh] max-w-lg rounded-2xl border'
+        }`}
+      >
         <div className="flex items-center justify-between border-b border-base-300/50 px-5 py-4">
           <h3 id="school-pages-title" className="text-lg font-semibold text-base-content">
             {t('sendPage.school.title')}

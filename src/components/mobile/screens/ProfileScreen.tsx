@@ -1,5 +1,13 @@
 import { useRef, useState } from 'react';
-import { Wifi, FileText, MessageSquarePlus, LogOut, ShieldCheck, Settings } from 'lucide-react';
+import {
+  Wifi,
+  FileText,
+  FileUp,
+  MessageSquarePlus,
+  LogOut,
+  ShieldCheck,
+  Settings,
+} from 'lucide-react';
 import { useAppStore } from '../../../store/useAppStore';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { SignOutConfirm } from '../sheets/SignOutConfirm';
@@ -13,6 +21,7 @@ import { NavRow } from '../primitives/NavRow';
 import { ScreenHeader } from './calendar/ScreenHeader';
 import { AlwaysScrollable } from '../primitives/AlwaysScrollable';
 import { ScrollMoreFade } from '../primitives/ScrollMoreFade';
+import { currentSchool } from '../../../utils/school';
 
 /**
  * The profile TAB: a way into Nastavení, eduroam setup, documents, feedback and
@@ -28,6 +37,7 @@ export function ProfileScreen() {
   const { t } = useTranslation();
   const pushSheet = useAppStore((s) => s.pushSheet);
   const openReport = useAppStore((s) => s.openReport);
+  const openSchoolPages = useAppStore((s) => s.openSchoolPages);
   const [signOutOpen, setSignOutOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -118,6 +128,15 @@ export function ProfileScreen() {
             label={t('settings.reportBug')}
             onClick={() => openReport()}
           />
+          {/* A school reIS only derives from the shared UIS logic (spec §1): the
+              phone apps are MENDELU's today, so this shows nowhere yet. */}
+          {currentSchool.tier === 'derived' && currentSchool.has('reports') && (
+            <NavRow
+              icon={FileUp}
+              label={t('sendPage.school.row')}
+              onClick={() => void openSchoolPages()}
+            />
+          )}
 
           <button
             type="button"

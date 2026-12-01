@@ -19,13 +19,10 @@ export function SchoolPagesRow({ onClose }: { onClose?: () => void }) {
         onClose?.();
         void open();
       }}
-      className="w-full flex items-start gap-3 px-1 py-1.5 hover:bg-base-200 rounded-lg transition-colors text-left"
+      className="w-full flex items-center gap-3 px-1 py-1.5 hover:bg-base-200 rounded-lg transition-colors text-left"
     >
-      <FileUp size={16} className="mt-0.5 shrink-0 text-base-content/50" />
-      <span className="text-xs">
-        <span className="block font-medium opacity-70">{t('sendPage.school.row')}</span>
-        <span className="block text-base-content/70">{t('sendPage.school.rowHint')}</span>
-      </span>
+      <FileUp size={16} className="shrink-0 text-base-content/50" />
+      <span className="text-xs font-medium opacity-70">{t('sendPage.school.row')}</span>
     </button>
   );
 }

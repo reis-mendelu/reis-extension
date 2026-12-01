@@ -1951,7 +1951,6 @@
     },
     "school": {
       "row": "Pomozte reIS s vaší školou",
-      "rowHint": "Pošli nám stránky z IS, které reIS čte. Naučíme ho je číst.",
       "title": "Poslat stránky vaší školy?",
       "preparing": "Načítám stránky z IS a čistím je… {done} z {total}",
       "pages": "Stránky: {list}.",
