@@ -70,12 +70,9 @@ describe('UnreadablePage', () => {
     expect(preparePage).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: /Poslat nám tuto stránku/ }));
     expect(preparePage).toHaveBeenCalledWith('exams');
-    await screen.findByText('Odešleme stránku Zkoušky (38 kB).');
-    expect(
-      screen.getByText('Odstranili jsme: tvoje jméno, číslo studenta, jména dalších lidí (14).')
-    ).toBeTruthy();
-    // The free-text limit is stated, and the preview is closed until asked for.
-    expect(screen.getByText(/Volný text/)).toBeTruthy();
+    expect(screen.getByText('Poslat stránku Zkoušky?')).toBeTruthy();
+    await screen.findByText('Bez tvého jména, čísla studia a jmen lidí. Smažeme ji do 30 dnů.');
+    // One line and the page itself: the preview is closed until asked for.
     expect(screen.queryByTestId('send-page-preview')).toBeNull();
     expect(submitSuggestion).not.toHaveBeenCalled();
 
@@ -93,7 +90,7 @@ describe('UnreadablePage', () => {
   it('Zrušit sends nothing', async () => {
     render(<UnreadablePage page="exams" />);
     fireEvent.click(screen.getByRole('button', { name: /Poslat nám tuto stránku/ }));
-    await screen.findByText('Odešleme stránku Zkoušky (38 kB).');
+    await screen.findByText('Bez tvého jména, čísla studia a jmen lidí. Smažeme ji do 30 dnů.');
     fireEvent.click(screen.getAllByRole('button', { name: 'Zrušit' })[1]!);
     expect(screen.queryByTestId('send-page-dialog')).toBeNull();
     expect(submitSuggestion).not.toHaveBeenCalled();

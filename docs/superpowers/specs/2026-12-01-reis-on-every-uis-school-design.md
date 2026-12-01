@@ -150,9 +150,11 @@ phone shows it for MENDELU.
    - turn every person link (`osoba.pl?id=…`) and its name into "Osoba 1", "Osoba 2", …;
    - replace remaining e-mail addresses and phone numbers by pattern;
    - keep structure, classes, headers, subject names, credits and grades (Q17).
-4. **Consent:** "Odešleme stránku Kontrola plánu (38 kB). Odstranili jsme: vaše jméno, číslo
-   studenta, 14 jmen dalších lidí." plus "Zobrazit, co odešleme" (the cleaned page itself, Q28).
-   Odeslat / Zrušit. Nothing preselected (CLAUDE.md: Planet49).
+4. **Consent:** the title "Poslat stránku Kontrola plánu?", one line "Bez tvého jména, čísla
+   studia a jmen lidí. Smažeme ji do 30 dnů.", and "Zobrazit, co odešleme" (the cleaned page
+   itself, Q28). Odeslat / Zrušit. Nothing preselected (CLAUDE.md: Planet49). No size, no counts
+   of what was removed, no paragraph on free text: Dominik, 2026-12-01, "too much text, nobody
+   cares to see so much".
 5. **Transport:** a new `submit_suggestion_v5` with the page as a compressed attachment, capped at
    about 2 MB per page, with school, page name and app version, no install id. The guard
    (`noStudentDataLeaves.test.ts`) allows it through `src/api/suggestions.ts` only.
@@ -161,8 +163,8 @@ phone shows it for MENDELU.
    or after 30 days by its **own** pg_cron prune aimed at the page attachment, or sooner on
    request. The report around it keeps the existing 2-year retention, so the policy states both.
 
-**Limit, stated in the consent text and the policy:** cleaning cannot catch free text (a thesis
-title, a teacher's note). The preview and the human check are the defence.
+**Limit, stated in the privacy policy (not on the consent sheet):** cleaning cannot catch free
+text (a thesis title, a teacher's note). The preview and the human check are the defence.
 
 ### 6. Supabase
 

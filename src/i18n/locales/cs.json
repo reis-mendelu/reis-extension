@@ -1910,13 +1910,9 @@
       "files": "Soubory předmětu"
     },
     "consent": {
-      "title": "Poslat stránku z IS",
+      "title": "Poslat stránku {page}?",
       "preparing": "Načítám stránku z IS a čistím ji…",
-      "summary": "Odešleme stránku {page} ({size}).",
-      "removed": "Odstranili jsme: {list}.",
-      "removedNothing": "Nic osobního jsme v ní nenašli.",
-      "limit": "Volný text (třeba název práce nebo poznámku učitele) automaticky vyčistit neumíme. Než ji odešleš, projdi si ji.",
-      "retention": "Stránku smažeme nejpozději po 30 dnech.",
+      "line": "Bez tvého jména, čísla studia a jmen lidí. Smažeme ji do 30 dnů.",
       "preview": "Zobrazit, co odešleme",
       "hidePreview": "Skrýt náhled",
       "previewTitle": "Vyčištěná stránka, jak ji odešleme",
@@ -1928,16 +1924,6 @@
       "reportTitle": "Stránka, kterou reIS nepřečetl: {page}",
       "reportBody": "Odesláno z obrazovky „U vaší školy to zatím neumíme“."
     },
-    "removedItems": {
-      "name": "tvoje jméno",
-      "studentId": "číslo studenta",
-      "login": "přihlašovací jméno",
-      "email": "tvůj e-mail",
-      "studyIds": "čísla tvého studia",
-      "birthDate": "datum narození a osobní údaje",
-      "people": "jména dalších lidí ({count})",
-      "contacts": "e-maily a telefony ({count})"
-    },
     "errors": {
       "signedOut": "Přihlášení do IS vypršelo. Přihlas se znovu a zkus to pak.",
       "failed": "Stránku se nepodařilo načíst z IS. Zkus to znovu.",
@@ -1945,8 +1931,7 @@
       "unsupported": "Tenhle prohlížeč neumí stránku zabalit k odeslání."
     },
     "attach": {
-      "label": "Přiložit stránku z IS ({page})",
-      "hint": "Načteme ji znovu, vyčistíme a ukážeme ti ji, než ji pošleš. Smažeme ji po 30 dnech."
+      "label": "Přiložit stránku z IS ({page})"
     }
   }
 }

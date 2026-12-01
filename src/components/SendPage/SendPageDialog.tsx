@@ -87,7 +87,7 @@ export function SendPageDialog({ page, state, onRetry, onClose }: Props) {
       >
         <div className="flex items-center justify-between border-b border-base-300/50 px-5 py-4">
           <h3 id="send-page-title" className="text-lg font-semibold text-base-content">
-            {t('sendPage.consent.title')}
+            {t('sendPage.consent.title', { page: pageName })}
           </h3>
           <button
             type="button"

@@ -30,7 +30,6 @@ export function ReportPageAttachment({ page, checked, onChange, state }: Props) 
         />
         <span className="text-sm text-base-content">
           {t('sendPage.attach.label', { page: t(`sendPage.pages.${page}`) })}
-          <span className="block text-xs text-base-content/70">{t('sendPage.attach.hint')}</span>
         </span>
       </label>
       {checked && state.status === 'preparing' && (
