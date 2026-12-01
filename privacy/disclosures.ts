@@ -80,7 +80,7 @@ export const FLOWS: Flow[] = [
     when: 'student-action',
     identifier: 'contact',
     files: ['src/api/suggestions.ts'],
-    calls: ['submit_suggestion_v4'],
+    calls: ['submit_suggestion_v5'],
     policyRows: [
       [
         'Feedback',
@@ -100,16 +100,21 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'report_attachments',
-    what: 'Only what the student adds to a report: a picked screenshot (re-encoded JPEG), and — only if the student chooses it (a box on an idea, the "Odeslat s technickými údaji" button on a bug) — the cleaned error/warning log with environment and sync flags. Kept 2 years, then deleted automatically; sooner on request.',
+    what: 'Only what the student adds to a report: a picked screenshot (re-encoded JPEG), and — only if the student chooses it (a box on an idea, the "Odeslat s technickými údaji" button on a bug) — the cleaned error/warning log with environment and sync flags. Kept 2 years, then deleted automatically; sooner on request. And, only when the student presses Odeslat after seeing it (the "Poslat nám tuto stránku" button on a screen reIS could not read, or an unticked box on a bug report): the IS page behind that screen, fetched again with their session and cleaned on the device (scripts, hidden fields and link tokens removed; their name, student number, login, e-mail, study ids and date of birth replaced; other people as "Osoba N"; e-mails and phone numbers by pattern; free text is not cleaned, which the consent text says), gzipped, with the page name and school. Pages are deleted after 30 days by their own job; the report keeps its 2 years.',
     when: 'student-action',
     identifier: 'contact',
     files: ['src/api/suggestions.ts'],
-    calls: ['submit_suggestion_v4'],
+    calls: ['submit_suggestion_v5'],
     policyRows: [
       [
         'Report attachments',
         'only what you add to a report, when you press send',
         'a **screenshot you pick** yourself, re-encoded on your device so photo metadata and location are removed; and, **only if you choose it** (tick the box, or press *Send with technical details* on a bug report), the recent reIS errors and warnings from this session, with link parameters, email addresses, long numbers and coordinates already blanked out, plus platform, OS version, language and sync status. **Not linked to the install identifier.**',
+      ],
+      [
+        'An IS page you send',
+        'only when you press *Send* after seeing it (on a screen reIS could not read, or ticked on a bug report)',
+        'the IS page behind that screen, **cleaned on your device first**: your name, student number, login, e-mail, study ids and date of birth are replaced, other people become "Osoba 1, 2, …", e-mail addresses and phone numbers are removed, and scripts and link tokens are taken out. Free text (a thesis title, a teacher\'s note) cannot be cleaned automatically, which is why you see the cleaned page before sending. Sent with the page name and school, **not linked to the install identifier**. **Deleted after 30 days** at most; the report it came with is kept 2 years.',
       ],
     ],
     stores: {
@@ -122,8 +127,10 @@ export const FLOWS: Flow[] = [
           tracking: false,
         },
         { type: 'Crash Data', purpose: 'App Functionality', linked: false, tracking: false },
+        // A sent IS page: the student's own study records, as IS shows them.
+        { type: 'Other User Content', purpose: 'App Functionality', linked: true, tracking: false },
       ],
-      play: ['PSL_PHOTOS', 'PSL_PERFORMANCE_DIAGNOSTICS', 'PSL_CRASH_LOGS'],
+      play: ['PSL_PHOTOS', 'PSL_PERFORMANCE_DIAGNOSTICS', 'PSL_CRASH_LOGS', 'PSL_FILES_AND_DOCS'],
       firefox: ['websiteContent', 'technicalAndInteraction'],
       cws: ['Website content'],
     },
