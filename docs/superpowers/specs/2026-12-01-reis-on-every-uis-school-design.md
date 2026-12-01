@@ -80,7 +80,8 @@ Replaces the build-time `VITE_REIS_SCHOOL` (`src/utils/school.ts`) and the bundl
 - `BASE_URL` and the origin checks (`src/utils/trustedOrigin.ts`,
   `src/api/proxy/trustedOrigin.ts`, `src/injector/isMendeluUrl.ts`,
   `src/api/capacitorTransport.ts`) read the installed school, still with an exact match. A spoofed
-  `?school=` fails closed: the iframe then trusts an origin that is not its parent.
+  `?school=` fails closed: the iframe expects a different origin from its real parent, so it
+  rejects every message the parent sends and gets no data.
 - About 93 files name `is.mendelu.cz`. They move to the profile in mechanical slices behind a
   ratchet guard. A missed one still works for MENDELU, so a mistake can only hurt another school.
 - The iframe's IndexedDB is per school: `reis_db` for MENDELU, `reis_db@<id>` for the others, so
@@ -140,8 +141,12 @@ phone shows it for MENDELU.
    student's session, as sync does, and gets the raw HTML.
 3. **Cleaning on the device**, one pure function with its own tests:
    - remove `<script>`, `<style>`, hidden inputs and any token-like URL parameters;
-   - replace the student's name, student number, login, e-mail and date of birth (all known from
-     `userParams`);
+   - replace the student's name, student number, login and e-mail (`fullName`, `studentId`,
+     `username`, `email` in `UserParams`, `src/utils/userParams.ts`) wherever they appear, and the
+     study and period ids (`studium=`, `obdobi=`) in links;
+   - remove the date of birth, which `UserParams` does not hold: blank the value of any row
+     labelled "Datum narození" / "Date of birth", and any other date in the student's
+     personal-data block, by label rather than by value;
    - turn every person link (`osoba.pl?id=…`) and its name into "Osoba 1", "Osoba 2", …;
    - replace remaining e-mail addresses and phone numbers by pattern;
    - keep structure, classes, headers, subject names, credits and grades (Q17).
@@ -195,8 +200,9 @@ title, a teacher's note). The preview and the human check are the defence.
 ## Counting (CLAUDE.md "Count what you ship")
 
 New `FEATURE_SIGNALS`, each with the school label: `screen_popup`, `popup_open_is`,
-`school_enabled` (a host granted from the picker), `page_sent`, `school_pages_sent`. A migration
-widens the database whitelist; the disclosure lists them.
+`school_enabled` (a host granted from the picker), `page_sent`, `school_pages_sent`. The
+migration that widens the database whitelist for them is PR 6's (below); the disclosure lists
+them.
 
 ## PR plan
 
@@ -213,8 +219,11 @@ Each PR is small, based on `test`, and leaves MENDELU unchanged.
 5. **Unreadable state and send-page** — the state on both trees; cleaning, consent and preview;
    `submit_suggestion_v5` with its 30-day page prune; admin view; then the whole-school mode.
    Disclosures in the same PR.
-6. **Per-school counts** — widen #688's school CHECKs and writers to the 12 ids; `usageCounts` and
-   `reports` on for all schools; the admin card.
+6. **Per-school counts** — widen #688's school CHECKs and writers to the 12 ids and the feature
+   whitelist to the new signals; `usageCounts` and `reports` on for all schools; the admin card.
+   It depends only on PR 2, so it **merges before PR 4 and PR 5**. Until it lands, other schools
+   send nothing at all, because their profiles keep `reports` and `usageCounts` off; the
+   counters and send-page that PR 4 and PR 5 add therefore never hit a CHECK that rejects them.
 7. **Policy and release** — policy text and gist, store forms, the release.
 8. **Remove the per-school build** (section 8), last: the current VŠE tester runs that build until
    the release in PR 7 reaches him.
