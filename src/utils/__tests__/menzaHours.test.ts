@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  applyHoursOverrides,
-  formatHoursLine,
-  scrapedHoursOf,
-  splitHoursLines,
-} from '../menzaHours';
+import { applyHoursOverrides, scrapedHoursOf, splitHoursLines } from '../menzaHours';
 import type { OutletMenu, PizzeriaMenu } from '../../types/menuTypes';
 
 const outlets: OutletMenu[] = [
@@ -90,36 +85,5 @@ describe('splitHoursLines', () => {
       'Po-Čt 8:00 - 15:00',
       'Pá 8:00 - 13:30',
     ]);
-  });
-});
-
-/**
- * SKM words each canteen's hours its own way ("11:00 - 15:00" for X,
- * "11:00-14:00" for JAK and KA, "11:00 to 15:00" in English), so the same
- * hours looked different from tab to tab. Every line is shown the way S-klub's
- * card writes them: "Po–Čt 11:00–15:00".
- */
-describe('formatHoursLine', () => {
-  it.each([
-    ['Po-Čt 11:00 - 15:00', 'Po–Čt 11:00–15:00'],
-    ['Pá 11:00-13:30', 'Pá 11:00–13:30'],
-    ['Po-Čt  11:30-14:00', 'Po–Čt 11:30–14:00'],
-    ['Po-Pá od 11:00 do 13:00', 'Po–Pá 11:00–13:00'],
-    ['Mon-Thu 11:00 to 15:00', 'Mon–Thu 11:00–15:00'],
-    ['Friday 11:00 to 13:30', 'Fri 11:00–13:30'],
-    ['Po - Čt 08:00 – 15:00', 'Po–Čt 8:00–15:00'],
-  ])('%s → %s', (raw, shown) => {
-    expect(formatHoursLine(raw)).toBe(shown);
-  });
-
-  it('keeps what it does not know, and writes both ranges of the pizzeria the same way', () => {
-    expect(formatHoursLine('Po-Čt 8:00 - 15:00 výdej pizzy 10:30 - 14:30')).toBe(
-      'Po–Čt 8:00–15:00 výdej pizzy 10:30–14:30'
-    );
-    expect(formatHoursLine('Po–Čt 8:00–15:00 (výdej pizzy 10:00–14:20)')).toBe(
-      'Po–Čt 8:00–15:00 (výdej pizzy 10:00–14:20)'
-    );
-    expect(formatHoursLine('výdej na recepci')).toBe('výdej na recepci');
-    expect(formatHoursLine('Saturday closed')).toBe('Sat closed');
   });
 });

@@ -44,7 +44,7 @@ describe('MenuPopoverContent — the pizzeria', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Pizza' }));
     const panel = screen.getByTestId('menu-pizzeria');
     expect(
-      within(panel).getByText(line('Po–Čt 8:00–15:00 výdej pizzy 10:30–14:30'))
+      within(panel).getByText(line('Po-Čt 8:00 - 15:00 výdej pizzy 10:30 - 14:30'))
     ).toBeInTheDocument();
     expect(within(panel).getByText('02. Pizza americana')).toBeInTheDocument();
     expect(within(panel).getByText('80 Kč')).toBeInTheDocument();

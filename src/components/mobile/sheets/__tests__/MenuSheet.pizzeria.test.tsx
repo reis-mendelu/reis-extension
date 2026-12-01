@@ -53,10 +53,10 @@ describe('MenuSheet — the pizzeria', () => {
     const panel = screen.getByTestId('menu-pizzeria');
     expect(within(panel).getByText('Otevírací doba')).toBeInTheDocument();
     expect(
-      within(panel).getByText(line('Po–Čt 8:00–15:00 výdej pizzy 10:30–14:30'))
+      within(panel).getByText(line('Po-Čt 8:00 - 15:00 výdej pizzy 10:30 - 14:30'))
     ).toBeInTheDocument();
     expect(
-      within(panel).getByText(line('Pá 8:00–13:00 výdej pizzy 10:30–13:00'))
+      within(panel).getByText(line('Pá 8:00 - 13:00 výdej pizzy 10:30 - 13:00'))
     ).toBeInTheDocument();
     expect(within(panel).getByText('Zemědělská 1, Brno')).toBeInTheDocument();
   });
