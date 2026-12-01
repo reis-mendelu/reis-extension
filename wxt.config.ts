@@ -159,7 +159,7 @@ export default defineConfig({
       'https://hei.api.uni-foundation.eu/*',
       'https://photon.komoot.io/*',
     ],
-    // WXT moves these into `optional_permissions` for Firefox's MV2 build.
+    // Firefox MV2: WXT drops this key; the build hook (otherSchoolsForMv2) moves the hosts into `optional_permissions`.
     optional_host_permissions: OTHER_SCHOOL_ORIGINS,
     action: {
       // Its own small page (src/entrypoints/popup), not the app: main.html in a
