@@ -87,7 +87,12 @@ describe('Podpořit reIS is dormant', () => {
   it('the products are the switch: with them the chip appears', async () => {
     kind = 'capacitor';
     plugin.products = [
-      { identifier: 'cz.reis.app.support.99', price: 99, priceString: '99,00 Kč', currencyCode: 'CZK' },
+      {
+        identifier: 'cz.reis.app.support.99',
+        price: 99,
+        priceString: '99,00 Kč',
+        currencyCode: 'CZK',
+      },
     ];
     await loadSupport();
     render(createElement(ProfileIdentity));
