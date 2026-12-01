@@ -36,7 +36,7 @@ const STUDY_KEY = /^(studium|obdobi)$/i;
 
 /** A value that looks generated rather than chosen: long, letters and digits mixed. */
 function tokenLike(v: string): boolean {
-  return v.length >= 16 && /[a-z]/i.test(v) && /\d/.test(v) && /^[\w\-.%~]+$/.test(v);
+  return v.length >= 16 && /[a-z]/i.test(v) && /\d/.test(v) && /^[\w\-.%~+/=]+$/.test(v);
 }
 
 /**
@@ -135,9 +135,9 @@ const DATE = /\d{1,2}\.\s?\d{1,2}\.\s?\d{4}|\d{4}-\d{2}-\d{2}/;
 const cellText = (el: Element) => (el.textContent ?? '').replace(/\u00a0/g, ' ').trim();
 
 /**
- * The personal-data block is any table with a date-of-birth row. In it, the
- * private rows are blanked by their label, and any other date is blanked
- * wherever it stands. Dates elsewhere on the page (exam terms) are kept.
+ * Private rows are blanked by their label wherever they stand. The
+ * personal-data block is any table with a date-of-birth row: in it, any other
+ * date is blanked too. Dates elsewhere on the page (exam terms) are kept.
  */
 export function cleanPersonalBlock(doc: Document): boolean {
   let found = false;
@@ -145,13 +145,15 @@ export function cleanPersonalBlock(doc: Document): boolean {
     const rows = Array.from(table.querySelectorAll('tr')).map((tr) =>
       Array.from(tr.children).filter((c) => c.tagName === 'TD' || c.tagName === 'TH')
     );
-    if (!rows.some((cells) => cells[0] && BIRTH_LABEL.test(cellText(cells[0])))) continue;
-    found = true;
+    const personal = rows.some((cells) => cells[0] && BIRTH_LABEL.test(cellText(cells[0])));
     for (const [label, ...values] of rows) {
       if (!label) continue;
       const isPrivate = PRIVATE_LABEL.test(cellText(label));
-      for (const v of values) if (isPrivate || DATE.test(cellText(v))) v.textContent = '';
+      if (isPrivate) found = true;
+      for (const v of values)
+        if (isPrivate || (personal && DATE.test(cellText(v)))) v.textContent = '';
     }
+    if (personal) found = true;
   }
   return found;
 }

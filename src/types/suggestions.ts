@@ -71,7 +71,7 @@ export interface SuggestionAttachment {
   diagnostics: DiagnosticsPayload | null;
 }
 
-/** What the student chose to attach. Both absent unless they acted. */
+/** What the student chose to attach. All absent unless they acted. */
 export interface SuggestionAttachmentsDraft {
   diagnostics?: DiagnosticsPayload | null;
   /** JPEG bytes as base64, no `data:` prefix — see utils/diagnostics/encodeScreenshot. */

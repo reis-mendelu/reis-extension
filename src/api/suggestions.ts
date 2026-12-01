@@ -89,7 +89,9 @@ async function currentScreen(): Promise<ReportScreen> {
  *
  * The RPC answers `ok`, `ok_without_screenshot` (the text and diagnostics were
  * kept but the image was refused — malformed, oversized, not a JPEG, or the
- * hourly screenshot budget is spent) or `rejected` (validation or the flood
+ * hourly screenshot budget is spent), `ok_without_page` (the report was kept
+ * but the IS page was refused: not gzip, over 2 MB, a bad name, or the hourly
+ * page budget is spent), `ok_without_page_or_screenshot` (both), or `rejected` (validation or the flood
  * guard — not distinguishable from here; 'rate_limited' is the honest guess,
  * and it is what the copy already tells the student).
  */
@@ -127,6 +129,13 @@ export async function submitSuggestion(
     }
     if (data === 'ok') return { ok: true };
     if (data === 'ok_without_page') return page ? { ok: true, pageDropped: true } : { ok: true };
+    if (data === 'ok_without_page_or_screenshot') {
+      return {
+        ok: true,
+        ...(page ? { pageDropped: true as const } : {}),
+        ...(screenshot ? { screenshotDropped: true as const } : {}),
+      };
+    }
     if (data === 'ok_without_screenshot') {
       return screenshot ? { ok: true, screenshotDropped: true } : { ok: true };
     }

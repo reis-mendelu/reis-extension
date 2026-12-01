@@ -1,17 +1,40 @@
 import { describe, it, expect } from 'vitest';
 import { previewDoc } from '../previewDoc';
 
+const head = (doc: string) => new DOMParser().parseFromString(doc, 'text/html').head;
+
 describe('previewDoc', () => {
-  it('puts a CSP that loads nothing first in the head', () => {
-    const doc = previewDoc(
-      '<!DOCTYPE html><html><head><title>x</title></head><body>b</body></html>'
-    );
-    expect(doc).toMatch(
-      /<head><meta http-equiv="Content-Security-Policy" content="default-src 'none';/
-    );
+  it('puts a CSP that loads nothing first in the real head', () => {
+    const meta = head(
+      previewDoc('<html><head><title>x</title></head><body>b</body></html>')
+    ).firstElementChild!;
+    expect(meta.getAttribute('http-equiv')).toBe('Content-Security-Policy');
+    expect(meta.getAttribute('content')).toContain("default-src 'none'");
   });
 
-  it('wraps a fragment in a document with the CSP', () => {
-    expect(previewDoc('<p>x</p>')).toContain("default-src 'none'");
+  it('a <head> in a comment or a <header> cannot move the policy', () => {
+    for (const html of [
+      '<!--<head>--><html><head></head><body><img src="https://x.example/t.gif"></body></html>',
+      '<header>h</header><p>x</p>',
+    ]) {
+      const out = previewDoc(html);
+      expect(head(out).firstElementChild!.getAttribute('http-equiv')).toBe(
+        'Content-Security-Policy'
+      );
+      expect(out).not.toContain('x.example');
+    }
+  });
+
+  it('leaves nothing that loads, runs or navigates', () => {
+    const out = previewDoc(
+      '<meta http-equiv="refresh" content="0;url=https://x.example"><a href="https://x.example">a</a>' +
+        '<form action="https://x.example"><input></form><img srcset="https://x.example 1x" onerror="go()">' +
+        '<iframe src="https://x.example"></iframe><p style="color:red">kept</p>'
+    );
+    expect(out).not.toMatch(/x\.example|onerror|<iframe|refresh/);
+    // A form stays (IS wraps tables in one), without anywhere to go.
+    expect(out).toContain('<form><input></form>');
+    expect(out).toContain('<p style="color:red">kept</p>');
+    expect(out).toContain('>a</a>');
   });
 });

@@ -46,7 +46,8 @@ export function SubjectsPanel({
   const obdobi = useAppStore((s) => s.obdobiId);
   // The summary renders nothing without an open or a handed-in box; the layout
   // below has to know that too, so it asks the same question the summary does.
-  const boxesUnreadable = useUnreadable('odevzdavarny') && boxes.length === 0;
+  // Unreadable shows in the box card's place whenever no box would show.
+  const boxesUnreadable = useUnreadable('odevzdavarny');
   const hasBoxCard = useMemo(
     () => boxesUnreadable || boxesSummaryShows(boxes, now.getTime(), obdobi),
     [boxesUnreadable, boxes, now, obdobi]

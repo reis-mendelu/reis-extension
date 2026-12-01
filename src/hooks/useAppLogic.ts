@@ -31,9 +31,7 @@ import { getPlatform } from '../platform';
 import { isHarnessEnabled } from '../utils/harnessEnabled';
 import type { IsPageId, SyncDomain } from '../types/messages/base';
 import { currentSchool } from '../utils/school';
-
-/** The `meta` key holding which core IS pages reIS could not read (UIS spec §4). */
-const UNREADABLE_PAGES_KEY = 'unreadable_pages';
+import { UNREADABLE_PAGES_KEY } from '../utils/sendPage/unreadableKey';
 
 interface SyncedData {
   /** The study the per-study data belongs to; see the guard in the listener. */

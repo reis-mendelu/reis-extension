@@ -6,7 +6,8 @@
 -- plus p_page_name and p_page (the cleaned page, gzipped, base64). No install
 -- id, as before. Answers 'ok' | 'ok_without_screenshot' | 'ok_without_page'
 -- (the report was kept but the page was refused: not gzip, over 2 MB, a bad
--- name, or the hourly page budget is spent) | 'rejected'.
+-- name, or the hourly page budget is spent) | 'ok_without_page_or_screenshot'
+-- (both refused) | 'rejected'.
 
 create or replace function public.submit_suggestion_v5(
   p_type            text,
@@ -155,6 +156,7 @@ begin
   end if;
 
   return case
+    when v_page_lost and v_shot_lost then 'ok_without_page_or_screenshot'
     when v_page_lost then 'ok_without_page'
     when v_shot_lost then 'ok_without_screenshot'
     else 'ok'

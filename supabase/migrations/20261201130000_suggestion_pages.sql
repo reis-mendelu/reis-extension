@@ -40,14 +40,15 @@ revoke all on table public.suggestion_pages from anon, authenticated;
 grant select on table public.suggestion_pages to authenticated;
 grant all on table public.suggestion_pages to service_role;
 
--- Its own prune, its own job: 30 days, whatever happens to the report.
+-- Its own prune, its own job: 30 days at most, whatever happens to the report.
+-- Hourly and an hour early, so no page outlives 30 days by a day's schedule.
 create or replace function public.prune_suggestion_pages() returns void
 language sql
 security definer
 set search_path = public
 as $$
   delete from public.suggestion_pages
-   where created_at < now() - interval '30 days';
+   where created_at < now() - interval '30 days' + interval '1 hour';
 $$;
 
 revoke all on function public.prune_suggestion_pages() from public;
@@ -57,6 +58,6 @@ grant execute on function public.prune_suggestion_pages() to service_role;
 -- cron.schedule with an existing name replaces that job, so a re-run is safe.
 select cron.schedule(
   'prune-suggestion-pages',
-  '27 3 * * *',
+  '27 * * * *',
   $$select public.prune_suggestion_pages()$$
 );

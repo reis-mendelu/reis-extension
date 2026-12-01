@@ -13,9 +13,9 @@ const TAB_PAGE: Partial<Record<string, IsPageId>> = {
  * came from, else a page reIS could not read. Never chosen for the student: the
  * box stays unticked (ReportPageAttachment).
  */
-export function reportPage(s: AppState, isPhone: boolean): IsPageId | null {
+export function reportPage(s: AppState, phoneTree: boolean): IsPageId | null {
   if (s.reportPrefill?.page) return s.reportPrefill.page;
-  if (isPhone) {
+  if (phoneTree) {
     const tab = s.mobileTab === 'profile' ? s.lastNonProfileTab : s.mobileTab;
     const page = TAB_PAGE[tab];
     if (page) return page;

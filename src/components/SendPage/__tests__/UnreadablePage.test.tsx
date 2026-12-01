@@ -87,6 +87,16 @@ describe('UnreadablePage', () => {
     expect(attachments).toEqual({ page: { name: 'exams', gzipBase64: 'H4sIAAAA' } });
   });
 
+  it('Firefox consent declined: nothing is sent', async () => {
+    requestDataConsent.mockResolvedValue(false);
+    render(<UnreadablePage page="exams" />);
+    fireEvent.click(screen.getByRole('button', { name: /Poslat nám tuto stránku/ }));
+    await screen.findByText('Bez tvého jména, čísla studia a jmen lidí. Smažeme ji do 30 dnů.');
+    fireEvent.click(screen.getByRole('button', { name: 'Odeslat' }));
+    await waitFor(() => expect(requestDataConsent).toHaveBeenCalled());
+    expect(submitSuggestion).not.toHaveBeenCalled();
+  });
+
   it('Zrušit sends nothing', async () => {
     render(<UnreadablePage page="exams" />);
     fireEvent.click(screen.getByRole('button', { name: /Poslat nám tuto stránku/ }));

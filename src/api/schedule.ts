@@ -183,7 +183,7 @@ export async function fetchDualLanguageSchedule(
     // Fetch both languages in parallel
     const [czLessons, enLessons] = await Promise.all([
       fetchWeekSchedule(dateRange, 'cz', onUnreadable),
-      fetchWeekSchedule(dateRange, 'en'),
+      fetchWeekSchedule(dateRange, 'en', onUnreadable),
     ]);
 
     if (!czLessons || !enLessons) return null;

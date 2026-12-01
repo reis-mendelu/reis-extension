@@ -121,10 +121,14 @@ describe('suggestionsAdmin attachments', () => {
     vi.clearAllMocks();
   });
 
-  it('lists only the attachment counts, never the bytes, and flattens the embed', async () => {
+  it('lists only the attachment counts and page names, never the bytes, and flattens the embeds', async () => {
     limit.mockResolvedValue({
       data: [
-        { ...row(1), suggestion_attachments: { has_screenshot: true, diagnostics_count: 3 } },
+        {
+          ...row(1),
+          suggestion_attachments: { has_screenshot: true, diagnostics_count: 3 },
+          suggestion_pages: [{ page_name: 'exams' }],
+        },
         { ...row(2), suggestion_attachments: [] },
         { ...row(3), suggestion_attachments: null },
       ],
@@ -141,6 +145,9 @@ describe('suggestionsAdmin attachments', () => {
       null,
     ]);
     expect(result?.[0]).not.toHaveProperty('suggestion_attachments');
+    // Sent IS pages by name only; none is an empty list, never undefined.
+    expect(result?.map((r) => r.pages)).toEqual([[{ page_name: 'exams' }], [], []]);
+    expect(result?.[0]).not.toHaveProperty('suggestion_pages');
   });
 
   it('decodes a PostgREST bytea into a JPEG data URL', async () => {

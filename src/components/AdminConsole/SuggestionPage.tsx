@@ -9,6 +9,13 @@ import { PagePreview } from '../SendPage/PageConsentSummary';
  * bytes load when an admin opens it; the page is untrusted HTML and is shown
  * only in PagePreview's sandboxed iframe, which runs nothing and loads nothing.
  */
+/** The student's own name for the page; the raw id for one this build does not know. */
+function pageLabel(t: (k: string) => string, name: string): string {
+  const key = `sendPage.pages.${name}`;
+  const label = t(key);
+  return label === key ? name : label;
+}
+
 export function SuggestionPage({ id, name }: { id: number; name: string }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -18,7 +25,9 @@ export function SuggestionPage({ id, name }: { id: number; name: string }) {
   return (
     <div className="mt-2" data-testid="suggestion-page">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="badge badge-sm badge-ghost">{t('admin.pageBadge', { page: name })}</span>
+        <span className="badge badge-sm badge-ghost">
+          {t('admin.pageBadge', { page: pageLabel(t, name) })}
+        </span>
         <button
           type="button"
           className="btn btn-xs btn-outline gap-1"

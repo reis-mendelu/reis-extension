@@ -2,7 +2,10 @@ import type { UserParams } from '../userParams';
 import { cleanLinks, cleanPeople, cleanPersonalBlock, removeNoise } from './cleanParts';
 import { escapeRegExp, replaceEverywhere, wholeNumber, wholeWord, wholeWords } from './cleanText';
 
-/** Who the page belongs to. Null when IS has not told reIS yet: the patterns still run. */
+/**
+ * Who the page belongs to. With null only the e-mail and phone patterns run, which is
+ * why preparePage refuses to send without a name and a student number.
+ */
 export type PageOwner = Pick<
   UserParams,
   'fullName' | 'studentId' | 'username' | 'studium' | 'obdobi'

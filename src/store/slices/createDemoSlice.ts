@@ -5,6 +5,7 @@ import { MockManager } from '../../utils/mock/MockManager';
 import { MOCK_REGISTRY } from '../../utils/mock/registry';
 import { demoContext } from '../../utils/mock/data/demo';
 import { overlayWrite } from '../overlay/overlayGuard';
+import { UNREADABLE_PAGES_KEY } from '../../utils/sendPage/unreadableKey';
 
 /**
  * IS-derived stores: everything a real sync would repopulate. Cleared on the
@@ -54,6 +55,8 @@ const IS_DERIVED_META_KEYS = [
   'impersonation',
   // The notices on the student's own IS home page; some are for that student alone.
   'is_notices',
+  // Which of the student's IS pages reIS could not read: not the sample student's.
+  UNREADABLE_PAGES_KEY,
 ] as const;
 
 async function wipeSeeded(): Promise<void> {
@@ -101,6 +104,7 @@ export const createDemoSlice: AppSlice<DemoSlice> = (set, get) => ({
       overlayWrite({
         impersonation: null,
         demoMode: true,
+        unreadablePages: {},
         isNotices: { cz: [], en: [] },
         isNoticesFetchedAt: null,
         isNoticesTriedAt: null,

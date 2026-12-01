@@ -54,7 +54,10 @@ export function WeeklyCalendar({
   const { t } = useTranslation();
   // Unreadable with nothing cached: the whole term is empty, not this week.
   const scheduleUnreadable = useUnreadable('schedule');
-  const noLessonsAtAll = useAppStore((s) => s.schedule.data.length === 0);
+  // Nothing at all to show, the student's own events included.
+  const noLessonsAtAll = useAppStore(
+    (s) => s.schedule.data.length === 0 && s.customEvents.length === 0
+  );
   const unreadable = scheduleUnreadable && noLessonsAtAll;
   const [selected, setSelected] = useState<BlockLesson | null>(null);
   const { isSeen, markSeen } = useHintStatus('calendar_event_click');
@@ -98,6 +101,14 @@ export function WeeklyCalendar({
   };
 
   if (isMobile) {
+    // The narrow extension calendar: the same state, in place of the day view.
+    if (!showSkeleton && unreadable) {
+      return (
+        <div className="flex h-full items-center justify-center bg-base-100">
+          <UnreadablePage page="schedule" />
+        </div>
+      );
+    }
     return (
       <div className="flex h-full overflow-hidden flex-col font-inter bg-base-100">
         <DailyView

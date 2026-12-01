@@ -56,7 +56,7 @@ export function SubmissionBoxesSummary({ onOpen, className = '' }: SubmissionBox
   const submitted = submittedBoxes(boxes, now, obdobi);
   // reIS could not read IS's list and has none cached: say so, here where the
   // boxes would be, rather than nothing (UIS spec §4).
-  if (unreadable && boxes.length === 0) {
+  if (unreadable && open.length === 0 && submitted.length === 0) {
     return (
       <UnreadablePage
         page="odevzdavarny"

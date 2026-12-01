@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Loader2, X } from 'lucide-react';
 import { toast } from 'sonner';
@@ -9,6 +9,7 @@ import { requestDataConsent } from '../../utils/firefoxDataConsent';
 import { logError } from '../../utils/reportError';
 import { feedbackErrorKey } from '../Feedback/feedbackErrorKey';
 import { PageConsentSummary } from './PageConsentSummary';
+import { useDialogFocus } from '../mobile/useDialogFocus';
 import type { SendPageState } from './useSendPage';
 import type { IsPageId } from '../../types/messages/base';
 
@@ -29,6 +30,16 @@ export function SendPageDialog({ page, state, onRetry, onClose }: Props) {
   const isPhone = useAppStore((s) => s.isTouch && s.isNarrow);
   const [sending, setSending] = useState(false);
   const pageName = t(`sendPage.pages.${page}`);
+  // Nothing closes it mid-send: Escape, the backdrop, ✕ and Zrušit alike.
+  const close = () => {
+    if (!sending) onClose();
+  };
+  const ready = state.status === 'ready';
+  const firstRef = useRef<HTMLButtonElement>(null);
+  const lastRef = useRef<HTMLButtonElement>(null);
+  // Focus moves in, Tab stays in, Escape closes this layer and not the drawer
+  // underneath (useEscapeLayer), and focus goes back where it was.
+  useDialogFocus(true, close, firstRef, lastRef);
 
   const send = async () => {
     if (state.status !== 'ready' || sending) return;
@@ -77,7 +88,7 @@ export function SendPageDialog({ page, state, onRetry, onClose }: Props) {
       aria-labelledby="send-page-title"
       data-testid="send-page-dialog"
     >
-      <div className="absolute inset-0 bg-black/60" onClick={sending ? undefined : onClose} />
+      <div className="absolute inset-0 bg-black/60" onClick={close} />
       <div
         className={`relative z-10 w-full overflow-y-auto border-base-300 bg-base-100 shadow-2xl ${
           isPhone
@@ -90,8 +101,10 @@ export function SendPageDialog({ page, state, onRetry, onClose }: Props) {
             {t('sendPage.consent.title', { page: pageName })}
           </h3>
           <button
+            ref={firstRef}
             type="button"
-            onClick={onClose}
+            onClick={close}
+            disabled={sending}
             aria-label={t('sendPage.consent.cancel')}
             className="btn btn-circle btn-ghost btn-sm text-base-content/75"
           >
@@ -117,14 +130,21 @@ export function SendPageDialog({ page, state, onRetry, onClose }: Props) {
           )}
           {state.status === 'ready' && <PageConsentSummary prepared={state.prepared} />}
           <div className="flex justify-end gap-2">
-            <button type="button" className="btn btn-ghost" onClick={onClose} disabled={sending}>
+            <button
+              ref={ready ? undefined : lastRef}
+              type="button"
+              className="btn btn-ghost"
+              onClick={close}
+              disabled={sending}
+            >
               {t('sendPage.consent.cancel')}
             </button>
             <button
+              ref={ready ? lastRef : undefined}
               type="button"
               className="btn btn-primary"
               onClick={() => void send()}
-              disabled={state.status !== 'ready' || sending}
+              disabled={!ready || sending}
             >
               {sending ? t('sendPage.consent.sending') : t('sendPage.consent.send')}
             </button>

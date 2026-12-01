@@ -194,6 +194,9 @@ export const createAdminSlice: AppSlice<AdminSlice> = (set, get) => ({
       societyAccounts: [],
       societyMapEvents: [],
       suggestions: [],
+      // Sent IS pages are student data: they leave with the admin session.
+      suggestionPages: {},
+      suggestionAttachments: {},
       suggestionsUnread: 0,
       suggestionsAnnouncedFor: null,
     });

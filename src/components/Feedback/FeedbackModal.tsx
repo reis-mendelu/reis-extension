@@ -17,6 +17,16 @@ import { requestDataConsent, reportConsentCategories } from '../../utils/firefox
 import { useSendPage } from '../SendPage/useSendPage';
 import { ReportPageAttachment } from './ReportPageAttachment';
 import { reportPage } from './reportPage';
+import { readPhoneViewport } from '../../hooks/ui/usePhoneViewport';
+
+function phoneTreeMounted(): boolean {
+  try {
+    return readPhoneViewport();
+  } catch {
+    // No platform installed: not the phone app.
+    return false;
+  }
+}
 
 interface FeedbackModalProps {
   isOpen: boolean;
@@ -39,13 +49,15 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
   // rises from the bottom edge.
   const isPhone = useAppStore((s) => s.isTouch && s.isNarrow);
   // The IS page this report may carry; read once per form, like the prefill.
-  const [page] = useState(() => reportPage(useAppStore.getState(), isPhone));
+  // The tree that is mounted, not the sheet's look: a native iPad runs the
+  // phone tree at a width `isPhone` calls wide.
+  const [page] = useState(() => reportPage(useAppStore.getState(), phoneTreeMounted()));
   const pageAttach = useSendPage(page);
   const [attachPage, setAttachPage] = useState(false);
   const pageReady = attachPage && pageAttach.state.status === 'ready';
   // A ticked box whose page is still loading holds the send: what is sent
   // must be what the student saw.
-  const pagePending = attachPage && pageAttach.state.status === 'preparing';
+  const pagePending = type === 'bug' && attachPage && pageAttach.state.status === 'preparing';
   // No field is focused on open, on any device. The student first picks
   // Chyba/Nápad/Jiné, and on a phone a focused field raised the soft keyboard
   // mid-slide, resized the WebView and made the sheet jump.

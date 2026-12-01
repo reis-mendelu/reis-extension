@@ -673,8 +673,20 @@ async function syncSubjectDetails(
  * that happens to be in flight must not be reported as finished by it.
  */
 export async function refreshSchedule(): Promise<void> {
-  const value = await fetchFullSemesterSchedule();
-  if (!value) return;
+  let unreadable = false;
+  const value = await fetchFullSemesterSchedule(() => (unreadable = true));
+  if (!value) {
+    // Unreadable is news the calendar shows; a failure is not (it keeps what it knew).
+    if (unreadable)
+      sendToIframe(
+        Messages.syncUpdate({
+          unreadable: { schedule: true },
+          isSyncing,
+          lastSync: cachedData.lastSync,
+        })
+      );
+    return;
+  }
   if (value.length > 0) {
     markFetched('schedule');
     cachedData = { ...cachedData, schedule: value };
@@ -682,6 +694,7 @@ export async function refreshSchedule(): Promise<void> {
       Messages.syncUpdate({
         schedule: value,
         loaded: ['schedule'],
+        unreadable: { schedule: false },
         isSyncing,
         lastSync: cachedData.lastSync,
       })
@@ -689,7 +702,12 @@ export async function refreshSchedule(): Promise<void> {
     return;
   }
   sendToIframe(
-    Messages.syncUpdate({ loaded: ['schedule'], isSyncing, lastSync: cachedData.lastSync })
+    Messages.syncUpdate({
+      loaded: ['schedule'],
+      unreadable: { schedule: false },
+      isSyncing,
+      lastSync: cachedData.lastSync,
+    })
   );
 }
 
@@ -697,10 +715,28 @@ export async function refreshExams(): Promise<void> {
   // Rejects when IS could not be reached, so anything past this line is an
   // answer — "none" included — and may release the failed state. Data only
   // when there is some: an empty read must not wipe what is on screen.
-  const fresh = await fetchDualLanguageExams();
+  let fresh: ExamSubject[];
+  try {
+    fresh = await fetchDualLanguageExams();
+  } catch (err) {
+    if (isUnreadable(err))
+      sendToIframe(
+        Messages.syncUpdate({
+          unreadable: { exams: true },
+          isSyncing,
+          lastSync: cachedData.lastSync,
+        })
+      );
+    throw err;
+  }
   if (fresh.length === 0) {
     sendToIframe(
-      Messages.syncUpdate({ loaded: ['exams'], isSyncing, lastSync: cachedData.lastSync })
+      Messages.syncUpdate({
+        loaded: ['exams'],
+        unreadable: { exams: false },
+        isSyncing,
+        lastSync: cachedData.lastSync,
+      })
     );
     return;
   }
@@ -717,6 +753,7 @@ export async function refreshExams(): Promise<void> {
       exams: enriched,
       studium: params?.studium,
       loaded: ['exams'],
+      unreadable: { exams: false },
       isSyncing,
       lastSync: cachedData.lastSync,
     })

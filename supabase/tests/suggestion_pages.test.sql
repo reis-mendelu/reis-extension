@@ -37,17 +37,46 @@ begin
   if v_n <> 2 then raise exception 'reports with a dropped page were not kept'; end if;
 end $$;
 
+-- over 2 MB, or past the hourly budget of 30, the page is dropped and the report kept
+do $$
+declare v_r text; v_big text;
+begin
+  v_big := encode('\x1f8b'::bytea || decode(repeat('00', 2097152), 'hex'), 'base64');
+  set local role anon;
+  v_r := public.submit_suggestion_v5('bug', 'page-big', 'body', 'exams', 'mendelu', null, '5.9.0',
+                                     'Chrome', '131', '1280x800', null, null, 'web', 'macOS',
+                                     'exams', v_big);
+  reset role;
+  if v_r is distinct from 'ok_without_page' then raise exception 'over 2 MB answered %', v_r; end if;
+
+  insert into public.suggestion_pages (suggestion_id, page_name, page_gz)
+    select s.id, repeat('p', g), '\x1f8b00'::bytea
+      from public.suggestions s, generate_series(1, 30) g
+     where s.title = 'page-bad';
+  set local role anon;
+  v_r := public.submit_suggestion_v5('bug', 'page-budget', 'body', 'exams', 'mendelu', null, '5.9.0',
+                                     'Chrome', '131', '1280x800', null, null, 'web', 'macOS',
+                                     'exams', encode('\x1f8b0800'::bytea, 'base64'));
+  reset role;
+  if v_r is distinct from 'ok_without_page' then raise exception 'past the budget answered %', v_r; end if;
+  if not exists (select 1 from public.suggestions where title = 'page-budget') then
+    raise exception 'the report past the page budget was not kept';
+  end if;
+  delete from public.suggestion_pages
+   where suggestion_id = (select id from public.suggestions where title = 'page-bad');
+end $$;
+
 -- pages go after 30 days by their own job; the report and its attachments stay
 do $$
 declare v_id bigint; v_n int;
 begin
   select id into v_id from public.suggestions where title = 'page-ok';
-  update public.suggestion_pages set created_at = now() - interval '31 days' where suggestion_id = v_id;
+  update public.suggestion_pages set created_at = now() - interval '30 days' where suggestion_id = v_id;
   insert into public.suggestion_attachments (suggestion_id, diagnostics)
     values (v_id, '{"entries":[]}'::jsonb);
   perform public.prune_suggestion_pages();
   select count(*) into v_n from public.suggestion_pages where suggestion_id = v_id;
-  if v_n <> 0 then raise exception 'a 31-day-old page was kept'; end if;
+  if v_n <> 0 then raise exception 'a 30-day-old page was kept'; end if;
   select count(*) into v_n from public.suggestion_attachments where suggestion_id = v_id;
   if v_n <> 1 then raise exception 'the page prune touched the attachments'; end if;
   if not exists (select 1 from cron.job where jobname = 'prune-suggestion-pages') then

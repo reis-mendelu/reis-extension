@@ -92,6 +92,23 @@ describe('cleanIsPage', () => {
     expect(removed.birthDate).toBe(true);
   });
 
+  it('blanks a birth number by its label even with no date-of-birth row', () => {
+    const { html } = cleanIsPage(
+      page(`<table><tr><td>Rodné číslo</td><td>035201/1234</td></tr></table>`),
+      OWNER
+    );
+    expect(html).not.toContain('035201');
+  });
+
+  it('drops a base64-looking token whatever its parameter is called', () => {
+    const { html } = cleanIsPage(
+      page(`<a href="/x.pl?q=Zk3j9QwE7rT2/yU8iO1pA+==;lang=cz">x</a>`),
+      OWNER
+    );
+    expect(html).not.toContain('Zk3j9');
+    expect(html).toContain('lang=cz');
+  });
+
   it('blanks an English "Date of birth" row too', () => {
     const { html } = cleanIsPage(
       page(`<table><tr><th>Date of birth</th><td>2003-02-01</td></tr></table>`),
