@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeAll } from 'vitest';
 import { SCHOOL_PROFILES } from '../../src/utils/schoolProfiles';
 
 /**
@@ -51,6 +51,12 @@ async function generated(env: Record<string, string>, manifestVersion: 2 | 3): P
 }
 
 afterEach(() => vi.unstubAllEnvs());
+
+// The first import of wxt.config.ts transforms it and everything it imports,
+// which outlasted the first case's 5 s under a loaded machine. Warm it once here.
+beforeAll(async () => {
+  await import('../../wxt.config');
+}, 60_000);
 
 describe('the VŠE manifest (REIS_SCHOOL=vse)', () => {
   const VSE = { REIS_SCHOOL: 'vse', REIS_PROTOTYPE: '', REIS_IS_HOST: '' };
