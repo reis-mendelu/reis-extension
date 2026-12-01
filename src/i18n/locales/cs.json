@@ -1920,7 +1920,9 @@
       "subjects": "Předměty",
       "studyPlan": "Studijní plán",
       "odevzdavarny": "Odevzdávárny",
-      "files": "Soubory předmětu"
+      "files": "Soubory předmětu",
+      "portal": "Moje studium",
+      "identity": "Údaje o studiu"
     },
     "consent": {
       "title": "Poslat stránku {page}?",
@@ -1941,10 +1943,25 @@
       "signedOut": "Přihlášení do IS vypršelo. Přihlas se znovu a zkus to pak.",
       "failed": "Stránku se nepodařilo načíst z IS. Zkus to znovu.",
       "tooLarge": "Stránka je na odeslání moc velká.",
-      "unsupported": "Tenhle prohlížeč neumí stránku zabalit k odeslání."
+      "unsupported": "Tenhle prohlížeč neumí stránku zabalit k odeslání.",
+      "noIdentity": "reIS zatím z IS nezná tvé jméno a číslo studia, takže stránky vyčistit neumí."
     },
     "attach": {
       "label": "Přiložit stránku z IS ({page})"
+    },
+    "school": {
+      "row": "Pomozte reIS s vaší školou",
+      "rowHint": "Pošli nám stránky z IS, které reIS čte. Naučíme ho je číst.",
+      "title": "Poslat stránky vaší školy?",
+      "preparing": "Načítám stránky z IS a čistím je… {done} z {total}",
+      "pages": "Stránky: {list}.",
+      "line": "Bez tvého jména, čísla studia a jmen lidí. Smažeme je do 30 dnů.",
+      "pick": "Stránka",
+      "none": "Žádnou stránku se nepodařilo načíst z IS. Zkus to znovu.",
+      "sent": "Díky, stránky máme. Podíváme se na ně.",
+      "someDropped": "Zprávu máme, ale některé stránky server nepřijal.",
+      "reportTitle": "Stránky školy z IS",
+      "reportBody": "Odesláno z Profilu: „Pomozte reIS s vaší školou“."
     }
   },
   "popup": {

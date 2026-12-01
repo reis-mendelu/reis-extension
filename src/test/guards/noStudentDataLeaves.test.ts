@@ -428,14 +428,14 @@ describe('no student data leaves the device', () => {
   // The one sanctioned exception to "nothing about a failure leaves": the
   // student attaches it to a report themselves. These two tests keep it the
   // ONLY path. Diagnostics and a sent IS page (send-page, UIS spec §5) may
-  // reach Supabase through submit_suggestion_v5 (v2–v4 for older builds) and
+  // reach Supabase through submit_suggestion_v6 (v2–v5 for older builds) and
   // nowhere else, and no file that talks to Supabase may read the log itself —
   // so it can only ever arrive as what the report form was handed.
   it('sends diagnostics only through the report form, as the student chose', () => {
     const offenders: string[] = [];
     for (const f of files) {
       if (f.path === 'src/api/suggestions.ts') continue;
-      if (/submit_suggestion_v[2-5]|p_diagnostics|p_screenshot|p_page\b/.test(f.text)) {
+      if (/submit_suggestion_v[2-6]|p_diagnostics|p_screenshot|p_pages?\b/.test(f.text)) {
         offenders.push(`${f.path} → names the attachment RPC`);
       }
     }
@@ -449,7 +449,7 @@ describe('no student data leaves the device', () => {
       offenders,
       `Diagnostics are leaving by a path the student did not choose. The only ` +
         `sanctioned route is FeedbackModal → submitSuggestion(draft, attachments) ` +
-        `→ submit_suggestion_v5, and only after the student ticks the box\n` +
+        `→ submit_suggestion_v6, and only after the student ticks the box\n` +
         `or, for an IS page, presses Odeslat after seeing it cleaned:\n` +
         offenders.join('\n')
     ).toEqual([]);

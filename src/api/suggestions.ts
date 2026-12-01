@@ -70,11 +70,11 @@ async function currentScreen(): Promise<ReportScreen> {
 }
 
 /**
- * Writes a suggestion through the `submit_suggestion_v5` RPC: a SECURITY
+ * Writes a suggestion through the `submit_suggestion_v6` RPC: a SECURITY
  * DEFINER function granted to `anon`, because an anonymous write needs no
  * shared secret. This is the ONLY thing reIS sends that a student composed.
  * v3 adds the platform and OS the report was sent from, v4 the school, v5 an
- * IS page. v1–v4 stay deployed for builds that have not updated.
+ * IS page, v6 several. v1–v5 stay deployed for builds that have not updated.
  *
  * `attachments` is what the student chose to add: a screenshot they picked,
  * only if they chose to, the cleaned diagnostics, and an IS page they saw
@@ -103,8 +103,13 @@ export async function submitSuggestion(
     const payload = buildSuggestionPayload(draft, await currentScreen());
     const env = await reportEnvironment().catch(() => ({ platform: '', os: '' }));
     const screenshot = attachments.screenshotBase64 ?? null;
-    const page = attachments.page ?? null;
-    const { data, error } = await supabase.rpc('submit_suggestion_v5', {
+    // One page from a screen, or every page for a school (UIS spec §5.1).
+    const pages = [
+      ...(attachments.page ? [attachments.page] : []),
+      ...(attachments.pages ?? []),
+    ].map((p) => ({ name: p.name, gz: p.gzipBase64 }));
+    const page = pages.length > 0;
+    const { data, error } = await supabase.rpc('submit_suggestion_v6', {
       // Which school's IS the report is about; the build's, never the student's.
       p_school: currentSchool.id,
       p_type: payload.type,
@@ -120,8 +125,7 @@ export async function submitSuggestion(
       p_os_version: env.os,
       p_diagnostics: attachments.diagnostics ?? null,
       p_screenshot: screenshot,
-      p_page_name: page?.name ?? null,
-      p_page: page?.gzipBase64 ?? null,
+      p_pages: page ? pages : null,
     });
     if (error) {
       logError('Api.submitSuggestion', error);

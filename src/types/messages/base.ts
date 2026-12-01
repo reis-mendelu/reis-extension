@@ -37,7 +37,16 @@ export type ActionType =
 export type SyncDomain = 'schedule' | 'exams' | 'subjects';
 
 /** The core screens' IS pages, any of which may be one reIS cannot read (UIS spec §4). */
-export type IsPageId = 'schedule' | 'exams' | 'subjects' | 'studyPlan' | 'odevzdavarny' | 'files';
+export type IsPageId =
+  | 'schedule'
+  | 'exams'
+  | 'subjects'
+  | 'studyPlan'
+  | 'odevzdavarny'
+  | 'files'
+  /** moje_studium.pl and studium.pl: who is signed in, read by getUserParams. */
+  | 'portal'
+  | 'identity';
 
 export interface SyncedData {
   /** Domains whose fetch has completed in this run, empty results included. */

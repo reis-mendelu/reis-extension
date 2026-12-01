@@ -92,6 +92,20 @@ function profile(): SchoolProfile {
 }
 
 /**
+ * `?tier=derived` (or `verified`, `full`) on the dev webapp, and nothing anywhere
+ * else: `import.meta.env.DEV` strips it from every shipped build, as
+ * `?eduroam=` does in mobile/eduroamNative.ts. The dev webapp is MENDELU, and
+ * without this the derived-school wording and Profil's whole-school send could
+ * only be seen by patching this file. Only the wording gate moves; the host,
+ * the origins and the database stay MENDELU's.
+ */
+function devForcedTier(): SchoolTier | null {
+  if (!import.meta.env?.DEV || typeof window === 'undefined') return null;
+  const v = new URLSearchParams(window.location.search).get('tier');
+  return v === 'derived' || v === 'verified' || v === 'full' ? v : null;
+}
+
+/**
  * The school this context runs for: the one `installSchool` installed,
  * otherwise MENDELU. Gate a school-specific capability on
  * `currentSchool.has(feature)`, never on the id: the profile table in
@@ -108,7 +122,7 @@ export const currentSchool: School = {
     return profile().name;
   },
   get tier() {
-    return profile().tier;
+    return devForcedTier() ?? profile().tier;
   },
   has: (feature) => profile().features[feature],
   emailFor: (username) => schoolFor(profile()).emailFor(username),

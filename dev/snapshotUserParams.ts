@@ -43,6 +43,11 @@ if (import.meta.env.DEV) {
       const defaults: Record<string, unknown> = {
         studium: 'dev-studium',
         obdobi: 'dev-obdobi',
+        // A made-up identity, so send-page's cleaning has a name and a number
+        // to replace: without them it refuses to prepare a page at all.
+        fullName: 'Jana Testovací',
+        studentId: '000001',
+        username: 'xtestova',
       };
       const missing = Object.entries(defaults).filter(
         ([key]) => (existing as Record<string, unknown>)[key] == null

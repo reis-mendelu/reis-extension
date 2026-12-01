@@ -23,7 +23,7 @@ export interface PreparedPage {
 
 export type PrepareResult =
   | { ok: true; prepared: PreparedPage }
-  | { ok: false; reason: 'signedOut' | 'failed' | 'tooLarge' | 'unsupported' };
+  | { ok: false; reason: 'signedOut' | 'failed' | 'tooLarge' | 'unsupported' | 'noIdentity' };
 
 /**
  * Fetches the IS page behind a screen again with the student's own session (the
@@ -36,8 +36,9 @@ export async function preparePage(page: IsPageId, folderUrl?: string): Promise<P
     const params = await getUserParams();
     // Without the student's name and number the cleaning could not replace
     // them, and the page would leave with both in it: refuse rather than guess.
-    if (!params?.studium || !params.fullName?.trim() || !params.studentId?.trim()) {
-      return { ok: false, reason: 'failed' };
+    if (!params?.studium) return { ok: false, reason: 'failed' };
+    if (!params.fullName?.trim() || !params.studentId?.trim()) {
+      return { ok: false, reason: 'noIdentity' };
     }
     const request = isPageRequest(page, {
       studium: params.studium,

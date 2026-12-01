@@ -24,6 +24,7 @@ import { desktopEduroamTarget } from '../../utils/desktopEduroamTarget';
 import { useLongPress } from '../../hooks/ui/useLongPress';
 import { StudySwitcher } from '../StudySwitcher/StudySwitcher';
 import { currentSchool } from '../../utils/school';
+import { SchoolPagesRow } from './Profile/SchoolPagesRow';
 
 export function ProfilePopup({ isOpen, onClose }: { isOpen: boolean; onClose?: () => void }) {
   const { isDark, isLoading: tLoading, toggle: tTheme } = useTheme();
@@ -190,6 +191,7 @@ export function ProfilePopup({ isOpen, onClose }: { isOpen: boolean; onClose?: (
               <span className="text-xs font-medium opacity-70">{t('settings.reportBug')}</span>
             </button>
           )}
+          <SchoolPagesRow onClose={onClose} />
           {currentSchool.has('storeRating') && <RateReisLink />}
 
           <div className="flex items-center gap-3 px-1 py-1.5 text-base-content/60">

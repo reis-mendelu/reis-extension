@@ -66,6 +66,7 @@ describe('school id whitelist', () => {
     'track_feature_usage_v2',
     'submit_suggestion_v4',
     'submit_suggestion_v5',
+    'submit_suggestion_v6',
   ])('%s accepts every school', (fn) => {
     expect(writer(fn)).toEqual(schools);
   });

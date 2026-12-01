@@ -89,4 +89,38 @@ begin
   end if;
 end $$;
 
+-- v6: several pages in one report; a refused one is dropped, the rest kept
+do $$
+declare v_r text; v_id bigint; v_n int; v_gz text := encode('\x1f8b0800'::bytea, 'base64');
+begin
+  set local role anon;
+  v_r := public.submit_suggestion_v6('bug', 'school-pages', 'body', 'profile', 'czu', null, '5.9.0',
+                                     'Chrome', '131', '1280x800', null, null, 'web', 'macOS',
+                                     jsonb_build_array(
+                                       jsonb_build_object('name', 'exams', 'gz', v_gz),
+                                       jsonb_build_object('name', 'schedule', 'gz', v_gz),
+                                       jsonb_build_object('name', 'bad name', 'gz', v_gz),
+                                       jsonb_build_object('name', 'portal', 'gz', encode('<html>'::bytea, 'base64'))));
+  reset role;
+  if v_r is distinct from 'ok_without_page' then raise exception 'v6 answered %', v_r; end if;
+  select id into v_id from public.suggestions where title = 'school-pages';
+  select count(*) into v_n from public.suggestion_pages where suggestion_id = v_id;
+  if v_n <> 2 then raise exception 'v6 kept % pages, expected 2', v_n; end if;
+
+  set local role anon;
+  v_r := public.submit_suggestion_v6('bug', 'school-pages-13', 'body', 'profile', 'czu', null, '5.9.0',
+                                     'Chrome', '131', '1280x800', null, null, 'web', 'macOS',
+                                     (select jsonb_agg(jsonb_build_object('name', repeat('a', g), 'gz', v_gz))
+                                        from generate_series(1, 13) g));
+  reset role;
+  if v_r is distinct from 'ok_without_page' then raise exception '13 pages answered %', v_r; end if;
+  if exists (select 1 from public.suggestion_pages p join public.suggestions s on s.id = p.suggestion_id
+              where s.title = 'school-pages-13') then
+    raise exception 'more than 12 pages were kept';
+  end if;
+  if not has_function_privilege('anon', 'public.submit_suggestion_v6(text,text,text,text,text,text,text,text,text,text,jsonb,text,text,text,jsonb)', 'execute') then
+    raise exception 'anon cannot call v6';
+  end if;
+end $$;
+
 rollback;

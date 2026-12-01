@@ -58,6 +58,7 @@ import { logError } from '../utils/reportError';
 import { createImpersonationSlice } from './slices/createImpersonationSlice';
 import { createPersonaSlice } from './slices/createPersonaSlice';
 import { createReportSlice } from './slices/createReportSlice';
+import { createSchoolPagesSlice } from './slices/createSchoolPagesSlice';
 import { createRouteSlice } from './slices/createRouteSlice';
 import { createOsmTileAccessSlice } from './slices/createOsmTileAccessSlice';
 import { syncService } from '../services/sync';
@@ -133,6 +134,7 @@ export const useAppStore = create<AppState>()(
     ...createImpersonationSlice(...a),
     ...createPersonaSlice(...a),
     ...createReportSlice(...a),
+    ...createSchoolPagesSlice(...a),
   }))
 );
 
