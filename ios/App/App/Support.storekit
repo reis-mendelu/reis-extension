@@ -1,0 +1,87 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "76DAA7BE-D843-4CCC-867B-C266765D01F1",
+  "nonRenewingSubscriptions": [
+    {
+      "displayPrice": "49",
+      "familyShareable": false,
+      "internalID": "6800000049",
+      "localizations": [
+        {
+          "description": "Odznak podporovatele reIS na 30 dní.",
+          "displayName": "Podpora reIS 49 Kč",
+          "locale": "cs"
+        },
+        {
+          "description": "A reIS supporter badge for 30 days.",
+          "displayName": "Support reIS 49 CZK",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "cz.reis.support.49",
+      "referenceName": "Odznak podporovatele (30 dní) 49 Kč",
+      "type": "NonRenewingSubscription"
+    },
+    {
+      "displayPrice": "99",
+      "familyShareable": false,
+      "internalID": "6800000099",
+      "localizations": [
+        {
+          "description": "Odznak podporovatele reIS na 30 dní.",
+          "displayName": "Podpora reIS 99 Kč",
+          "locale": "cs"
+        },
+        {
+          "description": "A reIS supporter badge for 30 days.",
+          "displayName": "Support reIS 99 CZK",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "cz.reis.support.99",
+      "referenceName": "Odznak podporovatele (30 dní) 99 Kč",
+      "type": "NonRenewingSubscription"
+    },
+    {
+      "displayPrice": "249",
+      "familyShareable": false,
+      "internalID": "6800000249",
+      "localizations": [
+        {
+          "description": "Odznak podporovatele reIS na 30 dní.",
+          "displayName": "Podpora reIS 249 Kč",
+          "locale": "cs"
+        },
+        {
+          "description": "A reIS supporter badge for 30 days.",
+          "displayName": "Support reIS 249 CZK",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "cz.reis.support.249",
+      "referenceName": "Odznak podporovatele (30 dní) 249 Kč",
+      "type": "NonRenewingSubscription"
+    }
+  ],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "cs",
+    "_storefront": "CZE",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}
