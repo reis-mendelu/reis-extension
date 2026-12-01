@@ -220,7 +220,11 @@ Each PR is small, based on `test`, and leaves MENDELU unchanged.
    `submit_suggestion_v5` with its 30-day page prune; admin view; then the whole-school mode.
    Disclosures in the same PR.
 6. **Per-school counts** — widen #688's school CHECKs and writers to the 12 ids and the feature
-   whitelist to the new signals; `usageCounts` and `reports` on for all schools; the admin card.
+   whitelist to the new signals, together with the matching `FEATURE_SIGNALS` entries and admin
+   labels (`featureSignalWhitelist.test.ts` requires the two lists to be equal; PR 4 and PR 5
+   only add the calls); `usageCounts` and `reports` on for all schools; the admin card; and,
+   because other schools now send the daily count and reports, `privacy/disclosures.ts` plus
+   `npm run privacy:generate` in the same PR (the published policy text follows in PR 7).
    It depends only on PR 2, so it **merges before PR 4 and PR 5**. Until it lands, other schools
    send nothing at all, because their profiles keep `reports` and `usageCounts` off; the
    counters and send-page that PR 4 and PR 5 add therefore never hit a CHECK that rejects them.
