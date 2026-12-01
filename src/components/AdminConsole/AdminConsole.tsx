@@ -163,7 +163,13 @@ export function AdminConsole() {
             {isReisAdmin && pane === 'stats' && (
               <>
                 <SchoolInstallsCard />
-                <AdminStatsPanel />
+                {/* Its ↻ refreshes the card above it too. */}
+                <AdminStatsPanel
+                  onReload={() => {
+                    void loadAdminStats();
+                    void loadAdminSchoolInstalls();
+                  }}
+                />
               </>
             )}
             {isReisAdmin && pane === 'questions' && (

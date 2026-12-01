@@ -195,6 +195,39 @@ describe('AdminConsole', () => {
     expect(screen.getByText('ČZU')).toBeInTheDocument();
   });
 
+  // The panel's ↻ is the page's refresh: on the desktop it must reload the
+  // installs card above the panel too, not only the panel's own numbers.
+  it('refreshes installs per school with the rest of Statistiky', () => {
+    const loadAdminStats = vi.fn(async () => {});
+    const loadAdminSchoolInstalls = vi.fn(async () => {});
+    loggedIn({
+      adminRole: 'reis_admin',
+      adminAssociationId: null,
+      adminActiveAssociationId: null,
+      adminStats: {
+        today: 1,
+        d7: 1,
+        d30: 1,
+        daily: [{ day: '2026-12-01', active: 1, newDevices: 1, returningDevices: 0 }],
+        byPlatform: [],
+        byFaculty: [],
+        day: null,
+      },
+      adminStatsLoading: false,
+      loadAdminStats,
+      loadAdminSchoolInstalls,
+    } as never);
+    render(<AdminConsole />);
+    fireEvent.click(screen.getByRole('tab', { name: 'Statistiky' }));
+    loadAdminStats.mockClear();
+    loadAdminSchoolInstalls.mockClear();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Obnovit' }));
+
+    expect(loadAdminStats).toHaveBeenCalledTimes(1);
+    expect(loadAdminSchoolInstalls).toHaveBeenCalledTimes(1);
+  });
+
   it('gives the width back when leaving Statistiky', () => {
     loggedIn({ adminRole: 'reis_admin', adminAssociationId: null, adminActiveAssociationId: null });
     const { container } = render(<AdminConsole />);

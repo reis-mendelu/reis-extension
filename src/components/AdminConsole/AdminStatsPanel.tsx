@@ -15,12 +15,15 @@ import { SchoolStatsCard } from './SchoolStatsCard';
  * Design and the excluded-history reasoning:
  * docs/superpowers/specs/2026-09-15-admin-usage-stats-design.md
  */
-export function AdminStatsPanel() {
+export function AdminStatsPanel({ onReload }: { onReload?: () => void } = {}) {
   const { t } = useTranslation();
   const stats = useAppStore((s) => s.adminStats);
   const loading = useAppStore((s) => s.adminStatsLoading);
   const selectedDay = useAppStore((s) => s.adminStatsDay);
-  const reload = useAppStore((s) => s.loadAdminStats);
+  // ↻ is the whole page's refresh: the desktop console passes its own, which
+  // also reloads the installs card above this panel.
+  const loadAdminStats = useAppStore((s) => s.loadAdminStats);
+  const reload = onReload ?? (() => void loadAdminStats());
   const pickDay = useAppStore((s) => s.selectAdminStatsDay);
   const retention = useAppStore((s) => s.adminRetention);
   const programmes = useAppStore((s) => s.adminProgrammes);
@@ -130,7 +133,7 @@ export function AdminStatsPanel() {
         type="button"
         className="btn btn-ghost btn-xs self-end"
         aria-label={t('common.refresh')}
-        onClick={() => void reload()}
+        onClick={reload}
         disabled={loading}
       >
         ↻
