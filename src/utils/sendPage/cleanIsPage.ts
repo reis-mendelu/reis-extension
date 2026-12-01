@@ -35,8 +35,8 @@ const EMAIL = /[\w.%+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi;
 const PHONE = /(^|[^\d+])((?:\+\d{3}[\s ]?)?\d{3}[\s ]?\d{3}[\s ]?\d{3})(?!\d)/g;
 
 /** The name without titles ("Bc.", "Ph.D.") or anything after a comma. */
-function nameCore(fullName: string): string[] {
-  return (fullName.split(',')[0] ?? '').split(/\s+/).filter((w) => w && !w.endsWith('.'));
+function nameCore(fullName: string | undefined): string[] {
+  return ((fullName ?? '').split(',')[0] ?? '').split(/\s+/).filter((w) => w && !w.endsWith('.'));
 }
 
 /**
@@ -90,7 +90,9 @@ export function cleanIsPage(raw: string, owner: PageOwner | null): CleanedPage {
       });
       removed.email = hits.size > 0;
     }
-    const variants = new Set([owner.fullName.trim().split(/\s+/), core, [...core].reverse()]);
+    // Params stored by an older build can lack a field: each is optional here.
+    const full = (owner.fullName ?? '').trim().split(/\s+/).filter(Boolean);
+    const variants = new Set([full, core, [...core].reverse()]);
     const surname = core[core.length - 1];
     if (surname && surname.length >= 4) variants.add([surname]);
     const longestFirst = [...variants]

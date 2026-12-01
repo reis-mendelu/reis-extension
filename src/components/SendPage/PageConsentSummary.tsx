@@ -32,7 +32,7 @@ export function PageConsentSummary({ prepared }: { prepared: PreparedPage }) {
       <p className="text-xs text-base-content/70">{t('sendPage.consent.retention')}</p>
       <button
         type="button"
-        className="btn btn-sm btn-ghost gap-2 px-2 text-primary"
+        className="btn btn-sm btn-ghost gap-2 px-2 text-base-content"
         aria-expanded={showPreview}
         onClick={() => setShowPreview((v) => !v)}
       >

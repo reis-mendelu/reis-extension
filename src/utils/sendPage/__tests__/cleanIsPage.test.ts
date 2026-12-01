@@ -150,6 +150,11 @@ describe('cleanIsPage', () => {
     });
   });
 
+  it('copes with stored params that lack a field (an older build wrote them)', () => {
+    const partial = { studium: '1', obdobi: '2' } as unknown as PageOwner;
+    expect(() => cleanIsPage(page(`<p>x</p>`), partial)).not.toThrow();
+  });
+
   it('works without an owner (identity not yet known): the patterns still apply', () => {
     const { html } = cleanIsPage(page(`<p>x@example.cz</p>`), null);
     expect(html).not.toContain('x@example.cz');

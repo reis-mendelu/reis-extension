@@ -54,7 +54,7 @@ export function UnreadablePage({ page, className = '' }: { page: IsPageId; class
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-ghost btn-sm gap-2 text-primary"
+            className="btn btn-ghost btn-sm gap-2 text-base-content"
           >
             <ExternalLink size={16} aria-hidden />
             {t('sendPage.unreadable.openInIs')}

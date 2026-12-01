@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Loader2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from '../../hooks/useTranslation';
@@ -64,9 +65,11 @@ export function SendPageDialog({ page, state, onRetry, onClose }: Props) {
     }
   };
 
-  return (
+  // Portalled: the card that opens it centres its text and may sit inside a
+  // transformed or clipped ancestor, neither of which a dialog should inherit.
+  return createPortal(
     <div
-      className={`fixed inset-0 z-[60] flex justify-center ${
+      className={`fixed inset-0 z-[60] flex justify-center text-left ${
         isPhone ? 'items-end' : 'items-center px-4'
       }`}
       role="dialog"
@@ -128,6 +131,7 @@ export function SendPageDialog({ page, state, onRetry, onClose }: Props) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
