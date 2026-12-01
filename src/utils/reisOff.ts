@@ -12,12 +12,13 @@
  * parameter for IS to reject, and it changes nothing on the phone, where no
  * content script runs.
  *
- * This file imports nothing: the content script loads it.
+ * The content script loads this file, so it imports only `utils/school`, which
+ * the content script has already loaded to install the school.
  */
 
-export const REIS_OFF_HASH = '#reis-off';
+import { currentSchool } from './school';
 
-const IS_HOST = 'is.mendelu.cz';
+export const REIS_OFF_HASH = '#reis-off';
 
 /** The pages the content script injects reIS on — and no other. */
 export function isDashboardPath(pathname: string): boolean {
@@ -35,7 +36,7 @@ export function isReisOff(hash: string): boolean {
 export function openInRealIs(url: string): string {
   try {
     const u = new URL(url);
-    if (u.protocol !== 'https:' || u.hostname !== IS_HOST) return url;
+    if (u.protocol !== 'https:' || u.hostname !== currentSchool.host) return url;
     if (!isDashboardPath(u.pathname) || u.hash) return url;
     u.hash = REIS_OFF_HASH;
     return u.href;
