@@ -76,6 +76,17 @@ export function cleanLinks(doc: Document): boolean {
       if (v !== null) el.setAttribute(name, cleanUrl(v, mark));
     }
   }
+  // Ids nested inside a value IS uses as a back-link (`zpet=…?studium=1,obdobi=2`)
+  // and anywhere else an attribute carries them.
+  for (const el of Array.from(doc.querySelectorAll('*'))) {
+    for (const attr of Array.from(el.attributes)) {
+      const after = attr.value.replace(/\b(studium|obdobi)(=|%3D)(?!0\b)\d+/gi, (_m, k, eq) => {
+        mark();
+        return `${k}${eq}0`;
+      });
+      if (after !== attr.value) el.setAttribute(attr.name, after);
+    }
+  }
   // The study switcher lists the student's studies by id.
   for (const opt of Array.from(
     doc.querySelectorAll('select[name="studium"] option, select[name="obdobi"] option')

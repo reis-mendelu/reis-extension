@@ -40,7 +40,8 @@ export function UnreadablePage({ page, className = '' }: { page: IsPageId; class
         {t(derived ? 'sendPage.unreadable.body' : 'sendPage.unreadable.bodyBroken')}
       </p>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <SendPageButton page={page} />
+        {/* Keyed: a different page is a different send, never the old bytes. */}
+        <SendPageButton key={page} page={page} />
         {link && (
           <a
             href={link}

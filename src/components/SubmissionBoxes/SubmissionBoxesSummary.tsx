@@ -60,7 +60,7 @@ export function SubmissionBoxesSummary({ onOpen, className = '' }: SubmissionBox
     return (
       <UnreadablePage
         page="odevzdavarny"
-        className={`rounded-xl border border-base-300 bg-base-100 py-5 ${className}`}
+        className={`rounded-xl border border-base-300 bg-base-100 ${className}`}
       />
     );
   }

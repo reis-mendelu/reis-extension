@@ -58,7 +58,8 @@ export function WeeklyCalendar({
   const noLessonsAtAll = useAppStore(
     (s) => s.schedule.data.length === 0 && s.customEvents.length === 0
   );
-  const unreadable = scheduleUnreadable && noLessonsAtAll;
+  // And never over anything the week does show (an exam, an own event).
+  const unreadable = scheduleUnreadable && noLessonsAtAll && visibleScheduleData.length === 0;
   const [selected, setSelected] = useState<BlockLesson | null>(null);
   const { isSeen, markSeen } = useHintStatus('calendar_event_click');
 

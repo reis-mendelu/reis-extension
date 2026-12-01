@@ -92,6 +92,29 @@ describe('cleanIsPage', () => {
     expect(removed.birthDate).toBe(true);
   });
 
+  it('scrubs study ids nested in a back-link value', () => {
+    const { html } = cleanIsPage(
+      page(
+        `<a href="/x.pl?zpet=/auth/student/spoluzaci.pl?studium=123456,obdobi=987,predmet=5;lang=cz">x</a>`
+      ),
+      OWNER
+    );
+    expect(html).not.toMatch(/123456|987/);
+    expect(html).toContain('predmet=5');
+  });
+
+  it("a teacher whose name contains the student's is another person, replaced as whole words", () => {
+    const { html, removed } = cleanIsPage(
+      page(
+        `<a href="/auth/lide/clovek.pl?id=7">Jana Testovacíová</a><p>Testovacíová Jana, JANA TESTOVACÍOVÁ</p><p>Janáček</p>`
+      ),
+      OWNER
+    );
+    expect(removed.people).toBe(1);
+    expect(html).not.toMatch(/Testovacíová|TESTOVACÍOVÁ/i);
+    expect(html).toContain('Janáček');
+  });
+
   it('blanks a birth number by its label even with no date-of-birth row', () => {
     const { html } = cleanIsPage(
       page(`<table><tr><td>Rodné číslo</td><td>035201/1234</td></tr></table>`),

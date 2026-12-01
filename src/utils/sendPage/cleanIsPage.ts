@@ -72,8 +72,11 @@ export function cleanIsPage(raw: string, owner: PageOwner | null): CleanedPage {
   removed.birthDate = cleanPersonalBlock(doc);
 
   const core = owner ? nameCore(owner.fullName) : [];
-  const isOwner = (name: string) =>
-    core.length > 0 && core.every((w) => name.toLowerCase().includes(w.toLowerCase()));
+  // Whole words: a teacher "Jana Nováková" is not the student "Jana Novák".
+  const isOwner = (name: string) => {
+    const words = new Set(name.toLowerCase().split(/[\s,]+/));
+    return core.length > 0 && core.every((w) => words.has(w.toLowerCase()));
+  };
   const { names, ownerSeen } = cleanPeople(doc, isOwner);
   removed.people = new Set(names.values()).size;
   removed.name = ownerSeen;
@@ -81,8 +84,15 @@ export function cleanIsPage(raw: string, owner: PageOwner | null): CleanedPage {
 
   // Longest first, so "Ing. Karel Zkušební, Ph.D." goes before a shorter form.
   for (const [name, label] of [...names].sort((a, b) => b[0].length - a[0].length)) {
-    const body = name.split(' ').map(escapeRegExp).join('[\\s\\u00a0]+');
-    replaceEverywhere(doc, { pattern: new RegExp(body, 'g'), to: label });
+    // Whole words, any case: "Novák" is not the inside of "Nováková". Also
+    // surname first, as IS lists people ("Zkušební Karel"), titles aside.
+    replaceEverywhere(doc, { pattern: wholeWords(name.split(' ')), prefixed: true, to: label });
+    const bare = nameCore(name);
+    if (bare.length > 1) {
+      const reversed = [...bare].reverse();
+      replaceEverywhere(doc, { pattern: wholeWords(reversed), prefixed: true, to: label });
+      replaceEverywhere(doc, { pattern: wholeWords(bare), prefixed: true, to: label });
+    }
   }
 
   if (owner) {
