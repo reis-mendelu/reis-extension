@@ -14,19 +14,8 @@ import { ReportAttachments } from './ReportAttachments';
 import { ReportSendButtons } from './ReportSendButtons';
 import { ReportFormFields, type ReportType } from './ReportFormFields';
 import { requestDataConsent, reportConsentCategories } from '../../utils/firefoxDataConsent';
-import { useSendPage } from '../SendPage/useSendPage';
 import { ReportPageAttachment } from './ReportPageAttachment';
-import { reportPage } from './reportPage';
-import { readPhoneViewport } from '../../hooks/ui/usePhoneViewport';
-
-function phoneTreeMounted(): boolean {
-  try {
-    return readPhoneViewport();
-  } catch {
-    // No platform installed: not the phone app.
-    return false;
-  }
-}
+import { useReportPage } from './useReportPage';
 
 interface FeedbackModalProps {
   isOpen: boolean;
@@ -48,16 +37,7 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
   // blurred backdrop is a desktop idiom, and every other mobile surface here
   // rises from the bottom edge.
   const isPhone = useAppStore((s) => s.isTouch && s.isNarrow);
-  // The IS page this report may carry; read once per form, like the prefill.
-  // The tree that is mounted, not the sheet's look: a native iPad runs the
-  // phone tree at a width `isPhone` calls wide.
-  const [page] = useState(() => reportPage(useAppStore.getState(), phoneTreeMounted()));
-  const pageAttach = useSendPage(page);
-  const [attachPage, setAttachPage] = useState(false);
-  const pageReady = attachPage && pageAttach.state.status === 'ready';
-  // A ticked box whose page is still loading holds the send: what is sent
-  // must be what the student saw.
-  const pagePending = type === 'bug' && attachPage && pageAttach.state.status === 'preparing';
+  const isPage = useReportPage(type === 'bug');
   // No field is focused on open, on any device. The student first picks
   // Chyba/Nápad/Jiné, and on a phone a focused field raised the soft keyboard
   // mid-slide, resized the WebView and made the sheet jump.
@@ -70,7 +50,7 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
     // on a half-filled form posts an empty body, the function 400s it, and the
     // student sees the generic failure toast for input the UI should have
     // caught. Trimmed, so whitespace does not count as filled in either.
-    if (isSending || attachments.encoding || pagePending || !title.trim() || !message.trim())
+    if (isSending || attachments.encoding || isPage.pending || !title.trim() || !message.trim())
       return;
     // Firefox only (a no-op everywhere else): consent for exactly what this
     // report carries. Called BEFORE any await — Firefox honours
@@ -80,7 +60,7 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
         contact,
         screenshot: attachments.screenshot !== null,
         diagnostics: withDiagnostics,
-        page: isBug && pageReady,
+        page: isPage.ready,
       })
     );
     setIsSending(true);
@@ -99,16 +79,9 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
         toast.error(t('feedback.consentDeclined'));
         return;
       }
-      const sentPage =
-        isBug && pageReady && pageAttach.state.status === 'ready'
-          ? {
-              name: pageAttach.state.prepared.page,
-              gzipBase64: pageAttach.state.prepared.gzipBase64,
-            }
-          : null;
       const result = await submitSuggestion(
         { type, title, body: message, contact },
-        { ...(await attachments.draft(withDiagnostics)), ...(sentPage ? { page: sentPage } : {}) }
+        { ...(await attachments.draft(withDiagnostics)), ...isPage.draft() }
       );
 
       if (result.ok) {
@@ -137,7 +110,7 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
   const hasDraft =
     !isSuccess &&
     (attachments.screenshot !== null ||
-      attachPage ||
+      isPage.checked ||
       // A screenshot still being encoded is already chosen (#622 review).
       attachments.encoding ||
       [message, contact, title === (initialTitle ?? '') ? '' : title].some((v) => v.trim()));
@@ -221,16 +194,12 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
                     showDiagnosticsBox={!isBug}
                   />
 
-                  {isBug && page && (
+                  {isBug && isPage.page && (
                     <ReportPageAttachment
-                      page={page}
-                      checked={attachPage}
-                      state={pageAttach.state}
-                      onChange={(on) => {
-                        setAttachPage(on);
-                        if (on) void pageAttach.start();
-                        else pageAttach.reset();
-                      }}
+                      page={isPage.page}
+                      checked={isPage.checked}
+                      state={isPage.state}
+                      onChange={isPage.toggle}
                     />
                   )}
 
@@ -241,7 +210,7 @@ export function FeedbackModal({ isOpen, onClose, initialTitle }: FeedbackModalPr
                     disabled={
                       isSending ||
                       attachments.encoding ||
-                      pagePending ||
+                      isPage.pending ||
                       !title.trim() ||
                       !message.trim()
                     }
