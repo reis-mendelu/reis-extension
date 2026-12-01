@@ -13,7 +13,7 @@ function fakeApi(origins: string[], registeredIds: string[] = []) {
     scripting: {
       getRegisteredContentScripts: vi.fn(async () => registered),
       registerContentScripts: vi.fn(async (_scripts: { id: string }[]) => {}),
-      unregisterContentScripts: vi.fn(async (_scripts: { id: string }[]) => {}),
+      unregisterContentScripts: vi.fn(async (_filter: { ids: string[] }) => {}),
       executeScript: vi.fn(async () => []),
     },
     tabs: { query: vi.fn(async () => [{ id: 7 }, { id: undefined }, { id: 9 }]) },

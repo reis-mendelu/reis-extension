@@ -10,6 +10,11 @@ import '@/index.css';
 import type { PopupBrowser } from '@/popup/popupBrowser';
 import type { PopupFacts } from '@/popup/popupView';
 import { popupLanguage, popupTheme, startPopup } from '@/popup/startPopup';
+import { IndexedDBService } from '@/services/storage/IndexedDBService';
+
+// For verify:ui only: it seeds the app's IndexedDB before it measures and
+// refuses a page without one. The popup reads none of it.
+void IndexedDBService.get('meta', 'reis_theme');
 
 const params = new URLSearchParams(location.search);
 const VSE = 'https://insis.vse.cz/*';

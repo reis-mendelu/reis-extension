@@ -37,6 +37,8 @@ export const WARNING_FREE: Record<string, string> = {
 type Manifest = {
   manifest_version?: number;
   permissions?: unknown;
+  optional_permissions?: unknown;
+  optional_host_permissions?: unknown;
   host_permissions?: unknown;
   content_scripts?: unknown;
 };
@@ -80,4 +82,19 @@ export function comparePermissions(
   ))
     problems.push(`API permission added without a warning-free source in WARNING_FREE: ${p}`);
   return problems;
+}
+
+/**
+ * The hosts in `wanted` that the build does not declare as optional (MV3
+ * `optional_host_permissions`, MV2 `optional_permissions`). The popup can
+ * request only what the manifest declares: a missing school host makes
+ * `permissions.request` throw, and reIS never starts at that school.
+ */
+export function missingOptionalHosts(manifest: Manifest, wanted: readonly string[]): string[] {
+  const declared = strings(
+    manifest.manifest_version === 2
+      ? manifest.optional_permissions
+      : manifest.optional_host_permissions
+  );
+  return wanted.filter((h) => !declared.includes(h));
 }

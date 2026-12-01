@@ -70,6 +70,13 @@ export default defineConfig({
         manifest.host_permissions = manifest.host_permissions.filter(
           (p: string) => !dropped.includes(p)
         );
+      // MV2 has no `optional_host_permissions` and WXT drops it, so the other
+      // schools' hosts go where MV2 keeps optional hosts.
+      manifest.optional_permissions = [
+        ...(manifest.optional_permissions ?? []),
+        ...otherSchoolHosts.map(originPattern),
+      ];
+      delete manifest.optional_host_permissions;
       // The rest is for the map's tiles, which a school without it never loads.
       if (!SCHOOL.features.campusMap) return;
       // Firefox's half of the tile identity instead: a blocking webRequest

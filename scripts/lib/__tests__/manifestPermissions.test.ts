@@ -1,7 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { WARNING_FREE, comparePermissions, surfaceOf } from '../manifestPermissions';
+import {
+  WARNING_FREE,
+  comparePermissions,
+  missingOptionalHosts,
+  surfaceOf,
+} from '../manifestPermissions';
 
 const mv3 = (over: Record<string, unknown> = {}) => ({
   manifest_version: 3,
@@ -101,4 +106,20 @@ describe('comparePermissions', () => {
       expect(problems.join('\n')).toContain('https://sklubpixie.cz/*');
     }
   );
+});
+
+describe('missingOptionalHosts', () => {
+  const wanted = ['https://is.czu.cz/*', 'https://insis.vse.cz/*'];
+
+  it('finds a school host the build does not offer, which permissions.request would refuse', () => {
+    expect(missingOptionalHosts(mv3(), wanted)).toEqual(['https://insis.vse.cz/*']);
+  });
+
+  // WXT drops optional_host_permissions from Firefox's MV2 build; wxt.config.ts
+  // moves the hosts into optional_permissions.
+  it('reads MV2 optional_permissions', () => {
+    const mv2 = { manifest_version: 2, optional_permissions: [...wanted, 'https://tile.example/*'] };
+    expect(missingOptionalHosts(mv2, wanted)).toEqual([]);
+    expect(missingOptionalHosts({ manifest_version: 2 }, wanted)).toEqual(wanted);
+  });
 });
