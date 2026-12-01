@@ -1,6 +1,7 @@
 import type { Language } from '../store/types';
+import { schoolOrigin } from './school';
 
-const PROFILE_BASE = 'https://is.mendelu.cz/auth/lide/clovek.pl';
+const PROFILE_BASE = `${schoolOrigin()}/auth/lide/clovek.pl`;
 
 /**
  * A person's own page in IS (`clovek.pl`), for a student to open — the

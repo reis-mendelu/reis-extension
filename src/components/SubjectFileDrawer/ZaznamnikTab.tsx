@@ -14,8 +14,9 @@ import { useOdevzdavarny } from '../../hooks/data/useOdevzdavarny';
 import { LoadFailed } from '../LoadFailed';
 import { zaznamnikPeriod } from '../../utils/zaznamnik/pastSemester';
 import { PersonaUnavailable } from '../Impersonation/PersonaUnavailable';
+import { schoolOrigin } from '../../utils/school';
 
-const IS_BASE = 'https://is.mendelu.cz';
+const IS_BASE = schoolOrigin();
 
 interface ZaznamnikTabProps {
   courseCode: string;

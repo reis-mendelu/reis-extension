@@ -13,6 +13,7 @@ import {
 import type { MenuItem } from '../menuConfig';
 import type { Feature } from '../../utils/schoolProfiles';
 import { currentSchool } from '../../utils/school';
+import { schoolOrigin } from '../../utils/school';
 
 /** Menu entries that open a feature not every school has. */
 const MENU_FEATURE: Partial<Record<string, Feature>> = {
@@ -42,7 +43,7 @@ export const mainItems = (
       id: 'dashboard',
       label: t('sidebar.dashboard'),
       icon: <Home className="w-5 h-5" />,
-      href: `https://is.mendelu.cz/auth/?lang=${lang}`,
+      href: `${schoolOrigin()}/auth/?lang=${lang}`,
     },
     { id: 'exams', label: t('sidebar.exams'), icon: <CalendarCheck className="w-5 h-5" /> },
     { id: 'subjects', label: t('sidebar.subjects'), icon: <Book className="w-5 h-5" /> },
@@ -63,19 +64,19 @@ export const mainItems = (
           id: 'portal-studenta',
           label: t('sidebar.portal'),
           icon: <LayoutDashboard className="w-4 h-4" />,
-          href: `https://is.mendelu.cz/auth/student/moje_studium.pl?lang=${lang}`,
+          href: `${schoolOrigin()}/auth/student/moje_studium.pl?lang=${lang}`,
         },
         {
           id: 'zaznamniky',
           label: t('sidebar.notebooks'),
           icon: <ClipboardList className="w-4 h-4" />,
-          href: `https://is.mendelu.cz/auth/student/list.pl?studium=${sid};obdobi=${oid};lang=${lang}`,
+          href: `${schoolOrigin()}/auth/student/list.pl?studium=${sid};obdobi=${oid};lang=${lang}`,
         },
         {
           id: 'testy',
           label: t('sidebar.tests'),
           icon: <PenTool className="w-4 h-4" />,
-          href: `https://is.mendelu.cz/auth/elis/ot/psani_testu.pl?_m=205;lang=${lang}`,
+          href: `${schoolOrigin()}/auth/elis/ot/psani_testu.pl?_m=205;lang=${lang}`,
         },
       ],
     },

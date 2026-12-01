@@ -5,8 +5,9 @@ import { useEscapeLayer } from '../../hooks/ui/useEscapeLayer';
 import { useTranslation } from '../../hooks/useTranslation';
 import type { BulletinPost } from '../../types/bulletin';
 import { BulletinList } from './BulletinList';
+import { schoolOrigin } from '../../utils/school';
 
-const VYVESKA_URL = 'https://is.mendelu.cz/auth/vyveska/nove_prispevky.pl?zalozka=2';
+const VYVESKA_URL = `${schoolOrigin()}/auth/vyveska/nove_prispevky.pl?zalozka=2`;
 
 interface MobileBulletinOverlayProps {
   isOpen: boolean;

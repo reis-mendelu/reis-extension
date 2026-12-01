@@ -5,8 +5,9 @@ import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
 import { BulletinList } from '../../Bulletin/BulletinList';
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
+import { schoolOrigin } from '../../../utils/school';
 
-const VYVESKA_URL = 'https://is.mendelu.cz/auth/vyveska/nove_prispevky.pl?zalozka=2';
+const VYVESKA_URL = `${schoolOrigin()}/auth/vyveska/nove_prispevky.pl?zalozka=2`;
 
 /**
  * The vývěska, as a sheet in the shared stack.

@@ -11,6 +11,7 @@ import { ClassmatesScopeToggle, type ClassmatesScope } from './ClassmatesScopeTo
 import { ClassmatesList } from './ClassmatesList';
 import { ClassmatePersonDrawer } from '../Classmates/ClassmatePersonDrawer';
 import type { Classmate } from '../../types/classmates';
+import { schoolOrigin } from '../../utils/school';
 
 interface ClassmatesTabProps {
   /** Off for the phone sheet — see `showIsBacklink` in DrawerTabBody. */
@@ -66,8 +67,8 @@ export function ClassmatesTab({
   const classmatesUrl =
     studium && obdobi
       ? subjectId
-        ? `https://is.mendelu.cz/auth/student/spoluzaci.pl?predmet=${subjectId};;studium=${studium};obdobi=${obdobi};lang=${lang}`
-        : `https://is.mendelu.cz/auth/student/spoluzaci.pl?studium=${studium};obdobi=${obdobi};lang=${lang}`
+        ? `${schoolOrigin()}/auth/student/spoluzaci.pl?predmet=${subjectId};;studium=${studium};obdobi=${obdobi};lang=${lang}`
+        : `${schoolOrigin()}/auth/student/spoluzaci.pl?studium=${studium};obdobi=${obdobi};lang=${lang}`
       : null;
 
   // The search is on screen over the whole list, so a student types from deep

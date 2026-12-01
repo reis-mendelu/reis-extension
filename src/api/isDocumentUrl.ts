@@ -1,4 +1,5 @@
 import { schoolOrigin } from '../utils/school';
+
 /**
  * IS exposes each document twice: a `dokumenty_cteni.pl` VIEWER page and a
  * `slozka.pl?download=` direct file. The documents parser collects both anchors

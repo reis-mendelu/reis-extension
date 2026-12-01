@@ -1,4 +1,6 @@
-const IS_BASE = 'https://is.mendelu.cz';
+import { schoolOrigin } from '../../school';
+
+const IS_BASE = schoolOrigin();
 
 /**
  * An IS Mendelu URL from whatever an anchor in the terms tables carries.

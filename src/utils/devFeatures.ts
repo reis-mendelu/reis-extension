@@ -7,6 +7,7 @@
 
 import { loggers } from './logger';
 import { IndexedDBService } from '../services/storage';
+import { schoolOrigin } from './school';
 
 export const DEV_FEATURES_KEY = 'reis_dev_features'; // Deprecated, kept for cleanup if needed
 
@@ -60,7 +61,7 @@ if (typeof window !== 'undefined') {
   // 2. window.postMessage (Standard for crossing context)
   window.addEventListener('message', (e) => {
     // Security: Only allow toggle from trusted origins
-    if (e.origin !== 'https://is.mendelu.cz' && !e.origin.startsWith('chrome-extension://')) return;
+    if (e.origin !== schoolOrigin() && !e.origin.startsWith('chrome-extension://')) return;
 
     if (e.data === 'reis-toggle-dev' || e.data?.type === 'reis-toggle-dev') {
       handleMessage();

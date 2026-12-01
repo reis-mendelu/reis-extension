@@ -1,4 +1,5 @@
 import { logError } from './reportError';
+import { schoolOrigin } from './school';
 
 let cachedOffset: number | null = null;
 let offsetPromise: Promise<number> | null = null;
@@ -26,7 +27,7 @@ export async function fetchServerTimeOffset(forceRefresh: boolean = false): Prom
     try {
       // Make a HEAD request to avoid downloading HTML bodies.
       // Append a random parameter to completely bypass the browser cache.
-      const response = await fetch(`https://is.mendelu.cz/?_t=${Date.now()}`, {
+      const response = await fetch(`${schoolOrigin()}/?_t=${Date.now()}`, {
         method: 'HEAD',
       });
 

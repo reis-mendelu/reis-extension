@@ -3,6 +3,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { useTranslation } from '@/hooks/useTranslation';
 import { parseRegistrationStart } from '@/utils/termUtils';
 import { useMemo } from 'react';
+import { schoolOrigin } from '../../utils/school';
 
 interface ZaznamnikLineProps {
   courseCode: string;
@@ -10,7 +11,7 @@ interface ZaznamnikLineProps {
   className?: string;
 }
 
-const IS_BASE = 'https://is.mendelu.cz';
+const IS_BASE = schoolOrigin();
 const DAY_MS = 1000 * 60 * 60 * 24;
 
 function dayDiff(ts: number): number {

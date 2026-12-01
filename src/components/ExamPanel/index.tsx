@@ -19,6 +19,7 @@ import { PersonaUnavailable } from '../Impersonation/PersonaUnavailable';
 import { SignupGroup } from './SignupGroup';
 import { useMarkExamTermsSeen } from '../../hooks/ui/useMarkExamTermsSeen';
 import { useRefreshAtExamOpening } from '../../hooks/ui/useRefreshAtExamOpening';
+import { schoolOrigin } from '../../utils/school';
 
 interface RegisteredExam extends TimelineExam {
   subject: ExamSubject;
@@ -56,8 +57,8 @@ export function ExamPanel() {
   const obdobi = params?.obdobi || '';
   const href =
     studium && obdobi
-      ? `https://is.mendelu.cz/auth/student/terminy_seznam.pl?studium=${studium};obdobi=${obdobi};lang=${language}`
-      : `https://is.mendelu.cz/auth/student/prihlasovani_zkousky.pl?lang=${language}`;
+      ? `${schoolOrigin()}/auth/student/terminy_seznam.pl?studium=${studium};obdobi=${obdobi};lang=${language}`
+      : `${schoolOrigin()}/auth/student/prihlasovani_zkousky.pl?lang=${language}`;
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [timelineSelectedId, setTimelineSelectedId] = useState<string | null>(null);
   const {
