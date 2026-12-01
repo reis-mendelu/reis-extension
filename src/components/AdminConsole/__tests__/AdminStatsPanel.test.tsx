@@ -151,6 +151,14 @@ describe('AdminStatsPanel', () => {
     expect(screen.getByRole('button', { name: 'Obnovit' })).toBeInTheDocument();
   });
 
+  // A failed first read is exactly when a retry is needed.
+  it('keeps the refresh button when the usage read failed', () => {
+    useAppStore.setState({ adminStats: null, adminStatsLoading: false } as never);
+    render(<AdminStatsPanel />);
+    expect(screen.getByText('Statistiky se nepodařilo načíst.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Obnovit' })).toBeEnabled();
+  });
+
   // The two halves come from different RPCs. An early return on the usage read
   // used to take the feature signals down with it, hiding numbers that had
   // arrived perfectly well.
