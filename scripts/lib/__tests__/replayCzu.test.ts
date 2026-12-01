@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { describe, it, expect, vi, afterAll, beforeAll } from 'vitest';
 import { goldenJson } from '../../../src/test/golden/goldenJson';
 import { installNodeRuntime } from '../nodeRuntime';
-import { createReplayFetch } from '../replayFetch';
+import { createReplayFetch, readDumpIndex } from '../replayFetch';
 
 /**
  * ČZU replay (spec 2026-12-01 §3, PR plan item 1): the whole sync,
@@ -32,9 +32,17 @@ describe('ČZU replay', () => {
 
     // After the runtime: @/api modules need its DOM and fetch at import time.
     const { collectRealData } = await import('../collectRealData');
-    const quiet = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
-    const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined);
-    const warns = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    // What went wrong on the way is part of the snapshot: a section that fails
+    // into its fallback would otherwise pass unnoticed. First line only, sorted:
+    // stacks and timing are not.
+    const diagnostics = new Set<string>();
+    const note = (x: unknown) => diagnostics.add(String(x).split('\n')[0]!.trim());
+    const quiet = vi.spyOn(process.stderr, 'write').mockImplementation((chunk) => {
+      note(chunk);
+      return true;
+    });
+    const errors = vi.spyOn(console, 'error').mockImplementation((first: unknown) => note(first));
+    const warns = vi.spyOn(console, 'warn').mockImplementation((first: unknown) => note(first));
     let data;
     try {
       data = await collectRealData();
@@ -44,12 +52,20 @@ describe('ČZU replay', () => {
       warns.mockRestore();
     }
 
+    // The README's promise: the dump holds the pages the sync reads, and no others.
+    expect(
+      readDumpIndex(DUMP)
+        .pages.map((p) => p.file)
+        .sort()
+    ).toEqual(replay.served());
+
     await expect(
       goldenJson({
         data,
         served: replay.served(),
         defaulted: replay.defaulted(),
         misses: replay.misses(),
+        diagnostics: [...diagnostics].sort(),
       })
     ).toMatchFileSnapshot('./__golden__/replay.czu.json');
   }, 60_000);

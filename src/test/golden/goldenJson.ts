@@ -10,7 +10,8 @@
  * file says exactly what a consumer of the value would see.
  */
 export function goldenJson(value: unknown, opts: { sortKeys?: boolean } = {}): string {
-  return JSON.stringify(normalise(value, opts.sortKeys ?? true), null, 2) + '\n';
+  // `?? 'null'`: JSON.stringify gives undefined (not JSON) for a top-level undefined.
+  return (JSON.stringify(normalise(value, opts.sortKeys ?? true), null, 2) ?? 'null') + '\n';
 }
 
 function normalise(v: unknown, sortKeys: boolean): unknown {

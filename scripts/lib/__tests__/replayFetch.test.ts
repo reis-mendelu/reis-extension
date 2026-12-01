@@ -4,7 +4,16 @@ import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { createReplayFetch, replayKey } from '../replayFetch';
 
-function dump(pages: { file: string; path: string; method?: string; body: string }[]): string {
+type Page = {
+  file: string;
+  path: string;
+  method?: string;
+  body: string;
+  status?: number;
+  type?: string;
+};
+
+function dump(pages: Page[]): string {
   const dir = mkdtempSync(join(tmpdir(), 'replay-'));
   for (const p of pages) writeFileSync(join(dir, p.file), p.body);
   const index = {
@@ -13,8 +22,8 @@ function dump(pages: { file: string; path: string; method?: string; body: string
       file: p.file,
       path: p.path,
       method: p.method ?? 'GET',
-      status: 200,
-      type: p.file.endsWith('.json') ? 'application/json' : 'text/html; charset=UTF-8',
+      status: p.status ?? 200,
+      type: p.type ?? (p.file.endsWith('.json') ? 'application/json' : 'text/html; charset=UTF-8'),
     })),
   };
   writeFileSync(join(dir, 'index.json'), JSON.stringify(index));
@@ -148,6 +157,21 @@ describe('createReplayFetch', () => {
     const replay = createReplayFetch(d);
     expect((await replay.fetch('https://is.example.cz/p.pl?lang=cz')).status).toBe(404);
     expect(replay.misses()).toEqual(['GET is.example.cz/p.pl?lang=cz']);
+  });
+
+  it('answers with the status and content type the index records, not ones it infers', async () => {
+    const d = dump([
+      {
+        file: 'gone.html',
+        path: '/auth/gone.pl',
+        body: 'x',
+        status: 500,
+        type: 'text/plain; charset=ISO-8859-2',
+      },
+    ]);
+    const res = await createReplayFetch(d).fetch('https://is.example.cz/auth/gone.pl');
+    expect(res.status).toBe(500);
+    expect(res.headers.get('content-type')).toBe('text/plain; charset=ISO-8859-2');
   });
 
   it('refuses a dump with two pages for one request', () => {

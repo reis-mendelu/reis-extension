@@ -6162,6 +6162,18 @@
     "GET /auth/student/studium.pl -> studium.default.cz.html",
     "GET /auth/wifi/certifikat.pl -> eduroam_certifikat.cz.html"
   ],
+  "diagnostics": [
+    "[collect] files[EAE52E] failed: Request failed with status 404",
+    "[collect] files[EIE60E] failed: Request failed with status 404",
+    "[collect] files[ELXN1E_1] failed: Request failed with status 404",
+    "[collect] files[ENE40E] failed: Request failed with status 404",
+    "[collect] userParams studium=245351 obdobi=3541",
+    "[reIS:error] Api.fetchClassmates: Request failed with status 404",
+    "[reIS:error] Api.fetchOdevzdavarnyLang: Request failed with status 404",
+    "[reIS:error] Api.fetchSubjectZaznamnik: Request failed with status 404",
+    "[reIS:error] Api.fetchSyllabus: Request failed with status 404",
+    "[reIS:error] Documents.fetchFilesFromFolder: Request failed with status 404"
+  ],
   "misses": [
     "GET is.mendelu.cz/auth/dok_server/slozka.pl?ds=1;id=126942;lang=cz",
     "GET is.mendelu.cz/auth/dok_server/slozka.pl?ds=1;id=206046;lang=cz",
