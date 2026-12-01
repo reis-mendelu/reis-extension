@@ -1,0 +1,105 @@
+{
+  "result": {
+    "cz": {
+      "blocks": [],
+      "creditsAcquired": 0,
+      "creditsRequired": 0,
+      "isFulfilled": true,
+      "title": "Study Plan",
+      "zameranis": [
+        {
+          "name": "Vývoj webových aplikací",
+          "subjects": [
+            {
+              "code": "EBC-WGD",
+              "name": "Webová grafika a design"
+            },
+            {
+              "code": "EBC-WAF",
+              "name": "Webové aplikace: frontend"
+            },
+            {
+              "code": "EBC-WAB",
+              "name": "Webové aplikace: backend"
+            },
+            {
+              "code": "EBC-EA",
+              "name": "Enterprise aplikace"
+            }
+          ]
+        },
+        {
+          "name": "Vývoj mobilních aplikací",
+          "subjects": [
+            {
+              "code": "EBC-VA1",
+              "name": "Vývoj aplikací pro Android 1"
+            },
+            {
+              "code": "EBC-VI1",
+              "name": "Vývoj aplikací pro iOS 1"
+            },
+            {
+              "code": "EBC-VA2",
+              "name": "Vývoj aplikací pro Android 2"
+            },
+            {
+              "code": "EBC-VI2",
+              "name": "Vývoj aplikací pro iOS 2"
+            }
+          ]
+        },
+        {
+          "name": "Vývoj vestavěných systémů",
+          "subjects": [
+            {
+              "code": "EBC-MPP",
+              "name": "Měření parametrů prostředí"
+            },
+            {
+              "code": "EBC-AR",
+              "name": "Automatizace a řízení"
+            },
+            {
+              "code": "EBC-VIL",
+              "name": "Virtuální instrumentace v LabVIEW"
+            },
+            {
+              "code": "EBC-RTP",
+              "name": "Řízení technologických procesů"
+            }
+          ]
+        },
+        {
+          "name": "Řízení podniku",
+          "subjects": [
+            {
+              "code": "EBC-MAR",
+              "name": "Marketing 1"
+            },
+            {
+              "code": "EBC-EKON",
+              "name": "Ekonomie"
+            },
+            {
+              "code": "EBC-PIS",
+              "name": "Právo informačních systémů"
+            },
+            {
+              "code": "EBC-KIII",
+              "name": "Koncepce a inovace v ICT"
+            }
+          ]
+        }
+      ]
+    },
+    "en": {
+      "blocks": [],
+      "creditsAcquired": 0,
+      "creditsRequired": 0,
+      "isFulfilled": true,
+      "title": "Study Plan",
+      "zameranis": []
+    }
+  }
+}

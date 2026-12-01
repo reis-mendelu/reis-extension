@@ -1,0 +1,1555 @@
+{
+  "result": {
+    "kind": "lessons",
+    "lessons": [
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20260922",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957090",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20260922",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957109",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20260924",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957077",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20260929",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957097",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20260929",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957103",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261001",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957078",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261006",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957091",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261006",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957110",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261008",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957079",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261013",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957098",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261013",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957104",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261015",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957080",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261020",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957092",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261020",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957111",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261022",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957081",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261027",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957099",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261027",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957105",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261029",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957082",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261103",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957093",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261103",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957112",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261105",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957083",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261110",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957100",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261110",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957106",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261112",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957084",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261119",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957085",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261124",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957101",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261124",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957107",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261201",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957095",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261201",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957114",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261203",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957087",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261208",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957102",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261208",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957108",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261210",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957088",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261215",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957096",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261215",
+        "endTime": "14:50",
+        "facultyCode": "FBE",
+        "id": "1957115",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "true",
+        "periodId": "",
+        "room": "Q31",
+        "roomStructured": {
+          "id": "460",
+          "name": "Q31"
+        },
+        "startTime": "13:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          }
+        ]
+      },
+      {
+        "campus": "Brno - Černá Pole",
+        "courseCode": "EBC-FT",
+        "courseId": "164066",
+        "courseName": "Financial Markets",
+        "date": "20261217",
+        "endTime": "10:50",
+        "facultyCode": "FBE",
+        "id": "1957089",
+        "isConsultation": "false",
+        "isDefaultCampus": "true",
+        "isSeminar": "false",
+        "periodId": "",
+        "room": "Q02",
+        "roomStructured": {
+          "id": "431",
+          "name": "Q02"
+        },
+        "startTime": "09:00",
+        "studyId": "",
+        "teachers": [
+          {
+            "fullName": "Učitel 1",
+            "id": "90000",
+            "shortName": "U. 1"
+          },
+          {
+            "fullName": "Učitel 2",
+            "id": "90001",
+            "shortName": "U. 2"
+          },
+          {
+            "fullName": "Učitel 3",
+            "id": "90002",
+            "shortName": "U. 3"
+          },
+          {
+            "fullName": "Učitel 4",
+            "id": "90003",
+            "shortName": "U. 4"
+          },
+          {
+            "fullName": "Učitel 5",
+            "id": "90004",
+            "shortName": "U. 5"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "result": {
+    "fetchedAt": 1794049200000,
+    "sections": [
+      {
+        "arches": [
+          {
+            "columns": [],
+            "empty": true,
+            "name": "Zápočet",
+            "values": []
+          },
+          {
+            "columns": [
+              "Písemná práce 1",
+              "Písemná práce 2",
+              "Obhajoba projektu 1",
+              "Obhajoba projektu 2",
+              "Bonusy",
+              "Součet"
+            ],
+            "empty": false,
+            "name": "Průběžné hodnocení ZOO",
+            "values": [
+              "7.5",
+              "10.75",
+              "10",
+              "16",
+              "2",
+              "46.25"
+            ]
+          },
+          {
+            "columns": [
+              "1"
+            ],
+            "empty": false,
+            "name": "Semestrální zkoušky ZOO",
+            "values": [
+              "22"
+            ]
+          }
+        ],
+        "label": "Archy ze cvičení - všichni studenti"
+      }
+    ]
+  }
+}

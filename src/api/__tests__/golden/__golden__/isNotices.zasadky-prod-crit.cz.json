@@ -1,0 +1,22 @@
+{
+  "result": [
+    {
+      "from": null,
+      "key": "link:/auth/kontrola/",
+      "link": "https://is.mendelu.cz/auth/kontrola/?lang=cz",
+      "severity": "crit",
+      "text": "Vážení uživatelé UIS,\nstejně jako každý akademický rok, i tento rok je potřeba potvrdit správnost Vašich osobních údajů v příslušné aplikaci Univerzitního informačního systému.\nDěkujeme.",
+      "title": "Kontrola osobních údajů",
+      "until": null
+    },
+    {
+      "from": "2026-11-09T09:00",
+      "key": "zasadka:157890",
+      "link": "https://test.is.mendelu.cz",
+      "severity": "info",
+      "text": "Vážení uživatelé,\nv průběhu listopadu bude nasazena nová podoba designu Univerzitního informačního systému. Již nyní se s ní můžete seznámit v testovací instalaci UIS na adrese https://test.is.mendelu.cz.\nOIT MENDELU",
+      "title": "Nový design UIS",
+      "until": "2026-11-30T23:59"
+    }
+  ]
+}

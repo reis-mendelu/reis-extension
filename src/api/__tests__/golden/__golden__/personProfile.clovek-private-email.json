@@ -1,0 +1,18 @@
+{
+  "result": {
+    "consultationHours": null,
+    "name": "Jakub Dvořák",
+    "officeCode": null,
+    "officeName": null,
+    "personId": 900349,
+    "phone": null,
+    "privateEmail": "jakubdvorak@protonmail.com",
+    "programmeCode": "B0613A140025",
+    "programmeName": "Otevřená informatika B-OI",
+    "roles": [],
+    "studyTypeSentence": "Bakalářský typ studia, prezenční forma",
+    "universityEmail": "xdvorak@node.mendelu.cz",
+    "workplace": null,
+    "yearSemesterSentence": "1. ročník / 2. semestr studia"
+  }
+}

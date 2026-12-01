@@ -1,0 +1,18 @@
+{
+  "result": {
+    "fetchedAt": 1794049200000,
+    "sections": [
+      {
+        "arches": [
+          {
+            "columns": [],
+            "empty": true,
+            "name": "Zápočet",
+            "values": []
+          }
+        ],
+        "label": "Archy ze cvičení - všichni studenti"
+      }
+    ]
+  }
+}

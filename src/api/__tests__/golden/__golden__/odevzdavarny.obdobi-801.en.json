@@ -1,0 +1,24 @@
+{
+  "result": {
+    "periodIds": [
+      "801",
+      "812",
+      "829"
+    ],
+    "rows": [
+      {
+        "courseCode": "EBC-KOM",
+        "courseId": "158216",
+        "courseName": "Communications",
+        "deadline": "12/02/2025 23:59",
+        "fileCount": 0,
+        "isOpen": false,
+        "name": "Seminární práce - středa 11-12",
+        "odevzdavarnaId": "",
+        "section": "closed",
+        "type": "odevzdavarna-individualni",
+        "uploadUrl": ""
+      }
+    ]
+  }
+}

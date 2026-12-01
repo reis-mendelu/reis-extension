@@ -1,0 +1,97 @@
+{
+  "result": {
+    "fetchedAt": 1794049200000,
+    "tests": [
+      {
+        "hasDetail": false,
+        "maxScore": 1,
+        "name": "Přednáška 1",
+        "score": 0,
+        "submittedAt": "16. 10. 2025 12:23",
+        "successPct": 0,
+        "teacher": "J. Rybička"
+      },
+      {
+        "hasDetail": false,
+        "maxScore": 1,
+        "name": "Přednáška 2",
+        "score": 1,
+        "submittedAt": "06. 11. 2025 12:33",
+        "successPct": 100,
+        "teacher": "J. Rybička"
+      },
+      {
+        "hasDetail": false,
+        "maxScore": 1,
+        "name": "Přednáška 3",
+        "score": 1,
+        "submittedAt": "13. 11. 2025 12:38",
+        "successPct": 100,
+        "teacher": "J. Rybička"
+      },
+      {
+        "hasDetail": true,
+        "maxScore": 32,
+        "name": "Průběžný test 1/1",
+        "score": 18,
+        "submittedAt": "14. 11. 2025 16:34",
+        "successPct": 56.25,
+        "teacher": "J. Rybička"
+      },
+      {
+        "hasDetail": false,
+        "maxScore": 1,
+        "name": "Přednáška 4",
+        "score": 1,
+        "submittedAt": "27. 11. 2025 12:32",
+        "successPct": 100,
+        "teacher": "J. Rybička"
+      },
+      {
+        "hasDetail": true,
+        "maxScore": 32,
+        "name": "Průběžný test 1/2",
+        "score": 26.17,
+        "submittedAt": "28. 11. 2025 16:36",
+        "successPct": 81.77,
+        "teacher": "J. Rybička"
+      },
+      {
+        "hasDetail": false,
+        "maxScore": 1,
+        "name": "Přednáška 5",
+        "score": 1,
+        "submittedAt": "04. 12. 2025 12:35",
+        "successPct": 100,
+        "teacher": "J. Rybička"
+      },
+      {
+        "hasDetail": false,
+        "maxScore": 1,
+        "name": "Přednáška 6",
+        "score": 0,
+        "submittedAt": "11. 12. 2025 12:40",
+        "successPct": 0,
+        "teacher": "J. Rybička"
+      },
+      {
+        "hasDetail": false,
+        "maxScore": 100,
+        "name": "Průběžný test 2/1",
+        "score": 58.27,
+        "submittedAt": "12. 12. 2025 17:53",
+        "successPct": 73.65,
+        "teacher": "J. Rybička"
+      },
+      {
+        "hasDetail": true,
+        "maxScore": 70,
+        "name": "Zkouška 260105",
+        "score": 32,
+        "submittedAt": "05. 01. 2026 17:01",
+        "successPct": 45.71,
+        "teacher": "J. Rybička"
+      }
+    ]
+  }
+}

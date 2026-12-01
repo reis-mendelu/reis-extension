@@ -1,0 +1,201 @@
+
+        <!DOCTYPE html>
+        <html>
+            <head>
+                <title>Přihlašování na zkoušky</title>
+                <meta http-equiv="Content-Language" content="cs" />
+                <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+                <meta name="description" content="Univerzitní informační systém ČZU" />
+                <meta name="lang" content="cs" />
+                <meta name="charset" content="UTF-8" />
+        <link rel="icon" href="/favicon/fav-prod.ico" sizes="32x32" />
+        <link rel="icon" href="/favicon/fav-prod.svg" type="image/svg+xml" />
+    <meta name="robots" content="noindex,nofollow" /><script type="text/javascript">var defaultClass = ''; </script><link rel="stylesheet" type="text/css" href="/css/uisbox.css?1684931086" /><link rel="stylesheet" type="text/css" href="/css/base.css?1791559824" /><link rel="stylesheet" type="text/css" href="/css/local.css?1673252855" /><link rel="stylesheet" type="text/css" href="/img.pl?css=18173" /><link rel="stylesheet" type="text/css" href="/js/jquery/ui/ui-1.14.2/jquery-ui.min.css?1780903455" /><script type="text/javascript" src="/js/jquery/jquery/jquery-3.7.1/jquery-3.7.1.min.js"></script><script type="text/javascript" src="/js/jquery/jquery/jquery-3.7.1/jquery-migrate-3.6.0.min.js"></script><script>jQuery.uiBackCompat = true;</script><script type="text/javascript" src="/js/common.js?1515155616"></script><script type="text/javascript" src="/js/uisplugins/uis.js?1789128063"></script><script type="text/javascript" src="/js/translate.js?1777892588"></script><script type="text/javascript" src="/js/icons.js?1784896059"></script><script type="text/javascript" src="/js/js.cookie.min.js"></script><script type="text/javascript">uis.translator.setLang('CZ');</script><script type="text/javascript" src="/js/pseudostrap.js?1789112839"></script><script type="text/javascript">uis.params.transport.add("lang","cz");</script><script type="text/javascript" src="/js/jquery/columnmanager/columnmanager/jquery.columnmanager.js?1514902110"></script><script type="text/javascript" src="/js/uisplugins/uisbox.js?1790684750"></script><script type="text/javascript" src="/js/jquery/ui/ui-1.14.2/jquery-ui.min.js?1780903455"></script><script type="text/javascript" src="/js/jquery/ui/corrector.js?1638201715"></script><script type="text/javascript" src="/js/cookie_bar/wrapper.js?1780060269"></script><script type="text/javascript" src="/js/cookie_bar/cookiebar.min.js?theme=momh&tracking=1&thirdparty=1&noGeoIp=1&showNoConsent=1&hideDetailsBtn=1&customize=1&__ts=1771850952"></script><script type="text/javascript" src="/js/help.js?1758176588"></script><script type="text/javascript">
+<!--
+
+                function clm_change_image(ident, iter) {
+                    let id_img = ident + "_obr" + iter;
+                    let id_a   = ident + "_tl" + iter;
+
+                    let newIcon = "";
+                    let newTitle = "";
+
+                    if ($(`#${id_img}`).attr("data-sysid") === "bullet-zobrazit") {
+                        newIcon = $(uis.icon("bullet-skryt"));
+                        newTitle = "Skrýt";
+                    }
+                    else {
+                        newIcon = $(uis.icon("bullet-zobrazit"));
+                        newTitle = "Zobrazit";
+                    }
+
+                    $("#" + id_a).attr("title", newTitle);
+
+                    $(`#${id_img}`)
+                        .empty()
+                        .html(newIcon.html())
+                        .attr("data-sysid", newIcon.attr("data-sysid"))
+                        .attr("title", newTitle);
+                };
+
+                function clm_save_change(script, table, column, table_ident, iter) {
+                    let state  = $(`#${table_ident}_obr${iter}`).attr("data-sysid") == `bullet-zobrazit` ? 1 : 0;
+
+                    $.get("/auth/set_zobrazeni_sl.pl", {skript: script , tabulka: table, sloupec: column, stav: state });
+                };
+            
+      	    function favourite( id, value ) {
+                var oblibeny_hash = {};
+                var oblibeny_revers = {};
+                for ( var i = 0; i < oblibeny_revers[ oblibeny_hash[ id ] ].length; i++ ) {
+                    var elementId = "fav_" + oblibeny_revers[ oblibeny_hash[ id ] ][ i ];
+                    var oldStar = $( "#" + elementId );
+                    if ( oldStar ) {			
+                        if ( value == 0 ) {
+                            var newStar = $( "<span class=\"uf-icon xs\" role=\"img\" data-sysid=\"hvezda-nesvitici\" data-id=\"2500\" style=\"cursor: pointer;vertical-align: middle;\" onclick=\"void(0);\" aria-label=\"Oblíbený předmět\" alt=\"Oblíbený předmět\" title=\"Oblíbený předmět\" > <svg style=\"--uc-fill-inner:#778899;--_left: 8px;--_top: 8px;--_width: 32px;--_height: 32px;z-index: 0;\" data-size-sysid=\"base\" aria-hidden=\"true\" role=\"img\" ><use xlink:href=\"/icons.svg?1772024892#uc-glyph1541\" /></svg> </span>" );
+                            newStar.attr( "id", elementId );
+                            newStar.on( "click", function () { favourite( id, 1 ); } );
+                            oldStar.replaceWith( newStar );
+                            
+                        }
+                        else {
+                            var newStar = $( "<span class=\"uf-icon xs\" role=\"img\" data-sysid=\"hvezda-svitici\" data-id=\"1029\" style=\"cursor: pointer;vertical-align: middle;\" onclick=\"void(0);\" aria-label=\"Oblíbený předmět\" alt=\"Oblíbený předmět\" title=\"Oblíbený předmět\" > <svg style=\"--uc-fill-inner:#FFA500;--_left: 8px;--_top: 8px;--_width: 32px;--_height: 32px;z-index: 0;\" data-size-sysid=\"base\" aria-hidden=\"true\" role=\"img\" ><use xlink:href=\"/icons.svg?1772024892#uc-glyph1541\" /></svg> </span>" );
+                            newStar.attr( "id", elementId );
+                            newStar.on( "click", function () { favourite( id, 0 ); } );
+                            oldStar.replaceWith( newStar );
+                        }
+                    }
+                }
+                $.post( "https://is.czu.cz/auth/oblibeny_predmet_conf.pl", { user: "852900", "sysid": oblibeny_hash[ id ], "value": value } );
+            }
+// --></script>
+            </head>
+            <body>
+        
+
+
+
+
+<div id="listicka">
+
+      <div id="head">
+<div id="top-nav">
+    <ul>
+        <li><a href="http://www.pef.czu.cz/cs/">PEF</a></li>
+        <li><a href="http://www.af.czu.cz/cs/">FAPPZ</a></li>
+        <li><a href="http://www.tf.czu.cz/cs/">TF</a></li>
+        <li><a href="http://www.fld.czu.cz/cs/">FLD</a></li>
+        <li><a href="http://www.fzp.czu.cz/cs/">FŽP</a></li>
+        <li><a href="http://www.ftz.czu.cz/cs/">FTZ</a></li>
+        <li><a href="http://www.ivp.czu.cz/cs/">IVP</a></li>
+        <li><a href="http://wp.czu.cz/">KONTAKTY</a></li>
+    </ul>
+</div>
+             <div id="svatek"><img class="in-header" src="/img.pl?userunid=83" title="Dnes je" />&nbsp;&nbsp;26. 10. 2026&nbsp; 20:08 - 5. (lichý) výukový týden (ZS 2026/2027)&nbsp;&nbsp;&nbsp;&nbsp;<img class="in-header" src="/img.pl?userunid=84" title="Svátek má" />&nbsp;&nbsp;Erik&nbsp;&nbsp;&nbsp;<a href="https://is.czu.cz/auth/student/terminy_seznam.pl?studium=245351;obdobi=3541;lang=en"><img class="in-header" src="/img.pl?userunid=19204" title="English version" /></a>&nbsp;<a href="https://is.czu.cz/auth/student/terminy_seznam.pl?studium=245351;obdobi=3541;lang=sk"><img class="in-header" src="/img.pl?userunid=19205" title="Slovenská verzia" /></a>&nbsp;</div>
+     </div>
+</div>
+
+<div id="hlavicka">
+
+		<div id="head2">
+			<div id="univerzita">Univerzitní informační systém</div>
+		</div>
+       
+
+</div>
+
+<div id="menu_top">
+		<div id="log">
+		Přihlášen:&nbsp;Matěj Vzorový
+			</div>
+		<div id="ema">
+                        
+
+<span id="navbar-info-text"><a href="/auth/posta/?lang=cz" title="">0</a>&nbsp;<a href="/auth/posta/?lang=cz" title="">zpráv</a></span>
+&nbsp;&nbsp;&nbsp;
+<span id="navbar-info-text"><a href="/auth/dok_server/nove_dok.pl?lang=cz" title="">1</a>&nbsp;<a href="/auth/dok_server/nove_dok.pl?lang=cz" title="">dokument</a></span>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<span id="navbar-info-text"><a href="/auth/todo/?lang=cz" title="">0</a>&nbsp;<a href="/auth/todo/?lang=cz" title="">úkolů</a></span>
+
+		</div>
+		<div id="ikonky">
+			 
+ 
+ 
+ 
+
+<a href="/auth/system/logout.pl?lang=cz" title="Odhlášení"><img class="in-header" src="/img.pl?userunid=2925" /></a>
+		</div>
+</div>
+
+
+
+<div id="base">
+	<div id="base-right">
+		<div id="stranka">
+			
+			
+			
+			<div class="mainpage"><div><div><div><div><div><div><div><div><nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../index.pl?lang=cz" title=""><span class="uf-icon xs" role="img" data-sysid="base-home" data-id="2016" aria-label="Osobní administrativa" alt="Osobní administrativa" title="Osobní administrativa" > <svg style="--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 5;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1481" /></svg> </span></a></li><li class="breadcrumb-item"><a href="./moje_studium.pl?studium=245351;lang=cz" title="">Moje studium</a></li><li class="breadcrumb-item active" aria-current="page"><span >Přihlašování na zkoušky</span></li></ol><div class="searchinbreadcrumbs" data-icon-in-crumbs=""><span class="uf-icon xs" role="img" data-sysid="crumbs-search" data-id="4799" aria-label="Vyhledat" alt="Vyhledat" title="Vyhledat"  data-search-all="false"  > <svg style="--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 5;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1021" /></svg><svg style="--uc-fill-inner:#FFFFFF;--_left: 14px;--_top: 14px;--_width: 20px;--_height: 20px;z-index: 10;" data-size-sysid="decorator" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph104" /></svg><svg style="--uc-fill-inner:#FFFFFF;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 20;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph622" /></svg> </span></div><div class="helpinbreadcrumbs" data-icon-in-crumbs=""><a href="/auth/help.pl?page=8957;back=aHR0cHM6Ly9pcy5jenUuY3ovYXV0aC9zdHVkZW50L3Rlcm1pbnlfc2V6bmFtLnBsP3N0dWRpdW09MjQ1MzUxO29iZG9iaT0zNTQx;lang=cz" class="context-help-invoke" target="_blank" title="Zobrazit nápovědu k aplikaci" data-contextHelpPage="8957"><span class="uf-icon xs" role="img" data-sysid="base-help" data-id="1035" aria-label="" alt="" title="" > <svg style="--uc-fill-inner:#FFFFFF;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 20;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1218" /></svg><svg style="--uc-fill-inner:#231f20;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 5;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1021" /></svg> </span></a></div></nav><div id="titulek"><h1>Portál studenta</h1><div style="font-size: 11px;"><input type="hidden" name="studium" value="245351" />Studium – <b>PEF B-INFOP prez [sem 3, roč 2]</b>, období – <b>ZS 2026/2027 - PEF</b></div><hr class="uisseparator" /></div><table class="portal_menu"><tbody ><tr class="" ><td class="odsazena" align="left"><b><a href="/auth/student/moje_studium.pl?lang=cz" title="Portál studenta">Moje studium</a></b></td><td class="odsazena" align="left"><a href="/auth/student/pruchod_studiem.pl?studium=245351;obdobi=3541;lang=cz" title="Průchod studiem a&nbsp;studijní výsledky (e-index)">E-index</a></td><td class="odsazena" align="left"><a href="/auth/student/spoluzaci.pl?studium=245351;obdobi=3541;lang=cz" title="Moji spolužáci">Moji spolužáci</a></td><td class="odsazena" align="left"><a href="/auth/student/studium.pl?studium=245351;obdobi=3541;lang=cz" title="Informace o&nbsp;mém studiu">Informace o&nbsp;mém studiu</a></td><td class="odsazena" align="left"><a href="/auth/student/mapa_studii.pl?studium=245351;obdobi=3541;lang=cz" title="Mapa mých studií">Mapa mých studií</a></td><td class="odsazena" align="left"><a href="/auth/student/temata_prihlasovani.pl?studium=245351;obdobi=3541;lang=cz" title="Vybrat si témata v&nbsp;rozpisech témat">Rozpisy témat</a></td><td class="odsazena" align="left"><a href="/auth/student/odevzdavarny.pl?studium=245351;obdobi=3541;lang=cz" title="Odevzdávání prací a&nbsp;projektů">Odevzdávárny</a></td><td class="odsazena" align="left"><a href="/auth/studijni/studijni_povinnosti.pl?studium=245351;obdobi=3541;lang=cz" title="Nesplněné studijní povinnosti">Kontrola plánu</a></td><td class="odsazena" align="left"><a href="/auth/student/list.pl?studium=245351;obdobi=3541;lang=cz" title="List záznamníku učitele">List záznamníku učitele</a></td></tr></tbody></table><p></p><b>Přihlašování na zkoušky</b><p></p><div class="small"><span class="small">Tato aplikace umožňuje studentům přihlašovat se ke zkouškám a&nbsp;jiným akcím. S&nbsp;případnými problémy kontaktujte svého <a href="/dok/integratori.pl?lang=cz">systémového integrátora</a>.</span></div><br /><table class="portal_menu" data-pm-selected="1"><tbody ><tr class="" ><td class="odsazena" data-pm-sysid="1" nowrap="1" onclick="" align="left"><b><a href="/auth/student/terminy_seznam.pl?studium=245351;obdobi=3541;zalozka=1;lang=cz">Seznam aktuálních termínů</a></b></td><td class="odsazena" data-pm-sysid="2" nowrap="1" onclick="" align="left"><a href="/auth/student/terminy_seznam.pl?studium=245351;obdobi=3541;zalozka=2;lang=cz">Seznam historických termínů</a></td><td class="odsazena" data-pm-sysid="3" nowrap="1" onclick="" align="left"><a href="/auth/student/terminy_seznam.pl?studium=245351;obdobi=3541;zalozka=3;lang=cz">Seznam předmětů bez termínu</a></td></tr></tbody></table><p></p><form method="post" action="/auth/student/terminy_seznam.pl" enctype="application/x-www-form-urlencoded" name="wqqwqqwwqyw0"><input type="hidden" name="lang" value="cz" /><input type="hidden" name="studium" value="245351" /><input type="hidden" name="obdobi" value="3541" /><table class="form-edit"><tbody ><tr class="" ><td class="odsazena" align="left">Předmět</td><td class="odsazena" align="left"><select name="filtr_predmet" ><option value="0" selected="selected">-- všechny předměty --</option><option value="-1">-- všechny kromě ukončených --</option><option value="501428">Interakce člověk a&nbsp;počítač - INFO3v (EIE61E)</option><option value="523739">Komponentová tvorba SW - INFO3 (EIE60E)</option><option value="821864">Němčina - A1 - 1. semestr (ELXN1E_1)</option><option value="519869">Obecná ekonomie - INFO3 (ENE40E)</option><option value="589973">Užitá matematika pro informatiky - INFO3 (EAE52E)</option></select></td><td class="odsazena" align="left"><input type="submit" name="jen_predmet" value="Omezit"/></td></tr></tbody></table><p></p><input type="hidden" name="zalozka" value="1" /></form><p></p><div style="display:flex;align-items: center; gap:0.5rem"><span class="uf-icon xs" role="img" data-sysid="dekorace-terminy-prihlasene" data-id="2521" aria-label="" alt="" title="" > <svg style="--uc-fill-inner:#d2691e;--_left: 17px;--_top: 0px;--_width: 32px;--_height: 32px;z-index: 10;" data-size-sysid="base" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph110" /></svg><svg style="--uc-fill-inner:#4682B4;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 5;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph324" /></svg> </span><b>Kde jsem přihlášen?</b><p></p></div><div class="small"><span class="small">V&nbsp;této tabulce se zobrazují termíny, na které jste přihlášen, ale také ty, které jsou pro Vás vypsány jako povinné (z&nbsp;těch se nelze odhlásit). Kliknutím na šipku ve sloupci Odhlásit se dostanete na podrobné informace o&nbsp;termínu a&nbsp;odhlášení.</span></div><br /><script type="text/javascript"><!--
+
+		$(document).ready(function() {
+			$("#table_1").columnManager();
+			$("#table_1").before('<div class="clm_main"><b>Zobrazit:</b><span  class="clm_toggle"><span class="uf-icon xs" role="img" data-sysid="bullet-skryt" data-id="1322" style="vertical-align: top;" id="table_1_obr1" aria-label="Skrýt" alt="Skrýt" title="Skrýt" > <svg style="--uc-fill-inner:#008000;--_left: 8px;--_top: 8px;--_width: 32px;--_height: 32px;z-index: 5;" data-size-sysid="base" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1021" /></svg><svg style="--uc-fill-inner:#FFFFFF;--_left: 8px;--_top: 8px;--_width: 32px;--_height: 32px;z-index: 20;" data-size-sysid="base" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph370" /></svg> </span><a href="?lang=cz#" id="table_1_tl1" title="Skrýt">Období</a></span></div>');
+			$("#table_1_tl1, #table_1_obr1").on("click", function(){
+				$("#table_1").toggleColumns([4]);
+				clm_change_image("table_1", 1);
+				
+				return false;
+			});$("#table_1_obr1").css("cursor", "pointer");
+		})
+//--></script><script type="text/javascript"><!--
+
+                $(document).ready(function() {
+$("#table_1_tl1").trigger("click");})
+//--></script><table id="table_1"><thead><tr class="zahlavi"><th class="zahlavi" >Poř.</th><th class="zahlavi" >Kód</th><th class="zahlavi" >Předmět</th><th class="zahlavi" >Období</th><th class="zahlavi" >Datum termínu</th><th class="zahlavi" >Kde</th><th class="zahlavi" >Druh (forma)</th><th class="zahlavi" >Vypsal</th><th class="zahlavi" >Zkoušející</th><th class="zahlavi" >Přihlášeno</th><th class="zahlavi" >Typ termínu</th><th class="zahlavi" >Přihlašování od<br />Přihlašování do<br />Odhlašování do</th><th class="zahlavi" >Info</th><th class="zahlavi" >Odhlásit</th></tr></thead><tbody ><tr class=" lbn" ><td class="odsazena" align="center" colspan="13"><i>Nenalezena žádná vyhovující data.</i></td></tr></tbody></table><p></p><form method="post" action="/auth/student/terminy_seznam.pl" enctype="application/x-www-form-urlencoded" name="wqqwqqwwqyw1"><input type="hidden" name="lang" value="cz" /><input type="hidden" name="studium" value="245351" /><input type="hidden" name="obdobi" value="3541" /><input type="hidden" name="filtr_predmet" value="0" /><input type="hidden" name="tisk" value="1" /></form><br /><p></p><div style="display:flex;align-items: center; gap:0.5rem"><span class="uf-icon xs" role="img" data-sysid="dekorace-terminy-prihlasovaci" data-id="2522" aria-label="" alt="" title="" > <svg style="--uc-fill-inner:#008000;--_left: 18px;--_top: -4px;--_width: 32px;--_height: 32px;z-index: 10;" data-size-sysid="base" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1344" /></svg><svg style="--uc-fill-inner:#4682B4;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 5;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph324" /></svg> </span><b>Kam se mohu přihlásit?</b><p></p></div><div class="small"><span class="small">Tabulka zobrazuje termíny, na které se právě můžete přihlásit nebo na které se budete moci přihlásit v&nbsp;budoucnu, po splnění požadavků na termín. Důvody, které brání v&nbsp;přihlášení, najdete pod druhou ikonou v&nbsp;sloupci Operace. Pokud je plná kapacita termínu, můžete si uvolnění termínu nechat hlídat kliknutím na třetí ikonu ve sloupci Operace.</span></div><br /><div class="small"><span class="small">Pokud nechcete neustále pracovat s&nbsp;celým seznamem zobrazených termínů, můžete vstoupit do Čekárny, kde se zobrazují důvody bránící v&nbsp;přihlášení na termín, a&nbsp;pak pouze zde můžete aktualizovat informace o&nbsp;vybraném termínu.</span></div><br /><script type="text/javascript"><!--
+
+		$(document).ready(function() {
+			$("#table_2").columnManager();
+			$("#table_2").before('<div class="clm_main"><b>Zobrazit:</b><span  class="clm_toggle"><span class="uf-icon xs" role="img" data-sysid="bullet-skryt" data-id="1322" style="vertical-align: top;" id="table_2_obr1" aria-label="Skrýt" alt="Skrýt" title="Skrýt" > <svg style="--uc-fill-inner:#008000;--_left: 8px;--_top: 8px;--_width: 32px;--_height: 32px;z-index: 5;" data-size-sysid="base" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1021" /></svg><svg style="--uc-fill-inner:#FFFFFF;--_left: 8px;--_top: 8px;--_width: 32px;--_height: 32px;z-index: 20;" data-size-sysid="base" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph370" /></svg> </span><a href="?lang=cz#" id="table_2_tl1" title="Skrýt">Období</a></span></div>');
+			$("#table_2_tl1, #table_2_obr1").on("click", function(){
+				$("#table_2").toggleColumns([5]);
+				clm_change_image("table_2", 1);
+				
+				return false;
+			});$("#table_2_obr1").css("cursor", "pointer");
+		})
+//--></script><script type="text/javascript"><!--
+
+                $(document).ready(function() {
+$("#table_2_tl1").trigger("click");})
+//--></script><table id="table_2"><thead><tr class="zahlavi"><th class="zahlavi" >Poř.</th><th class="zahlavi" >Stav</th><th class="zahlavi" >Kód</th><th class="zahlavi" >Předmět</th><th class="zahlavi" >Období</th><th class="zahlavi" >Datum termínu</th><th class="zahlavi" >Kde</th><th class="zahlavi" >Druh (forma)</th><th class="zahlavi" >Vypsal</th><th class="zahlavi" >Zkoušející</th><th class="zahlavi" >Přihlášeno</th><th class="zahlavi" >Typ termínu</th><th class="zahlavi" >Přihlašování od<br />Přihlašování do<br />Odhlašování do</th><th class="zahlavi" >Operace</th><th class="zahlavi" >Přihlásit</th></tr></thead><tbody ><tr class=" lbn" ><td class="odsazena" align="center" colspan="13"><i>Nenalezena žádná vyhovující data.</i></td></tr></tbody></table><p></p><form method="post" action="/auth/student/terminy_seznam.pl" enctype="application/x-www-form-urlencoded" name="wqqwqqwwqyw2"><input type="hidden" name="lang" value="cz" /><input type="hidden" name="studium" value="245351" /><input type="hidden" name="obdobi" value="3541" /><input type="hidden" name="filtr_predmet" value="0" /><input type="hidden" name="tisk" value="2" /></form><br /><p></p><div style="display:flex;align-items: center; gap:0.5rem"><span class="uf-icon xs" role="img" data-sysid="dekorace-terminy-neprihlasovaci" data-id="2523" aria-label="" alt="" title="" > <svg style="--uc-fill-inner:#4682B4;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 5;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph324" /></svg><svg style="--uc-fill-inner:#FF0000;--_left: 19px;--_top: -3px;--_width: 32px;--_height: 32px;z-index: 10;" data-size-sysid="base" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1126" /></svg> </span><b>Kam se přihlásit nemohu?</b><p></p></div><div class="small"><span class="small">Tabulka zobrazuje termíny, na které se nemůžete přihlásit. Důvod, který
+v&nbsp;přihlášení brání, můžete zobrazit kliknutím na druhou ikonou ve
+sloupci Operace. Důvodem může být například nevyhovující typ termínu, 
+uplynulá lhůta pro přihlašování, úspěšná známka u&nbsp;předmětu.</span></div><br /><script type="text/javascript"><!--
+
+		$(document).ready(function() {
+			$("#table_3").columnManager();
+			$("#table_3").before('<div class="clm_main"><b>Zobrazit:</b><span  class="clm_toggle"><span class="uf-icon xs" role="img" data-sysid="bullet-skryt" data-id="1322" style="vertical-align: top;" id="table_3_obr1" aria-label="Skrýt" alt="Skrýt" title="Skrýt" > <svg style="--uc-fill-inner:#008000;--_left: 8px;--_top: 8px;--_width: 32px;--_height: 32px;z-index: 5;" data-size-sysid="base" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1021" /></svg><svg style="--uc-fill-inner:#FFFFFF;--_left: 8px;--_top: 8px;--_width: 32px;--_height: 32px;z-index: 20;" data-size-sysid="base" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph370" /></svg> </span><a href="?lang=cz#" id="table_3_tl1" title="Skrýt">Období</a></span></div>');
+			$("#table_3_tl1, #table_3_obr1").on("click", function(){
+				$("#table_3").toggleColumns([4]);
+				clm_change_image("table_3", 1);
+				
+				return false;
+			});$("#table_3_obr1").css("cursor", "pointer");
+		})
+//--></script><script type="text/javascript"><!--
+
+                $(document).ready(function() {
+$("#table_3_tl1").trigger("click");})
+//--></script><table id="table_3"><thead><tr class="zahlavi"><th class="zahlavi" >Poř.</th><th class="zahlavi" >Kód</th><th class="zahlavi" >Předmět</th><th class="zahlavi" >Období</th><th class="zahlavi" >Datum termínu</th><th class="zahlavi" >Kde</th><th class="zahlavi" >Druh (forma)</th><th class="zahlavi" >Vypsal</th><th class="zahlavi" >Zkoušející</th><th class="zahlavi" >Přihlášeno</th><th class="zahlavi" >Typ termínu</th><th class="zahlavi" >Přihlašování od<br />Přihlašování do<br />Odhlašování do</th><th class="zahlavi" >Operace</th></tr></thead><tbody ><tr class=" lbn" ><td class="odsazena" align="center" colspan="13"><i>Nenalezena žádná vyhovující data.</i></td></tr></tbody></table><p></p><div class="uisLegend"><div class="uisLegendTitle"><a href="javascript:void(0)">Legenda</a> (otevře/zavře se po kliknutí)</div><div class="uisLegendContent"><table><tbody ><tr class="" ><td class="odsazena" valign="top" align="left"><table><tbody ><tr class="" ><td class="odsazena" align="left"><span class="uf-icon xs" role="img" data-sysid="termin-radny" data-id="2227" aria-label="řádný" alt="řádný" title="řádný" > <svg style="--uc-fill-inner:#FFFFFF;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 20;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph393" /></svg><svg style="--uc-fill-inner:#008000;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 5;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1021" /></svg> </span></td><td class="odsazena" align="left">řádný</td></tr><tr class="" ><td class="odsazena" align="left"><span class="uf-icon xs" role="img" data-sysid="termin-opravny-1" data-id="2230" aria-label="1. opravný" alt="1. opravný" title="1. opravný" > <svg style="--uc-fill-inner:#FFD700;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 5;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1021" /></svg><svg style="--uc-fill-inner:#FFFFFF;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 20;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1240" /></svg> </span></td><td class="odsazena" align="left">1. opravný</td></tr><tr class="" ><td class="odsazena" align="left"><span class="uf-icon xs" role="img" data-sysid="termin-opravny-2" data-id="2231" aria-label="2. opravný" alt="2. opravný" title="2. opravný" > <svg style="--uc-fill-inner:#FFFFFF;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 20;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1242" /></svg><svg style="--uc-fill-inner:#ff4500;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 5;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1021" /></svg> </span></td><td class="odsazena" align="left">2. opravný</td></tr><tr class="" ><td class="odsazena" align="left"><span class="uf-icon xs" role="img" data-sysid="termin-povinny" data-id="2232" aria-label="povinný" alt="povinný" title="povinný" > <svg style="--uc-fill-inner:#FFFFFF;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 20;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph362" /></svg><svg style="--uc-fill-inner:#191970;--_left: 0px;--_top: 0px;--_width: 48px;--_height: 48px;z-index: 5;" data-size-sysid="fullsize" aria-hidden="true" role="img" ><use xlink:href="/icons.svg?1772024892#uc-glyph1021" /></svg> </span></td><td class="odsazena" align="left">povinný</td></tr></tbody></table></td></tr></tbody></table><p></p></div></div><div class="pseudostrap-activated"></div></div></div></div></div></div></div></div></div></div>
+			
+		</div>
+	</div>
+
+</div>
+
+
+<script async src="//www.googletagmanager.com/gtag/js?id=G-LR46VWWNJK=study.czu.cz;studuj.czu.cz;www.fld.czu.cz;www.czu.cz;www.pef.czu.cz;www.fzp.czu.cz;www.tf.czu.cz;www.ftz.czu.cz;www.fappz.czu.cz;www.its.czu.cz;www.ivp.czu.cz;agroden.cz;universityin.eu"></script><script>
+window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments)};gtag('js', new Date());
+gtag('consent', 'default', {'ad_storage': 'denied', 'analytics_storage': 'denied' });
+gtag('config','G-LR46VWWNJK', {'lang':'cs-CZ','transaction_id':'754385134','user_id':'a9445be1-b4c2-11f1-a2f2-edfc7a782bbd','linker': { 'domains': [ 'study.czu.cz','studuj.czu.cz','www.fld.czu.cz','www.czu.cz','www.pef.czu.cz','www.fzp.czu.cz','www.tf.czu.cz','www.ftz.czu.cz','www.fappz.czu.cz','www.its.czu.cz','www.ivp.czu.cz','agroden.cz','universityin.eu' ] }});gtag('config','AW-10864430950', {'lang':'cs-CZ','transaction_id':'754385134','user_id':'a9445be1-b4c2-11f1-a2f2-edfc7a782bbd','linker': { 'domains': [ 'study.czu.cz','studuj.czu.cz','www.fld.czu.cz','www.czu.cz','www.pef.czu.cz','www.fzp.czu.cz','www.tf.czu.cz','www.ftz.czu.cz','www.fappz.czu.cz','www.its.czu.cz','www.ivp.czu.cz','agroden.cz','universityin.eu' ] }});gtag('config','G-TF6Q7G10B1', {'lang':'cs-CZ','transaction_id':'754385134','user_id':'a9445be1-b4c2-11f1-a2f2-edfc7a782bbd'});</script><div id="uis-control-data" data-nove_ikonky="1" data-uis_ang_lokalizace="GB" data-stat_tel_predvolba="+420" data-cookie_cooperation="CZUEU_CONSENT2=1:none,3:track,5:third,7:all" data-module_cookiebar="2"></div></body></html>

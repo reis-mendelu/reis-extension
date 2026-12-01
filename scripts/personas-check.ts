@@ -1,6 +1,6 @@
 import 'dotenv/config';
-import { installNodeRuntime } from './lib/nodeRuntime';
-import { isLogin } from './lib/isLogin';
+import { createCookieFetch, installNodeRuntime } from './lib/nodeRuntime';
+import { IS_HOST, isLogin } from './lib/isLogin';
 import { courseStats, personaStats, personaVerdict, type PersonaRow } from './lib/personaStats';
 
 /**
@@ -34,7 +34,8 @@ async function main() {
   }
 
   process.stderr.write('[personas] logging in to IS…\n');
-  await installNodeRuntime(await isLogin());
+  const cookieHeader = await isLogin();
+  await installNodeRuntime({ host: IS_HOST, fetch: createCookieFetch(cookieHeader, IS_HOST) });
   // After the runtime: @/api modules need its DOM and fetch at import time.
   const { loadOptions, loadYear1Groups } = await import('@/api/impersonation/options');
   const { fetchImpersonation } = await import('@/api/impersonation/fetchImpersonation');

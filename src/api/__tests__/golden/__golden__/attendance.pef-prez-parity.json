@@ -1,0 +1,29 @@
+{
+  "result": {
+    "EBC-PS": [
+      {
+        "label": "EBC-PS Cv Čt 15.00-16.50 Q01.48",
+        "records": [
+          {
+            "date": "24. 9. 2026",
+            "room": "Q01.48",
+            "status": "present",
+            "time": "15.00-16.50"
+          },
+          {
+            "date": "1. 10. 2026",
+            "room": "Q01.48",
+            "status": "present",
+            "time": "15.00-16.50"
+          },
+          {
+            "date": "8. 10. 2026",
+            "room": "Q01.48",
+            "status": "present",
+            "time": "15.00-16.50"
+          }
+        ]
+      }
+    ]
+  }
+}

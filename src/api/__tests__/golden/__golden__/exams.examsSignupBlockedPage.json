@@ -1,0 +1,48 @@
+{
+  "result": [
+    {
+      "code": "ETWHZ",
+      "id": "ETWHZ",
+      "name": "Etologie a welfare hospodářských zvířat",
+      "nameCs": "Etologie a welfare hospodářských zvířat",
+      "sections": [
+        {
+          "id": "ETWHZ-zápis-na-cvičení",
+          "name": "Zápis na cvičení",
+          "nameCs": "Zápis na cvičení",
+          "status": "open",
+          "terms": [
+            {
+              "attemptTypes": [
+                "regular",
+                "retake1"
+              ],
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=900001;studium=100001;obdobi=800;zobraz_duvod=1;lang=cz",
+              "canRegisterNow": false,
+              "cannotRegister": true,
+              "capacity": {
+                "occupied": 46,
+                "raw": "46/46",
+                "total": 46
+              },
+              "date": "13.11.2026",
+              "deregistrationDeadline": "12.11.2026 09:00",
+              "detailUrl": "https://is.mendelu.cz/auth/student/terminy_info.pl?termin=900001;studium=100001;obdobi=800;lang=cz",
+              "full": true,
+              "id": "900001",
+              "registrationEnd": "12.11.2026 09:00",
+              "registrationStart": "30.10.2026 13:00",
+              "room": "ZOO Vyškov",
+              "roomCs": "ZOO Vyškov",
+              "teacher": "J. Novák",
+              "teacherId": "12345",
+              "time": "10:00"
+            }
+          ],
+          "type": "test"
+        }
+      ],
+      "version": 1
+    }
+  ]
+}

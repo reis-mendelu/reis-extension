@@ -1,0 +1,28 @@
+{
+  "result": {
+    "files": [
+      {
+        "author": "J. Vyučující",
+        "date": "25.09.2026",
+        "file_comment": "",
+        "file_name": "Zadani_seminarnich_praci",
+        "files": [
+          {
+            "filename": "Zadani_seminarnich_praci.pdf",
+            "link": "https://is.mendelu.cz/auth/dok_server/slozka.pl?download=700011;id=900001;z=1;lang=cz",
+            "name": "Zadani_seminarnich_praci",
+            "type": "pdf"
+          }
+        ],
+        "modified": "25.09.2026",
+        "subfolder": "",
+        "title": "Zadani_seminarnich_praci"
+      }
+    ],
+    "paginationLinks": [
+      "slozka.pl?id=900001;on=0;lang=cz"
+    ],
+    "paginationTruncated": false,
+    "totalRecords": 11
+  }
+}

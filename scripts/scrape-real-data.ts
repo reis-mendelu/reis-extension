@@ -1,8 +1,8 @@
 import 'dotenv/config';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { installNodeRuntime } from './lib/nodeRuntime';
-import { isLogin } from './lib/isLogin';
+import { createCookieFetch, installNodeRuntime } from './lib/nodeRuntime';
+import { IS_HOST, isLogin } from './lib/isLogin';
 import { firstPages, laterPages, type Page } from './lib/isHtmlPages';
 
 const OUT = resolve(process.cwd(), 'public/dev-real-data.json');
@@ -62,7 +62,7 @@ async function main() {
   process.stderr.write('[scrape] logging in…\n');
   const cookieHeader = await isLogin();
   process.stderr.write('[scrape] session acquired, collecting data…\n');
-  await installNodeRuntime(cookieHeader);
+  await installNodeRuntime({ host: IS_HOST, fetch: createCookieFetch(cookieHeader, IS_HOST) });
   if (dumpHtml) await dumpRawHtml();
   const { collectRealData } = await import('./lib/collectRealData');
   const data = await collectRealData();
