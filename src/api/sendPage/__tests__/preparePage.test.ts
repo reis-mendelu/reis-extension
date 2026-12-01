@@ -1,0 +1,64 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { preparePage } from '../preparePage';
+import { gunzipText } from '../gzip';
+
+const { fetchWithAuth } = vi.hoisted(() => ({ fetchWithAuth: vi.fn() }));
+vi.mock('../../client', async (orig) => ({
+  ...(await orig<typeof import('../../client')>()),
+  fetchWithAuth,
+}));
+vi.mock('../../user', () => ({ getUserId: async () => '654321' }));
+vi.mock('../../../utils/userParams', () => ({
+  getUserParams: async () => ({
+    studium: '123456',
+    obdobi: '987',
+    fullName: 'Jana Testovací',
+    studentId: '654321',
+    username: 'xtestova',
+    email: 'xtestova@mendelu.cz',
+  }),
+}));
+
+const html = (body: string) => new Response(`<html><head></head><body>${body}</body></html>`);
+
+function b64ToBytes(b64: string): Uint8Array<ArrayBuffer> {
+  const bin = atob(b64);
+  const out = new Uint8Array(new ArrayBuffer(bin.length));
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+describe('preparePage', () => {
+  beforeEach(() => fetchWithAuth.mockReset());
+
+  it("fetches the screen's IS page again, cleans it and gzips exactly what it shows", async () => {
+    fetchWithAuth.mockResolvedValue(html('<p>Jana Testovací (654321)</p>'));
+    const r = await preparePage('exams');
+    expect(fetchWithAuth.mock.calls[0]![0]).toContain(
+      '/auth/student/terminy_seznam.pl?studium=123456'
+    );
+    if (!r.ok) throw new Error(r.reason);
+    expect(r.prepared.html).not.toMatch(/Testovací|654321/);
+    expect(r.prepared.removed).toMatchObject({ name: true, studentId: true });
+    expect(await gunzipText(b64ToBytes(r.prepared.gzipBase64))).toBe(r.prepared.html);
+  });
+
+  it('posts the timetable form as HTML, not the JSON the sync reads', async () => {
+    fetchWithAuth.mockResolvedValue(html('<table></table>'));
+    await preparePage('schedule');
+    const [url, init] = fetchWithAuth.mock.calls[0]!;
+    expect(url).toContain('/auth/katalog/rozvrhy_view.pl');
+    expect(init.method).toBe('POST');
+    expect(String(init.body)).toContain('format=html');
+  });
+
+  it("IS's login form is a lapsed session, never a page to send", async () => {
+    fetchWithAuth.mockResolvedValue(html('<input name="credential_1" type="password">'));
+    expect(await preparePage('subjects')).toEqual({ ok: false, reason: 'signedOut' });
+  });
+
+  it('a failed fetch is a failure, not an empty page', async () => {
+    fetchWithAuth.mockResolvedValue(new Response('', { status: 502 }));
+    expect(await preparePage('studyPlan')).toEqual({ ok: false, reason: 'failed' });
+  });
+});
