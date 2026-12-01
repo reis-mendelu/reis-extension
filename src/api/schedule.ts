@@ -3,6 +3,7 @@ import { getUserId } from './user';
 import { getScheduleFormat } from '../utils/date';
 import { getUserParams } from '../utils/userParams';
 import { logError } from '../utils/reportError';
+import { isLoginForm } from './isPage';
 import type { BlockLesson, ScheduleData } from '../types/schedule';
 
 const SCHEDULE_URL = `${BASE_URL}/auth/katalog/rozvrhy_view.pl`;
@@ -25,7 +26,9 @@ export const NO_RESULTS_MARKERS = [
 
 export async function fetchWeekSchedule(
   specific?: { start: Date; end: Date },
-  lang: string = 'cz'
+  lang: string = 'cz',
+  /** Told when IS answered with a page reIS cannot read (not the login form). */
+  onUnreadable?: () => void
 ): Promise<BlockLesson[] | null> {
   const isLang = lang;
   const userId = await getUserId();
@@ -96,6 +99,7 @@ export async function fetchWeekSchedule(
       // [] for both is what let a broken fetch wipe a real timetable.
       // Fixtures: src/api/__tests__/fixtures/is-rozvrh-no-results{,-en}.html
       if (NO_RESULTS_MARKERS.some((marker) => text.includes(marker))) return [];
+      if (!isLoginForm(text)) onUnreadable?.();
       logError('Api.fetchWeekSchedule:nonJson', new Error('Non-JSON schedule response'), {
         lang,
         contentType,
@@ -151,14 +155,17 @@ export function mergeDualLanguageLessons(
  * that over the good cached copy. `null` is what every caller already treats as
  * "failed, keep what is cached" (see scheduleDualLanguage.test.ts).
  */
-export async function fetchDualLanguageSchedule(dateRange: {
-  start: Date;
-  end: Date;
-}): Promise<BlockLesson[] | null> {
+export async function fetchDualLanguageSchedule(
+  dateRange: {
+    start: Date;
+    end: Date;
+  },
+  onUnreadable?: () => void
+): Promise<BlockLesson[] | null> {
   try {
     // Fetch both languages in parallel
     const [czLessons, enLessons] = await Promise.all([
-      fetchWeekSchedule(dateRange, 'cz'),
+      fetchWeekSchedule(dateRange, 'cz', onUnreadable),
       fetchWeekSchedule(dateRange, 'en'),
     ]);
 

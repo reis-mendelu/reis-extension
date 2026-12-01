@@ -1,5 +1,6 @@
 import { fetchWithAuth, BASE_URL } from './client';
 import { logError } from '../utils/reportError';
+import { isLoginForm } from './isPage';
 import {
   parseOdevzdavarnyPage,
   parsePeriodIds,
@@ -40,7 +41,8 @@ export function odevzdavarnyListUrl(studium: string, obdobi: string): string {
 async function fetchLang(
   studium: string,
   obdobi: string,
-  lang: 'cz' | 'en'
+  lang: 'cz' | 'en',
+  onUnreadable?: () => void
 ): Promise<{ rows: ParsedOdevzdavarna[]; periods: string[] } | null> {
   try {
     const url = `${BASE_URL}/auth/student/odevzdavarny.pl?studium=${studium};obdobi=${obdobi};lang=${lang}`;
@@ -52,7 +54,10 @@ async function fetchLang(
     const html = await res.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const rows = parseOdevzdavarnyPage(doc, lang);
-    if (!rows) throw new Error('Unrecognised odevzdavarny page');
+    if (!rows) {
+      if (!isLoginForm(html)) onUnreadable?.();
+      throw new Error('Unrecognised odevzdavarny page');
+    }
     return { rows, periods: parsePeriodIds(doc) };
   } catch (error) {
     logError('Api.fetchOdevzdavarnyLang', error, { lang });
@@ -76,10 +81,12 @@ export interface OdevzdavarnyResult {
  */
 export async function fetchOdevzdavarny(
   studium: string,
-  obdobi: string
+  obdobi: string,
+  /** Told when the Czech page is one reIS cannot read (not the login form). */
+  onUnreadable?: () => void
 ): Promise<OdevzdavarnyResult | null> {
   const [czPage, enPage] = await Promise.all([
-    fetchLang(studium, obdobi, 'cz'),
+    fetchLang(studium, obdobi, 'cz', onUnreadable),
     fetchLang(studium, obdobi, 'en'),
   ]);
 

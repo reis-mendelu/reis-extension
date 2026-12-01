@@ -23,10 +23,11 @@ export function previousPeriod(periods: string[], obdobi: string): string | null
  */
 export async function syncOdevzdavarny(
   studium: string,
-  obdobi: string
+  obdobi: string,
+  onUnreadable?: () => void
 ): Promise<OdevzdavarnyResult | null> {
   const key = `${studium}_${obdobi}`;
-  const current = await fetchOdevzdavarny(studium, obdobi);
+  const current = await fetchOdevzdavarny(studium, obdobi, onUnreadable);
   if (!current) return null;
 
   let previousRows: Odevzdavarna[] = [];

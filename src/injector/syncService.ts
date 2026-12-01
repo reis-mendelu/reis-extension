@@ -28,6 +28,8 @@ import {
 import { enrichExamsWithDurations } from '../services/sync/examDurations';
 import type { ExamSubject } from '../types/exams';
 import { fetchFullSemesterSchedule } from './dataFetchers';
+import { createUnreadableRun } from './unreadableRun';
+import { isUnreadable } from '../api/isPage';
 import { sendToIframe } from './iframeManager';
 import { TTL, ttlGated, isFresh, markFetched, resetSyncTtl } from './syncTtl';
 import type { SyncedData } from '../types/messages';
@@ -138,12 +140,18 @@ export async function syncAllData() {
     // Which core fetches actually ran, as opposed to being TTL-skipped — both
     // come back null, and only a fetch that ran can say IS was unreachable.
     const attempted = new Set<'schedule' | 'subjects' | 'studyPlan'>();
+    const pages = createUnreadableRun();
 
     // Phase 2a: Start subjects early — fast fetch (explicit obdobi prevents session-state coupling)
     const subjectsPromise = ttlGated('subjects', TTL.DAILY, !!cachedData.subjects, () => {
       attempted.add('subjects');
-      return fetchDualLanguageSubjects(studium || undefined, userParams?.obdobi || undefined);
+      return fetchDualLanguageSubjects(
+        studium || undefined,
+        userParams?.obdobi || undefined,
+        pages.onUnreadable('subjects')
+      );
     }).then((result) => {
+      if (result) pages.read('subjects');
       if (result)
         traceSubjectsAnswer(
           Object.keys(result.subjects?.data ?? {}).length,
@@ -164,9 +172,10 @@ export async function syncAllData() {
     const studyPlanPromise = studium
       ? ttlGated('studyPlan', TTL.SEMESTER, !!cachedData.studyPlan, () => {
           attempted.add('studyPlan');
-          return fetchDualLanguageStudyPlan(studium);
+          return fetchDualLanguageStudyPlan(studium, pages.onUnreadable('studyPlan'));
         }).then((plan) => {
           if (plan) {
+            pages.read('studyPlan');
             traceStudyPlanAnswer(plan.cz, userParams);
             if (live()) cachedData = { ...cachedData, studyPlan: plan };
             // Data only, no arrival flag: see SyncDomain. A null here is
@@ -224,19 +233,22 @@ export async function syncAllData() {
 
     const odevzdavarnyPromise =
       studium && userParams?.obdobi
-        ? syncOdevzdavarny(studium, userParams.obdobi).then((result) => {
-            if (result) {
-              // The period travels with the list it was read for, never with
-              // a cached one: a failed read must not say the period was read.
-              if (live())
-                cachedData = {
-                  ...cachedData,
-                  odevzdavarny: result.assignments,
-                  odevzdavarnyObdobi: userParams.obdobi,
-                };
+        ? syncOdevzdavarny(studium, userParams.obdobi, pages.onUnreadable('odevzdavarny')).then(
+            (result) => {
+              if (result) {
+                pages.read('odevzdavarny');
+                // The period travels with the list it was read for, never with
+                // a cached one: a failed read must not say the period was read.
+                if (live())
+                  cachedData = {
+                    ...cachedData,
+                    odevzdavarny: result.assignments,
+                    odevzdavarnyObdobi: userParams.obdobi,
+                  };
+              }
+              return result;
             }
-            return result;
-          })
+          )
         : Promise.resolve(null);
 
     // Phase 2b: Full schedule + exams in parallel (subjects/studyPlan/studyStats re-uses already-started promises)
@@ -244,8 +256,9 @@ export async function syncAllData() {
     // moment it resolves. These two are the screens a student opens first.
     const schedulePromise = ttlGated('schedule', TTL.SEMESTER, !!cachedData.schedule, () => {
       attempted.add('schedule');
-      return fetchFullSemesterSchedule();
+      return fetchFullSemesterSchedule(pages.onUnreadable('schedule'));
     }).then((value) => {
+      if (value) pages.read('schedule');
       if (value && value.length > 0) {
         if (live()) cachedData = { ...cachedData, schedule: value };
         pushEarly({ schedule: value, loaded: ['schedule'] });
@@ -269,6 +282,7 @@ export async function syncAllData() {
     // deadlines are the two things that genuinely move within a day.
     const examsPromise = fetchDualLanguageExams().then((value) => {
       traceExamsAnswer(value.length, userParams);
+      pages.read('exams');
       if (value.length > 0) {
         if (live()) cachedData = { ...cachedData, exams: value };
         pushEarly({ exams: value, loaded: ['exams'] });
@@ -315,6 +329,7 @@ export async function syncAllData() {
     const core = { schedule: fullSchedule, subjects, studyPlan };
     const ran = [...attempted].map((k) => core[k]);
     const reachedNothing = exams.status === 'rejected' && ran.length > 0 && !ran.some(answered);
+    if (exams.status === 'rejected' && isUnreadable(exams.reason)) pages.onUnreadable('exams')();
 
     // Falls back to the retained copy when the past-subject fetch was skipped as
     // fresh, so a subjects refresh still gets its merge.
@@ -451,6 +466,7 @@ export async function syncAllData() {
         Messages.syncUpdate({
           ...cachedData,
           isSyncing: false,
+          ...pages.message(),
           ...(reachedNothing ? { error: 'IS Mendelu unreachable' } : {}),
         })
       );
