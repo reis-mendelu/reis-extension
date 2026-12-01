@@ -96,6 +96,14 @@ const PHONE_ONLY: Record<string, string> = {
   screen_library: 'src/test/guards/desktopHasNoLibraryBooking.test.ts',
 };
 
+/**
+ * Screens outside both UI trees, so this guard does not hold them. `screen_popup`
+ * is the extension's toolbar popup (spec 2026-12-01, "Counting"): its own
+ * entrypoint, beside the iframe app rather than in it, and a phone has no
+ * toolbar. Its call and its own pin come with the popup (that spec's PR 4).
+ */
+const OUTSIDE_TREES = ['screen_popup'];
+
 describe('screen counters fire on both trees', () => {
   it('an empty extension list is only for a phone-only surface with a recorded decision', () => {
     const empty = Object.entries(SCREENS)
@@ -109,7 +117,9 @@ describe('screen counters fire on both trees', () => {
   });
 
   it('every screen_* label the client sends is pinned here', () => {
-    const sent = FEATURE_SIGNALS.filter((s) => s.startsWith('screen_')).sort();
+    const sent = FEATURE_SIGNALS.filter(
+      (s) => s.startsWith('screen_') && !OUTSIDE_TREES.includes(s)
+    ).sort();
     expect(Object.keys(SCREENS).sort()).toEqual(sent);
   });
 

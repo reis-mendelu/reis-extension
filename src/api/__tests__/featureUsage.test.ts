@@ -81,7 +81,7 @@ describe('featureUsage', () => {
     useAppStore.setState({ demoMode: false });
   });
 
-  // VŠE at launch: the school sends reIS nothing, a screen signal included.
+  // The per-school VŠE build: it sends reIS nothing, a screen signal included.
   it('sends nothing for a school without usage counts', async () => {
     school.s.counts = false;
 

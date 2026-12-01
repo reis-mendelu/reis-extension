@@ -1272,6 +1272,15 @@
     "urlHint": "https://…",
     "urlInvalid": "Enter an http:// or https:// link",
     "statsTab": "Statistics",
+    "installs": {
+      "title": "Installs by school",
+      "note": "Distinct installs that opened reIS in that period, not people. Under 5 is not shown.",
+      "school": "School",
+      "today": "Today",
+      "d7": "7 days",
+      "d30": "30 days",
+      "under5": "< 5"
+    },
     "school": {
       "title": "For the school",
       "week": "Week {from} – {to}",
@@ -1339,6 +1348,11 @@
       "signalProjectDataOpened": "Click on “Data for your project” on a submission box",
       "signalStoreReviewAskedExam": "Store rating asked after an exam registration (mobile app only)",
       "signalStoreReviewAskedFile": "Store rating asked after reading files (mobile app only)",
+      "signalScreenPopup": "Toolbar popup opened (extension only)",
+      "signalPopupOpenIs": "\"Open reIS in IS\" tapped in the extension popup",
+      "signalSchoolEnabled": "reIS switched on for another school from the school picker",
+      "signalPageSent": "IS page reIS cannot read sent to reIS",
+      "signalSchoolPagesSent": "Every page reIS reads at the school sent",
       "signalShare": "{pct}% of daily installs",
       "signalShareHint": "An average day over 30 days: of the installs that opened reIS that day, how many also opened this. The calendar is the phone’s start screen, so it is near 100% there.",
       "signalInstalls": "installs",

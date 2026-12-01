@@ -15,6 +15,7 @@ import { SocietyAccountsPanel } from './SocietyAccountsPanel';
 import { SocietiesPanel } from './SocietiesPanel';
 import { ChangeMyPasswordForm } from './ChangeMyPasswordForm';
 import { AdminStatsPanel } from './AdminStatsPanel';
+import { SchoolInstallsCard } from './SchoolInstallsCard';
 import { AdminQuestionsPanel } from './AdminQuestionsPanel';
 
 /**
@@ -37,6 +38,7 @@ export function AdminConsole() {
   const isReisAdmin = useAppStore((s) => s.adminRole === 'reis_admin');
   const unread = useAppStore((s) => s.suggestionsUnread);
   const loadAdminStats = useAppStore((s) => s.loadAdminStats);
+  const loadAdminSchoolInstalls = useAppStore((s) => s.loadAdminSchoolInstalls);
   const loadAdminQuestions = useAppStore((s) => s.loadAdminQuestions);
   const loadAdminStudyAids = useAppStore((s) => s.loadAdminStudyAids);
   const [pane, setPane] = useState<'events' | 'suggestions' | 'accounts' | 'stats' | 'questions'>(
@@ -122,6 +124,7 @@ export function AdminConsole() {
                 aria-selected={pane === 'stats'}
                 onClick={() => {
                   void loadAdminStats();
+                  void loadAdminSchoolInstalls();
                   setPane('stats');
                 }}
                 className={`tab flex-1 ${pane === 'stats' ? 'tab-active font-semibold' : 'text-base-content'}`}
@@ -156,7 +159,19 @@ export function AdminConsole() {
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto p-2">
             {isReisAdmin && pane === 'suggestions' && <SuggestionsInbox />}
-            {isReisAdmin && pane === 'stats' && <AdminStatsPanel />}
+            {/* Installs per school on top: desktop only (schoolInstallsIsDesktopOnly.test.ts). */}
+            {isReisAdmin && pane === 'stats' && (
+              <>
+                <SchoolInstallsCard />
+                {/* Its ↻ refreshes the card above it too. */}
+                <AdminStatsPanel
+                  onReload={() => {
+                    void loadAdminStats();
+                    void loadAdminSchoolInstalls();
+                  }}
+                />
+              </>
+            )}
             {isReisAdmin && pane === 'questions' && (
               <div className="mx-auto w-full max-w-2xl">
                 <AdminQuestionsPanel />

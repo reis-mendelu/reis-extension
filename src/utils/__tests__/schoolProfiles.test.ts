@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_FEATURES, SCHOOL_PROFILES, isSchoolId } from '../schoolProfiles';
+import {
+  ALL_FEATURES,
+  COUNTED_AT_EVERY_SCHOOL,
+  SCHOOL_PROFILES,
+  isSchoolId,
+} from '../schoolProfiles';
 import { currentSchool, schoolFor } from '../school';
 
 const featuresOf = (id: keyof typeof SCHOOL_PROFILES) =>
@@ -10,10 +15,12 @@ describe('school profiles', () => {
     expect(featuresOf('mendelu')).toEqual([...ALL_FEATURES]);
   });
 
+  // General UIS: none of the MENDELU-only features, only the daily count and
+  // reports that every school has (spec 2026-12-01, Q9).
   it.each(['vse', 'czu'] as const)(
     '%s has only general UIS: none of the MENDELU-only features',
     (id) => {
-      expect(featuresOf(id)).toEqual([]);
+      expect(featuresOf(id)).toEqual([...COUNTED_AT_EVERY_SCHOOL]);
     }
   );
 
@@ -45,7 +52,7 @@ describe('school profiles', () => {
   it('gives every other school general UIS only, and no listing of its own but VŠE', () => {
     for (const p of Object.values(SCHOOL_PROFILES)) {
       if (p.id === 'mendelu') continue;
-      expect(featuresOf(p.id), p.id).toEqual([]);
+      expect(featuresOf(p.id), p.id).toEqual([...COUNTED_AT_EVERY_SCHOOL]);
       expect(p.emailDomain, p.id).toBeNull();
       if (p.id !== 'vse') expect(p.listing, p.id).toBeNull();
     }

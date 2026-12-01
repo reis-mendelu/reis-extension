@@ -103,7 +103,7 @@ describe('feedback', () => {
     useAppStore.setState({ demoMode: false });
   });
 
-  // VŠE at launch: the school sends reIS nothing, so the count is not even
+  // The per-school VŠE build (utils/school.ts): it sends reIS nothing, so the count is not even
   // attempted against the build's cut-off Supabase host.
   it('sends nothing for a school without usage counts', async () => {
     school.s.id = 'vse';
@@ -160,6 +160,34 @@ describe('feedback', () => {
       p_app_version: '5.4.1',
     });
   });
+
+  // Every UIS school sends the daily count since December 2026 (spec Q9), but
+  // outside MENDELU with the school label only: a ČZU "PEF" is not MENDELU's
+  // PEF, and nothing else derived from the student goes over the wire. The
+  // database drops them too; this pins that the device never sends them.
+  it.each(['czu', 'vse', 'stuba'])(
+    'sends no faculty or programme from %s, only the school',
+    async (id) => {
+      school.s.id = id;
+      getUserParams.mockResolvedValueOnce({
+        studentId: '123456',
+        facultyLabel: 'PEF',
+        facultyId: '',
+        studyProgram: 'B-OI-ZBOI',
+      });
+
+      await trackDailyUsage();
+
+      expect(rpc).toHaveBeenCalledWith('track_daily_usage_v2', {
+        p_student_id: 'install-1',
+        p_school: id,
+        p_faculty: null,
+        p_platform: 'extension',
+        p_programme: null,
+        p_app_version: '5.4.1',
+      });
+    }
+  );
 
   // The release a device runs is one more GROUP label: every install of a
   // release reports the same string, so it says which build, not who.

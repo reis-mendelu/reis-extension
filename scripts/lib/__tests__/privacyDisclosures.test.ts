@@ -8,7 +8,11 @@ import {
   PLATFORM_PERMISSIONS,
   SCHOOL_LISTING_FLOWS,
 } from '../../../privacy/disclosures';
-import { ALL_FEATURES, SCHOOL_PROFILES } from '../../../src/utils/schoolProfiles';
+import {
+  ALL_FEATURES,
+  SCHOOL_PROFILES,
+  perSchoolBuildFeatures,
+} from '../../../src/utils/schoolProfiles';
 import { REIS_CONTACT_EMAIL } from '../../../src/utils/reisContact';
 
 const ROOT = resolve(__dirname, '../../..');
@@ -51,8 +55,12 @@ describe('school listings', () => {
       const flows = SCHOOL_LISTING_FLOWS[id] ?? [];
       for (const flow of flows) expect(FLOWS.map((f) => f.id)).toContain(flow);
       if (flows.length === 0) {
+        // The listing build's features, not the one-listing profile's: at
+        // runtime VŠE sends the daily count and reports (spec Q9), its own
+        // build never does (utils/school.ts).
+        const features = perSchoolBuildFeatures(profile);
         expect(
-          ALL_FEATURES.filter((f) => profile.features[f]),
+          ALL_FEATURES.filter((f) => features[f]),
           `${profile.listing?.privacyPolicyDoc} says ${profile.name} sends nothing`
         ).toEqual([]);
       }

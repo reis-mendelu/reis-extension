@@ -8,6 +8,8 @@ const fetchUsageProgrammes = vi.hoisted(() => vi.fn());
 vi.mock('../../../api/usageProgrammes', () => ({ fetchUsageProgrammes }));
 const fetchSchoolStats = vi.hoisted(() => vi.fn());
 vi.mock('../../../api/schoolStats', () => ({ fetchSchoolStats }));
+const fetchSchoolInstalls = vi.hoisted(() => vi.fn());
+vi.mock('../../../api/schoolInstalls', () => ({ fetchSchoolInstalls }));
 
 import { useAppStore } from '../../useAppStore';
 
@@ -27,7 +29,9 @@ describe('createAdminStatsSlice', () => {
     fetchUsageRetention.mockReset().mockResolvedValue(null);
     fetchUsageProgrammes.mockReset().mockResolvedValue(null);
     fetchSchoolStats.mockReset().mockResolvedValue(null);
+    fetchSchoolInstalls.mockReset().mockResolvedValue(null);
     useAppStore.setState({
+      adminSchoolInstalls: null,
       adminSchoolStats: null,
       adminRetention: null,
       adminProgrammes: null,
@@ -47,6 +51,39 @@ describe('createAdminStatsSlice', () => {
     await useAppStore.getState().loadAdminStats();
     await vi.waitFor(() => expect(fetchSchoolStats).toHaveBeenCalledTimes(2));
     expect(useAppStore.getState().adminSchoolStats).toBe(school);
+  });
+
+  // The installs card is on the desktop console only, and the phone console
+  // shares loadAdminStats: it must not pay for a read it never shows.
+  it('loads installs per school only when asked, and a failed read keeps what is shown', async () => {
+    await useAppStore.getState().loadAdminStats();
+    expect(fetchSchoolInstalls).not.toHaveBeenCalled();
+
+    const installs = { schools: [{ school: 'vse', today: 5, d7: 9, d30: 12 }] };
+    fetchSchoolInstalls.mockResolvedValueOnce(installs);
+    await useAppStore.getState().loadAdminSchoolInstalls();
+    expect(useAppStore.getState().adminSchoolInstalls).toBe(installs);
+
+    await useAppStore.getState().loadAdminSchoolInstalls();
+    expect(useAppStore.getState().adminSchoolInstalls).toBe(installs);
+  });
+
+  // The tab and the ↻ both load it: an older answer landing last must not
+  // replace a newer one.
+  it('keeps the newest installs answer when two reads overlap', async () => {
+    let answerFirst: (v: unknown) => void = () => {};
+    const older = { schools: [{ school: 'vse', today: 1, d7: 1, d30: 1 }] };
+    const newer = { schools: [{ school: 'vse', today: 7, d7: 7, d30: 7 }] };
+    fetchSchoolInstalls
+      .mockImplementationOnce(() => new Promise((r) => (answerFirst = r)))
+      .mockResolvedValueOnce(newer);
+
+    const first = useAppStore.getState().loadAdminSchoolInstalls();
+    await useAppStore.getState().loadAdminSchoolInstalls();
+    answerFirst(older);
+    await first;
+
+    expect(useAppStore.getState().adminSchoolInstalls).toBe(newer);
   });
 
   it('asks for today when no day is picked', async () => {
