@@ -32,6 +32,12 @@ describe('the whole-school send is extension-only', () => {
     expect(read('components/AppOverlays.tsx')).toContain('<SchoolPagesDialog');
   });
 
+  it('the sheet says it is extension-only and points here', () => {
+    expect(read('components/SendPage/SchoolPagesDialog.tsx')).toContain(
+      'schoolPagesAreExtensionOnly.test.ts'
+    );
+  });
+
   it('the row shows at a derived school only', () => {
     expect(read('components/Sidebar/Profile/SchoolPagesRow.tsx')).toContain(
       "currentSchool.tier !== 'derived'"
