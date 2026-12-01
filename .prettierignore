@@ -55,3 +55,5 @@ scripts/replay-dumps/**
 **/__golden__/**
 # Written by `npm run check:manifest -- --write` in the form the check reads.
 scripts/manifest-baseline.json
+# Real built manifests of past releases (manifestPermissions.test.ts), kept as wxt wrote them.
+scripts/lib/__tests__/fixtures/manifests/**
