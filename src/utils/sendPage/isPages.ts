@@ -20,6 +20,8 @@ export interface IsPageContext {
   obdobi: string;
   /** IS's person id of the student; only the timetable needs it. */
   userId: string | null;
+  /** A subject's folder (dok_server), for `files`. Only ever an IS page of this school. */
+  folderUrl?: string;
 }
 
 /**
@@ -46,7 +48,10 @@ export function isPageRequest(page: IsPageId, c: IsPageContext): IsPageRequest |
         url: `${o}/auth/katalog/rozvrhy_view.pl?lang=cz`,
         method: 'POST',
         body,
-        open: `${o}/auth/katalog/rozvrhy_view.pl?rozvrh_student=${c.userId};lang=cz`,
+        // IS's own "Rozvrh" link from the student portal, as IS writes it (the
+        // second `?` included): ČZU's moje_studium.pl, research/czu-dump, Oct
+        // 2026. `format=html` is the same listing the POST above asks for.
+        open: `${o}/auth/katalog/rozvrhy_view.pl?rozvrh_student_obec=1?zobraz=1;format=html;rozvrh_student=${c.userId};lang=cz`,
       };
     }
     case 'exams':
@@ -57,6 +62,11 @@ export function isPageRequest(page: IsPageId, c: IsPageContext): IsPageRequest |
       return get(
         `${o}/auth/studijni/studijni_povinnosti.pl?studium=${s};${STUDY_PLAN_SORT_PARAM};lang=cz`
       );
+    case 'files': {
+      const url = c.folderUrl;
+      if (!url || !url.startsWith(`${o}/`)) return null;
+      return get(url);
+    }
     case 'odevzdavarny':
       return get(`${o}/auth/student/odevzdavarny.pl?studium=${s};obdobi=${c.obdobi};lang=cz`);
   }

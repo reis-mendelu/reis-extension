@@ -49,7 +49,24 @@ describe('preparePage', () => {
     const [url, init] = fetchWithAuth.mock.calls[0]!;
     expect(url).toContain('/auth/katalog/rozvrhy_view.pl');
     expect(init.method).toBe('POST');
-    expect(String(init.body)).toContain('format=html');
+    // A plain string: it crosses postMessage to the content script in the
+    // extension, and URLSearchParams cannot be structured-cloned.
+    expect(typeof init.body).toBe('string');
+    expect(() => structuredClone(init)).not.toThrow();
+    expect(init.body).toContain('format=html');
+    expect(init.headers).toEqual({ 'Content-Type': 'application/x-www-form-urlencoded' });
+  });
+
+  it("a subject's folder is sent only from this school's IS", async () => {
+    fetchWithAuth.mockResolvedValue(html('<table></table>'));
+    expect(await preparePage('files', 'https://evil.example/x')).toEqual({
+      ok: false,
+      reason: 'failed',
+    });
+    expect(fetchWithAuth).not.toHaveBeenCalled();
+    const folder = 'https://is.mendelu.cz/auth/dok_server/slozka.pl?id=1;lang=cz';
+    expect((await preparePage('files', folder)).ok).toBe(true);
+    expect(fetchWithAuth.mock.calls[0]![0]).toBe(folder);
   });
 
   it("IS's login form is a lapsed session, never a page to send", async () => {

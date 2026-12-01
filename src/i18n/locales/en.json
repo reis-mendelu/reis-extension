@@ -1896,6 +1896,8 @@
     "unreadable": {
       "title": "reIS can't read this at your school yet",
       "body": "IS sent the page, but reIS doesn't understand it yet. Open it in IS directly, or send it to us and we'll teach reIS to read it.",
+      "titleBroken": "reIS couldn't read this IS page",
+      "bodyBroken": "IS sent the page, but reIS couldn't make sense of it this time. Open it in IS directly, or send it to us and we'll fix it.",
       "openInIs": "Open in IS",
       "send": "Send us this page"
     },
@@ -1904,7 +1906,8 @@
       "exams": "Exams",
       "subjects": "Subjects",
       "studyPlan": "Study plan",
-      "odevzdavarny": "Submission boxes"
+      "odevzdavarny": "Submission boxes",
+      "files": "Subject files"
     },
     "consent": {
       "title": "Send a page from IS",

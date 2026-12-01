@@ -1,4 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { currentSchool } from '../../../utils/school';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { useAppStore } from '../../../store/useAppStore';
 import { UnreadablePage } from '../UnreadablePage';
@@ -45,9 +46,20 @@ describe('UnreadablePage', () => {
     requestDataConsent.mockResolvedValue(true);
   });
 
-  it('says reIS cannot read the page, links to IS and offers to send it', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('at MENDELU the page is a breakage of ours, at a derived school "zatím neumíme"', () => {
+    const { unmount } = render(<UnreadablePage page="exams" />);
+    expect(screen.getByText('Tuhle stránku z IS jsme nepřečetli')).toBeTruthy();
+    expect(screen.queryByText('U vaší školy to zatím neumíme')).toBeNull();
+    unmount();
+    vi.spyOn(currentSchool, 'tier', 'get').mockReturnValue('derived');
     render(<UnreadablePage page="exams" />);
     expect(screen.getByText('U vaší školy to zatím neumíme')).toBeTruthy();
+  });
+
+  it('links to the page in IS and offers to send it', () => {
+    render(<UnreadablePage page="exams" />);
     const link = screen.getByRole('link', { name: /Otevřít v IS/ });
     expect(link.getAttribute('href')).toContain('/auth/student/terminy_seznam.pl?studium=1');
     expect(screen.getByRole('button', { name: /Poslat nám tuto stránku/ })).toBeTruthy();

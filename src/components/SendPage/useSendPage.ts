@@ -15,7 +15,7 @@ export type SendPageState =
  * render). A newer start or a reset makes an older result stale, so a slow
  * fetch cannot bring back a page the student already cancelled.
  */
-export function useSendPage(page: IsPageId | null) {
+export function useSendPage(page: IsPageId | null, folderUrl?: string) {
   const [state, setState] = useState<SendPageState>({ status: 'idle' });
   const latest = useRef(0);
 
@@ -23,12 +23,12 @@ export function useSendPage(page: IsPageId | null) {
     if (!page) return;
     const mine = ++latest.current;
     setState({ status: 'preparing' });
-    const r = await preparePage(page);
+    const r = await preparePage(page, folderUrl);
     if (mine !== latest.current) return;
     setState(
       r.ok ? { status: 'ready', prepared: r.prepared } : { status: 'failed', reason: r.reason }
     );
-  }, [page]);
+  }, [page, folderUrl]);
 
   const reset = useCallback(() => {
     latest.current++;

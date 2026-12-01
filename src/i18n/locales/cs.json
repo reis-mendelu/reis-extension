@@ -1896,6 +1896,8 @@
     "unreadable": {
       "title": "U vaší školy to zatím neumíme",
       "body": "IS stránku poslal, ale reIS jí zatím nerozumí. Otevři si ji přímo v IS, nebo nám ji pošli a reIS ji naučíme číst.",
+      "titleBroken": "Tuhle stránku z IS jsme nepřečetli",
+      "bodyBroken": "IS stránku poslal, ale reIS jí tentokrát nerozuměl. Otevři si ji přímo v IS, nebo nám ji pošli a opravíme to.",
       "openInIs": "Otevřít v IS",
       "send": "Poslat nám tuto stránku"
     },
@@ -1904,7 +1906,8 @@
       "exams": "Zkoušky",
       "subjects": "Předměty",
       "studyPlan": "Studijní plán",
-      "odevzdavarny": "Odevzdávárny"
+      "odevzdavarny": "Odevzdávárny",
+      "files": "Soubory předmětu"
     },
     "consent": {
       "title": "Poslat stránku z IS",

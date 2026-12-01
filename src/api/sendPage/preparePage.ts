@@ -31,7 +31,7 @@ export type PrepareResult =
  * sync does), cleans it on the device and compresses it. Sends nothing: the
  * student sees the result and decides (UIS spec §5.2–5.4).
  */
-export async function preparePage(page: IsPageId): Promise<PrepareResult> {
+export async function preparePage(page: IsPageId, folderUrl?: string): Promise<PrepareResult> {
   try {
     const params = await getUserParams();
     if (!params?.studium) return { ok: false, reason: 'failed' };
@@ -39,11 +39,20 @@ export async function preparePage(page: IsPageId): Promise<PrepareResult> {
       studium: params.studium,
       obdobi: params.obdobi,
       userId: page === 'schedule' ? params.studentId || (await getUserId()) : null,
+      folderUrl,
     });
     if (!request) return { ok: false, reason: 'failed' };
+    // A string body with its type said out loud: in the extension this request
+    // crosses postMessage to the content script, and URLSearchParams cannot be
+    // cloned (the sync's own POST never crosses it: it runs in the content script).
     const res = await fetchWithAuth(request.url, {
       method: request.method,
-      ...(request.body ? { body: request.body } : {}),
+      ...(request.body
+        ? {
+            body: request.body.toString(),
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          }
+        : {}),
     });
     if (!res.ok) return { ok: false, reason: 'failed' };
     const raw = await res.text();

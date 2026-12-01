@@ -1,11 +1,10 @@
-import { useState } from 'react';
-import { ExternalLink, FileQuestion, Send } from 'lucide-react';
+import { ExternalLink, FileQuestion } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useAppStore } from '../../store/useAppStore';
 import { isPageRequest } from '../../utils/sendPage/isPages';
+import { currentSchool } from '../../utils/school';
 import type { IsPageId } from '../../types/messages/base';
-import { SendPageDialog } from './SendPageDialog';
-import { useSendPage } from './useSendPage';
+import { SendPageButton } from './SendPageButton';
 
 /**
  * "reIS could not read the page", as opposed to "IS says you have nothing"
@@ -19,8 +18,9 @@ export function UnreadablePage({ page, className = '' }: { page: IsPageId; class
   const studium = useAppStore((s) => s.studiumId);
   const obdobi = useAppStore((s) => s.obdobiId);
   const studentId = useAppStore((s) => s.studentId);
-  const send = useSendPage(page);
-  const [open, setOpen] = useState(false);
+  // A school we only derive from the shared UIS logic is told "zatím neumíme";
+  // at MENDELU (and a verified school) the same state is a breakage of ours.
+  const derived = currentSchool.tier === 'derived';
   const link = studium
     ? isPageRequest(page, { studium, obdobi: obdobi ?? '', userId: studentId || null })?.open
     : undefined;
@@ -34,21 +34,13 @@ export function UnreadablePage({ page, className = '' }: { page: IsPageId; class
         <FileQuestion size={28} aria-hidden />
       </div>
       <h2 className="font-display text-lg font-bold text-base-content">
-        {t('sendPage.unreadable.title')}
+        {t(derived ? 'sendPage.unreadable.title' : 'sendPage.unreadable.titleBroken')}
       </h2>
-      <p className="max-w-xs text-sm text-base-content/70">{t('sendPage.unreadable.body')}</p>
+      <p className="max-w-xs text-sm text-base-content/70">
+        {t(derived ? 'sendPage.unreadable.body' : 'sendPage.unreadable.bodyBroken')}
+      </p>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <button
-          type="button"
-          className="btn btn-primary btn-sm gap-2"
-          onClick={() => {
-            setOpen(true);
-            void send.start();
-          }}
-        >
-          <Send size={16} aria-hidden />
-          {t('sendPage.unreadable.send')}
-        </button>
+        <SendPageButton page={page} />
         {link && (
           <a
             href={link}
@@ -61,17 +53,6 @@ export function UnreadablePage({ page, className = '' }: { page: IsPageId; class
           </a>
         )}
       </div>
-      {open && (
-        <SendPageDialog
-          page={page}
-          state={send.state}
-          onRetry={() => void send.start()}
-          onClose={() => {
-            send.reset();
-            setOpen(false);
-          }}
-        />
-      )}
     </div>
   );
 }
