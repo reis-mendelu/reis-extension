@@ -1953,7 +1953,6 @@
       "row": "Help reIS with your school",
       "title": "Send your school's pages?",
       "preparing": "Loading the pages from IS and cleaning them… {done} of {total}",
-      "pages": "Pages: {list}.",
       "line": "Without your name, student number or other people's names. Deleted within 30 days.",
       "pick": "Page",
       "none": "No page could be loaded from IS. Try again.",

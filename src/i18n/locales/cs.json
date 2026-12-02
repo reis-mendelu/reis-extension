@@ -1953,7 +1953,6 @@
       "row": "Pomozte reIS s vaší školou",
       "title": "Poslat stránky vaší školy?",
       "preparing": "Načítám stránky z IS a čistím je… {done} z {total}",
-      "pages": "Stránky: {list}.",
       "line": "Bez tvého jména, čísla studia a jmen lidí. Smažeme je do 30 dnů.",
       "pick": "Stránka",
       "none": "Žádnou stránku se nepodařilo načíst z IS. Zkus to znovu.",

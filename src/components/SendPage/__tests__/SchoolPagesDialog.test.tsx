@@ -56,10 +56,17 @@ describe('SchoolPagesDialog', () => {
     });
     render(<SchoolPagesDialog />);
     expect(screen.getByText('Poslat stránky vaší školy?')).toBeTruthy();
-    expect(screen.getByText('Stránky: Zkoušky, Moje studium.')).toBeTruthy();
+    expect(
+      screen.getByText('Bez tvého jména, čísla studia a jmen lidí. Smažeme je do 30 dnů.')
+    ).toBeTruthy();
     expect(screen.queryByTestId('send-page-preview')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Zobrazit, co odešleme' }));
     expect(screen.getByTestId('send-page-preview')).toBeTruthy();
+    // The preview's picker is where the pages are named.
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual([
+      'Zkoušky',
+      'Moje studium',
+    ]);
     expect(submitSuggestion).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Odeslat' }));

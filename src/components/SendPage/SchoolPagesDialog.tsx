@@ -136,9 +136,6 @@ export function SchoolPagesDialog() {
           {state.status === 'ready' && (
             <div data-testid="school-pages-summary" className="space-y-2">
               <p>{t('sendPage.school.line')}</p>
-              <p className="text-base-content/80">
-                {t('sendPage.school.pages', { list: names.join(', ') })}
-              </p>
               <button
                 type="button"
                 className="btn btn-sm btn-ghost gap-2 px-2 text-base-content"
