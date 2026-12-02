@@ -17,14 +17,9 @@
       "internalID": "6800000049",
       "localizations": [
         {
-          "description": "Odznak podporovatele reIS na 30 dní.",
-          "displayName": "Podpora reIS 49 Kč",
+          "description": "Poděkování za podporu reIS. Odznak na 30 dní.",
+          "displayName": "Odznak podporovatele (30 dní)",
           "locale": "cs"
-        },
-        {
-          "description": "A reIS supporter badge for 30 days.",
-          "displayName": "Support reIS 49 CZK",
-          "locale": "en_US"
         }
       ],
       "productID": "cz.reis.app.support.49",
@@ -37,14 +32,9 @@
       "internalID": "6800000099",
       "localizations": [
         {
-          "description": "Odznak podporovatele reIS na 30 dní.",
-          "displayName": "Podpora reIS 99 Kč",
+          "description": "Poděkování za podporu reIS. Odznak na 30 dní.",
+          "displayName": "Odznak podporovatele (30 dní)",
           "locale": "cs"
-        },
-        {
-          "description": "A reIS supporter badge for 30 days.",
-          "displayName": "Support reIS 99 CZK",
-          "locale": "en_US"
         }
       ],
       "productID": "cz.reis.app.support.99",
@@ -57,14 +47,9 @@
       "internalID": "6800000249",
       "localizations": [
         {
-          "description": "Odznak podporovatele reIS na 30 dní.",
-          "displayName": "Podpora reIS 249 Kč",
+          "description": "Poděkování za podporu reIS. Odznak na 30 dní.",
+          "displayName": "Odznak podporovatele (30 dní)",
           "locale": "cs"
-        },
-        {
-          "description": "A reIS supporter badge for 30 days.",
-          "displayName": "Support reIS 249 CZK",
-          "locale": "en_US"
         }
       ],
       "productID": "cz.reis.app.support.249",
