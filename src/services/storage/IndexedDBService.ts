@@ -172,6 +172,14 @@ export const SUPPORTER_UNTIL_KEY = 'supporter_until';
  */
 export const SUPPORT_GRANTED_KEY = 'supporter_granted';
 
+/**
+ * The `meta` key holding Podpořit reIS's Novinky-row log (the launch row, the
+ * appeal's asks, the expiry notice; see `mobile/supportAppeal.ts`). Per
+ * install, nothing about the student, and spared by `clearAll`: a sign-out
+ * must not buy four more asks.
+ */
+export const SUPPORT_APPEAL_KEY = 'support_appeal';
+
 /** The `meta` keys that outlive a sign-out. */
 const PER_INSTALL_META_KEYS = [
   INSTALL_ID_KEY,
@@ -179,6 +187,7 @@ const PER_INSTALL_META_KEYS = [
   CRITICAL_POPUP_KEY,
   SUPPORTER_UNTIL_KEY,
   SUPPORT_GRANTED_KEY,
+  SUPPORT_APPEAL_KEY,
 ];
 
 // True for the "database connection is closing" / InvalidStateError family that

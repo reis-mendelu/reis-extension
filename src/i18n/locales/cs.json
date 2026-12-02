@@ -1807,7 +1807,15 @@
       "deferred": "Platba prošla. Odznak se ukáže při příštím otevření reISu.",
       "pending": "Platba čeká na potvrzení v obchodě.",
       "failed": "Nákup se nepovedl. Zkus to znovu.",
-      "badgeLabel": "Podporovatel reIS"
+      "badgeLabel": "Podporovatel reIS",
+      "row": {
+        "launch": "reIS teď můžeš podpořit",
+        "appeal": "Pomáhá ti reIS? Můžeš ho podpořit.",
+        "expiry": "Tvůj odznak vypršel. Díky za podporu.",
+        "support": "Podpořit",
+        "renew": "Obnovit",
+        "later": "Teď ne"
+      }
     }
   },
   "session": {

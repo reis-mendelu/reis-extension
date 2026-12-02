@@ -3,8 +3,14 @@
  * src/mobile/novinkyNotifications feeds it the rows Novinky shows (the same
  * builders) and the ids it notified before.
  *
- * Every row is notified once (the 1:1 model agreed 2026-11-17). Rows the
- * student has already seen in Novinky are recorded and not posted. The first
+ * Every news row is notified once (the 1:1 model agreed 2026-11-17). Rows the
+ * student has already seen in Novinky are recorded and not posted.
+ *
+ * Rows the device makes for itself are never posted, deliberately: "Nová
+ * verze reISu", the console's questions, and Podpořit reIS's launch row,
+ * appeal and expiry notice (Dominik, 2026-12-02: an ask for money is never a
+ * lock-screen notification). None of them is an input here (guard:
+ * podporitRowsStayInNovinky.test.ts). The first
  * run has no record: everything on screen then is recorded silently, or the
  * update that brings this would post a backlog.
  */

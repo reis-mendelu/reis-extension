@@ -6,6 +6,7 @@ import { useDeadlineAlerts } from '../../../hooks/useDeadlineAlerts';
 import { useQuestions } from '../../../hooks/useQuestions';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { usePartnerInternships } from '../../../hooks/usePartnerInternships';
+import { visibleSupportRow } from '../../../utils/supportRowVisible';
 
 /**
  * The header's three buttons: vývěska, search, notifications.
@@ -42,6 +43,12 @@ export function HeaderActions({ leading }: { leading?: ReactNode }) {
   const hasInternships = usePartnerInternships().length > 0;
   // "Nová verze reISu" (phone only): one until Novinky is opened with it in.
   const appUpdateUnseen = useAppStore((s) => !!s.appUpdate && s.appUpdate.id !== s.appUpdateSeenId);
+  // Podpořit reIS's Novinky row (phone only): one per ask, until Novinky is
+  // opened with it in.
+  const supportRowUnseen = useAppStore((s) => {
+    const row = visibleSupportRow(s);
+    return !!row && row.id !== s.supportRowSeenId;
+  });
 
   // Deadlines count too, exactly as they do on desktop's NotificationFeed. The
   // calendar used to carry them in a strip above the day chips; that strip is
@@ -53,7 +60,8 @@ export function HeaderActions({ leading }: { leading?: ReactNode }) {
     notifications.filter((n) => !readIds.has(n.id)).length +
     unseenCount +
     questions.badge +
-    (appUpdateUnseen ? 1 : 0);
+    (appUpdateUnseen ? 1 : 0) +
+    (supportRowUnseen ? 1 : 0);
 
   const openBulletin = () => {
     // pushSheet, not the old `bulletinExpanded` flag: that flag was only read

@@ -31,6 +31,11 @@ const PHONE_FILES = [
   'src/mobile/purchasesNative.ts',
   'src/mobile/purchasesDevStub.ts',
   'capacitor/startApp.ts',
+  // Step 2: the support rows in Novinky and the bell's count of them.
+  'src/components/mobile/sheets/SupportAppealRow.tsx',
+  'src/components/mobile/sheets/NotificationsSheet.tsx',
+  'src/components/mobile/screens/HeaderActions.tsx',
+  'src/mobile/supportAppeal.ts',
 ];
 
 /**
@@ -38,7 +43,12 @@ const PHONE_FILES = [
  * only the product TYPE from mobile/purchases) and the sheet kind in the
  * union. Nothing on the desktop tree reads either.
  */
-const SHARED_STATE = new Set(['src/store/slices/createSupportSlice.ts', 'src/store/types.ts']);
+const SHARED_STATE = new Set([
+  'src/store/slices/createSupportSlice.ts',
+  'src/store/types.ts',
+  // Step 2's render gate: a row and the clock in, shown or not out, no UI.
+  'src/utils/supportRowVisible.ts',
+]);
 
 const root = process.cwd();
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
@@ -71,7 +81,7 @@ describe('Podpořit reIS is phone-only', () => {
       .map(rel)
       .filter((p) => !phoneTree(p) && !SHARED_STATE.has(p))
       .filter((p) =>
-        /SupportChip|SupporterHeart|SupportSheet|mobile\/support'|mobile\/purchases|kind: 'support'/.test(
+        /SupportChip|SupporterHeart|SupportSheet|SupportAppealRow|visibleSupportRow|supportRow|mobile\/support(Appeal)?'|mobile\/purchases|kind: 'support'/.test(
           read(p)
         )
       );
@@ -82,6 +92,21 @@ describe('Podpořit reIS is phone-only', () => {
     expect(read('src/store/slices/createSupportSlice.ts')).toMatch(
       /^import type \{ SupportProduct \} from '\.\.\/\.\.\/mobile\/purchases';$/m
     );
+  });
+
+  it("the phone's Novinky has the support row, and its bell counts it", () => {
+    expect(read('src/components/mobile/sheets/NotificationsSheet.tsx')).toContain(
+      '<SupportAppealRow />'
+    );
+    expect(read('src/components/mobile/screens/HeaderActions.tsx')).toContain('supportRowSeenId');
+  });
+
+  it.each([
+    'src/components/Notifications/NotificationDropdown.tsx',
+    'src/components/NotificationFeed.tsx',
+    'src/components/Notifications/NotificationRow.tsx',
+  ])("the extension's bell (%s) has no support row", (file) => {
+    expect(read(file)).not.toMatch(/SupportAppeal|supportRow|supportAppeal/);
   });
 
   it('the extension profile popup has no support link', () => {
