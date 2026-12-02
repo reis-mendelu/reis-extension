@@ -38,4 +38,82 @@ describe('SemesterSection: a ČZU catalogue under a fulfilled group', () => {
     await userEvent.click(screen.getByRole('button', { name: /\(38\)/ }));
     expect(screen.getAllByTestId('row')).toHaveLength(8 + 30);
   });
+
+  // A fulfilled MENDELU zaměření group: its untaken placeholders (EBC-ZB…) and
+  // the subjects of zaměření the student did not pick were hidden as rows, and
+  // must not come back inside the fold.
+  it('folds only what the rows would show', async () => {
+    const row = (code: string, taken: boolean): SubjectStatus => ({
+      id: code,
+      code,
+      name: code,
+      credits: 5,
+      type: 'zk',
+      isEnrolled: false,
+      isFulfilled: taken,
+      enrollmentCount: taken ? 1 : 0,
+      rawStatusText: taken ? 'SPLNĚNO' : 'NEZAPSÁNO',
+    });
+    render(
+      <SemesterSection
+        block={{
+          title: '5. semestr',
+          groups: [
+            {
+              name: 'Skupina předmětů povinně volitelných (min. 1 př.)',
+              statusDescription: 'SPLNĚNA',
+              minCount: 1,
+              subjects: [
+                row('EBC-A', true),
+                row('EBC-ZBX', false),
+                row('EBC-UNPICKED', false),
+                row('EBC-FREE', false),
+              ],
+            },
+          ],
+        }}
+        open
+        subjectToZameranis={new Map([['EBC-UNPICKED', ['Jiné zaměření']]])}
+        pickedZameranis={new Set(['Moje zaměření'])}
+        onToggle={() => {}}
+        onOpenSubject={() => {}}
+        onSearchSubject={() => {}}
+      />
+    );
+    await userEvent.click(screen.getByRole('button', { name: /\(1\)/ }));
+    expect(screen.getAllByTestId('row').map((r) => r.textContent)).toEqual(['EBC-A', 'EBC-FREE']);
+  });
+
+  it('draws no fold when every folded row would be hidden', () => {
+    const placeholder: SubjectStatus = {
+      id: 'z',
+      code: 'EBC-ZBY',
+      name: 'zaměření: Y',
+      credits: 0,
+      type: '',
+      isEnrolled: false,
+      isFulfilled: false,
+      enrollmentCount: 0,
+      rawStatusText: '',
+    };
+    render(
+      <SemesterSection
+        block={{
+          title: '5. semestr',
+          groups: [
+            {
+              name: 'Skupina předmětů povinně volitelných (min. 1 př.)',
+              statusDescription: 'SPLNĚNA',
+              subjects: [{ ...placeholder, code: 'EBC-B', isFulfilled: true }, placeholder],
+            },
+          ],
+        }}
+        open
+        onToggle={() => {}}
+        onOpenSubject={() => {}}
+        onSearchSubject={() => {}}
+      />
+    );
+    expect(screen.queryByRole('button', { name: /\(\d+\)/ })).toBeNull();
+  });
 });

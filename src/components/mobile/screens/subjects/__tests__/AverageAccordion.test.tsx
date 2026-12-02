@@ -63,6 +63,14 @@ describe('AverageAccordion type scale', () => {
     expect(screen.queryByText('–')).not.toBeInTheDocument();
   });
 
+  it('shows the semester average when IS gives one', () => {
+    const graded = { ...stats, currentSemester: { gpa: 1.8 } } as unknown as StudyStats;
+    render(<AverageAccordion studyStats={graded} comparison={comparison} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Studijní průměr' }));
+    expect(screen.getByText('Tento semestr')).toBeInTheDocument();
+    expect(screen.getByText('1,80')).toBeInTheDocument();
+  });
+
   it('sets the top-tier sentence at body size too', () => {
     openCard({ ...comparison, rank: 70, percentile: 10 });
     expect(screen.getByText('Jsi v top 10 % ročníku.')).toHaveClass('text-sm');

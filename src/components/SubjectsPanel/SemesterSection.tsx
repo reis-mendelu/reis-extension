@@ -169,8 +169,13 @@ export function SemesterSection({
             const visible = visibleByGroup[gi];
             const showPickPrompt = visible.length === 0 && groupNeedsPrompt(group);
             // A group with nothing studied still shows when it has options.
-            const options = split[gi].options;
-            if (visible.length === 0 && !showPickPrompt && !options) return null;
+            // The rows' own visibility rule: an untaken zaměření placeholder or
+            // a subject of an unpicked zaměření stays hidden inside the fold too.
+            const options = split[gi]?.options?.filter((s) =>
+              isSubjectVisible(s, subjectToZameranis, pickedZameranis)
+            );
+            const hasOptions = !!options && options.length > 0;
+            if (visible.length === 0 && !showPickPrompt && !hasOptions) return null;
             const statusText = (group.statusDescription || '').trim();
             const statusIsFulfilled = isGroupStatusFulfilled(statusText);
             const statusCls = statusIsFulfilled
@@ -231,7 +236,7 @@ export function SemesterSection({
                     </div>
                   )
                 )}
-                {options && (
+                {hasOptions && options && (
                   <GroupOptions options={options} renderRow={(s) => renderRow(s, false)} />
                 )}
               </div>
