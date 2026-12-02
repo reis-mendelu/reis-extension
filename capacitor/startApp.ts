@@ -24,7 +24,7 @@ import { startBackgroundCheck } from '@/mobile/backgroundCheckNative';
 import { installNovinkyNotifications } from '@/mobile/novinkyNotifications';
 import { installDeadlineReminders } from '@/mobile/deadlineReminders';
 import { checkAppUpdate } from '@/mobile/appUpdate';
-import { loadSupport, recoverSupportPurchases } from '@/mobile/support';
+import { installSupport } from '@/mobile/supportResume';
 import {
   askAfterFirstRegistration,
   refreshNotificationStatus,
@@ -118,10 +118,11 @@ export async function startApp({ demo }: { demo: boolean }): Promise<void> {
   // reopen too. Nothing above sets the calendar's day, so nothing races it.
   installCalendarResumeReset();
 
-  // Podpořit reIS: the kept badge and the store's products. Before the demo
-  // return: App Review signs in through the demo and must be able to find and
-  // buy the products. No products, no chip (the store is the switch).
-  void loadSupport();
+  // Podpořit reIS: the kept badge, the store's products, and a resume listener
+  // of its own. Before the demo return: App Review signs in through the demo
+  // and must be able to find and buy the products. No products, no chip (the
+  // store is the switch).
+  installSupport();
 
   // Demo data is seeded, static and complete. Syncing would only produce
   // failed IS requests, and fetchWithAuth throws DemoModeError anyway.
@@ -202,12 +203,5 @@ export async function startApp({ demo }: { demo: boolean }): Promise<void> {
     void trackDailyUsage();
     void noteAppUsedToday();
     void checkAppUpdate();
-    // Products that did not load at boot (offline, the store slow to answer)
-    // get another chance, so the Podpořit chip is not gone for the session.
-    // A payment approved while reIS was away shows here: on iOS from the Apple
-    // ID's history (Ask to Buy), on Android granted and consumed before Play's
-    // three-day refund.
-    if (!useAppStore.getState().supportProducts.length) void loadSupport();
-    else void recoverSupportPurchases();
   });
 }

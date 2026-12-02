@@ -25,6 +25,7 @@ const PHONE_FILES = [
   'src/components/mobile/sheets/supportPrice.ts',
   'src/components/mobile/sheets/SheetHost.tsx',
   'src/mobile/support.ts',
+  'src/mobile/supportResume.ts',
   'src/mobile/purchases.ts',
   'src/mobile/purchasesNative.ts',
   'src/mobile/purchasesDevStub.ts',
@@ -110,5 +111,12 @@ describe('Podpořit reIS is phone-only', () => {
         )
       );
     expect(offenders).toEqual([]);
+  });
+
+  it('installs before the demo return: App Review finds and buys the products in the demo', () => {
+    const src = read('capacitor/startApp.ts');
+    const install = src.indexOf('installSupport();');
+    expect(install).toBeGreaterThan(-1);
+    expect(install).toBeLessThan(src.indexOf('if (demo) return;'));
   });
 });

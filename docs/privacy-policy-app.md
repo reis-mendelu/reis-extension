@@ -130,7 +130,8 @@ small amount (49, 99 or 249 Kč) for a supporter badge that lasts 30 days and th
 only you see, on your own Profil. Apple (App Store) or Google (Google Play) takes
 the payment in its own sheet, under its own privacy policy; reIS never sees your
 card, your name or your store account. The app keeps only the date the badge
-ends, on your device. Nothing about the purchase is sent to reIS: no "this
+ends and, on Android, Google Play's references to your support purchases (so
+none is counted twice), on your device. Nothing about the purchase is sent to reIS: no "this
 install paid", no amount, no receipt. The only counter is that the Podpořit reIS
 sheet was opened (the feature counters above). On iPhone and iPad the store
 remembers the purchase, so "Obnovit nákupy" brings the badge back after a

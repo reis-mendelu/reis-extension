@@ -9,7 +9,7 @@ import { devStubStore } from './purchasesDevStub';
  * The store is the switch: outside the Capacitor app there is no store at all,
  * and inside it a store that returns no products (before the products exist in
  * App Store Connect and Play Console) shows nothing either. Guard:
- * src/test/guards/supportIsDormant.test.ts.
+ * src/test/guards/supportIsDormant.test.tsx.
  *
  * Injectable, so tests and the dev webapp (`?support=stub`, DEV only) can stand
  * in for a store the browser does not have.

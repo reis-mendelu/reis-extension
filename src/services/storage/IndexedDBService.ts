@@ -406,7 +406,10 @@ class IndexedDBServiceImpl {
   }
 
   /**
-   * Clears every store, except the random install id.
+   * Clears every store, except the per-install `meta` keys in
+   * `PER_INSTALL_META_KEYS` (the random install id, the store-rating and
+   * critical pop-up history, and the paid supporter badge with its granted Play
+   * tokens).
    *
    * Sign-out is the caller (`api/proxyClient.ts`, `mobile/signOut.ts`), and a
    * wholesale wipe used to take `meta`'s `install_id` with it. The next open

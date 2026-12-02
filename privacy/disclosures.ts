@@ -179,7 +179,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: "Thirty-four feature counters on the random install id and the school label, one whitelisted label each: twenty feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, and an IS page sent from a screen reIS could not read) and fourteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase).",
+    what: "Thirty-five feature counters on the random install id and the school label, one whitelisted label each: twenty-one feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, and an IS page sent from a screen reIS could not read) and fourteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase).",
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],

@@ -9,11 +9,14 @@ import type { SupportPurchaseRecord } from '../utils/supportBadge';
  * be screenshotted (verify-ui). `?support=restore` also offers Obnovit nákupy,
  * as on iOS. A purchase "succeeds" at once and charges nothing.
  */
+/** Module scope: supportStore() builds the stub on every call, and the history
+ *  must outlive a call for `?support=restore` to restore anything. */
+const bought: SupportPurchaseRecord[] = [];
+
 export function devStubStore(): SupportStore | null {
   if (!import.meta.env.DEV || typeof window === 'undefined') return null;
   const mode = new URLSearchParams(window.location.search).get('support');
   if (mode !== 'stub' && mode !== 'restore') return null;
-  const bought: SupportPurchaseRecord[] = [];
   const product = (amount: number) => ({
     id: `cz.reis.app.support.${amount}`,
     price: amount,

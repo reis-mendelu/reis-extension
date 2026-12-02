@@ -132,8 +132,10 @@ third-party data, and there is no advertising SDK. Consequence worth knowing —
   in-app purchase; the app keeps only the badge's end date on the device and
   sends nothing about a purchase anywhere (`src/mobile/support.ts`). Data that
   stays on the device is not "collected" in Apple's sense. The only counter is
-  `screen_support`, the sheet being opened, already covered by Product
-  Interaction.
+  `screen_support`, the sheet being opened: one of the feature counters, whose
+  App Privacy type (Usage Data → Product Interaction) is set in
+  `privacy/disclosures.ts` (`feature_counters`). The §2.1 table above predates
+  the feature counters; `disclosures.ts` is the source.
 
 ### 2.3 Apple's optional-disclosure exception — considered and declined
 
@@ -739,8 +741,7 @@ size, an unlisted link is accepted.
 > The deployment target is iOS 15.0 and the app is built for both iPhone and
 > iPad.
 >
-> **3. What the app does, and for whom.** reIS is a free, open-source app (one
-> optional supporter badge aside, see §1) written by students of Mendel University in Brno, Czech
+> **3. What the app does, and for whom.** reIS is a free, open-source app (apart from one optional in-app purchase: a 30-day supporter badge that unlocks nothing) written by students of Mendel University in Brno, Czech
 > Republic, for the roughly eight thousand students of that university. It is
 > not an official university app and is not operated or endorsed by the
 > university — stated in the opening line of the App Store description and on

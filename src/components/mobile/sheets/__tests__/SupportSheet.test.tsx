@@ -77,6 +77,25 @@ describe('SupportSheet', () => {
     expect(useAppStore.getState().mobileSheets).toEqual([{ kind: 'support' }]);
   });
 
+  it('Obnovit nákupy restores and says until when', async () => {
+    restoreSupport.mockResolvedValue({ kind: 'restored', end: '2026-12-31T23:30:00.000Z' });
+    useAppStore.setState({ supportRestorable: true });
+    renderSheet();
+    fireEvent.click(screen.getByText('Obnovit nákupy'));
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Odznak máš do 1. 1.'));
+    expect(restoreSupport).toHaveBeenCalledTimes(1);
+  });
+
+  it('a failed restore says so, not that a purchase failed', async () => {
+    restoreSupport.mockResolvedValue({ kind: 'failed' });
+    useAppStore.setState({ supportRestorable: true });
+    renderSheet();
+    fireEvent.click(screen.getByText('Obnovit nákupy'));
+    await waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith('Obnovení se nepovedlo. Zkus to znovu.')
+    );
+  });
+
   it('Obnovit nákupy only where the store keeps a history (iOS)', () => {
     renderSheet();
     expect(screen.queryByText('Obnovit nákupy')).toBeNull();

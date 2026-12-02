@@ -187,14 +187,19 @@ describe('Podpořit reIS on the phone', () => {
       expect(useAppStore.getState().supporterUntil).toBe(end);
     });
 
-    it('a failed consume is logged and retried at the next start', async () => {
-      const finish = vi.fn(async () => {
-        throw new Error('offline');
-      });
+    it('a failed consume is logged and retried at the next start, without a second grant', async () => {
+      const finish = vi
+        .fn<(token: string) => Promise<void>>()
+        .mockRejectedValueOnce(new Error('offline'))
+        .mockResolvedValueOnce(undefined);
       setSupportStore(fakeStore({ unfinished: vi.fn(async () => [paid]), finish }));
       await recoverSupportPurchases();
-      expect(useAppStore.getState().supporterUntil).not.toBeNull();
+      const end = useAppStore.getState().supporterUntil;
+      expect(end).not.toBeNull();
       expect(logError).toHaveBeenCalled();
+      await recoverSupportPurchases();
+      expect(finish).toHaveBeenCalledTimes(2);
+      expect(useAppStore.getState().supporterUntil).toBe(end);
     });
 
     it('loadSupport runs the recovery', async () => {

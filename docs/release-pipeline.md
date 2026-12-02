@@ -223,7 +223,11 @@ imported into a temporary keychain.
   unchanged (an approved product is not an item on the submission). Play
   needs no such step: its products work once activated in Play Console, which
   requires a build with the billing library to have been uploaded at least
-  once (a `PLAY_TRACK=alpha` run is enough).
+  once. The release that carries it is that upload; to have one before it,
+  upload a build to alpha with `npx tsx scripts/release/play-upload.ts
+  --track alpha` (not `--dry-run`), or set the `PLAY_TRACK` variable for one
+  real release and **delete it right after**: it is repository-wide and would
+  send every later release to alpha too.
 - **Staged rollout.** Production goes to 100% at once. A bad build is stopped
   in Play Console (halt the rollout), not by this pipeline.
 - **The Play Data safety form.** Still `play-data-safety.yml`.

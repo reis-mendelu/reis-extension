@@ -58,8 +58,9 @@ export function SupportChip() {
       data-testid="support-chip"
       onClick={() => pushSheet({ kind: 'support' })}
       // A taller hit area than the chip draws, so a thumb finds it without the
-      // chip itself making the identity block taller.
-      className={`${look} relative after:absolute after:-inset-x-1 after:-inset-y-3`}
+      // chip itself making the identity block taller. It grows down into the
+      // block's padding, not up: the name above keeps its long-press.
+      className={`${look} relative after:absolute after:-inset-x-1 after:-top-1 after:-bottom-3`}
     >
       {body}
     </button>
@@ -77,7 +78,7 @@ export function SupporterHeart() {
       data-testid="supporter-heart"
       role="img"
       aria-label={t('mobile.support.badgeLabel')}
-      className="absolute -bottom-0.5 -right-0.5 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-base-100"
+      className="pointer-events-none absolute -bottom-0.5 -right-0.5 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-base-100"
     >
       <Heart
         size={11}
