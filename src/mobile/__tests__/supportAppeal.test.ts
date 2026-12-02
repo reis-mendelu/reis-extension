@@ -22,7 +22,6 @@ vi.mock('../../services/storage/IndexedDBService', () => ({
   },
 }));
 
-
 // A fresh module per test: it remembers this session's answers and sightings.
 let answerSupportRow: typeof import('../supportAppeal').answerSupportRow;
 let markSupportRowSeen: typeof import('../supportAppeal').markSupportRowSeen;
