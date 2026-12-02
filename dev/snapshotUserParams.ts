@@ -44,7 +44,10 @@ if (import.meta.env.DEV) {
         studium: 'dev-studium',
         obdobi: 'dev-obdobi',
         // A made-up identity, so send-page's cleaning has a name and a number
-        // to replace: without them it refuses to prepare a page at all.
+        // to replace: without them it refuses to prepare a page at all. Like
+        // every default here it fills a field only when absent, so a profile
+        // with real params keeps them; a page send never leaves the dev
+        // webapp (api/suggestions.ts, DEV_SOCIETY).
         fullName: 'Jana Testovací',
         studentId: '000001',
         username: 'xtestova',

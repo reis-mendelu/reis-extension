@@ -1,6 +1,7 @@
 import type { AppSlice } from '../types';
 import type { PreparedPage } from '../../api/sendPage/preparePage';
 import type { SchoolPagesResult } from '../../api/sendPage/prepareSchoolPages';
+import { logError } from '../../utils/reportError';
 
 type Failure = Extract<SchoolPagesResult, { ok: false }>['reason'];
 
@@ -29,14 +30,27 @@ export const createSchoolPagesSlice: AppSlice<SchoolPagesSlice> = (set, get) => 
     schoolPages: { status: 'closed' },
     openSchoolPages: async () => {
       const mine = ++run;
+      const live = () => mine === run;
       set({ schoolPages: { status: 'preparing', done: 0, total: 0 } });
-      const { prepareSchoolPages } = await import('../../api/sendPage/prepareSchoolPages');
-      const subjects = get().subjects?.data ?? {};
-      const folderUrl = Object.values(subjects).find((s) => s.folderUrl)?.folderUrl;
-      const r = await prepareSchoolPages(folderUrl, (done, total) => {
-        if (mine === run) set({ schoolPages: { status: 'preparing', done, total } });
-      });
-      if (mine !== run) return;
+      let r: SchoolPagesResult;
+      try {
+        const { prepareSchoolPages } = await import('../../api/sendPage/prepareSchoolPages');
+        const subjects = get().subjects?.data ?? {};
+        const folderUrl = Object.values(subjects).find((s) => s.folderUrl)?.folderUrl;
+        // `live` also stops the run between pages: closing the sheet makes no
+        // further request against the school's IS.
+        r = await prepareSchoolPages(
+          folderUrl,
+          (done, total) => {
+            if (live()) set({ schoolPages: { status: 'preparing', done, total } });
+          },
+          live
+        );
+      } catch (err) {
+        logError('SchoolPagesSlice.open', err);
+        r = { ok: false, reason: 'failed' };
+      }
+      if (!live()) return;
       set({
         schoolPages: r.ok
           ? { status: 'ready', prepared: r.prepared }

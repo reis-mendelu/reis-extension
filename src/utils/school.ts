@@ -96,8 +96,9 @@ function profile(): SchoolProfile {
  * else: `import.meta.env.DEV` strips it from every shipped build, as
  * `?eduroam=` does in mobile/eduroamNative.ts. The dev webapp is MENDELU, and
  * without this the derived-school wording and Profil's whole-school send could
- * only be seen by patching this file. Only the wording gate moves; the host,
- * the origins and the database stay MENDELU's.
+ * only be seen by patching this file. The tier's two uses move (the wording,
+ * and Profil's whole-school row); the host, the origins and the database stay
+ * MENDELU's.
  */
 function devForcedTier(): SchoolTier | null {
   if (!import.meta.env?.DEV || typeof window === 'undefined') return null;

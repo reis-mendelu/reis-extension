@@ -37,12 +37,32 @@ describe('prepareSchoolPages', () => {
     expect(r.prepared.map((p) => p.page)).not.toContain('exams');
   });
 
-  it('stops at a lapsed session or no identity to clean with', async () => {
-    preparePage.mockResolvedValue({ ok: false, reason: 'noIdentity' });
-    expect(await prepareSchoolPages(undefined, vi.fn())).toEqual({
-      ok: false,
-      reason: 'noIdentity',
+  it.each(['signedOut', 'noIdentity'])('stops at the first %s', async (reason) => {
+    preparePage.mockResolvedValue({ ok: false, reason });
+    expect(await prepareSchoolPages(undefined, vi.fn())).toEqual({ ok: false, reason });
+    expect(preparePage).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks IS for one page at a time', async () => {
+    let inFlight = 0;
+    let most = 0;
+    preparePage.mockImplementation(async (p: string) => {
+      most = Math.max(most, ++inFlight);
+      await new Promise((r) => setTimeout(r, 1));
+      inFlight--;
+      return ok(p);
     });
+    await prepareSchoolPages(undefined, vi.fn());
+    expect(most).toBe(1);
+  });
+
+  it('makes no further request once the sheet is closed', async () => {
+    let open = true;
+    preparePage.mockImplementation(async (p: string) => {
+      open = false;
+      return ok(p);
+    });
+    await prepareSchoolPages(undefined, vi.fn(), () => open);
     expect(preparePage).toHaveBeenCalledTimes(1);
   });
 

@@ -35,12 +35,15 @@ const b64Bytes = (b64: string) => Math.floor((b64.length * 3) / 4);
  */
 export async function prepareSchoolPages(
   folderUrl: string | undefined,
-  onProgress: (done: number, total: number) => void
+  onProgress: (done: number, total: number) => void,
+  /** False once the sheet was closed or reopened: no further request is made. */
+  live: () => boolean = () => true
 ): Promise<SchoolPagesResult> {
   const pages = SCHOOL_PAGES.filter((p) => p !== 'files' || folderUrl);
   const prepared: PreparedPage[] = [];
   let total = 0;
   for (const [i, page] of pages.entries()) {
+    if (!live()) return { ok: false, reason: 'none' };
     onProgress(i, pages.length);
     const r = await preparePage(page, page === 'files' ? folderUrl : undefined);
     if (!r.ok) {

@@ -8,15 +8,17 @@ vi.mock('../../client', async (orig) => ({
   fetchWithAuth,
 }));
 vi.mock('../../user', () => ({ getUserId: async () => '654321' }));
+const PARAMS = {
+  studium: '123456',
+  obdobi: '987',
+  fullName: 'Jana Testovací',
+  studentId: '654321',
+  username: 'xtestova',
+  email: 'xtestova@mendelu.cz',
+};
+const params = vi.hoisted(() => ({ current: null as Record<string, string> | null }));
 vi.mock('../../../utils/userParams', () => ({
-  getUserParams: async () => ({
-    studium: '123456',
-    obdobi: '987',
-    fullName: 'Jana Testovací',
-    studentId: '654321',
-    username: 'xtestova',
-    email: 'xtestova@mendelu.cz',
-  }),
+  getUserParams: async () => params.current,
 }));
 
 const html = (body: string) => new Response(`<html><head></head><body>${body}</body></html>`);
@@ -29,7 +31,18 @@ function b64ToBytes(b64: string): Uint8Array<ArrayBuffer> {
 }
 
 describe('preparePage', () => {
-  beforeEach(() => fetchWithAuth.mockReset());
+  beforeEach(() => {
+    fetchWithAuth.mockReset();
+    params.current = { ...PARAMS };
+  });
+
+  it('refuses without a name or a number to clean with, asking IS nothing', async () => {
+    params.current = { ...PARAMS, fullName: '' };
+    expect(await preparePage('exams')).toEqual({ ok: false, reason: 'noIdentity' });
+    params.current = { ...PARAMS, studentId: ' ' };
+    expect(await preparePage('exams')).toEqual({ ok: false, reason: 'noIdentity' });
+    expect(fetchWithAuth).not.toHaveBeenCalled();
+  });
 
   it("fetches the screen's IS page again, cleans it and gzips exactly what it shows", async () => {
     fetchWithAuth.mockResolvedValue(html('<p>Jana Testovací (654321)</p>'));

@@ -64,8 +64,11 @@ export function SchoolPagesDialog() {
         return;
       }
       if (result.pageDropped) toast.warning(t('sendPage.school.someDropped'));
-      else toast.success(t('sendPage.school.sent'));
-      void trackFeatureSignal('school_pages_sent');
+      else {
+        toast.success(t('sendPage.school.sent'));
+        // Counted when the pages arrived, as the per-screen send is.
+        void trackFeatureSignal('school_pages_sent');
+      }
       setShown(null);
       closeStore();
     } catch (err) {
@@ -105,7 +108,9 @@ export function SchoolPagesDialog() {
             ref={firstRef}
             type="button"
             onClick={close}
-            disabled={sending}
+            // aria-disabled, not disabled: a disabled button drops out of the
+            // Tab order and the focus trap's boundary with it.
+            aria-disabled={sending}
             aria-label={t('sendPage.consent.cancel')}
             className="btn btn-circle btn-ghost btn-sm text-base-content/75"
           >
@@ -177,7 +182,7 @@ export function SchoolPagesDialog() {
               type="button"
               className="btn btn-ghost"
               onClick={close}
-              disabled={sending}
+              aria-disabled={sending}
             >
               {t('sendPage.consent.cancel')}
             </button>
@@ -186,7 +191,8 @@ export function SchoolPagesDialog() {
               type="button"
               className="btn btn-primary"
               onClick={() => void send()}
-              disabled={!ready || sending}
+              disabled={!ready}
+              aria-disabled={sending}
             >
               {sending ? t('sendPage.consent.sending') : t('sendPage.consent.send')}
             </button>

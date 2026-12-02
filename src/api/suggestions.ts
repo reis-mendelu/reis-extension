@@ -15,6 +15,7 @@ import type {
   SubmitResult,
   SuggestionAttachmentsDraft,
 } from '@/types/suggestions';
+import { DEV_SOCIETY } from '@/utils/mock/devSociety';
 
 // The host URL is deliberately NOT sent: on IS it carries
 // studium=/obdobi=/predmet=/termin=, which sanitize.ts redacts wholesale for
@@ -90,8 +91,8 @@ async function currentScreen(): Promise<ReportScreen> {
  * The RPC answers `ok`, `ok_without_screenshot` (the text and diagnostics were
  * kept but the image was refused — malformed, oversized, not a JPEG, or the
  * hourly screenshot budget is spent), `ok_without_page` (the report was kept
- * but the IS page was refused: not gzip, over 2 MB, a bad name, or the hourly
- * page budget is spent), `ok_without_page_or_screenshot` (both), or `rejected` (validation or the flood
+ * but at least one IS page was refused: not gzip, over 2 MB, a bad or repeated
+ * name, past 12 pages or 8 MB in all, or the hourly page budget is spent), `ok_without_page_or_screenshot` (both), or `rejected` (validation or the flood
  * guard — not distinguishable from here; 'rate_limited' is the honest guess,
  * and it is what the copy already tells the student).
  */
@@ -109,6 +110,13 @@ export async function submitSuggestion(
       ...(attachments.pages ?? []),
     ].map((p) => ({ name: p.name, gz: p.gzipBase64 }));
     const page = pages.length > 0;
+    // The dev webapp runs on a snapshot of a real student's IS and a made-up
+    // identity: its pages never leave for the real backend (dev:web routes
+    // writes to memory, see utils/mock/devSociety). Stripped from every build.
+    if (page && DEV_SOCIETY) {
+      console.info('[reIS dev] page send not posted:', pages.map((p) => p.name).join(', '));
+      return { ok: true };
+    }
     const { data, error } = await supabase.rpc('submit_suggestion_v6', {
       // Which school's IS the report is about; the build's, never the student's.
       p_school: currentSchool.id,

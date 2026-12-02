@@ -77,8 +77,18 @@ describe('SchoolPagesDialog', () => {
         { name: 'portal', gzipBase64: 'gz-portal' },
       ],
     });
+    expect(requestDataConsent).toHaveBeenCalledWith(['personalCommunications', 'websiteContent']);
     await waitFor(() => expect(trackFeatureSignal).toHaveBeenCalledWith('school_pages_sent'));
     expect(useAppStore.getState().schoolPages.status).toBe('closed');
+  });
+
+  it('counts only pages that arrived', async () => {
+    submitSuggestion.mockResolvedValue({ ok: true, pageDropped: true });
+    useAppStore.setState({ schoolPages: { status: 'ready', prepared: [page('exams')] as never } });
+    render(<SchoolPagesDialog />);
+    fireEvent.click(screen.getByRole('button', { name: 'Odeslat' }));
+    await waitFor(() => expect(submitSuggestion).toHaveBeenCalled());
+    expect(trackFeatureSignal).not.toHaveBeenCalled();
   });
 
   it('says why when reIS has no name to clean with', () => {
