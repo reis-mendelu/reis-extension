@@ -5,7 +5,7 @@ import { SheetHeader } from '../primitives/SheetHeader';
 import { useAppStore } from '../../../store/useAppStore';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
-import { buySupport, restoreSupport } from '../../../mobile/support';
+import { buySupport } from '../../../mobile/support';
 import { formatBadgeDate, PRESELECTED_PRODUCT_ID } from '../../../utils/supportBadge';
 import { priceLabel } from './supportPrice';
 
@@ -14,15 +14,15 @@ import { priceLabel } from './supportPrice';
  * three amounts with 99 Kč selected, one button, the store's own confirm.
  * Chip → "Podpořit za 99 Kč" → the store: three taps. Under the button one
  * line and nothing else (Dominik cut the rest, 2026-12-02); the seller's name
- * is on the store's own sheet. "Obnovit nákupy" on iOS only, where the store
- * keeps a history to restore from.
+ * is on the store's own sheet. No "Obnovit nákupy" link (Dominik, 2026-12-02:
+ * "remove that"): on iOS the badge comes back by itself from the Apple ID's
+ * history at every start (mobile/support.ts).
  *
  * Works in demo mode: App Review buys a sandbox product from here.
  */
 export function SupportSheet({ onClose }: { onClose: () => void }) {
   const { t, language } = useTranslation();
   const products = useAppStore((s) => s.supportProducts);
-  const restorable = useAppStore((s) => s.supportRestorable);
   const [picked, setPicked] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   useScreenSignal('screen_support');
@@ -62,17 +62,6 @@ export function SupportSheet({ onClose }: { onClose: () => void }) {
       closeIfTop();
     } else if (r.kind === 'pending') toast(t('mobile.support.pending'));
     else if (r.kind === 'failed') toast.error(t('mobile.support.failed'));
-  };
-
-  const restore = async () => {
-    if (busy) return;
-    setBusy(true);
-    const r = await restoreSupport();
-    setBusy(false);
-    if (r.kind === 'restored')
-      toast.success(t('mobile.support.restored', { date: formatBadgeDate(r.end, language) }));
-    else if (r.kind === 'none') toast(t('mobile.support.nothingToRestore'));
-    else toast.error(t('mobile.support.restoreFailed'));
   };
 
   const close = busy ? () => undefined : onClose;
@@ -119,16 +108,6 @@ export function SupportSheet({ onClose }: { onClose: () => void }) {
           </button>
           <p className="text-center text-xs text-base-content/60">{t('mobile.support.note')}</p>
         </div>
-        {restorable && (
-          <button
-            type="button"
-            onClick={() => void restore()}
-            disabled={busy}
-            className="mx-auto min-h-11 px-3 text-sm font-medium text-base-content/70 underline underline-offset-2"
-          >
-            {t('mobile.support.restore')}
-          </button>
-        )}
       </div>
     </Sheet>
   );

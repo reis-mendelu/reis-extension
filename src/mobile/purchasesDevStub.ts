@@ -6,8 +6,8 @@ import type { SupportPurchaseRecord } from '../utils/supportBadge';
  * `import.meta.env.DEV` dead-code-strips it out of every shipped build, the
  * way `?eduroam=ios` is (mobile/eduroamNative.ts). The Podpořit chip and sheet
  * sit behind a store a browser does not have, so without this they could not
- * be screenshotted (verify-ui). `?support=restore` also offers Obnovit nákupy,
- * as on iOS. A purchase "succeeds" at once and charges nothing.
+ * be screenshotted (verify-ui). `?support=restore` behaves like iOS: a store
+ * with a history the badge is read back from. A purchase "succeeds" at once and charges nothing.
  */
 /** Module scope: supportStore() builds the stub on every call, and the history
  *  must outlive a call for `?support=restore` to restore anything. */

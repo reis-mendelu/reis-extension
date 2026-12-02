@@ -25,7 +25,7 @@ Research, outside the repo, in `~/Documents/reis/research/` and Drive `Výzkum/`
 | **Podporovatel** / supporter | A device whose badge is valid now. It is a device, not a person: reIS has no accounts. An iPhone's badge comes back with the Apple ID (restore); an Android reinstall loses it. | The appeal is never shown to a supporter. | "uživatel", "člen". |
 | **Výzva** / appeal | The ask, as a Novinky row made on the device, in two windows a year (see the decision log). | Students who would support reIS never open Profil to find the row. | "reklama", "notifikace". |
 | **Konec odznaku** / expiry notice | One Novinky row on the first open after the badge ends, with "Obnovit". Shown once per purchase. | Signal's second payment comes from this moment. | |
-| **Obnovit nákupy** / restore purchases | The iOS button that reads the store's purchase record again. | Apple requires a restore path for restorable purchases. | |
+| **Obnovit nákupy** / restore purchases | *Removed 2026-12-02.* There is no button: on iOS the badge restores itself from the Apple ID's purchase history, read quietly at every start and resume. | Apple asks for a way to restore restorable purchases; the automatic read is that way. | A link or button that asks the student to restore. |
 
 ## Decision log
 
@@ -50,9 +50,10 @@ Research, outside the repo, in `~/Documents/reis/research/` and Drive `Výzkum/`
 | 2026-12-02 | Keep Podpořit for the release, knowing that store income makes Dominik an identifikovaná osoba (§6i ZDPH, the same as AdSense creators): a one-time registration through datová schránka, then a souhrnné hlášení for each month with a sale. Dominik does this himself before the first sale. | Dominik, hub: "Keep it" |
 | 2026-12-02 | **Product ids `cz.reis.app.support.49`, `cz.reis.app.support.99`, `cz.reis.app.support.249`**, the same in both stores: iOS non-renewing subscriptions, Android one-time consumable products. Prices come from the stores; the sheet shows the store's amount ("99 Kč"). | Dominik, hub (he created the products in the consoles under these ids) |
 | 2026-12-02 | **The chip sits on the ID line under the name**, so the identity block grows by ~5 px and Profil keeps its 375×667 budget. With a badge on a 320 px phone it wraps to a line of its own. The supporter chip and the heart use the `error` tone (the theme has no pink token), in DaisyUI classes. | Step 1 build (Claude's call) |
-| 2026-12-02 | **A paid badge shows even when the store gave no products** (offline at start), as a chip that cannot be tapped; the "♡ Podpořit" chip needs products. On iOS the Apple ID's transaction history is the record: it is read quietly at every start and resume (no sign-in prompt), and a read that works sets the badge exactly, so a reinstall needs no "Obnovit nákupy", a refund takes the badge away, and a purchase is never counted twice. A read that fails keeps the saved badge. One exception: when a buy cannot read the history (offline) or the history does not show the new purchase yet, the app adds the 30 days itself; a later read that still lacks that purchase would take them back, until the history shows it. | Step 1 build (Claude's call) |
+| 2026-12-02 | **A paid badge shows even when the store gave no products** (offline at start), as a chip that cannot be tapped; the "♡ Podpořit" chip needs products. On iOS the Apple ID's transaction history is the record: it is read quietly at every start and resume (no sign-in prompt), and a read that works sets the badge exactly, so a reinstall or a new device needs no tap, a refund takes the badge away, and a purchase is never counted twice. A read that fails keeps the saved badge. One exception: when a buy cannot read the history (offline) or the history does not show the new purchase yet, the app adds the 30 days itself; a later read that still lacks that purchase would take them back, until the history shows it. | Step 1 build (Claude's call) |
 | 2026-12-02 | **The first in-app purchase is submitted by hand** with its app version in App Store Connect; `scripts/lib/iosSubmit.ts` keeps refusing submissions with items it did not create (docs/release-pipeline.md). | Step 1 build (Claude's call) |
 | 2026-12-02 | **Counter `screen_support`**: the sheet was opened, once per session. Never a purchase. | Step 1 build, per docs/feature-counters.md |
+| 2026-12-02 | No 'Obnovit nákupy' link; the badge restores itself from the Apple ID's history at every start | Dominik: 'remove that' |
 
 ## Open questions (grilling)
 
@@ -71,7 +72,7 @@ None left. Reversible details (the badge art, counter labels, demo mode for App 
 ## Testing a purchase without the stores
 
 - **Xcode (iPhone, iPad):** `ios/App/App/Support.storekit` holds the three products. The project has no shared scheme, so select it by hand once: Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration → `Support.storekit`, then Run on the device. Purchases are local and free, and the chip appears.
-- **Dev webapp:** `?support=stub` (and `?support=restore` for the iOS link) answers with a stub store; DEV builds only.
+- **Dev webapp:** `?support=stub` (or `?support=restore`, which behaves like iOS: a store with a history the badge is read back from) answers with a stub store; DEV builds only.
 
 ## Not in this version
 

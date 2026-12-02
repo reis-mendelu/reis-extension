@@ -1,7 +1,7 @@
 import { useAppStore } from '../store/useAppStore';
 import { IndexedDBService, SUPPORTER_UNTIL_KEY } from '../services/storage/IndexedDBService';
 import { logError } from '../utils/reportError';
-import { badgeEndFromPurchases, isBadgeValid, laterEnd } from '../utils/supportBadge';
+import { badgeEndFromPurchases, laterEnd } from '../utils/supportBadge';
 import { supportStore } from './purchases';
 import type { BuyResult, SupportStore } from './purchases';
 import { consume, grant, serially } from './supportGrant';
@@ -51,8 +51,8 @@ const keyOf = (p: { productIdentifier: string; purchaseDate: string }) =>
   `${p.productIdentifier}@${p.purchaseDate}`;
 
 /** One history read and its update. Call it inside the queue only. */
-async function readHistory(store: SupportStore, sync: boolean, where: string): Promise<void> {
-  const purchases = await store.history({ sync });
+async function readHistory(store: SupportStore, where: string): Promise<void> {
+  const purchases = await store.history();
   for (const p of purchases) if (!p.revocationDate) counted.add(keyOf(p));
   await setEnd(badgeEndFromPurchases(purchases), where);
 }
@@ -65,10 +65,10 @@ async function readHistory(store: SupportStore, sync: boolean, where: string): P
  * nothing, so a saved badge survives being offline. Read and update are
  * serialised with each other and with the grants.
  */
-function adoptHistory(store: SupportStore, sync: boolean, where: string): Promise<void> {
+function adoptHistory(store: SupportStore, where: string): Promise<void> {
   // The read is inside the queue too: an older read must never land after a
   // newer one and take back days a purchase just added.
-  return serially(() => readHistory(store, sync, where));
+  return serially(() => readHistory(store, where));
 }
 
 /**
@@ -85,7 +85,7 @@ export async function recoverSupportPurchases(given?: SupportStore | null): Prom
   if (store.restorable) {
     try {
       // Quietly: no sign-in prompt. Also how a reinstalled iPhone gets its badge back.
-      await adoptHistory(store, false, 'Mobile.support.history');
+      await adoptHistory(store, 'Mobile.support.history');
     } catch (e) {
       logError('Mobile.support.history', e);
     }
@@ -118,7 +118,7 @@ export async function loadSupport(): Promise<void> {
   }
   const store = await supportStore();
   if (!store) return;
-  useAppStore.getState().setSupportProducts(await store.products(), store.restorable);
+  useAppStore.getState().setSupportProducts(await store.products());
   await recoverSupportPurchases(store);
 }
 
@@ -142,7 +142,7 @@ export async function buySupport(productId: string): Promise<SupportBuyResult> {
     const key = keyOf({ productIdentifier: productId, purchaseDate: r.purchaseDate });
     const end = await serially(async () => {
       try {
-        await readHistory(store, false, 'Mobile.support.buy');
+        await readHistory(store, 'Mobile.support.buy');
       } catch (e) {
         logError('Mobile.support.buy', e);
       }
@@ -158,21 +158,4 @@ export async function buySupport(productId: string): Promise<SupportBuyResult> {
   // on the device, so the same amount can be bought again.
   if (r.token && saved) await consume(store, r.token);
   return end ? { kind: 'bought', end } : { kind: 'deferred' };
-}
-
-export type SupportRestoreResult =
-  { kind: 'restored'; end: string } | { kind: 'none' } | { kind: 'failed' };
-
-/** Obnovit nákupy (iOS): the store syncs, and a valid badge comes back. */
-export async function restoreSupport(): Promise<SupportRestoreResult> {
-  const store = await supportStore();
-  if (!store?.restorable) return { kind: 'none' };
-  try {
-    await adoptHistory(store, true, 'Mobile.support.restore');
-  } catch (e) {
-    logError('Mobile.support.restore', e);
-    return { kind: 'failed' };
-  }
-  const end = useAppStore.getState().supporterUntil;
-  return end && isBadgeValid(end) ? { kind: 'restored', end } : { kind: 'none' };
 }

@@ -140,8 +140,9 @@ no "this install paid", no amount, no receipt. (A problem report you choose to
 send with technical details may name a purchase step that failed, never an
 amount or account.) The only counter is that the Podpořit reIS
 sheet was opened (the feature counters above). On iPhone and iPad the store
-remembers the purchase, so "Obnovit nákupy" brings the badge back after a
-reinstall; on Android the badge is stored only on that phone.
+remembers the purchase, so the badge comes back by itself after a reinstall or
+on a new device with the same Apple ID; on Android the badge is stored only on
+that phone.
 
 We do **not** sell or trade your personal information, and transfer it to no one
 else.

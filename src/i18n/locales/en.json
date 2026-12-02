@@ -1803,14 +1803,10 @@
       "buy": "Support for {price}",
       "buying": "Waiting for the store…",
       "note": "You get a supporter badge for 30 days. The money pays for running reIS.",
-      "restore": "Restore purchases",
       "thanks": "Thanks for your support! Your badge lasts until {date}.",
       "deferred": "Payment received. Your badge appears the next time you open reIS.",
       "pending": "The payment is waiting for the store to confirm it.",
       "failed": "The purchase did not go through. Try again.",
-      "restored": "Your badge lasts until {date}.",
-      "nothingToRestore": "No valid badge to restore.",
-      "restoreFailed": "Restoring did not work. Try again.",
       "badgeLabel": "reIS supporter"
     }
   },
