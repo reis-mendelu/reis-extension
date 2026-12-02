@@ -12,8 +12,8 @@ interface AverageAccordionProps {
 }
 
 // IS Mendelu grade averages use a Czech decimal comma (lower is better).
+// IS prints 0,00 where there is no average yet; no row is shown for it.
 function formatGpa(value: number): string {
-  if (value <= 0) return '–';
   return value.toFixed(2).replace('.', ',');
 }
 
@@ -78,18 +78,17 @@ export function AverageAccordion({ studyStats, comparison }: AverageAccordionPro
         <div className="flex flex-col px-4 pb-3.5">
           {hasAverages && studyStats && (
             <>
-              <AverageRow
-                label={t('mobile.subjects.avgSemester')}
-                value={formatGpa(studyStats.currentSemester.gpa)}
-              />
-              <AverageRow
-                label={t('mobile.subjects.avgTotal')}
-                value={formatGpa(studyStats.gpaTotal)}
-              />
-              <AverageRow
-                label={t('mobile.subjects.avgWeighted')}
-                value={formatGpa(studyStats.weightedGpaTotal)}
-              />
+              {/* A row only where IS gave a value: a row of "–" said nothing. */}
+              {(
+                [
+                  ['mobile.subjects.avgSemester', studyStats.currentSemester.gpa],
+                  ['mobile.subjects.avgTotal', studyStats.gpaTotal],
+                  ['mobile.subjects.avgWeighted', studyStats.weightedGpaTotal],
+                ] as const
+              ).map(
+                ([label, value]) =>
+                  value > 0 && <AverageRow key={label} label={t(label)} value={formatGpa(value)} />
+              )}
             </>
           )}
           {standing && comparison && (

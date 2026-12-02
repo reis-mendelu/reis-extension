@@ -1,0 +1,4499 @@
+{
+  "_comment": "ČZU's study plan and study statistics, as the replay harness parses the anonymised ČZU dumps in scripts/replay-dumps/czu/ (golden: scripts/lib/__tests__/__golden__/replay.czu.json). The language catalogue under a fulfilled group folds; this semester has no average yet. Serve with: REIS_FIXTURE=czuStudyPlan npm run dev:web",
+  "studyPlan": {
+    "cz": {
+      "blocks": [
+        {
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "SPLNĚNA",
+              "subjects": [
+                {
+                  "code": "ETE01E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "27.01.2026",
+                  "id": "438318",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Algoritmizace - INFO1",
+                  "rawStatusText": "SPLNĚNO (27.01.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "TAE41E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "15.01.2026",
+                  "id": "125462",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Matematická logika a grafy",
+                  "rawStatusText": "SPLNĚNO (15.01.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "RTX12Z",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "17.12.2025",
+                  "id": "554120",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Tělesná výchova",
+                  "rawStatusText": "SPLNĚNO (17.12.2025)",
+                  "type": "záp"
+                },
+                {
+                  "code": "EREP3E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "09.01.2026",
+                  "id": "764665",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Teorie řízení organizačního systému - INFO1",
+                  "rawStatusText": "SPLNĚNO (09.01.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "EIE51E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "17.10.2025",
+                  "id": "647266",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Úvod do principu počítačů - INFO1",
+                  "rawStatusText": "SPLNĚNO (17.10.2025)",
+                  "type": "zk"
+                },
+                {
+                  "code": "EXE30Z",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "10.10.2025",
+                  "id": "748902",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Úvod do studia - bakalářské studium",
+                  "rawStatusText": "SPLNĚNO (10.10.2025)",
+                  "type": "záp"
+                },
+                {
+                  "code": "EJE17E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "12.01.2026",
+                  "id": "165015",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Základy právních nauk - INFO1",
+                  "rawStatusText": "SPLNĚNO (12.01.2026)",
+                  "type": "zk"
+                }
+              ]
+            },
+            {
+              "minCount": 1,
+              "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
+              "statusDescription": "SPLNĚNA",
+              "subjects": [
+                {
+                  "code": "ELX02E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "713579",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX03E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "483766",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX04E_1",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "16.12.2025",
+                  "id": "844773",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Angličtina - B2 - 1. semestr",
+                  "rawStatusText": "SPLNĚNO (16.12.2025)",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXA6E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "713936",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina - jazykové prostředky v komunikaci - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXB4E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "201163",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina C1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX05E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "502917",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina obchodní - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX60E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "695842",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro Evropskou unii - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX61E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "725114",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro finance - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX07E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "839832",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro lesníky a ekology - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXA8E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "853828",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro prezentace a obchodní jednání - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXB1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "776573",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro TOEIC - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX08E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "503453",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro zemědělce I. - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX06E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "914158",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina v ekonomii, managementu a obchodní komunikaci B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXB5E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "839484",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina v ekonomii, managementu a obchodní komunikaci B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX10E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "767498",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina ve výpočetní technice - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXC1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "887118",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Arabština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXA1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "442089",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Čínština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX12E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "920200",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX13E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "470805",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX14E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "555870",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX15E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "757532",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX17E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "401903",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXN1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "id": "733472",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "Němčina - A1 - 1. semestr",
+                  "rawStatusText": "ZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX19E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "250235",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX20E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "139174",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX21E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "355500",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX23E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "494363",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina obchodní - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX65E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "640663",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Portugalština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX25E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "943491",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX26E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "453457",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX27E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "413861",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX53E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "934861",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX29E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "306781",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX30E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "741941",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX31E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "973826",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX32E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "162070",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXB2E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "651488",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Technická angličtina A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "1. semestr ZS 2025/2026 - PEF"
+        },
+        {
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "SPLNĚNA",
+              "subjects": [
+                {
+                  "code": "EIE19E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "09.06.2026",
+                  "id": "596231",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Architektura počítačů - INFO2",
+                  "rawStatusText": "SPLNĚNO (09.06.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "TAE42E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "02.06.2026",
+                  "id": "331717",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Matematika",
+                  "rawStatusText": "SPLNĚNO (02.06.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "EIE52E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "19.06.2026",
+                  "id": "237653",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Objektové modelování - INFO2",
+                  "rawStatusText": "SPLNĚNO (19.06.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "ETE15E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "26.06.2026",
+                  "id": "669825",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Programování - INFO2",
+                  "rawStatusText": "SPLNĚNO (26.06.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "EPE06E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "28.05.2026",
+                  "id": "941675",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Psychologie osobnosti a sociální psychologie - INFO2",
+                  "rawStatusText": "SPLNĚNO (28.05.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "RTX13Z",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "10.07.2026",
+                  "id": "344207",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Tělesná výchova",
+                  "rawStatusText": "SPLNĚNO (10.07.2026)",
+                  "type": "záp"
+                }
+              ]
+            },
+            {
+              "minCount": 1,
+              "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
+              "statusDescription": "SPLNĚNA",
+              "subjects": [
+                {
+                  "code": "ELX02E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "317103",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX03E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "368206",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX04E_2",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "04.06.2026",
+                  "id": "503252",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Angličtina - B2 - 2. semestr",
+                  "rawStatusText": "SPLNĚNO (04.06.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXA6E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "952209",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina - jazykové prostředky v komunikaci - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXB4E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "281314",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina C1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX05E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "310357",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina obchodní - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX60E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "608866",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro Evropskou unii - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX61E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "917377",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro finance - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX07E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "442390",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro lesníky a ekology - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXA8E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "527511",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro prezentace a obchodní jednání - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXB1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "236118",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro TOEIC - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX08E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "372214",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro zemědělce I. - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX06E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "880026",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina v ekonomii, managementu a obchodní komunikaci B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXB5E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "618761",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina v ekonomii, managementu a obchodní komunikaci B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX10E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "486249",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina ve výpočetní technice - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXC1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "434250",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Arabština - zkouška - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXA1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "191976",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Čínština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX12E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "112088",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX13E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "977736",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX14E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "942914",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX15E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "223113",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX17E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "789949",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXN1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "325071",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX19E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "379432",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX20E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "421141",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX21E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "691410",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX23E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "778320",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina obchodní - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX65E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "667675",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Portugalština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX25E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "756725",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX26E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "297997",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX27E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "382902",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX53E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "187599",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX29E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "419330",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX30E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "256697",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX31E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "649222",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX32E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "887536",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXB2E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "509573",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Technická angličtina A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "2. semestr LS 2025/2026 - PEF"
+        },
+        {
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "NESPLNĚNA chybí 3 předměty",
+              "subjects": [
+                {
+                  "code": "EIE01E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "06.10.2026",
+                  "id": "664200",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Databázové systémy - PAA3v, INFO3",
+                  "rawStatusText": "SPLNĚNO (06.10.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "EIE60E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "id": "523739",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "Komponentová tvorba SW - INFO3",
+                  "rawStatusText": "ZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ENE40E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "id": "519869",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "Obecná ekonomie - INFO3",
+                  "rawStatusText": "ZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "EAE52E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "id": "589973",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "Užitá matematika pro informatiky - INFO3",
+                  "rawStatusText": "ZAPSÁNO",
+                  "type": "zk"
+                }
+              ]
+            },
+            {
+              "minCount": 1,
+              "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
+              "statusDescription": "SPLNĚNA",
+              "subjects": [
+                {
+                  "code": "ELX02E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "234040",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX03E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "354485",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX04E_1",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "16.12.2025",
+                  "id": "412947",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Angličtina - B2 - 1. semestr",
+                  "rawStatusText": "SPLNĚNO (16.12.2025)",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXB4E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "707998",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina C1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX05E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "298157",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina obchodní - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXA3E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "338368",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro cestovní ruch – B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX60E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "379063",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro Evropskou unii - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX07E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "704029",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro lesníky a ekology - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXA8E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "806247",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro prezentace a obchodní jednání - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXB1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "335615",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro TOEIC - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX08E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "591320",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro zemědělce I. - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX06E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "819512",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina v ekonomii, managementu a obchodní komunikaci B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXB5E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "906852",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina v ekonomii, managementu a obchodní komunikaci B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX10E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "765555",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina ve výpočetní technice - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXC1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "188701",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Arabština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXA1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "724457",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Čínština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX12E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "436761",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX13E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "970533",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX14E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "658980",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX15E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "458412",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX17E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "523441",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX18E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "842523",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italština - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXN1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "id": "821864",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "Němčina - A1 - 1. semestr",
+                  "rawStatusText": "ZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX19E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "458710",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX20E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "784107",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX21E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "222247",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX22E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "597755",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina pro ekonomy - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX24E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "644861",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina pro lesníky a ekology - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX65E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "466197",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Portugalština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX25E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "395924",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX26E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "615322",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX27E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "635981",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX53E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "656739",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX28E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "258909",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština pro ekonomy a základní obchodní korespondence - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX29E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "106224",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - A1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX30E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "177872",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX31E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "222037",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX32E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "654238",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - B2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELX47E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "334014",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština obchodní - B1 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "ELXB2E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "640722",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Technická angličtina A2 - 1. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                }
+              ]
+            },
+            {
+              "minCount": 1,
+              "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
+              "statusDescription": "NESPLNĚNA chybí 1 předmět",
+              "subjects": [
+                {
+                  "code": "EIE61E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "id": "501428",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "Interakce člověk a počítač - INFO3v",
+                  "rawStatusText": "ZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "EIE62E",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "id": "648718",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Správa a zpracování geografických dat - INFO3v",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "3. semestr ZS 2026/2027 - PEF"
+        },
+        {
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "NESPLNĚNA chybí 4 předměty",
+              "subjects": [
+                {
+                  "code": "EAEH9E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "475141",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Operační a systémová analýza - INFO4",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ETET7E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "363639",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Operační systémy a počítačové sítě - INFO4",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ESEE4E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "634019",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Statistika - INFO4",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ETET8E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "235843",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Značkovací jazyky - INFO4",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                }
+              ]
+            },
+            {
+              "minCount": 1,
+              "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
+              "statusDescription": "SPLNĚNA",
+              "subjects": [
+                {
+                  "code": "ELX02E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "242964",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX03E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "330899",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX04E_2",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "04.06.2026",
+                  "id": "176559",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Angličtina - B2 - 2. semestr",
+                  "rawStatusText": "SPLNĚNO (04.06.2026)",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXB4E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "161778",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina C1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX05E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "629237",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina obchodní - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXA3E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "136220",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro cestovní ruch – B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX60E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "136328",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro Evropskou unii - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX07E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "343295",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro lesníky a ekology - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXA8E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "708028",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro prezentace a obchodní jednání - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXB1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "274148",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro TOEIC - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX08E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "317407",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina pro zemědělce I. - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX06E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "350497",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina v ekonomii, managementu a obchodní komunikaci B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXB5E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "814068",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina v ekonomii, managementu a obchodní komunikaci B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX10E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "702332",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Angličtina ve výpočetní technice - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXC1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "893544",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Arabština - zkouška - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXA1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "596874",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Čínština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX12E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "653675",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX13E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "922157",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX14E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "576904",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX15E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "920835",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Francouzština - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX17E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "870868",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX18E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "767091",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italština - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXN1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "453925",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX19E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "878292",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX20E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "403325",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX21E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "243184",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX22E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "715311",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina pro ekonomy - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX24E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "100409",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Němčina pro lesníky a ekology - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX65E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "904384",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Portugalština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX25E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "786588",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX26E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "669333",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX27E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "791192",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX53E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "714239",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX28E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "770238",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ruština pro ekonomy a základní obchodní korespondence - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX29E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "494455",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - A1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX30E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "476542",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX31E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "888914",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX32E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "850676",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština - B2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELX47E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "300386",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Španělština obchodní - B1 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ELXB2E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "407671",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Technická angličtina A2 - 2. semestr",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                }
+              ]
+            },
+            {
+              "minCount": 1,
+              "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
+              "statusDescription": "NESPLNĚNA chybí 1 předmět",
+              "subjects": [
+                {
+                  "code": "ETEX6E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "448309",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Informační systémy - INFO4",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ETET9E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "790592",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Služby a provoz IS - INFO4",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "4. semestr LS 2026/2027 - PEF"
+        },
+        {
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "NESPLNĚNA chybí 4 předměty",
+              "subjects": [
+                {
+                  "code": "EEE7HE",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ekonomika podniku - INFO5",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "EIEF6E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "UNIXové operační systémy - INFO5",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ETEX5E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Web design - INFO5",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "EUEP1E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Základy účetnictví - INFO5",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                }
+              ]
+            },
+            {
+              "minCount": 1,
+              "name": "Skupina předmětů povinně volitelných (min. 1 př.)",
+              "statusDescription": "NESPLNĚNA chybí 1 předmět",
+              "subjects": [
+                {
+                  "code": "EIEF7E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Interakční design - INFO5",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ETEX3E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Ochrana dat - INFO4",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "5. semestr (dosud neaktivní)"
+        },
+        {
+          "groups": [
+            {
+              "name": "Skupina předmětů povinných",
+              "statusDescription": "NESPLNĚNA chybí 5 předmětů",
+              "subjects": [
+                {
+                  "code": "EXE10Z",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Bakalářská praxe",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                },
+                {
+                  "code": "EAE53E",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Metody projektového řízení - INFO6",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "EIE65E",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Softwarové inženýrství - INFO6",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "ESE37E",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Statistické softwarové systémy - INFO6",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "zk"
+                },
+                {
+                  "code": "EXEB10",
+                  "credits": 10,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Státní závěrečná zkouška",
+                  "rawStatusText": "NEZAPSÁNO",
+                  "type": "záp"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "6. semestr (dosud neaktivní)"
+        }
+      ],
+      "creditsAcquired": 65,
+      "creditsRequired": 180,
+      "isFulfilled": false,
+      "title": "Study Plan",
+      "zameranis": []
+    },
+    "en": {
+      "blocks": [
+        {
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "FULFILLED",
+              "subjects": [
+                {
+                  "code": "ETE01E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "27/01/2026",
+                  "id": "438318",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Algorithm Development",
+                  "rawStatusText": "FULFILLED (27/01/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EJE17E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "12/01/2026",
+                  "id": "165015",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Essentials of Juridical Sciences",
+                  "rawStatusText": "FULFILLED (12/01/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EIE51E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "17/10/2025",
+                  "id": "647266",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Introduction to Principles of Computers",
+                  "rawStatusText": "FULFILLED (17/10/2025)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EXE30Z",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "10/10/2025",
+                  "id": "748902",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Introduction to Studies",
+                  "rawStatusText": "FULFILLED (10/10/2025)",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "EREP3E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "09/01/2026",
+                  "id": "764665",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Management Theory of an Organisational System",
+                  "rawStatusText": "FULFILLED (09/01/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "TAE41E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "15/01/2026",
+                  "id": "125462",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Mathematical Logic and Graph Theory",
+                  "rawStatusText": "FULFILLED (15/01/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "RTX12Z",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "17/12/2025",
+                  "id": "554120",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Physical Training",
+                  "rawStatusText": "FULFILLED (17/12/2025)",
+                  "type": "PassCD"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 1 cours.)",
+              "statusDescription": "FULFILLED",
+              "subjects": [
+                {
+                  "code": "ELXC1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "887118",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Arabic Language - A1",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX05E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "502917",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Business English B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX23E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "494363",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Business German - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXA6E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "713936",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English - language means in communication - B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX07E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "839832",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for Forestry and Ecology - B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXA8E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "853828",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for Presentations and Business Negotiations - B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXB1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "776573",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for the TOEIC - B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX06E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "914158",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English in Economics, Management and Business Communication B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXB5E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "839484",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English in Economics, Management and Business Communication B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX02E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "713579",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX03E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "483766",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX04E_1",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "16/12/2025",
+                  "id": "844773",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "English Language B2 - 1st term",
+                  "rawStatusText": "FULFILLED (16/12/2025)",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX08E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "503453",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for Agriculture I B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX60E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "695842",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for European Union - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX61E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "725114",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for Finance B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX10E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "767498",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for ICT B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXB4E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "201163",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English level C1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX12E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "920200",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX13E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "470805",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX14E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "555870",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX15E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "757532",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXN1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "id": "733472",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "German Language A1 - 1st term",
+                  "rawStatusText": "ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX19E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "250235",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX20E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "139174",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX21E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "355500",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXA1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "442089",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Chinese Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX17E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "401903",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italian Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX65E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "640663",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Portuguese Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX25E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "943491",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX26E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "453457",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX27E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "413861",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX53E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "934861",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX29E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "306781",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX30E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "741941",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX31E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "973826",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX32E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "162070",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXB2E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "651488",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Technical English A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "1st semester WS 2025/2026 - FEM"
+        },
+        {
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "FULFILLED",
+              "subjects": [
+                {
+                  "code": "EIE19E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "09/06/2026",
+                  "id": "596231",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Computer Architecture",
+                  "rawStatusText": "FULFILLED (09/06/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "TAE42E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "02/06/2026",
+                  "id": "331717",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Mathematics",
+                  "rawStatusText": "FULFILLED (02/06/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EIE52E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "19/06/2026",
+                  "id": "237653",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Object Modelling",
+                  "rawStatusText": "FULFILLED (19/06/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "RTX13Z",
+                  "credits": 1,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "10/07/2026",
+                  "id": "344207",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Physical Training",
+                  "rawStatusText": "FULFILLED (10/07/2026)",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ETE15E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "26/06/2026",
+                  "id": "669825",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Programming",
+                  "rawStatusText": "FULFILLED (26/06/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EPE06E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "28/05/2026",
+                  "id": "941675",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Psychology of Personality and Social Psychology",
+                  "rawStatusText": "FULFILLED (28/05/2026)",
+                  "type": "Exm"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 1 cours.)",
+              "statusDescription": "FULFILLED",
+              "subjects": [
+                {
+                  "code": "ELXC1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "434250",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Arabština - zkouška - A1 - 2. semestr",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX05E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "310357",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Business English B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX23E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "778320",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Business German - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXA6E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "952209",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English - language means in communication - B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX07E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "442390",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for Forestry and Ecology - B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXA8E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "527511",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for Presentations and Business Negotiations - B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXB1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "236118",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for the TOEIC - B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX06E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "880026",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English in Economics, Management and Business Communication B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXB5E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "618761",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English in Economics, Management and Business Communication B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX02E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "317103",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX03E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "368206",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX04E_2",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "04/06/2026",
+                  "id": "503252",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "English Language B2 - 2nd term",
+                  "rawStatusText": "FULFILLED (04/06/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX08E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "372214",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for Agriculture I B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX60E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "608866",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for European Union - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX61E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "917377",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for Finance B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX10E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "486249",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for ICT B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXB4E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "281314",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English level C1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX12E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "112088",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX13E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "977736",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX14E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "942914",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX15E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "223113",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXN1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "325071",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX19E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "379432",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX20E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "421141",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX21E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "691410",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXA1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "191976",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Chinese Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX17E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "789949",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italian Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX65E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "667675",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Portuguese Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX25E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "756725",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX26E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "297997",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX27E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "382902",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX53E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "187599",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX29E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "419330",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX30E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "256697",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX31E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "649222",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX32E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "887536",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXB2E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "509573",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Technical English A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "2nd semester SS 2025/2026 - FEM"
+        },
+        {
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "NOT ACCOMPLISHED missing 3 courses",
+              "subjects": [
+                {
+                  "code": "EAE52E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "id": "589973",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "Applied Mathematics for Informatics",
+                  "rawStatusText": "ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EIE60E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "id": "523739",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "Component Software Engineering",
+                  "rawStatusText": "ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EIE01E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "06/10/2026",
+                  "id": "664200",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "Database Systems",
+                  "rawStatusText": "FULFILLED (06/10/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ENE40E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "id": "519869",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "Economics",
+                  "rawStatusText": "ENROLLED",
+                  "type": "Exm"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 1 cours.)",
+              "statusDescription": "FULFILLED",
+              "subjects": [
+                {
+                  "code": "ELXC1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "188701",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Arabic Language - A1",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX05E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "298157",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Business English B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX47E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "334014",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Business Spanish - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX07E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "704029",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for Forestry and Ecology - B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXA8E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "806247",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for Presentations and Business Negotiations - B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXB1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "335615",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for the TOEIC - B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXA3E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "338368",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for Tourism – B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX06E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "819512",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English in Economics, Management and Business Communication B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXB5E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "906852",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English in Economics, Management and Business Communication B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX02E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "234040",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX03E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "354485",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX04E_1",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "16/12/2025",
+                  "id": "412947",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "English Language B2 - 1st term",
+                  "rawStatusText": "FULFILLED (16/12/2025)",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX08E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "591320",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for Agriculture I B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX60E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "379063",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for European Union - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX10E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "765555",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for ICT B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXB4E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "707998",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English level C1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX12E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "436761",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX13E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "970533",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX14E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "658980",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX15E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "458412",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX24E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "644861",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German for Forestry and Ecology - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXN1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 1,
+                  "id": "821864",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "German Language A1 - 1st term",
+                  "rawStatusText": "ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX19E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "458710",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX20E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "784107",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX21E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "222247",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX22E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "597755",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language for Economics I - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXA1E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "724457",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Chinese Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX17E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "523441",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italian Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX18E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "842523",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italian Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX65E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "466197",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Portuguese Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX25E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "395924",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX26E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "615322",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX27E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "635981",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX53E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "656739",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX28E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "258909",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language for Economics and Introduction to Business Correspondence - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX29E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "106224",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language A1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX30E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "177872",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX31E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "222037",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language B1 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELX32E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "654238",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language B2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "ELXB2E_1",
+                  "credits": 2,
+                  "enrollmentCount": 0,
+                  "id": "640722",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Technical English A2 - 1st term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 1 cours.)",
+              "statusDescription": "NOT ACCOMPLISHED missing 1 course",
+              "subjects": [
+                {
+                  "code": "EIE62E",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "id": "648718",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Administration and Processing of Geographic Data",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EIE61E",
+                  "credits": 5,
+                  "enrollmentCount": 1,
+                  "id": "501428",
+                  "isEnrolled": true,
+                  "isFulfilled": false,
+                  "name": "Human Computer Interaction",
+                  "rawStatusText": "ENROLLED",
+                  "type": "Exm"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "3rd semester WS 2026/2027 - FEM"
+        },
+        {
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "NOT ACCOMPLISHED missing 4 courses",
+              "subjects": [
+                {
+                  "code": "ETET8E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "235843",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Markup languages",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ETET7E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "363639",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Operating Systems and Computer Networks",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EAEH9E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "475141",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Operational and systems analysis",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ESEE4E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "634019",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Statistics",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 1 cours.)",
+              "statusDescription": "FULFILLED",
+              "subjects": [
+                {
+                  "code": "ELXC1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "893544",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Arabština - zkouška - A1 - 2. semestr",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX05E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "629237",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Business English B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX47E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "300386",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Business Spanish - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX07E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "343295",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for Forestry and Ecology - B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXA8E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "708028",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for Presentations and Business Negotiations - B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXB1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "274148",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for the TOEIC - B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXA3E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "136220",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English for Tourism – B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX06E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "350497",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English in Economics, Management and Business Communication B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXB5E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "814068",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English in Economics, Management and Business Communication B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX02E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "242964",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX03E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "330899",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX04E_2",
+                  "credits": 3,
+                  "enrollmentCount": 1,
+                  "fulfillmentDate": "04/06/2026",
+                  "id": "176559",
+                  "isEnrolled": false,
+                  "isFulfilled": true,
+                  "name": "English Language B2 - 2nd term",
+                  "rawStatusText": "FULFILLED (04/06/2026)",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX08E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "317407",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for Agriculture I B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX60E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "136328",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for European Union - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX10E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "702332",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English Language for ICT B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXB4E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "161778",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "English level C1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX12E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "653675",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX13E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "922157",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX14E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "576904",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX15E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "920835",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "French Language B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXN1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "453925",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX24E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "100409",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German for Forestry and Ecology - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX19E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "878292",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX20E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "403325",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX21E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "243184",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX22E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "715311",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "German Language for Economics I - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXA1E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "596874",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Chinese Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX17E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "870868",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italian Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX18E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "767091",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Italian Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX65E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "904384",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Portuguese Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX25E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "786588",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX26E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "669333",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX27E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "791192",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX53E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "714239",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX28E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "770238",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Russian Language for Economics and Introduction to Business Correspondence - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX29E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "494455",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language A1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX30E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "476542",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX31E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "888914",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language B1 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELX32E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "850676",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Spanish Language B2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ELXB2E_2",
+                  "credits": 3,
+                  "enrollmentCount": 0,
+                  "id": "407671",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Technical English A2 - 2nd term",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 1 cours.)",
+              "statusDescription": "NOT ACCOMPLISHED missing 1 course",
+              "subjects": [
+                {
+                  "code": "ETEX6E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "448309",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Information systems",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ETET9E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "790592",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "IS services and operations",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "4th semester SS 2026/2027 - FEM"
+        },
+        {
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "NOT ACCOMPLISHED missing 4 courses",
+              "subjects": [
+                {
+                  "code": "EUEP1E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Accounting basics",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EEE7HE",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Business economics",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EIEF6E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "UNIX operating systems",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ETEX5E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Web design",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                }
+              ]
+            },
+            {
+              "name": "A group of elective courses (min. 1 cours.)",
+              "statusDescription": "NOT ACCOMPLISHED missing 1 course",
+              "subjects": [
+                {
+                  "code": "ETEX3E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Data protection",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EIEF7E",
+                  "credits": 6,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Interaction design",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "5th semester (has not been activated)"
+        },
+        {
+          "groups": [
+            {
+              "name": "A group of required courses",
+              "statusDescription": "NOT ACCOMPLISHED missing 5 courses",
+              "subjects": [
+                {
+                  "code": "EXE10Z",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Bachelor Practise",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "EXEB10",
+                  "credits": 10,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Final State Exam",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "PassCD"
+                },
+                {
+                  "code": "EAE53E",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Project Management Methods",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "EIE65E",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Software Engineering",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                },
+                {
+                  "code": "ESE37E",
+                  "credits": 5,
+                  "enrollmentCount": 0,
+                  "id": "",
+                  "isEnrolled": false,
+                  "isFulfilled": false,
+                  "name": "Statistical Software Systems",
+                  "rawStatusText": "NOT ENROLLED",
+                  "type": "Exm"
+                }
+              ]
+            }
+          ],
+          "isWholePlanPool": false,
+          "title": "6th semester (has not been activated)"
+        }
+      ],
+      "creditsAcquired": 65,
+      "creditsRequired": 180,
+      "isFulfilled": false,
+      "title": "Study Plan",
+      "zameranis": []
+    }
+  },
+  "studyStats": {
+    "creditsLastTwoPeriods": 29,
+    "currentSemester": {
+      "completedSubjects": 0,
+      "earnedCredits": 0,
+      "enrolledCredits": 22,
+      "gpa": 0,
+      "gpaWithFails": 0,
+      "unearnedCredits": 22
+    },
+    "gpaTotal": 1.92,
+    "previousSemester": {
+      "completedSubjects": 7,
+      "earnedCredits": 29,
+      "enrolledCredits": 29,
+      "gpa": 1.83,
+      "gpaWithFails": 1.83,
+      "unearnedCredits": 0
+    },
+    "registrationVouchersCurrent": 0,
+    "registrationVouchersInitial": 0,
+    "repeatedSubjects": 0,
+    "totalEarnedCredits": 65,
+    "weightedGpaTotal": 1.91
+  }
+}

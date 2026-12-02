@@ -4,6 +4,7 @@ import type { StudyPlan } from '@/types/studyPlan';
 import { GraduationCap, Layers, ClipboardList, Star, type LucideIcon } from 'lucide-react';
 import { Fragment } from 'react';
 import { schoolOrigin } from '../../utils/school';
+import { isUntitledPlan } from '@/api/studyPlanHeading';
 
 export interface ZameraniProgress {
   enrolled: number;
@@ -114,6 +115,13 @@ export function SubjectsPanelHeader({
     ? Array.from(zameraniProgress.values()).filter((p) => p.touched).length
     : 0;
 
+  // ČZU and VŠE print no plan heading; the parser's stand-in is English.
+  const heading = !plan
+    ? t('subjects.title')
+    : isUntitledPlan(plan.title)
+      ? t('subjects.studyPlan')
+      : plan.title;
+
   const pct =
     creditsRequired > 0 ? Math.min(100, Math.round((creditsAcquired / creditsRequired) * 100)) : 0;
   const hasDetailLine = enrolledCredits != null && enrolledCredits > 0;
@@ -123,8 +131,8 @@ export function SubjectsPanelHeader({
       <div className="flex items-center justify-between gap-2 mb-1.5">
         {/* min-w-0 (not shrink-0) so `truncate` can actually engage — with shrink-0
             the title keeps its full width and overflows the row instead of eliding. */}
-        <h2 className="text-base font-semibold min-w-0 truncate" title={plan?.title}>
-          {plan?.title || t('subjects.title')}
+        <h2 className="text-base font-semibold min-w-0 truncate" title={heading}>
+          {heading}
         </h2>
         <ISShortcutGroup
           items={[

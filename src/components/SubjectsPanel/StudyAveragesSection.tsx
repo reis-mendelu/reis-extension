@@ -14,8 +14,8 @@ interface Props {
 }
 
 // IS Mendelu grade averages use a Czech decimal comma (lower is better).
+// IS prints 0,00 where there is no average yet; callers show no row for it.
 function formatGpa(value: number): string {
-  if (value <= 0) return '–'; // en-dash when the average isn't available yet
   return value.toFixed(2).replace('.', ',');
 }
 
@@ -82,7 +82,7 @@ export function StudyAveragesSection({
         <span className="text-xs text-base-content/70 font-medium uppercase tracking-wider">
           {t('subjects.averages.title')}
         </span>
-        {!expanded && hasAverages && (
+        {!expanded && period > 0 && (
           <span className="text-xs font-normal tabular-nums text-base-content/75">
             {formatGpa(period)}
           </span>
@@ -95,13 +95,17 @@ export function StudyAveragesSection({
         <div className="px-4 pb-2.5 pt-0.5 flex flex-col gap-2 border-t border-base-300/30 animate-in fade-in slide-in-from-top-1 duration-150">
           {hasAverages && (
             <>
-              <Row label={t('subjects.averages.term')} value={formatGpa(period)} />
-              <Row label={t('subjects.averages.study')} value={formatGpa(total)} />
-              <Row
-                label={t('subjects.averages.weightedShort')}
-                value={formatGpa(weighted)}
-                info={t('subjects.averages.weightedInfo')}
-              />
+              {/* A row only where IS gave a value: 0,00 means none yet (a term
+                  with no grades), and a row of "–" said nothing. */}
+              {period > 0 && <Row label={t('subjects.averages.term')} value={formatGpa(period)} />}
+              {total > 0 && <Row label={t('subjects.averages.study')} value={formatGpa(total)} />}
+              {weighted > 0 && (
+                <Row
+                  label={t('subjects.averages.weightedShort')}
+                  value={formatGpa(weighted)}
+                  info={t('subjects.averages.weightedInfo')}
+                />
+              )}
             </>
           )}
           {comparison && standing && (

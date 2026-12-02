@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { SubjectsScreen } from '../SubjectsScreen';
 import { useAppStore } from '../../../../store/useAppStore';
+import { UNTITLED_PLAN } from '../../../../api/studyPlanHeading';
 import type {
   StudyPlan,
   SubjectStatus,
@@ -187,5 +188,21 @@ describe('SubjectsScreen', () => {
 
     expect(screen.getByText('Překonáváš 40 % studentů ve svém ročníku.')).toBeInTheDocument();
     expect(screen.queryByText(/Jsi v top/)).not.toBeInTheDocument();
+  });
+
+  // ČZU and VŠE print no plan heading; the parser's English fallback stood
+  // over the Czech "Předměty" as if it were the plan's name.
+  it('puts no English placeholder over the screen when IS gave the plan no heading', () => {
+    const p = plan({ title: UNTITLED_PLAN });
+    useAppStore.setState({ studyPlanDual: { cz: p, en: p } } as never);
+    render(<SubjectsScreen />);
+    expect(screen.queryByText(UNTITLED_PLAN)).not.toBeInTheDocument();
+  });
+
+  it("shows IS's own plan heading over the screen", () => {
+    const p = plan();
+    useAppStore.setState({ studyPlanDual: { cz: p, en: p } } as never);
+    render(<SubjectsScreen />);
+    expect(screen.getByText('Ekonomická informatika · PEF')).toBeInTheDocument();
   });
 });

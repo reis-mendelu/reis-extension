@@ -23,6 +23,19 @@ const URL_ATTRS = [
   'background',
 ];
 
+// IS's stylesheets are links, so they are gone and the page falls back to 16px
+// Times: a 390 px phone cut a five-column table off at the right. 13px Arial
+// (narrow enough; the system font is as wide as Times at 16px) fits that table
+// in the frame, measured; a wider one (ČZU's 15-column exam list) scrolls
+// sideways inside it. No text autosizing, which would undo the size on a
+// phone. First in the head after the CSP, so a page's own inline styles win.
+// It styles IS's markup inside the sandbox, never the app's own chrome.
+const PREVIEW_CSS =
+  'html{overflow:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}' +
+  'body{margin:8px;font:13px/1.35 Arial,Helvetica,sans-serif;color:#1f2937}' +
+  'h1{font-size:1.3em}h2{font-size:1.15em}h3{font-size:1.05em}' +
+  'img{max-width:100%;height:auto}';
+
 export function previewDoc(html: string): string {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   for (const el of Array.from(doc.querySelectorAll(ACTIVE))) el.remove();
@@ -36,6 +49,8 @@ export function previewDoc(html: string): string {
   const meta = doc.createElement('meta');
   meta.setAttribute('http-equiv', 'Content-Security-Policy');
   meta.setAttribute('content', CSP);
-  doc.head.prepend(meta);
+  const style = doc.createElement('style');
+  style.textContent = PREVIEW_CSS;
+  doc.head.prepend(meta, style);
   return `<!DOCTYPE html>\n${doc.documentElement.outerHTML}`;
 }
