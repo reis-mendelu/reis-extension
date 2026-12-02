@@ -57,6 +57,9 @@ export function SupportSheet({ onClose }: { onClose: () => void }) {
     if (r.kind === 'bought') {
       toast.success(t('mobile.support.thanks', { date: formatBadgeDate(r.end, language) }));
       closeIfTop();
+    } else if (r.kind === 'deferred') {
+      toast(t('mobile.support.deferred'));
+      closeIfTop();
     } else if (r.kind === 'pending') toast(t('mobile.support.pending'));
     else if (r.kind === 'failed') toast.error(t('mobile.support.failed'));
   };

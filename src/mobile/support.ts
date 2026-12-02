@@ -91,7 +91,11 @@ export async function loadSupport(): Promise<void> {
 }
 
 export type SupportBuyResult =
-  Exclude<BuyResult, { kind: 'bought' }> | { kind: 'bought'; end: string };
+  | Exclude<BuyResult, { kind: 'bought' }>
+  | { kind: 'bought'; end: string }
+  /** Paid, but the device could not record it yet: the next start or resume
+   *  grants it from Play's copy (Android, an unreadable database). */
+  | { kind: 'deferred' };
 
 /** Chip → "Podpořit za 99 Kč" → the store's own confirm. */
 export async function buySupport(productId: string): Promise<SupportBuyResult> {
@@ -103,7 +107,7 @@ export async function buySupport(productId: string): Promise<SupportBuyResult> {
   // Android: Play only acknowledged it (no refund). Consumed once the days are
   // on the device, so the same amount can be bought again.
   if (r.token && saved) await consume(store, r.token);
-  return { kind: 'bought', end };
+  return end ? { kind: 'bought', end } : { kind: 'deferred' };
 }
 
 export type SupportRestoreResult =

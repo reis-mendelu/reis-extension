@@ -66,6 +66,17 @@ describe('SupportSheet', () => {
     expect(toast.success).toHaveBeenCalledWith('Díky za podporu! Odznak máš do 1. 1.');
   });
 
+  it('a deferred purchase says the badge comes at the next open, and closes', async () => {
+    buySupport.mockResolvedValue({ kind: 'deferred' });
+    renderSheet();
+    fireEvent.click(screen.getByTestId('support-buy'));
+    await waitFor(() => expect(useAppStore.getState().mobileSheets).toEqual([]));
+    expect(toast).toHaveBeenCalledWith(
+      'Platba prošla. Odznak se ukáže při příštím otevření reISu.'
+    );
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
   it('a cancelled purchase says nothing and leaves the sheet open', async () => {
     buySupport.mockResolvedValue({ kind: 'cancelled' });
     renderSheet();

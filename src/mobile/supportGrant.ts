@@ -46,7 +46,8 @@ async function grantedTokens(): Promise<string[] | null> {
 const unsaved = new Set<string>();
 
 export interface Grant {
-  end: string;
+  /** The badge end now shown; null when nothing could be applied (deferred). */
+  end: string | null;
   /** Both the end and the token are on the device. Only then may Play's copy be consumed. */
   saved: boolean;
 }
@@ -81,8 +82,8 @@ export async function grant(purchaseDate: string, token: string | undefined): Pr
   }
   const seen = await grantedTokens();
   // Unreadable: neither grant nor write, and keep Play's copy for a later start.
-  if (!seen) return { end: current ?? purchaseDate, saved: false };
-  if (seen.includes(token)) return { end: current ?? purchaseDate, saved: true };
+  if (!seen) return { end: null, saved: false };
+  if (seen.includes(token)) return { end: current, saved: true };
   const tokens = [...seen, token];
   if (unsaved.has(token) && current) {
     const saved = await save(current, tokens);
