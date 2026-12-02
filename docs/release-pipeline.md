@@ -224,8 +224,9 @@ imported into a temporary keychain.
   needs no such step: its products work once activated in Play Console, which
   requires a build with the billing library to have been uploaded at least
   once. The release that carries it is that upload; to have one before it,
-  upload a build to alpha with `npx tsx scripts/release/play-upload.ts
-  --track alpha` (not `--dry-run`), or set the `PLAY_TRACK` variable for one
+  upload a signed build to alpha with `npx tsx scripts/release/play-upload.ts
+  --version X.Y.Z --track alpha` (not `--dry-run`; it needs the signed AAB of
+  that version and the Play credentials on the machine), or set the `PLAY_TRACK` variable for one
   real release and **delete it right after**: it is repository-wide and would
   send every later release to alpha too.
 - **Staged rollout.** Production goes to 100% at once. A bad build is stopped
