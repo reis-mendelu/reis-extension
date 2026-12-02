@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
@@ -32,9 +32,18 @@ export function SupportSheet({ onClose }: { onClose: () => void }) {
     products.find((p) => p.id === PRESELECTED_PRODUCT_ID) ??
     products[Math.floor(products.length / 2)];
 
-  // A late answer closes this sheet only if it is still on top: Android Back
-  // may have closed it meanwhile, and another sheet is not ours to close.
+  // A late answer closes THIS sheet only: Android Back may have closed it while
+  // the store sheet was up, and a support sheet opened since is a new one, not
+  // ours to close. Mounted is the instance check; on top is the stack check.
+  const mounted = useRef(true);
+  useEffect(
+    () => () => {
+      mounted.current = false;
+    },
+    []
+  );
   const closeIfTop = () => {
+    if (!mounted.current) return;
     const st = useAppStore.getState();
     if (st.mobileSheets.at(-1)?.kind === 'support') st.popSheet();
   };

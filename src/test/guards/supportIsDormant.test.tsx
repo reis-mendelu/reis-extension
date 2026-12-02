@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { act, cleanup, render, screen } from '@testing-library/react';
 import { createElement } from 'react';
 
 /**
@@ -57,6 +57,7 @@ beforeEach(() => {
     studentId: '123456',
     supportProducts: [],
     supporterUntil: null,
+    now: new Date(),
   });
 });
 afterEach(() => {
@@ -112,6 +113,16 @@ describe('Podpořit reIS is dormant', () => {
   it('an ended badge shows nothing', () => {
     useAppStore.setState({ supporterUntil: new Date(Date.now() - 1000).toISOString() });
     render(createElement(ProfileIdentity));
+    expect(chip()).toBeNull();
+    expect(screen.queryByTestId('supporter-heart')).toBeNull();
+  });
+
+  it('a badge that ends while Profil stays open goes with the next clock tick', () => {
+    const end = Date.now() + 60_000;
+    useAppStore.setState({ supporterUntil: new Date(end).toISOString(), now: new Date() });
+    render(createElement(ProfileIdentity));
+    expect(screen.getByTestId('supporter-heart')).toBeTruthy();
+    act(() => useAppStore.setState({ now: new Date(end + 1) }));
     expect(chip()).toBeNull();
     expect(screen.queryByTestId('supporter-heart')).toBeNull();
   });

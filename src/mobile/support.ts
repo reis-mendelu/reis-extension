@@ -62,31 +62,60 @@ async function grantedTokens(): Promise<string[]> {
   }
 }
 
-/** Adds 30 days for a purchase, once per Play token (none on iOS). */
-async function grant(purchaseDate: string, token: string | undefined): Promise<string> {
-  if (token) {
-    const seen = await grantedTokens();
-    if (seen.includes(token)) return useAppStore.getState().supporterUntil ?? purchaseDate;
-    try {
-      await IndexedDBService.set('meta', SUPPORT_GRANTED_KEY, [...seen, token].slice(-50));
-    } catch (e) {
-      logError('Mobile.support.granted', e);
-    }
-  }
-  const end = extendBadge(useAppStore.getState().supporterUntil, purchaseDate);
-  await keep(end, 'Mobile.support.buy');
-  return end;
+interface Grant {
+  end: string;
+  /** Both the end and the token are on the device. Only then may Play's copy be consumed. */
+  saved: boolean;
 }
 
 /**
+ * Adds 30 days for a purchase, once per Play token (none on iOS). The new end
+ * and the token are written in ONE transaction: a token saved without its
+ * days would make the next recovery skip them and consume a paid purchase.
+ */
+async function grant(purchaseDate: string, token: string | undefined): Promise<Grant> {
+  const seen = token ? await grantedTokens() : [];
+  if (token && seen.includes(token))
+    return { end: useAppStore.getState().supporterUntil ?? purchaseDate, saved: true };
+  const end = extendBadge(useAppStore.getState().supporterUntil, purchaseDate);
+  // Shown at once either way: the student paid.
+  useAppStore.getState().setSupporterUntil(end);
+  try {
+    await IndexedDBService.setMany('meta', [
+      [SUPPORTER_UNTIL_KEY, end],
+      ...(token ? ([[SUPPORT_GRANTED_KEY, [...seen, token].slice(-50)]] as const) : []),
+    ]);
+    return { end, saved: true };
+  } catch (e) {
+    // On iOS the next start reads it back from the store; on Android Play
+    // keeps the purchase unconsumed, so the next recovery grants it again.
+    logError('Mobile.support.grant', e);
+    return { end, saved: false };
+  }
+}
+
+/**
+ * What the store holds that the device has not counted yet. iOS: the Apple
+ * ID's history, read quietly (an Ask to Buy approved while reIS was away).
  * Android: purchases Play still holds unconsumed (a pending payment approved
- * later, the app killed mid-purchase, a consume that failed) are granted once
- * and consumed. Unconsumed, Play would refund them after three days. Runs at
- * boot and on every resume; on iOS there is nothing to do.
+ * later, the app killed mid-purchase, a consume that failed) are granted once,
+ * then consumed; unconsumed, Play refunds them after three days. Runs at boot
+ * and on every resume.
  */
 export async function recoverSupportPurchases(given?: SupportStore | null): Promise<void> {
   const store = given === undefined ? await supportStore() : given;
   if (!store) return;
+  if (store.restorable) {
+    try {
+      // Quietly: no sign-in prompt. Also how a reinstalled iPhone gets its badge back.
+      await merge(
+        badgeEndFromPurchases(await store.history({ sync: false })),
+        'Mobile.support.history'
+      );
+    } catch (e) {
+      logError('Mobile.support.history', e);
+    }
+  }
   let held;
   try {
     held = await store.unfinished();
@@ -95,7 +124,9 @@ export async function recoverSupportPurchases(given?: SupportStore | null): Prom
     return;
   }
   for (const p of held) {
-    await serially(() => grant(p.purchaseDate, p.token));
+    const { saved } = await serially(() => grant(p.purchaseDate, p.token));
+    // Never consume what the device could not record: Play's copy is the only one.
+    if (!saved) continue;
     try {
       await store.finish(p.token);
     } catch (e) {
@@ -120,17 +151,6 @@ export async function loadSupport(): Promise<void> {
   if (!store) return;
   useAppStore.getState().setSupportProducts(await store.products(), store.restorable);
   await recoverSupportPurchases(store);
-  if (!store.restorable) return;
-  try {
-    // Quietly: the history this Apple ID already has, with no sign-in prompt.
-    // It is how a reinstalled iPhone gets its badge back without a tap.
-    await merge(
-      badgeEndFromPurchases(await store.history({ sync: false })),
-      'Mobile.support.history'
-    );
-  } catch (e) {
-    logError('Mobile.support.history', e);
-  }
 }
 
 export type SupportBuyResult =
@@ -142,7 +162,7 @@ export async function buySupport(productId: string): Promise<SupportBuyResult> {
   if (!store) return { kind: 'failed' };
   const r = await store.buy(productId);
   if (r.kind !== 'bought') return r;
-  const end = await serially(() => grant(r.purchaseDate, r.token));
+  const { end } = await serially(() => grant(r.purchaseDate, r.token));
   return { kind: 'bought', end };
 }
 

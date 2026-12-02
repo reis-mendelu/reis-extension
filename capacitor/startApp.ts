@@ -204,8 +204,9 @@ export async function startApp({ demo }: { demo: boolean }): Promise<void> {
     void checkAppUpdate();
     // Products that did not load at boot (offline, the store slow to answer)
     // get another chance, so the Podpořit chip is not gone for the session.
-    // Android: a payment Play approved while reIS was away is granted and
-    // consumed here, before Play's three-day refund.
+    // A payment approved while reIS was away shows here: on iOS from the Apple
+    // ID's history (Ask to Buy), on Android granted and consumed before Play's
+    // three-day refund.
     if (!useAppStore.getState().supportProducts.length) void loadSupport();
     else void recoverSupportPurchases();
   });

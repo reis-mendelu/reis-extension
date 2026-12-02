@@ -13,6 +13,9 @@ vi.mock('../../services/storage/IndexedDBService', () => ({
     set: vi.fn(async (_s: string, key: string, value: unknown) => {
       db.set(key, value);
     }),
+    setMany: vi.fn(async (_s: string, entries: [string, unknown][]) => {
+      for (const [key, value] of entries) db.set(key, value);
+    }),
   },
 }));
 
@@ -106,7 +109,7 @@ describe('Podpořit reIS on the phone', () => {
 
   it('a badge that could not be saved still shows for this session', async () => {
     const { IndexedDBService } = await import('../../services/storage/IndexedDBService');
-    vi.mocked(IndexedDBService.set).mockRejectedValueOnce(new Error('quota'));
+    vi.mocked(IndexedDBService.setMany).mockRejectedValueOnce(new Error('quota'));
     setSupportStore(fakeStore());
     expect((await buySupport('cz.reis.app.support.99')).kind).toBe('bought');
     expect(useAppStore.getState().supporterUntil).not.toBeNull();
@@ -200,5 +203,37 @@ describe('Podpořit reIS on the phone', () => {
       await loadSupport();
       expect(unfinished).toHaveBeenCalled();
     });
+
+    it('a purchase the device could not record is not consumed: Play keeps the only copy', async () => {
+      const { IndexedDBService } = await import('../../services/storage/IndexedDBService');
+      vi.mocked(IndexedDBService.setMany).mockRejectedValueOnce(new Error('quota'));
+      const finish = vi.fn(async () => {});
+      setSupportStore(fakeStore({ unfinished: vi.fn(async () => [paid]), finish }));
+      await recoverSupportPurchases();
+      expect(finish).not.toHaveBeenCalled();
+      expect(db.has('supporter_granted')).toBe(false);
+    });
+
+    it('the days and the token are written in one transaction', async () => {
+      const { IndexedDBService } = await import('../../services/storage/IndexedDBService');
+      setSupportStore(fakeStore({ unfinished: vi.fn(async () => [paid]) }));
+      await recoverSupportPurchases();
+      const keys = vi
+        .mocked(IndexedDBService.setMany)
+        .mock.calls.at(-1)![1]
+        .map(([k]) => k);
+      expect(keys).toEqual(['supporter_until', 'supporter_granted']);
+    });
+  });
+
+  it('on iOS a resume re-reads the history: an Ask to Buy approved while away shows', async () => {
+    const recent = new Date(Date.now() - DAY).toISOString();
+    const history = vi.fn(async () => [
+      { productIdentifier: 'cz.reis.app.support.49', purchaseDate: recent },
+    ]);
+    setSupportStore(fakeStore({ restorable: true, history }));
+    await recoverSupportPurchases();
+    expect(history).toHaveBeenCalledWith({ sync: false });
+    expect(useAppStore.getState().supporterUntil).not.toBeNull();
   });
 });

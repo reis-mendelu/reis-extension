@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createElement } from 'react';
 
 const toast = vi.hoisted(() => Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }));
@@ -98,5 +98,18 @@ describe('SupportSheet', () => {
   it('formats a whole price without decimals, and keeps the store text otherwise', () => {
     expect(plain(priceLabel(product(99), 'cz'))).toBe('99 Kč');
     expect(priceLabel({ ...product(99), price: 4.99, priceString: '€4.99' }, 'en')).toBe('€4.99');
+  });
+
+  it('a purchase that finishes after Back closed its sheet does not close a new one', async () => {
+    let answer: (v: unknown) => void = () => {};
+    buySupport.mockReturnValueOnce(new Promise((r) => (answer = r)));
+    const first = renderSheet();
+    fireEvent.click(screen.getByTestId('support-buy'));
+    // Android Back pops it, the student opens Podpořit again.
+    first.unmount();
+    renderSheet();
+    await act(async () => answer({ kind: 'bought', end: '2026-12-31T23:30:00.000Z' }));
+    expect(toast.success).toHaveBeenCalled();
+    expect(useAppStore.getState().mobileSheets).toEqual([{ kind: 'support' }]);
   });
 });
