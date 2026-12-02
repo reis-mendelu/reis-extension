@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answerAppealLog, isExamMonth, nextAppealLog, pragueDay, windowOf } from '../supportAppeal';
+import { isExamMonth, nextAppealLog, pragueDay, windowOf } from '../supportAppeal';
 import { ctx, fresh, walk } from './supportAppealKit';
 
 /**
