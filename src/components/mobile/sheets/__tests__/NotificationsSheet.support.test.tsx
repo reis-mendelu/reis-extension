@@ -55,6 +55,7 @@ function reset(row: SupportRow | null, over: Record<string, unknown> = {}) {
     supporterUntil: null,
     supportRow: row,
     supportRowSeenId: null,
+    demoMode: false,
     ...over,
   } as never);
 }
@@ -106,6 +107,12 @@ describe('Podpořit reIS in Novinky', () => {
     expect(screen.queryByTestId('support-row')).toBeNull();
     unmount();
     reset(appeal, { now: new Date('2027-01-04T10:00:00Z') });
+    render(<NotificationsSheet onClose={vi.fn()} />);
+    expect(screen.queryByTestId('support-row')).toBeNull();
+  });
+
+  it('never in the demo (App Review), even carried over from before it', () => {
+    reset(appeal, { demoMode: true });
     render(<NotificationsSheet onClose={vi.fn()} />);
     expect(screen.queryByTestId('support-row')).toBeNull();
   });

@@ -2,7 +2,7 @@ import { Heart } from 'lucide-react';
 import { useAppStore } from '../../../store/useAppStore';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { answerSupportRow } from '../../../mobile/supportAppeal';
-import { visibleSupportRow } from '../../../utils/supportAppeal';
+import { visibleSupportRow } from '../../../utils/supportRowVisible';
 
 /**
  * Podpořit reIS in the phone's Novinky (step 2, spec

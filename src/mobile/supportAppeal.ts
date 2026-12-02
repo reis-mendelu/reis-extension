@@ -31,7 +31,7 @@ const realClock = (): AppealClock => ({ today: pragueDay(new Date()), now: Date.
 let clockNow: () => AppealClock = realClock;
 /** The dev webapp's calendar walk (dev/supportStub.ts) and nothing else: the answers then fall on its day too. */
 export function setAppealClock(clock: AppealClock): void {
-  clockNow = () => clock;
+  if (import.meta.env.DEV) clockNow = () => clock;
 }
 
 /** Every read-and-rewrite of the log runs one after another: a lost ask breaks the cap of 4. */
@@ -48,8 +48,19 @@ async function readLog(): Promise<AppealLog | null> {
   );
 }
 
-const show = (log: AppealLog | null) =>
-  useAppStore.getState().setSupportRow(log?.open ?? null, log?.seenId ?? null);
+/**
+ * Rows answered and seen in this session. A refresh queued before a tap reads
+ * the log from before it; these keep that read from bringing the row (or the
+ * bell's count) back.
+ */
+const answered = new Set<string>();
+const seenHere = new Set<string>();
+
+function show(log: AppealLog | null): void {
+  const open = log?.open && !answered.has(log.open.id) ? log.open : null;
+  const seenId = open && seenHere.has(open.id) ? open.id : (log?.seenId ?? null);
+  useAppStore.getState().setSupportRow(open, seenId);
+}
 
 /**
  * At boot (once the products are in) and on every resume: opens the row that
@@ -93,13 +104,22 @@ export function refreshSupportAppeal(clock: AppealClock = clockNow()): Promise<v
   });
 }
 
-/** "Teď ne", or the tap that opened the sheet. Hidden at once, even if unrecorded. */
+/**
+ * "Teď ne", or the tap that opened the sheet, on the row Novinky shows. Hidden
+ * at once, even if unrecorded. Only that row is answered: a stale tap never
+ * answers a newer row the log has opened since.
+ */
 export function answerSupportRow(today: string = clockNow().today): Promise<void> {
-  useAppStore.getState().setSupportRow(null, useAppStore.getState().supportRowSeenId);
+  const { supportRow, supportRowSeenId, setSupportRow } = useAppStore.getState();
+  if (!supportRow) return Promise.resolve();
+  const id = supportRow.id;
+  answered.add(id);
+  setSupportRow(null, supportRowSeenId);
   return serially(async () => {
     try {
       const log = await readLog();
-      if (log) await IndexedDBService.set('meta', SUPPORT_APPEAL_KEY, answerAppealLog(log, today));
+      if (log?.open?.id === id)
+        await IndexedDBService.set('meta', SUPPORT_APPEAL_KEY, answerAppealLog(log, today));
     } catch (e) {
       logError('Mobile.supportAppeal.answer', e);
     }
@@ -110,6 +130,7 @@ export function answerSupportRow(today: string = clockNow().today): Promise<void
 export function markSupportRowSeen(): Promise<void> {
   const { supportRow, supportRowSeenId, setSupportRow } = useAppStore.getState();
   if (!supportRow || supportRowSeenId === supportRow.id) return Promise.resolve();
+  seenHere.add(supportRow.id);
   setSupportRow(supportRow, supportRow.id);
   return serially(async () => {
     try {

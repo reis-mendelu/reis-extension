@@ -22,8 +22,12 @@ vi.mock('../../services/storage/IndexedDBService', () => ({
   },
 }));
 
-import { answerSupportRow, markSupportRowSeen, refreshSupportAppeal } from '../supportAppeal';
-import { useAppStore } from '../../store/useAppStore';
+
+// A fresh module per test: it remembers this session's answers and sightings.
+let answerSupportRow: typeof import('../supportAppeal').answerSupportRow;
+let markSupportRowSeen: typeof import('../supportAppeal').markSupportRowSeen;
+let refreshSupportAppeal: typeof import('../supportAppeal').refreshSupportAppeal;
+let useAppStore: typeof import('../../store/useAppStore').useAppStore;
 
 const product = {
   id: 'cz.reis.app.support.99',
@@ -34,7 +38,11 @@ const product = {
 const OCT = { today: '2026-10-01', now: Date.parse('2026-10-01T10:00:00Z') };
 const log = () => db.map.get('support_appeal') as { open: unknown; asks: number } | undefined;
 
-beforeEach(() => {
+beforeEach(async () => {
+  vi.resetModules();
+  ({ answerSupportRow, markSupportRowSeen, refreshSupportAppeal } =
+    await import('../supportAppeal'));
+  ({ useAppStore } = await import('../../store/useAppStore'));
   db.map.clear();
   db.failSet = false;
   demo.on = false;
@@ -83,6 +91,14 @@ describe("the support rows' record on the phone", () => {
     await refreshSupportAppeal(OCT);
     await Promise.all([answerSupportRow(OCT.today), refreshSupportAppeal(OCT)]);
     expect(log()?.asks).toBe(1);
+    expect(log()?.open).toBeNull();
+  });
+
+  it('a start queued before the tap cannot bring the answered row back', async () => {
+    await refreshSupportAppeal(OCT);
+    db.map.set('support_appeal', { ...(log() as object) });
+    await Promise.all([refreshSupportAppeal(OCT), answerSupportRow(OCT.today)]);
+    expect(useAppStore.getState().supportRow).toBeNull();
     expect(log()?.open).toBeNull();
   });
 

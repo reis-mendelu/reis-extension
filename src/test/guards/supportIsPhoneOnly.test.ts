@@ -49,6 +49,7 @@ const SHARED_STATE = new Set([
   // Step 2's pure rules and their switch: dates in, a row out, no UI.
   'src/utils/supportAppeal.ts',
   'src/utils/supportAppealSwitch.ts',
+  'src/utils/supportRowVisible.ts',
 ]);
 
 const root = process.cwd();

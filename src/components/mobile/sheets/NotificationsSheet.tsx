@@ -15,7 +15,7 @@ import { NotificationsOffBanner } from './NotificationsOffBanner';
 import { AppUpdateRow } from './AppUpdateRow';
 import { SupportAppealRow } from './SupportAppealRow';
 import { markSupportRowSeen } from '../../../mobile/supportAppeal';
-import { visibleSupportRow } from '../../../utils/supportAppeal';
+import { visibleSupportRow } from '../../../utils/supportRowVisible';
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
 
 export interface NotificationsSheetProps {

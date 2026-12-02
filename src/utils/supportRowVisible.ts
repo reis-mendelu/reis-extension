@@ -1,0 +1,35 @@
+import { isBadgeValid } from './supportBadge';
+import { SUPPORT_APPEAL_ON } from './supportAppealSwitch';
+import { isExamMonth, pragueDay, type SupportRow } from './supportAppeal';
+
+/**
+ * Whether Novinky shows Podpořit reIS's open row right now (step 2; when a row
+ * opens is utils/supportAppeal). Checked at every render, not only when the
+ * log is evaluated: a badge bought from Profil, the clock passing into
+ * January, or entering the demo hides it at once.
+ */
+export function supportRowShows(
+  row: SupportRow | null,
+  s: { now: number; badgeEnd: string | null; hasProducts: boolean; demo?: boolean }
+): boolean {
+  if (!SUPPORT_APPEAL_ON || !row || !s.hasProducts || s.demo) return false;
+  if (isBadgeValid(s.badgeEnd, s.now)) return false;
+  return row.kind === 'expiry' || !isExamMonth(pragueDay(new Date(s.now)));
+}
+
+/** The row Novinky shows, from the store's state; the same object, so a selector re-renders only on a change. */
+export function visibleSupportRow(s: {
+  supportRow: SupportRow | null;
+  supporterUntil: string | null;
+  supportProducts: readonly unknown[];
+  now: Date;
+  demoMode: boolean;
+}): SupportRow | null {
+  const shows = supportRowShows(s.supportRow, {
+    now: s.now.getTime(),
+    badgeEnd: s.supporterUntil,
+    hasProducts: s.supportProducts.length > 0,
+    demo: s.demoMode,
+  });
+  return shows ? s.supportRow : null;
+}

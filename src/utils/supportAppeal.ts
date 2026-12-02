@@ -1,5 +1,4 @@
 import { isBadgeValid } from './supportBadge';
-import { SUPPORT_APPEAL_ON } from './supportAppealSwitch';
 
 /**
  * Podpořit reIS, step 2 (spec docs/superpowers/specs/2026-12-01-podporit-reis-design.md):
@@ -76,9 +75,13 @@ function daysFrom(a: string, b: string): number {
 
 const monthOf = (day: string) => Number(day.slice(5, 7));
 
-/** The Prague calendar day of an instant. */
+/** The Prague calendar day of an instant (the device's day where Intl has no zones). */
 export function pragueDay(d: Date): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague' }).format(d);
+  try {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague' }).format(d);
+  } catch {
+    return d.toISOString().slice(0, 10);
+  }
 }
 
 export function isExamMonth(day: string): boolean {
@@ -113,10 +116,18 @@ export function nextAppealLog(prev: AppealLog | null, c: AppealContext): AppealL
     open: row,
   });
 
+  // A device that has or had a badge never needs the launch row.
+  if (c.badgeEnd && !log.launched) log = { ...log, launched: true };
+  const cur = windowOf(c.today);
+
   // A supporter is never asked; an open row goes without counting as an answer.
-  // Nor is a launch row ever news to them.
-  if (isBadgeValid(c.badgeEnd, c.now))
-    return log.open || !log.launched ? { ...log, open: null, launched: true } : log;
+  // A badge seen inside a window ends that window's asks: after it, the expiry
+  // row is the only one until the next semester.
+  if (isBadgeValid(c.badgeEnd, c.now)) {
+    const spent = cur !== null && !(log.window === cur && log.asks >= MAX_ASKS);
+    if (!log.open && !spent) return log;
+    return { ...log, open: null, ...(spent ? { window: cur, asks: MAX_ASKS } : {}) };
+  }
 
   // The expiry row, deferred (not spent) while the products are missing.
   const end = c.badgeEnd;
@@ -130,7 +141,6 @@ export function nextAppealLog(prev: AppealLog | null, c: AppealContext): AppealL
     log = { ...log, open: null, lastAnswer: c.today };
   }
 
-  const cur = windowOf(c.today);
   // A window's row lasts as long as its window.
   if (log.open?.kind === 'appeal' && log.window !== cur) log = { ...log, open: null };
   if (!c.hasProducts || isExamMonth(c.today)) return log;
@@ -142,7 +152,9 @@ export function nextAppealLog(prev: AppealLog | null, c: AppealContext): AppealL
   // A semester's first ask, in October or March. It takes the place of a
   // launch row still open, and makes the launch row moot.
   const m = monthOf(c.today);
-  if (cur !== null && log.window !== cur && (m === 10 || m === 3) && rested(MIN_REST_DAYS))
+  // Never a window older than one already asked in (a clock set back).
+  const newer = cur !== null && (log.window === null || cur > log.window);
+  if (newer && (m === 10 || m === 3) && rested(MIN_REST_DAYS))
     return ask({ kind: 'appeal', id: `appeal:${cur}:1` }, { window: cur, asks: 1, launched: true });
   if (log.open) return log;
 
@@ -163,33 +175,4 @@ export function nextAppealLog(prev: AppealLog | null, c: AppealContext): AppealL
 /** "Teď ne", or a tap that opened the sheet. */
 export function answerAppealLog(log: AppealLog, today: string): AppealLog {
   return { ...log, open: null, lastAnswer: today };
-}
-
-/**
- * Whether Novinky shows the open row right now. Checked at every render, not
- * only when the log is evaluated: a badge bought from Profil, or the clock
- * passing into January, hides it at once.
- */
-export function supportRowShows(
-  row: SupportRow | null,
-  s: { now: number; badgeEnd: string | null; hasProducts: boolean }
-): boolean {
-  if (!SUPPORT_APPEAL_ON || !row || !s.hasProducts) return false;
-  if (isBadgeValid(s.badgeEnd, s.now)) return false;
-  return row.kind === 'expiry' || !isExamMonth(pragueDay(new Date(s.now)));
-}
-
-/** The row Novinky shows, from the store's state; the same object, so a selector re-renders only on a change. */
-export function visibleSupportRow(s: {
-  supportRow: SupportRow | null;
-  supporterUntil: string | null;
-  supportProducts: readonly unknown[];
-  now: Date;
-}): SupportRow | null {
-  const shows = supportRowShows(s.supportRow, {
-    now: s.now.getTime(),
-    badgeEnd: s.supporterUntil,
-    hasProducts: s.supportProducts.length > 0,
-  });
-  return shows ? s.supportRow : null;
 }

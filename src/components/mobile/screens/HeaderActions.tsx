@@ -6,7 +6,7 @@ import { useDeadlineAlerts } from '../../../hooks/useDeadlineAlerts';
 import { useQuestions } from '../../../hooks/useQuestions';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { usePartnerInternships } from '../../../hooks/usePartnerInternships';
-import { visibleSupportRow } from '../../../utils/supportAppeal';
+import { visibleSupportRow } from '../../../utils/supportRowVisible';
 
 /**
  * The header's three buttons: vývěska, search, notifications.

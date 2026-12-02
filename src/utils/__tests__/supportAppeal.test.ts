@@ -4,11 +4,11 @@ import {
   isExamMonth,
   nextAppealLog,
   pragueDay,
-  supportRowShows,
   windowOf,
   type AppealContext,
   type AppealLog,
 } from '../supportAppeal';
+import { supportRowShows } from '../supportRowVisible';
 
 /**
  * Podpořit reIS, step 2: when the phone's Novinky shows the appeal (Výzva),
@@ -131,17 +131,27 @@ describe('the appeal (Výzva)', () => {
     expect(asked).toEqual(['2027-03-01 appeal']);
   });
 
-  it('never while a badge is valid; after its expiry row, the ladder picks up', () => {
+  it('never while a badge is valid, and a badge in a window ends its asks: the expiry row only', () => {
     // Still valid at noon on the 20th: the first open after it is the 21st.
     const badgeEnd = '2026-10-20T20:00:00.000Z';
-    const { asked } = walk(fresh('2026-09-20'), '2026-10-01', '2026-12-31', { badgeEnd });
-    expect(asked).toEqual([
-      '2026-10-21 expiry',
-      '2026-10-28 appeal',
-      '2026-11-04 appeal',
-      '2026-11-18 appeal',
-      '2026-12-02 appeal',
-    ]);
+    const { asked } = walk(fresh('2026-09-20'), '2026-10-01', '2027-03-05', { badgeEnd });
+    expect(asked).toEqual(['2026-10-21 expiry', '2027-03-01 appeal']);
+  });
+
+  it('a student who paid from the first ask gets no more asks that semester', () => {
+    let log = nextAppealLog(fresh('2026-09-20'), ctx('2026-10-01'));
+    expect(log.open?.kind).toBe('appeal');
+    const badgeEnd = '2026-10-31T10:00:00.000Z';
+    log = nextAppealLog(log, ctx('2026-10-02', { badgeEnd }));
+    const { asked } = walk(log, '2026-10-03', '2026-12-31', { badgeEnd });
+    expect(asked).toEqual(['2026-10-31 expiry']);
+  });
+
+  it('a clock set back into an older window starts no new first ask', () => {
+    let log = nextAppealLog(fresh('2027-02-01'), ctx('2027-03-01'));
+    expect(log.open?.id).toBe('appeal:2027-03:1');
+    log = nextAppealLog(log, ctx('2026-10-15'));
+    expect(log.open).toBeNull();
   });
 
   it('never without the products (the store is the switch)', () => {
@@ -178,6 +188,14 @@ describe('the launch row', () => {
     expect(log.open?.kind).toBe('launch');
     const march = nextAppealLog(log, ctx('2027-03-01', { firstDay: '2026-11-01' }));
     expect(march.open).toEqual({ kind: 'appeal', id: 'appeal:2027-03:1' });
+  });
+
+  it('a device that had a badge, however long ago, never gets it', () => {
+    const log = nextAppealLog(
+      null,
+      ctx('2026-12-10', { firstDay: '2026-11-01', badgeEnd: '2026-01-01T10:00:00.000Z' })
+    );
+    expect(log.open).toBeNull();
   });
 
   it('a new install never gets it: its first ask is a window', () => {
@@ -308,6 +326,17 @@ describe('what the row shows at render time', () => {
         hasProducts: true,
       })
     ).toBe(true);
+  });
+
+  it('never in the demo, even with a row carried over from before it', () => {
+    expect(
+      supportRowShows(open, {
+        now: at('2026-10-02T10:00:00Z'),
+        badgeEnd: null,
+        hasProducts: true,
+        demo: true,
+      })
+    ).toBe(false);
   });
 
   it('nothing open, nothing shown', () => {
