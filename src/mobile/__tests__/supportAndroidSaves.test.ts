@@ -149,8 +149,21 @@ describe('Podpořit reIS on Android, saves', () => {
       setSupportStore(fakeStore({ buy }));
       await buySupport('cz.reis.app.support.49');
       await buySupport('cz.reis.app.support.99');
+      // Two purchases, 60 days, both tokens with that end in one write.
+      const sixty = new Date(Date.parse(DATE) + 60 * DAY).toISOString();
       expect(db.get('supporter_granted')).toEqual(['tok-A', 'tok-B']);
-      expect(db.get('supporter_until')).toBe(useAppStore.getState().supporterUntil);
+      expect(db.get('supporter_until')).toBe(sixty);
+      // The next start still finds both unconsumed in Play: neither adds days.
+      setSupportStore(
+        fakeStore({
+          unfinished: vi.fn(async () => [
+            { token: 'tok-A', productIdentifier: 'cz.reis.app.support.49', purchaseDate: DATE },
+            { token: 'tok-B', productIdentifier: 'cz.reis.app.support.99', purchaseDate: DATE },
+          ]),
+        })
+      );
+      await recoverSupportPurchases();
+      expect(useAppStore.getState().supporterUntil).toBe(sixty);
     });
   });
 });
