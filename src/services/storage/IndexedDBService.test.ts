@@ -17,6 +17,7 @@ import {
   CRITICAL_POPUP_KEY,
   SUPPORTER_UNTIL_KEY,
   SUPPORT_GRANTED_KEY,
+  SUPPORT_APPEAL_KEY,
 } from './IndexedDBService';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -131,5 +132,12 @@ describe('IndexedDBService.clearAll', () => {
     await IndexedDBService.set('meta', SUPPORT_GRANTED_KEY, ['tok-1']);
     await IndexedDBService.clearAll();
     expect(await IndexedDBService.get('meta', SUPPORT_GRANTED_KEY)).toEqual(['tok-1']);
+  });
+
+  it("keeps the support rows' log, so signing out does not buy four more asks", async () => {
+    const log = { since: '2026-12-02', asks: 4, window: '2026-10' };
+    await IndexedDBService.set('meta', SUPPORT_APPEAL_KEY, log);
+    await IndexedDBService.clearAll();
+    expect(await IndexedDBService.get('meta', SUPPORT_APPEAL_KEY)).toEqual(log);
   });
 });

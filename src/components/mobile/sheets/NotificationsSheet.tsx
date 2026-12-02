@@ -13,6 +13,9 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { NotificationsOffBanner } from './NotificationsOffBanner';
 import { AppUpdateRow } from './AppUpdateRow';
+import { SupportAppealRow } from './SupportAppealRow';
+import { markSupportRowSeen } from '../../../mobile/supportAppeal';
+import { visibleSupportRow } from '../../../utils/supportAppeal';
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
 
 export interface NotificationsSheetProps {
@@ -34,8 +37,13 @@ export function NotificationsSheet({ onClose }: NotificationsSheetProps) {
   const questions = useQuestions();
   const appUpdate = useAppStore((s) => s.appUpdate);
   const markAppUpdateSeen = useAppStore((s) => s.markAppUpdateSeen);
+  const supportRow = useAppStore(visibleSupportRow);
   const hasContent =
-    notifications.length > 0 || alerts.length > 0 || questions.visible.length > 0 || !!appUpdate;
+    notifications.length > 0 ||
+    alerts.length > 0 ||
+    questions.visible.length > 0 ||
+    !!appUpdate ||
+    !!supportRow;
   const setMobileTab = useAppStore((s) => s.setMobileTab);
   const pushSheet = useAppStore((s) => s.pushSheet);
   const markNotificationsRead = useAppStore((s) => s.markNotificationsRead);
@@ -77,6 +85,12 @@ export function NotificationsSheet({ onClose }: NotificationsSheetProps) {
     if (appUpdate) markAppUpdateSeen();
   }, [appUpdate, markAppUpdateSeen]);
 
+  // Podpořit reIS's row likewise: seen once per ask. Seeing is not answering;
+  // only its button or "Teď ne" moves the next ask (utils/supportAppeal).
+  useEffect(() => {
+    if (supportRow) void markSupportRowSeen();
+  }, [supportRow]);
+
   // Novinky's open logic is shared with the extension's bell dropdown; only
   // where the map lives differs — here it is a tab.
   const { opensSomewhere, openNotification } = useOpenNotification({
@@ -97,6 +111,11 @@ export function NotificationsSheet({ onClose }: NotificationsSheetProps) {
             scrolling however long the feed. */}
         <div className="pb-1 pt-1 empty:hidden">
           <QuestionList />
+        </div>
+        {/* Podpořit reIS (launch, appeal or expiry), phone only: after what
+            the student may have to act on. */}
+        <div className="pb-1 pt-1 empty:hidden">
+          <SupportAppealRow />
         </div>
         {/* The same two groups as the extension's bell: both kinds of news
             open the subject's Záznamník. */}

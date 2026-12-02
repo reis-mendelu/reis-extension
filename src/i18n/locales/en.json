@@ -1807,7 +1807,15 @@
       "deferred": "Payment received. Your badge appears the next time you open reIS.",
       "pending": "The payment is waiting for the store to confirm it.",
       "failed": "The purchase did not go through. Try again.",
-      "badgeLabel": "reIS supporter"
+      "badgeLabel": "reIS supporter",
+      "row": {
+        "launch": "You can now support reIS",
+        "appeal": "Does reIS help you? You can support it.",
+        "expiry": "Your badge has run out. Thanks for your support.",
+        "support": "Support",
+        "renew": "Renew",
+        "later": "Not now"
+      }
     }
   },
   "session": {

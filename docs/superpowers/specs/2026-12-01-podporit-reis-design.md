@@ -54,6 +54,14 @@ Research, outside the repo, in `~/Documents/reis/research/` and Drive `Výzkum/`
 | 2026-12-02 | **The first in-app purchase is submitted by hand** with its app version in App Store Connect; `scripts/lib/iosSubmit.ts` keeps refusing submissions with items it did not create (docs/release-pipeline.md). | Step 1 build (Claude's call) |
 | 2026-12-02 | **Counter `screen_support`**: the sheet was opened, once per session. Never a purchase. | Step 1 build, per docs/feature-counters.md |
 | 2026-12-02 | No 'Obnovit nákupy' link; the badge restores itself from the Apple ID's history at every start | Dominik: 'remove that' |
+| 2026-12-02 | **None of the support rows is ever a system notification**; the expiry notice is a Novinky row, never a pop-up. Pinned by `src/test/guards/podporitRowsStayInNovinky.test.ts`; `pushPlan.ts` names the exception. | Dominik, step 2 brief (decision 4) |
+| 2026-12-02 | **The windows' edges.** A semester's first ask comes only in October or March; the ladder's later asks (7, 14, 14 days after each answer) run while the semester lasts, to 31 December and 31 May. An install whose 8th day falls after October waits for March. | Step 2 build (Claude's call) |
+| 2026-12-02 | **The launch row is for installs that had reIS before the update** (the store-rating record's first day is older than the first day the step 2 code ran); a new install's first ask is a window. It shows in any month but January and June, December included; a semester's first ask replaces it if it is still open; a device that has or had a badge never gets it. | Step 2 build (Claude's call) |
+| 2026-12-02 | **An answer is the row's button (it opens the sheet) or "Teď ne".** Seeing the row in Novinky is not an answer: the bell counts each ask once, and only an answer moves the ladder. After any answer, the launch and expiry rows' included, the next ask waits at least 7 days. | Step 2 build (Claude's call) |
+| 2026-12-02 | **An unanswered row stays one row**: an ask until its semester ends, the expiry notice until 14 days after the badge's end. The expiry notice shows only within those 14 days (a restore of a long-ended badge says nothing), waits for the products if they did not load (the next open with them shows it), shows in the exam period too, and goes before the appeal. A badge bought while a row is up takes the row away at once, at render time. | Step 2 build (Claude's call) |
+| 2026-12-02 | **Off-switch: the constant `SUPPORT_APPEAL_ON`** (`src/utils/supportAppealSwitch.ts`); off, nothing is read, written or shown (`supportAppealSwitch.test.tsx`). It needs a release. The switch without a release already exists: taking the products off sale in both consoles removes the rows, the chip and the sheet. No new request, no Supabase table. | Step 2 build (Claude's call) |
+| 2026-12-02 | **No counter for the rows.** The appeal shows only to devices without a badge and the expiry notice only to devices that had one, so an `appeal_*` or `expiry_*` label on the install id would tell Supabase which installs paid. `screen_support` already counts every sheet open, the rows' included; purchases are counted by the stores. | Step 2 build (Claude's call) |
+| 2026-12-02 | **The appeal's copy: "Pomáhá ti reIS? Můžeš ho podpořit." with "Podpořit" and "Teď ne"**; the launch and expiry rows use Dominik's words, the expiry row's button is "Obnovit". The rows sit in Novinky under "Nová verze reISu" and the console's questions. App Review's demo never sees a row. The log (`meta.support_appeal`) outlives a sign-out. | Step 2 build (Claude's call) |
 
 ## Open questions (grilling)
 
@@ -66,13 +74,14 @@ None left. Reversible details (the badge art, counter labels, demo mode for App 
 | # | Step | PR | State |
 |---|---|---|---|
 | 1 | A student on the phone can buy a 30-day badge in three taps and sees it on Profil. | #824 | On test |
-| 2 | The phone shows the yearly appeal and the expiry notice in Novinky. | — | Defining |
+| 2 | The phone shows the yearly appeal and the expiry notice in Novinky. | #PRNUM | On test |
 | 3 | Dominik: register as identifikovaná osoba before the first sale (§6l), then a souhrnné hlášení by the 25th after each month with a sale; Paid Apps Agreement + Small Business Program, the Play payments profile, the products in both consoles (`cz.reis.app.support.49`, `cz.reis.app.support.99`, `cz.reis.app.support.249`: App Store non-renewing subscriptions, Play one-time consumable products), the first IAP submitted by hand with its version (docs/release-pipeline.md), the trader declarations, then the release. | — | Not started (hard line) |
 
 ## Testing a purchase without the stores
 
 - **Xcode (iPhone, iPad):** `ios/App/App/Support.storekit` holds the three products. The project has no shared scheme, so select it by hand once: Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration → `Support.storekit`, then Run on the device. Purchases are local and free, and the chip appears.
 - **Dev webapp:** `?support=stub` (or `?support=restore`, which behaves like iOS: a store with a history the badge is read back from) answers with a stub store; DEV builds only.
+- **The Novinky rows on the dev webapp:** add `appealDay=2026-10-08` (the day it believes it is), `installDay=2026-10-01` (the install's first day), `supportEnd=2026-10-05T10:00:00Z` (a badge that ended) and `appealReset=1` (forget the log). The log stays in the browser between loads: change `appealDay` and reload to walk the ladder (`dev/supportStub.ts`).
 
 ## Not in this version
 
