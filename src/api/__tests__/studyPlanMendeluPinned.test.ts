@@ -15,6 +15,10 @@ import { parseStudyPlanDOM } from '../studyPlan';
  * previous commit, never just update the hash. (There is no ČZU study-plan
  * fixture in the repo; ČZU has no `zobraz_vse_` toggle either, so it takes
  * MENDELU's path.)
+ *
+ * The four two-plans hashes moved once, on purpose (2026-12-02): EBC-AOS, the
+ * NESPLNĚNO row, is no longer read as fulfilled. Setting its `isFulfilled` back
+ * to true reproduces the 2026-12-01 hashes exactly; nothing else changed.
  */
 const read = (name: string) =>
   readFileSync(resolve(process.cwd(), `src/api/__tests__/fixtures/${name}`), 'utf8');
@@ -24,10 +28,10 @@ const sha = (value: unknown) =>
   createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 16);
 
 const PINNED = [
-  ['study-plan-by-periods.two-plans.cz.html', 'cz', '0f077c8aae919509'],
-  ['study-plan-by-periods.two-plans.en.html', 'en', '5447c0af358e1cb9'],
-  ['study-plan-by-plans.two-plans.cz.html', 'cz', 'a08c3b2d12b7387e'],
-  ['study-plan-by-plans.two-plans.en.html', 'en', '5180c405ae785ed8'],
+  ['study-plan-by-periods.two-plans.cz.html', 'cz', 'cba11483b29c3749'],
+  ['study-plan-by-periods.two-plans.en.html', 'en', '5abdbae7a5dd41f1'],
+  ['study-plan-by-plans.two-plans.cz.html', 'cz', 'bb2ea99784a7b825'],
+  ['study-plan-by-plans.two-plans.en.html', 'en', '594620482e93228c'],
   ['study-plan-by-plans.three-plans.cz.html', 'cz', '16fe90fbe980971f'],
   ['study-plan-zameranis.cz.html', 'cz', '8c4660b3b0d903f4'],
   ['study-plan-zameranis.en.html', 'en', '303737d170835d16'],
