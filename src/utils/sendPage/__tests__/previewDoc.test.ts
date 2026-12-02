@@ -47,7 +47,8 @@ describe('previewDoc', () => {
     expect(csp.getAttribute('http-equiv')).toBe('Content-Security-Policy');
     expect(style.tagName).toBe('STYLE');
     expect(style.textContent).toMatch(/html\s*\{[^}]*overflow:\s*auto/);
-    expect(style.textContent).toMatch(/body\s*\{[^}]*font:[^;}]*13px/);
+    expect(style.textContent).toMatch(/html\s*\{[^}]*font:[^;}]*13px/);
+    expect(style.textContent).not.toMatch(/body\s*\{[^}]*(font|color)/);
   });
 
   it("lets the page's own styles win over the preview's", () => {

@@ -31,8 +31,10 @@ const URL_ATTRS = [
 // phone. First in the head after the CSP, so a page's own inline styles win.
 // It styles IS's markup inside the sandbox, never the app's own chrome.
 const PREVIEW_CSS =
-  'html{overflow:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%}' +
-  'body{margin:8px;font:13px/1.35 Arial,Helvetica,sans-serif;color:#1f2937}' +
+  // On html, not body: a page's own html{font} still wins by inheritance.
+  'html{overflow:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%;' +
+  'font:13px/1.35 Arial,Helvetica,sans-serif;color:#1f2937}' +
+  'body{margin:8px}' +
   'h1{font-size:1.3em}h2{font-size:1.15em}h3{font-size:1.05em}' +
   'img{max-width:100%;height:auto}';
 
