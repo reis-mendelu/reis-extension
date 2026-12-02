@@ -100,5 +100,29 @@ describe('Podpořit reIS on iOS', () => {
         end: new Date(Date.parse(DATE) + 30 * DAY).toISOString(),
       });
     });
+
+    it('an older history read never lands after a newer one', async () => {
+      const p49 = { productIdentifier: 'cz.reis.app.support.49', purchaseDate: DATE };
+      let releaseOld: () => void = () => {};
+      let calls = 0;
+      const history = vi.fn(async () => {
+        calls += 1;
+        // The first (resume) read is slow and saw no purchase yet.
+        if (calls === 1) {
+          await new Promise<void>((r) => (releaseOld = r));
+          return [];
+        }
+        return [p49];
+      });
+      setSupportStore(fakeStore({ restorable: true, history }));
+      const resume = recoverSupportPurchases();
+      const later = recoverSupportPurchases();
+      await vi.waitFor(() => expect(calls).toBe(1));
+      releaseOld();
+      await Promise.all([resume, later]);
+      expect(useAppStore.getState().supporterUntil).toBe(
+        new Date(Date.parse(DATE) + 30 * DAY).toISOString()
+      );
+    });
   });
 });

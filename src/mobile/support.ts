@@ -37,12 +37,17 @@ async function setEnd(end: string | null, where: string): Promise<void> {
  * read that worked sets the badge to exactly what it gives: a refunded
  * purchase takes its days away, and a purchase is never counted twice
  * (the buy and a resume can both see it). A read that fails throws and changes
- * nothing, so a saved badge survives being offline. Serialised with the grants.
+ * nothing, so a saved badge survives being offline. Read and update are
+ * serialised with each other and with the grants.
  */
 async function adoptHistory(store: SupportStore, sync: boolean, where: string) {
-  const purchases = await store.history({ sync });
-  await serially(() => setEnd(badgeEndFromPurchases(purchases), where));
-  return purchases;
+  // The read is inside the queue too: an older read must never land after a
+  // newer one and take back days a purchase just added.
+  return serially(async () => {
+    const purchases = await store.history({ sync });
+    await setEnd(badgeEndFromPurchases(purchases), where);
+    return purchases;
+  });
 }
 
 /**
