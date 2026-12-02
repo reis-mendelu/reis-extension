@@ -51,10 +51,10 @@ describe('the launch row', () => {
   });
 
   it('a new install never gets it: its first ask is a window', () => {
-    const { asked } = walk(fresh('2026-12-10'), '2026-12-10', '2027-02-28', {
+    const { asked } = walk(fresh('2026-12-10'), '2026-12-10', '2027-03-31', {
       firstDay: '2026-12-10',
     });
-    expect(asked).toEqual([]);
+    expect(asked[0]).toBe('2027-03-01 appeal');
   });
 
   it('not in the exam period: an update in January shows it in February', () => {
@@ -119,9 +119,9 @@ describe('the expiry row (Konec odznaku)', () => {
     expect(log.open?.kind).toBe('expiry');
   });
 
-  it('only within 14 days of the end: a restore of an old badge says nothing', () => {
+  it('only within 14 days of the end: a restore of an old badge brings no expiry row', () => {
     const log = nextAppealLog(fresh('2027-03-01'), ctx('2027-03-01', { badgeEnd }));
-    expect(log.open?.kind).not.toBe('expiry');
+    expect(log.open).toEqual({ kind: 'appeal', id: 'appeal:2027-03:1' });
   });
 
   it('an unanswered one goes 14 days after the end', () => {

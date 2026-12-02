@@ -29,7 +29,8 @@ export interface SupportSlice {
    *  the bell's count, back. */
   supportRowsAnswered: string[];
   supportRowsSeen: string[];
-  /** The row the device log has open, less what this session answered or saw. */
+  /** The row the device log has open, less what this session answered; a row
+   *  this session saw stays, with its id as `supportRowSeenId` (the bell). */
   setSupportRow: (row: SupportRow | null, seenId: string | null) => void;
   noteSupportRowAnswered: (id: string) => void;
   noteSupportRowSeen: (id: string) => void;
