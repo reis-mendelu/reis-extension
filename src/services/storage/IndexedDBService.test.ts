@@ -15,6 +15,8 @@ import {
   INSTALL_ID_KEY,
   STORE_REVIEW_KEY,
   CRITICAL_POPUP_KEY,
+  SUPPORTER_UNTIL_KEY,
+  SUPPORT_GRANTED_KEY,
 } from './IndexedDBService';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -115,5 +117,19 @@ describe('IndexedDBService.clearAll', () => {
     await IndexedDBService.set('meta', CRITICAL_POPUP_KEY, log);
     await IndexedDBService.clearAll();
     expect(await IndexedDBService.get('meta', CRITICAL_POPUP_KEY)).toEqual(log);
+  });
+
+  it('keeps a paid supporter badge: on Android the device is the only record of it', async () => {
+    await IndexedDBService.set('meta', SUPPORTER_UNTIL_KEY, '2027-01-01T10:00:00.000Z');
+    await IndexedDBService.clearAll();
+    expect(await IndexedDBService.get('meta', SUPPORTER_UNTIL_KEY)).toBe(
+      '2027-01-01T10:00:00.000Z'
+    );
+  });
+
+  it('keeps which Play purchases were already granted, so none is granted twice', async () => {
+    await IndexedDBService.set('meta', SUPPORT_GRANTED_KEY, ['tok-1']);
+    await IndexedDBService.clearAll();
+    expect(await IndexedDBService.get('meta', SUPPORT_GRANTED_KEY)).toEqual(['tok-1']);
   });
 });

@@ -92,6 +92,7 @@
     "@capacitor/splash-screen": "^8.0.2",
     "@capawesome/capacitor-app-update": "^8.1.1",
     "@capgo/capacitor-inappbrowser": "^8.27.9",
+    "@capgo/native-purchases": "8.11.2",
     "@fontsource/inter": "^5.3.0",
     "@reis/capacitor-eduroam": "file:native/capacitor-eduroam",
     "@reis/capacitor-mac-save": "file:native/capacitor-mac-save",

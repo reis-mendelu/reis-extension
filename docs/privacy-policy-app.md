@@ -1,6 +1,6 @@
 # Privacy Policy for reIS
 
-**Last Updated: 18 November 2026**
+**Last Updated: 2 December 2026**
 
 reIS is a student-built project that simplifies the Mendel University in Brno
 Information System (IS Mendelu). It is a browser extension (Chrome, Edge,
@@ -46,7 +46,7 @@ yourself — see *Report attachments* below.
 | eduroam network configured | the app itself saves the eduroam network (phone) | the random install identifier, the school and the fixed `eduroam_wifi_configured` label |
 | eduroam profile handed over | a profile is prepared for you to install (Mac, Windows) | the random install identifier, the school and the fixed `eduroam_profile_delivered` label. We cannot see whether you go on to install it |
 | Week view used | when the calendar shows the week (phone, iPad), once per app session; stored as one row per install per day | the random install identifier, the school and the fixed `calendar_week_view` label |
-| Screen opened | when the calendar, Zkoušky, Předměty, Studijní plán, Jídelníček, search, Vývěska, Novinky, Doklady, ISIC, the library card on the map or Stáže is shown, once per app session (again only if a send fails); stored as one row per install, per screen, per day | the random install identifier, the school and one fixed label naming the screen (`screen_calendar`, `screen_subjects`, `screen_menu`, `screen_search`, `screen_bulletin`, `screen_notifications`, `screen_internships`, `screen_exams`, `screen_study_plan`, `screen_documents`, `screen_isic`, `screen_library`) — nothing about what was on it, what you searched for or how long you stayed |
+| Screen opened | when the calendar, Zkoušky, Předměty, Studijní plán, Jídelníček, search, Vývěska, Novinky, Doklady, ISIC, the library card on the map, Stáže or the Podpořit reIS sheet (mobile app) is shown, once per app session (again only if a send fails); stored as one row per install, per screen, per day | the random install identifier, the school and one fixed label naming the screen (`screen_calendar`, `screen_subjects`, `screen_menu`, `screen_search`, `screen_bulletin`, `screen_notifications`, `screen_internships`, `screen_exams`, `screen_study_plan`, `screen_documents`, `screen_isic`, `screen_library`, `screen_support`) — nothing about what was on it, whether you bought anything, what you searched for or how long you stayed |
 | Study room booked | you book a study room from the library card on the map (mobile app), once per app session; stored as one row per install per day | the random install identifier, the school and the fixed `library_booking_made` label. We never see which room, which hours or any booking detail, and the booking itself goes from your phone to the library, not through us |
 | Partner programme opened | you tap the card of a partner programme or one of its open positions in Stáže (today "Cesta s EY" and one EY position in Brno), once per app session for each card; stored as one row per install per day for each card | the random install identifier, the school and a fixed label naming the programme or position (`internship_click_ey`, `internship_click_ey_brno`). We count how many installs tapped, which the partner is told as a number; we never tell the partner who, and we cannot see what you do on its website |
 | New version opened | you tap "Nová verze reISu" in Novinky (mobile app), once per app session; stored as one row per install per day | the random install identifier, the school and the fixed `app_update_opened` label. We cannot see whether you go on to update |
@@ -126,6 +126,23 @@ Microsoft e-mails you the confirmation or the cancellation. The app keeps the
 booking's cancellation key and a calendar entry on your device only. Looking at
 which rooms are free sends the room and the dates, nothing about you.
 
+**Supporting reIS (mobile app only).** On a phone or an iPad you can pay reIS a
+small amount (49, 99 or 249 Kč) for a supporter badge that lasts 30 days and that
+only you see, on your own Profil. Apple (App Store) or Google (Google Play) takes
+the payment in its own sheet, under its own privacy policy; reIS never sees your
+card, your name or your store account. The app keeps only the date the badge
+ends and, on Android, Google Play's references to your support purchases (so
+none is counted twice), on your device. To show the badge, the app also asks
+your phone's own store, without you tapping anything, for your support
+purchases when it starts and when you return to it; that request goes to Apple
+or Google, not to reIS. Nothing about the purchase is sent to reIS on its own:
+no "this install paid", no amount, no receipt. (A problem report you choose to
+send with technical details may name a purchase step that failed, never an
+amount or account.) The only counter is that the Podpořit reIS
+sheet was opened (the feature counters above). On iPhone and iPad the store
+remembers the purchase, so "Obnovit nákupy" brings the badge back after a
+reinstall; on Android the badge is stored only on that phone.
+
 We do **not** sell or trade your personal information, and transfer it to no one
 else.
 
@@ -138,6 +155,8 @@ and a finished download); network state, so the background check below runs
 only while the phone is online; running at startup and keeping the device awake
 briefly, which come with the same notifications library; Wi-Fi state, only for
 optional one-tap eduroam, where Android's own dialog saves the network.
+Google Play Billing (`com.android.vending.BILLING`), only so you can buy the
+supporter badge; it asks you for nothing, and Play's own sheet takes the payment.
 
 **Android background check:** at most every 15 minutes (less often when the
 phone saves battery), while reIS is closed and the phone is online, the app asks IS Mendelu — with the sign-in you already gave

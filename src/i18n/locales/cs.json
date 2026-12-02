@@ -1349,6 +1349,7 @@
       "signalStoreReviewAskedExam": "Žádost o hodnocení v obchodě po přihlášení na zkoušku (jen mobilní aplikace)",
       "signalStoreReviewAskedFile": "Žádost o hodnocení v obchodě po čtení souborů (jen mobilní aplikace)",
       "signalScreenPopup": "Otevřené okno reISu v liště prohlížeče (jen rozšíření)",
+      "signalScreenSupport": "Otevřená nabídka Podpořit reIS (jen mobilní aplikace)",
       "signalPopupOpenIs": "Klik na „Otevřít reIS v IS“ v okně rozšíření",
       "signalSchoolEnabled": "reIS zapnutý pro další školu z výběru školy",
       "signalPageSent": "Odeslání stránky IS, kterou reIS neumí přečíst",
@@ -1792,6 +1793,25 @@
       "savedFailed": "Stav z {time}, obnovit se nepodařilo",
       "freshAt": "Stav z {time}",
       "unsaved": "Rezervace vznikla, ale telefon si ji nepodařilo uložit. Po restartu aplikace zmizí z kalendáře a zrušit ji půjde jen přes knihovnu (potvrzení máš v e-mailu)."
+    },
+    "support": {
+      "chip": "Podpořit",
+      "chipSupporter": "Podporovatel do {date}",
+      "title": "Podpoř reIS",
+      "lead": "reIS je zdarma a bez reklam. Když ti šetří čas, můžeš ho podpořit.",
+      "amounts": "Částka",
+      "buy": "Podpořit za {price}",
+      "buying": "Čekám na obchod…",
+      "note": "Dostaneš odznak podporovatele na 30 dní. Peníze jdou na provoz reIS.",
+      "restore": "Obnovit nákupy",
+      "thanks": "Díky za podporu! Odznak máš do {date}",
+      "deferred": "Platba prošla. Odznak se ukáže při příštím otevření reISu.",
+      "pending": "Platba čeká na potvrzení v obchodě.",
+      "failed": "Nákup se nepovedl. Zkus to znovu.",
+      "restored": "Odznak máš do {date}",
+      "nothingToRestore": "Žádný platný odznak k obnovení.",
+      "restoreFailed": "Obnovení se nepovedlo. Zkus to znovu.",
+      "badgeLabel": "Podporovatel reIS"
     }
   },
   "session": {

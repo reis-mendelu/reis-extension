@@ -204,6 +204,29 @@ imported into a temporary keychain.
 
 ## What it does not do
 
+- **The first in-app purchase (Podpořit reIS).** Apple takes a first in-app
+  purchase only together with an app version, and `scripts/lib/iosSubmit.ts`
+  refuses a review submission that holds anything but this version (an IAP
+  included), on purpose: it ships nothing it did not create. The `ship.yml`
+  App Store job uploads, attaches the build and submits in one run, so the
+  release that first carries `cz.reis.app.support.49`, `.99` and `.249` goes
+  like this:
+  1. Before merging the release PR, in App Store Connect: create the version
+     (X.Y.Z) and add the three products to it under *In-App Purchases and
+     Subscriptions*, which puts them on its review submission.
+  2. Merge. The run uploads the build and attaches it, then stops at the
+     guard ("already holds items that are not X.Y.Z"). That red App Store row
+     is expected; Play, Chrome and Firefox go out as usual.
+  3. In App Store Connect, press *Submit for Review* on the version by hand.
+
+  Once the products are approved, later releases go through the pipeline
+  unchanged (an approved product is not an item on the submission). Play
+  needs no such step before the release: the release's own upload is the build
+  with the billing library that Play Console wants before products can be
+  created. Create and activate the three products after it is uploaded; the
+  chip appears once Play returns them, with no new build. (Uploading this same
+  X.Y.Z to alpha first would make the production job's upload of X.Y.Z fail on
+  a reused version code.)
 - **Staged rollout.** Production goes to 100% at once. A bad build is stopped
   in Play Console (halt the rollout), not by this pipeline.
 - **The Play Data safety form.** Still `play-data-safety.yml`.

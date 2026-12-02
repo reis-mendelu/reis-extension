@@ -33,6 +33,7 @@ export const SIGNAL_LABEL_KEY: Record<FeatureSignal, string> = {
   store_review_asked_exam: 'signalStoreReviewAskedExam',
   store_review_asked_file: 'signalStoreReviewAskedFile',
   screen_popup: 'signalScreenPopup',
+  screen_support: 'signalScreenSupport',
   popup_open_is: 'signalPopupOpenIs',
   school_enabled: 'signalSchoolEnabled',
   page_sent: 'signalPageSent',

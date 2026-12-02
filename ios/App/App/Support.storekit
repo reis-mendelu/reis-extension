@@ -1,0 +1,72 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "76DAA7BE-D843-4CCC-867B-C266765D01F1",
+  "nonRenewingSubscriptions": [
+    {
+      "displayPrice": "49",
+      "familyShareable": false,
+      "internalID": "6800000049",
+      "localizations": [
+        {
+          "description": "Poděkování za podporu reIS. Odznak na 30 dní.",
+          "displayName": "Odznak podporovatele (30 dní)",
+          "locale": "cs"
+        }
+      ],
+      "productID": "cz.reis.app.support.49",
+      "referenceName": "Odznak podporovatele (30 dní) 49 Kč",
+      "type": "NonRenewingSubscription"
+    },
+    {
+      "displayPrice": "99",
+      "familyShareable": false,
+      "internalID": "6800000099",
+      "localizations": [
+        {
+          "description": "Poděkování za podporu reIS. Odznak na 30 dní.",
+          "displayName": "Odznak podporovatele (30 dní)",
+          "locale": "cs"
+        }
+      ],
+      "productID": "cz.reis.app.support.99",
+      "referenceName": "Odznak podporovatele (30 dní) 99 Kč",
+      "type": "NonRenewingSubscription"
+    },
+    {
+      "displayPrice": "249",
+      "familyShareable": false,
+      "internalID": "6800000249",
+      "localizations": [
+        {
+          "description": "Poděkování za podporu reIS. Odznak na 30 dní.",
+          "displayName": "Odznak podporovatele (30 dní)",
+          "locale": "cs"
+        }
+      ],
+      "productID": "cz.reis.app.support.249",
+      "referenceName": "Odznak podporovatele (30 dní) 249 Kč",
+      "type": "NonRenewingSubscription"
+    }
+  ],
+  "products": [],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "cs",
+    "_storefront": "CZE",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

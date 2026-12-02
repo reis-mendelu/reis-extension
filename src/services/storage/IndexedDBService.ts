@@ -157,8 +157,29 @@ export const STORE_REVIEW_KEY = 'store_review';
  */
 export const CRITICAL_POPUP_KEY = 'critical_update_popup';
 
+/**
+ * The `meta` key holding when the phone's supporter badge ends (Podpořit reIS,
+ * see `mobile/support.ts`): an ISO instant and nothing else. Spared by
+ * `clearAll`: the badge was paid for on this device, and on Android the device
+ * is the only place that remembers it, so a sign-out must never wipe it.
+ */
+export const SUPPORTER_UNTIL_KEY = 'supporter_until';
+
+/**
+ * The `meta` key holding the Play purchase tokens Podpořit reIS has already
+ * turned into badge days (Android), so a purchase Play still holds unconsumed
+ * is never granted twice. Spared by `clearAll` for the same reason as the end.
+ */
+export const SUPPORT_GRANTED_KEY = 'supporter_granted';
+
 /** The `meta` keys that outlive a sign-out. */
-const PER_INSTALL_META_KEYS = [INSTALL_ID_KEY, STORE_REVIEW_KEY, CRITICAL_POPUP_KEY];
+const PER_INSTALL_META_KEYS = [
+  INSTALL_ID_KEY,
+  STORE_REVIEW_KEY,
+  CRITICAL_POPUP_KEY,
+  SUPPORTER_UNTIL_KEY,
+  SUPPORT_GRANTED_KEY,
+];
 
 // True for the "database connection is closing" / InvalidStateError family that
 // a stale handle throws after the underlying connection was closed.
@@ -385,7 +406,10 @@ class IndexedDBServiceImpl {
   }
 
   /**
-   * Clears every store, except the random install id.
+   * Clears every store, except the per-install `meta` keys in
+   * `PER_INSTALL_META_KEYS` (the random install id, the store-rating and
+   * critical pop-up history, and the paid supporter badge with its granted Play
+   * tokens).
    *
    * Sign-out is the caller (`api/proxyClient.ts`, `mobile/signOut.ts`), and a
    * wholesale wipe used to take `meta`'s `install_id` with it. The next open

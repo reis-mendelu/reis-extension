@@ -541,6 +541,8 @@ export type MobileSheet =
   | { kind: 'docs' }
   // Calendar view, language, dark mode — behind one Profile row (spec 2026-10-09).
   | { kind: 'settings' }
+  /** Podpořit reIS: the amounts and the store purchase. Phone and iPad only. */
+  | { kind: 'support' }
   // reIS admins only: "view as a student" of another programme.
   | { kind: 'impersonation' }
   /** A reIS admin's "Zobrazit jako", opened from their own avatar (decision #16). */
@@ -778,6 +780,7 @@ export type AppState = ScheduleSlice &
   ExamSlice &
   import('./slices/createNewExamTermsSlice').NewExamTermsSlice &
   import('./slices/createAppUpdateSlice').AppUpdateSlice &
+  import('./slices/createSupportSlice').SupportSlice &
   import('./slices/createReisForClaudeSlice').ReisForClaudeSlice &
   SyllabusSlice &
   ZaznamnikSlice &
