@@ -41,17 +41,10 @@ async function setEnd(end: string | null, where: string): Promise<void> {
 }
 
 /**
- * iOS: the Apple ID's history is the record of every support purchase, so a
- * read that worked sets the badge to exactly what it gives: a refunded
- * purchase takes its days away, and a purchase is never counted twice
- * (the buy and a resume can both see it). A read that fails throws and changes
- * nothing, so a saved badge survives being offline. Read and update are
- * serialised with each other and with the grants.
- */
-/**
  * iOS purchases already counted in this session, by product and purchase date:
- * by a history read, or by the buy itself when its read failed. The buy checks
- * it, so one payment never adds its 30 days twice.
+ * by a history read, or by the buy itself when no read has shown it yet (the
+ * read failed, or the history lags). The buy checks it, so one payment never
+ * adds its 30 days twice.
  */
 const counted = new Set<string>();
 const keyOf = (p: { productIdentifier: string; purchaseDate: string }) =>
@@ -64,6 +57,14 @@ async function readHistory(store: SupportStore, sync: boolean, where: string): P
   await setEnd(badgeEndFromPurchases(purchases), where);
 }
 
+/**
+ * iOS: the Apple ID's history is the record of every support purchase, so a
+ * read that worked sets the badge to exactly what it gives: a refunded
+ * purchase takes its days away, and a purchase is never counted twice
+ * (the buy and a resume can both see it). A read that fails throws and changes
+ * nothing, so a saved badge survives being offline. Read and update are
+ * serialised with each other and with the grants.
+ */
 function adoptHistory(store: SupportStore, sync: boolean, where: string): Promise<void> {
   // The read is inside the queue too: an older read must never land after a
   // newer one and take back days a purchase just added.
