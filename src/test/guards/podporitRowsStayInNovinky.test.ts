@@ -43,7 +43,8 @@ describe("Podpořit reIS's rows stay in Novinky", () => {
 
   it('no push kind for them, and the exception is written down', () => {
     const plan = read('src/utils/novinky/pushPlan.ts');
-    const kinds = plan.match(/export type PushKind = ([^;]+);/)?.[1] ?? '';
+    const kinds = plan.match(/export type PushKind = ([^;]+);/)?.[1];
+    expect(kinds, 'PushKind not found in pushPlan.ts').toBeDefined();
     expect(kinds).not.toMatch(/support|appeal|expiry/i);
     expect(plan).toContain('podporitRowsStayInNovinky.test.ts');
   });

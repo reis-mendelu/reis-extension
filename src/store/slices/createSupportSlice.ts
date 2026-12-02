@@ -13,7 +13,7 @@ import type { SupportRow } from '../../utils/supportAppeal';
  * written to the device by mobile/support.ts and never leaves it.
  *
  * `supportRow` is the Novinky row open now (launch, appeal or expiry; step 2,
- * mobile/supportAppeal.ts), shown only while utils/supportAppeal's
+ * mobile/supportAppeal.ts), shown only while utils/supportRowVisible's
  * `supportRowShows` agrees. `supportRowSeenId` is the row Novinky was opened
  * with, which the bell no longer counts.
  */

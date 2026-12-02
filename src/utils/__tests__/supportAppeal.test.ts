@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isExamMonth, nextAppealLog, pragueDay, windowOf } from '../supportAppeal';
+import { answerAppealLog, isExamMonth, nextAppealLog, pragueDay, windowOf } from '../supportAppeal';
 import { ctx, fresh, walk } from './supportAppealKit';
 
 /**
@@ -106,6 +106,15 @@ describe('the appeal (Výzva)', () => {
     log = nextAppealLog(log, ctx('2026-10-02', { badgeEnd }));
     const { asked } = walk(log, '2026-10-03', '2026-12-31', { badgeEnd });
     expect(asked).toEqual(['2026-10-31 expiry']);
+  });
+
+  it('a valid badge seen on a clock set back does not reset the newer semester', () => {
+    let log = nextAppealLog(fresh('2027-02-01'), ctx('2027-03-01'));
+    log = answerAppealLog(log, '2027-03-01');
+    log = nextAppealLog(log, ctx('2026-10-15', { badgeEnd: '2026-11-01T10:00:00.000Z' }));
+    expect(log.window).toBe('2027-03');
+    log = nextAppealLog(log, ctx('2027-03-08'));
+    expect(log.open?.id).toBe('appeal:2027-03:2');
   });
 
   it('a clock set back into an older window starts no new first ask', () => {

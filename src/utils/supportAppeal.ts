@@ -75,12 +75,13 @@ function daysFrom(a: string, b: string): number {
 
 const monthOf = (day: string) => Number(day.slice(5, 7));
 
-/** The Prague calendar day of an instant (the device's day where Intl has no zones). */
+/** The Prague calendar day of an instant (the device's own day where Intl has no zones). */
 export function pragueDay(d: Date): string {
   try {
     return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague' }).format(d);
   } catch {
-    return d.toISOString().slice(0, 10);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   }
 }
 
@@ -116,15 +117,21 @@ export function nextAppealLog(prev: AppealLog | null, c: AppealContext): AppealL
     open: row,
   });
 
-  // A device that has or had a badge never needs the launch row.
-  if (c.badgeEnd && !log.launched) log = { ...log, launched: true };
+  // A device that has or had a badge never needs the launch row, even one
+  // already open when the badge's history arrives.
+  if (c.badgeEnd && (!log.launched || log.open?.kind === 'launch'))
+    log = { ...log, launched: true, open: log.open?.kind === 'launch' ? null : log.open };
   const cur = windowOf(c.today);
 
   // A supporter is never asked; an open row goes without counting as an answer.
   // A badge seen inside a window ends that window's asks: after it, the expiry
   // row is the only one until the next semester.
   if (isBadgeValid(c.badgeEnd, c.now)) {
-    const spent = cur !== null && !(log.window === cur && log.asks >= MAX_ASKS);
+    // Never an older window than the one recorded (a clock set back).
+    const spent =
+      cur !== null &&
+      (log.window === null || cur >= log.window) &&
+      !(log.window === cur && log.asks >= MAX_ASKS);
     if (!log.open && !spent) return log;
     return { ...log, open: null, ...(spent ? { window: cur, asks: MAX_ASKS } : {}) };
   }

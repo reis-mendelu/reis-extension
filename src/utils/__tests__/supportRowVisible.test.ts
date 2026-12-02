@@ -54,6 +54,13 @@ describe('what the row shows at render time', () => {
     expect(gate('2026-10-15T10:00:01Z')).toBe(false);
   });
 
+  it('an October ask left open does not come back in February', () => {
+    const gate = (iso: string) =>
+      supportRowShows(open, { now: at(iso), badgeEnd: null, hasProducts: true });
+    expect(gate('2026-12-20T10:00:00Z')).toBe(true);
+    expect(gate('2027-02-01T10:00:00Z')).toBe(false);
+  });
+
   it('nothing open, nothing shown', () => {
     expect(supportRowShows(null, { now: Date.now(), badgeEnd: null, hasProducts: true })).toBe(
       false

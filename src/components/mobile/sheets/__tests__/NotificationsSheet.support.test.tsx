@@ -121,8 +121,11 @@ describe('Podpořit reIS in Novinky', () => {
     const { unmount } = render(<HeaderActions />);
     expect(screen.getByRole('button', { name: 'Oznámení' })).toHaveTextContent('1');
     unmount();
-    render(<NotificationsSheet onClose={vi.fn()} />);
+    const sheet = render(<NotificationsSheet onClose={vi.fn()} />);
     expect(useAppStore.getState().supportRowSeenId).toBe('appeal:2026-10:1');
+    sheet.unmount();
+    render(<HeaderActions />);
+    expect(screen.getByRole('button', { name: 'Oznámení' })).not.toHaveTextContent('1');
   });
 
   it('a later ask lights the bell again', () => {

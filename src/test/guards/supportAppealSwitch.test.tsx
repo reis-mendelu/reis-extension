@@ -46,7 +46,7 @@ describe('the support rows are off', () => {
     expect(screen.queryByTestId('support-row')).toBeNull();
   });
 
-  it('the switch is a constant, with no import and no request', () => {
+  it('whatever its value, the switch is a constant, with no import and no request', () => {
     const src = readFileSync(resolve(process.cwd(), 'src/utils/supportAppealSwitch.ts'), 'utf8');
     expect(src).not.toMatch(/^import /m);
     expect(src).not.toMatch(/fetch|supabase|rpc\(/i);

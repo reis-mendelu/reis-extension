@@ -1,12 +1,19 @@
 import { isBadgeValid } from './supportBadge';
 import { SUPPORT_APPEAL_ON } from './supportAppealSwitch';
-import { EXPIRY_ROW_DAYS, isExamMonth, pragueDay, type SupportRow } from './supportAppeal';
+import {
+  EXPIRY_ROW_DAYS,
+  isExamMonth,
+  pragueDay,
+  windowOf,
+  type SupportRow,
+} from './supportAppeal';
 
 /**
  * Whether Novinky shows Podpořit reIS's open row right now (step 2; when a row
  * opens is utils/supportAppeal). Checked at every render, not only when the
  * log is evaluated: a badge bought from Profil, the clock passing into
- * January, an expiry notice's 14 days running out, or entering the demo
+ * January, the end of an appeal's semester, an expiry notice's 14 days
+ * running out, or entering the demo
  * hides it at once.
  */
 export function supportRowShows(
@@ -21,7 +28,12 @@ export function supportRowShows(
     const end = Date.parse(row.id.slice('expiry:'.length));
     return Number.isFinite(end) && s.now - end < EXPIRY_ROW_DAYS * 86_400_000;
   }
-  return !isExamMonth(pragueDay(new Date(s.now)));
+  const today = pragueDay(new Date(s.now));
+  if (isExamMonth(today)) return false;
+  // An appeal belongs to its semester (`appeal:<window>:<n>`): an October ask
+  // left open does not come back in February.
+  if (row.kind === 'appeal') return row.id.split(':')[1] === windowOf(today);
+  return true;
 }
 
 /** The row Novinky shows, from the store's state; the same object, so a selector re-renders only on a change. */

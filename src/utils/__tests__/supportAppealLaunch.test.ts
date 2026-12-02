@@ -40,6 +40,16 @@ describe('the launch row', () => {
     expect(log.open).toBeNull();
   });
 
+  it('an open launch row closes when the badge history of an old purchase arrives', () => {
+    let log = nextAppealLog(null, ctx('2026-12-10', { firstDay: '2026-11-01' }));
+    expect(log.open?.kind).toBe('launch');
+    log = nextAppealLog(
+      log,
+      ctx('2026-12-11', { firstDay: '2026-11-01', badgeEnd: '2026-01-01T10:00:00.000Z' })
+    );
+    expect(log.open).toBeNull();
+  });
+
   it('a new install never gets it: its first ask is a window', () => {
     const { asked } = walk(fresh('2026-12-10'), '2026-12-10', '2027-02-28', {
       firstDay: '2026-12-10',

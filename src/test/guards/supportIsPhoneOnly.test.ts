@@ -46,9 +46,7 @@ const PHONE_FILES = [
 const SHARED_STATE = new Set([
   'src/store/slices/createSupportSlice.ts',
   'src/store/types.ts',
-  // Step 2's pure rules and their switch: dates in, a row out, no UI.
-  'src/utils/supportAppeal.ts',
-  'src/utils/supportAppealSwitch.ts',
+  // Step 2's render gate: a row and the clock in, shown or not out, no UI.
   'src/utils/supportRowVisible.ts',
 ]);
 
