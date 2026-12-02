@@ -2,7 +2,7 @@ import { fetchWithAuth, BASE_URL } from './client';
 import { parseRequiredInt, parseOptionalInt, ParserError } from '../utils/parsers/parserGuards';
 import { logError } from '../utils/reportError';
 import { STUDY_PLAN_SORT_PARAM, repeatedSemesterTitles } from './studyPlanSortMode';
-import { boldSpans, rowHeadingText } from './studyPlanHeading';
+import { boldSpans, rowHeadingText, UNTITLED_PLAN } from './studyPlanHeading';
 import {
   addGroupOption,
   dropStudiedOptions,
@@ -146,7 +146,7 @@ function extractPlanTitle(doc: Document): string {
     const text = (el.textContent || '').trim();
     if (/[A-Z]-\w+.*[ZW]S\s+\d{4}/.test(text)) return text;
   }
-  return 'Study Plan';
+  return UNTITLED_PLAN;
 }
 
 /**

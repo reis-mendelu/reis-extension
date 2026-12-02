@@ -4,6 +4,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import type { ZameraniProgress } from './SubjectsPanelHeader';
 import { SubjectRow } from './SubjectRow';
 import { GroupOptions } from './GroupOptions';
+import { isGroupStatusFulfilled, splitGroup } from './groupSplit';
 import {
   getSemesterState,
   isSubjectVisible,
@@ -93,14 +94,17 @@ export function SemesterSection({
     ? titleMatch[1]
     : block.title.replace(/\s*\(dosud neaktivní\)/gi, '');
 
-  const allSubjects = block.groups
+  // What each group asks of the student; a fulfilled group's untaken catalogue
+  // (ČZU) and InSIS's own options (VŠE) fold away and stay out of the count.
+  const split = block.groups.map(splitGroup);
+  const allSubjects = split
     .flatMap((g) => g.subjects)
     .filter((s) => isSubjectVisible(s, subjectToZameranis, pickedZameranis));
   const fulfilledCount = allSubjects.filter((s) => s.isFulfilled).length;
   const totalCount = allSubjects.length;
   const isPast = state === 'past';
 
-  const visibleByGroup = block.groups.map((g) =>
+  const visibleByGroup = split.map((g) =>
     [...g.subjects]
       .filter((s) => isSubjectVisible(s, subjectToZameranis, pickedZameranis))
       .sort((a, b) => {
@@ -164,11 +168,16 @@ export function SemesterSection({
           {block.groups.map((group, gi) => {
             const visible = visibleByGroup[gi];
             const showPickPrompt = visible.length === 0 && groupNeedsPrompt(group);
-            // A group with nothing studied still shows when it has options (InSIS).
-            if (visible.length === 0 && !showPickPrompt && !group.options) return null;
+            // A group with nothing studied still shows when it has options.
+            // The rows' own visibility rule: an untaken zaměření placeholder or
+            // a subject of an unpicked zaměření stays hidden inside the fold too.
+            const options = split[gi]?.options?.filter((s) =>
+              isSubjectVisible(s, subjectToZameranis, pickedZameranis)
+            );
+            const hasOptions = !!options && options.length > 0;
+            if (visible.length === 0 && !showPickPrompt && !hasOptions) return null;
             const statusText = (group.statusDescription || '').trim();
-            const statusIsFulfilled =
-              /^SPLN[ĚE]N/i.test(statusText) || /^FULFILLED/i.test(statusText);
+            const statusIsFulfilled = isGroupStatusFulfilled(statusText);
             const statusCls = statusIsFulfilled
               ? 'text-success/70'
               : statusText
@@ -227,8 +236,8 @@ export function SemesterSection({
                     </div>
                   )
                 )}
-                {group.options && (
-                  <GroupOptions options={group.options} renderRow={(s) => renderRow(s, false)} />
+                {hasOptions && options && (
+                  <GroupOptions options={options} renderRow={(s) => renderRow(s, false)} />
                 )}
               </div>
             );

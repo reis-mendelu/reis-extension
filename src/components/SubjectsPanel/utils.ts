@@ -1,4 +1,5 @@
 import type { SemesterBlock, StudyPlan, SubjectStatus } from '@/types/studyPlan';
+import { splitGroup } from './groupSplit';
 
 export type SemesterState = 'past' | 'current' | 'future';
 
@@ -10,7 +11,9 @@ const ZAMERANI_PREFIXES = ['EBC-ZB', 'EBA-ZB'];
 export const isZameraniCode = (code: string) => ZAMERANI_PREFIXES.some((p) => code.startsWith(p));
 
 export function getSemesterState(block: SemesterBlock): SemesterState {
-  const all = block.groups.flatMap((g) => g.subjects);
+  // Without a fulfilled group's untaken catalogue (ČZU): 36 languages nobody
+  // took read a finished semester as "current".
+  const all = block.groups.flatMap((g) => splitGroup(g).subjects);
   if (all.length === 0) return 'future';
   const hasEnrolled = all.some((s) => s.isEnrolled);
   if (hasEnrolled) return 'current';

@@ -70,6 +70,13 @@
       "runtimeArgs": ["REIS_FIXTURE=vseStudyPlan", "npx", "vite", "--config", "vite.web.config.ts"],
       "port": 3000,
       "autoPort": true
+    },
+    {
+      "name": "reis-webapp-czu",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": ["REIS_FIXTURE=czuStudyPlan", "npx", "vite", "--config", "vite.web.config.ts"],
+      "port": 3000,
+      "autoPort": true
     }
   ]
 }

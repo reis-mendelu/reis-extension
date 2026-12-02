@@ -10,6 +10,17 @@
  * markup has nothing. See `__tests__/studyPlanNewIsHeadings.test.ts`.
  */
 
+/**
+ * The title of a plan whose page prints no "B-OI - ZS 2025/2026" heading (ČZU,
+ * VŠE, some MENDELU pages). Stored as is (the goldens pin it); the UI shows its
+ * own words in its place (`isUntitledPlan`).
+ */
+export const UNTITLED_PLAN = 'Study Plan';
+
+/** True for a plan title the parser had to make up: show the UI's own words instead. */
+export const isUntitledPlan = (title: string | null | undefined): boolean =>
+  !title || title === UNTITLED_PLAN;
+
 const BOLD_STYLE = /font-weight:\s*(bold|[6-9]00)\b/i;
 
 /** `<span>`s that the new IS uses in place of `<b><font size="+1">`. */

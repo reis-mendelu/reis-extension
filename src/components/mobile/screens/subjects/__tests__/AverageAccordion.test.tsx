@@ -40,20 +40,35 @@ describe('AverageAccordion type scale', () => {
   it('keeps the same content and order', () => {
     const container = openCard();
     expect(container.textContent).toMatch(
-      /Tento semestr.*–.*Za celé studium.*2,22.*Vážený průměr.*2,48.*Překonáváš 48 % studentů ve svém ročníku\..*Pořadí v ročníku.*362\. \/ 702/
+      /^Studijní průměrZa celé studium.*2,22.*Vážený průměr.*2,48.*Překonáváš 48 % studentů ve svém ročníku\..*Pořadí v ročníku.*362\. \/ 702/
     );
   });
 
   it('sets labels and the standing sentence at body size, values at most one step up', () => {
     openCard();
     expect(screen.getByText('Studijní průměr')).toHaveClass('text-md');
-    for (const label of ['Tento semestr', 'Za celé studium', 'Vážený průměr']) {
+    for (const label of ['Za celé studium', 'Vážený průměr']) {
       expect(screen.getByText(label)).toHaveClass('text-sm');
     }
-    for (const value of ['–', '2,22', '2,48', '362. / 702']) {
+    for (const value of ['2,22', '2,48', '362. / 702']) {
       expect(screen.getByText(value)).toHaveClass('text-md');
     }
     expect(screen.getByText('Překonáváš 48 % studentů ve svém ročníku.')).toHaveClass('text-sm');
+  });
+
+  // IS prints 0,00 for a semester with no grades yet (ČZU's replay): no row of "–".
+  it('hides the semester average IS has no value for', () => {
+    openCard();
+    expect(screen.queryByText('Tento semestr')).not.toBeInTheDocument();
+    expect(screen.queryByText('–')).not.toBeInTheDocument();
+  });
+
+  it('shows the semester average when IS gives one', () => {
+    const graded = { ...stats, currentSemester: { gpa: 1.8 } } as unknown as StudyStats;
+    render(<AverageAccordion studyStats={graded} comparison={comparison} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Studijní průměr' }));
+    expect(screen.getByText('Tento semestr')).toBeInTheDocument();
+    expect(screen.getByText('1,80')).toBeInTheDocument();
   });
 
   it('sets the top-tier sentence at body size too', () => {

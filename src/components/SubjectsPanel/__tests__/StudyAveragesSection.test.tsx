@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, beforeEach } from 'vitest';
 import { StudyAveragesSection } from '../StudyAveragesSection';
 import { useAppStore } from '../../../store/useAppStore';
@@ -60,11 +60,21 @@ describe('StudyAveragesSection', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('shows a dash for an individual zero value while still rendering the others', () => {
+  // IS prints 0,00 for a semester with no grades yet (ČZU's replay, MENDELU at
+  // the start of term). A row of "–" said nothing: it goes, the others stay.
+  it('hides an average IS has no value for, and keeps the others', () => {
     const stats = makeStats({ gpaTotal: 0 });
     render(<StudyAveragesSection studyStats={stats} />);
     expect(screen.getByText('1,22')).toBeInTheDocument();
     expect(screen.getByText('1,53')).toBeInTheDocument();
-    expect(screen.getByText('–')).toBeInTheDocument(); // en-dash for the zero
+    expect(screen.queryByText('–')).not.toBeInTheDocument();
+    expect(screen.queryByText('Whole study')).not.toBeInTheDocument();
+  });
+
+  it('shows no dash in the collapsed header when this semester has no average yet', () => {
+    const stats = makeStats({ currentSemester: { ...makeStats().currentSemester, gpa: 0 } });
+    render(<StudyAveragesSection studyStats={stats} />);
+    fireEvent.click(screen.getByRole('button', { expanded: true }));
+    expect(screen.queryByText('–')).not.toBeInTheDocument();
   });
 });

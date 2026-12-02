@@ -25,6 +25,7 @@ interface Props {
 function SubjectSlot({
   subject,
   semLabel,
+  showSem,
   failRates,
   subjectSemesters,
   subjectToZameranis,
@@ -33,13 +34,19 @@ function SubjectSlot({
 }: {
   subject: SubjectStatus;
   semLabel: string | null;
+  showSem: boolean;
 } & Omit<Props, 'plan'>) {
   return (
     <div className="flex items-center gap-1">
-      <span className="text-[10px] md:text-[11px] font-mono text-base-content/70 shrink-0 w-6 md:w-12 text-right">
-        {semLabel ?? '–'}
-        {semLabel && <span className="hidden md:inline"> sem.</span>}
-      </span>
+      {showSem && (
+        <span
+          data-testid="enrolled-sem"
+          className="text-[10px] md:text-[11px] font-mono text-base-content/70 shrink-0 w-6 md:w-12 text-right"
+        >
+          {semLabel}
+          {semLabel && <span className="hidden md:inline"> sem.</span>}
+        </span>
+      )}
       <div className="flex-1 min-w-0">
         <SubjectRow
           subject={subject}
@@ -118,6 +125,11 @@ export function EnrolledNowSection({
     ({ subject }) => !subject.isFulfilled && failRates?.[subject.code] != null
   );
 
+  // A semester comes from a block titled "3. semestr…". VŠE's InSIS lays the
+  // plan out by groups and prints no semester at all: no column, not a "–" on
+  // every row. A row without one among others (a whole-plan pool) stays blank.
+  const showSem = rows.some(({ semLabel }) => semLabel !== null);
+
   const slotProps = {
     failRates,
     subjectSemesters,
@@ -160,7 +172,13 @@ export function EnrolledNowSection({
         )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-3 gap-y-0.5">
           {rows.map(({ subject, semLabel }) => (
-            <SubjectSlot key={subject.code} subject={subject} semLabel={semLabel} {...slotProps} />
+            <SubjectSlot
+              key={subject.code}
+              subject={subject}
+              semLabel={semLabel}
+              showSem={showSem}
+              {...slotProps}
+            />
           ))}
         </div>
       </div>

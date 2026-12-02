@@ -20,6 +20,7 @@ import { SubmissionBoxesSummary } from '../../SubmissionBoxes/SubmissionBoxesSum
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
 import { UnreadablePage } from '../../SendPage/UnreadablePage';
 import { useFirstUnreadable } from '../../SendPage/useUnreadable';
+import { isUntitledPlan } from '../../../api/studyPlanHeading';
 
 function SubjectsSkeleton() {
   const { t } = useTranslation();
@@ -205,6 +206,7 @@ export function SubjectsScreen() {
         </AlwaysScrollable>
       </div>
     </>,
-    plan.title
+    // No made-up English title over "Předměty" when IS printed no heading.
+    isUntitledPlan(plan.title) ? '' : plan.title
   );
 }
