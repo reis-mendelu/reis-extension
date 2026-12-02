@@ -10,6 +10,9 @@ vi.mock('../../services/storage/IndexedDBService', () => ({
   SUPPORT_GRANTED_KEY: 'supporter_granted',
   IndexedDBService: {
     get: vi.fn(async (_s: string, key: string) => db.get(key)),
+    delete: vi.fn(async (_s: string, key: string) => {
+      db.delete(key);
+    }),
     set: vi.fn(async (_s: string, key: string, value: unknown) => {
       db.set(key, value);
     }),

@@ -19,22 +19,30 @@ import { consume, grant, serially } from './supportGrant';
  * to find and buy the products (a 2.1 rejection otherwise).
  */
 
-async function keep(end: string, where: string): Promise<void> {
+/** Sets the badge end exactly (null: no badge) and keeps it on the device. */
+async function setEnd(end: string | null, where: string): Promise<void> {
+  if (end === useAppStore.getState().supporterUntil) return;
   useAppStore.getState().setSupporterUntil(end);
   try {
-    await IndexedDBService.set('meta', SUPPORTER_UNTIL_KEY, end);
+    if (end) await IndexedDBService.set('meta', SUPPORTER_UNTIL_KEY, end);
+    else await IndexedDBService.delete('meta', SUPPORTER_UNTIL_KEY);
   } catch (e) {
-    // Shown for this session anyway: the student paid. On iOS the next start
-    // reads it back from the store; on Android it is lost with the process.
+    // Shown for this session anyway; the next read of the history sets it again.
     logError(where, e);
   }
 }
 
-/** A later end than the one shown, kept; an earlier one changes nothing. */
-async function merge(end: string | null, where: string): Promise<void> {
-  const current = useAppStore.getState().supporterUntil;
-  const next = laterEnd(current, end);
-  if (next && next !== current) await keep(next, where);
+/**
+ * iOS: the Apple ID's history is the record of every support purchase, so a
+ * read that worked sets the badge to exactly what it gives: a refunded
+ * purchase takes its days away, and a purchase is never counted twice
+ * (the buy and a resume can both see it). A read that fails throws and changes
+ * nothing, so a saved badge survives being offline. Serialised with the grants.
+ */
+async function adoptHistory(store: SupportStore, sync: boolean, where: string) {
+  const purchases = await store.history({ sync });
+  await serially(() => setEnd(badgeEndFromPurchases(purchases), where));
+  return purchases;
 }
 
 /**
@@ -51,10 +59,7 @@ export async function recoverSupportPurchases(given?: SupportStore | null): Prom
   if (store.restorable) {
     try {
       // Quietly: no sign-in prompt. Also how a reinstalled iPhone gets its badge back.
-      await merge(
-        badgeEndFromPurchases(await store.history({ sync: false })),
-        'Mobile.support.history'
-      );
+      await adoptHistory(store, false, 'Mobile.support.history');
     } catch (e) {
       logError('Mobile.support.history', e);
     }
@@ -103,6 +108,21 @@ export async function buySupport(productId: string): Promise<SupportBuyResult> {
   if (!store) return { kind: 'failed' };
   const r = await store.buy(productId);
   if (r.kind !== 'bought') return r;
+  if (!r.token && store.restorable) {
+    // iOS: the end comes from the history, which now holds this purchase, so a
+    // resume that already counted it cannot add its 30 days a second time.
+    try {
+      const purchases = await adoptHistory(store, false, 'Mobile.support.buy');
+      const end = useAppStore.getState().supporterUntil;
+      const counted = purchases.some(
+        (p) => p.productIdentifier === productId && p.purchaseDate === r.purchaseDate
+      );
+      if (counted && end) return { kind: 'bought', end };
+    } catch (e) {
+      logError('Mobile.support.buy', e);
+    }
+    // The history could not be read, or does not show it yet: count it here.
+  }
   const { end, saved } = await serially(() => grant(r.purchaseDate, r.token));
   // Android: Play only acknowledged it (no refund). Consumed once the days are
   // on the device, so the same amount can be bought again.
@@ -118,10 +138,7 @@ export async function restoreSupport(): Promise<SupportRestoreResult> {
   const store = await supportStore();
   if (!store?.restorable) return { kind: 'none' };
   try {
-    await merge(
-      badgeEndFromPurchases(await store.history({ sync: true })),
-      'Mobile.support.restore'
-    );
+    await adoptHistory(store, true, 'Mobile.support.restore');
   } catch (e) {
     logError('Mobile.support.restore', e);
     return { kind: 'failed' };
