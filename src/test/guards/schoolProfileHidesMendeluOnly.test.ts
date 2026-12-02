@@ -67,6 +67,9 @@ describe('school profiles in the build', () => {
     'components/SubjectFileDrawer/Header/CourseMeta.tsx': ['campusMap'],
     'components/SubjectFileDrawer/Header/HeaderTabs.tsx': ['successRates'],
     'components/Feedback/ReportMissingLink.tsx': ['reports'],
+    // "Pomozte reIS s vaší školou" sends a report: both trees' Profil rows.
+    'components/Sidebar/Profile/SchoolPagesRow.tsx': ['reports'],
+    'components/mobile/screens/ProfileScreen.tsx': ['reports'],
     'hooks/useAppLogic.ts': ['campusMap', 'campusMap', 'erasmus'],
     'store/slices/createMenuSlice.ts': ['canteenMenu'],
     'store/slices/createSuccessRateSlice.ts': ['successRates', 'successRates'],

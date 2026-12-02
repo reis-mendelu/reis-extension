@@ -83,6 +83,8 @@ export interface SuggestionAttachmentsDraft {
    * them first (api/sendPage/preparePage). `name` is reIS's page id.
    */
   page?: { name: string; gzipBase64: string } | null;
+  /** Every page reIS reads for a school (Profil, derived schools), each cleaned and shown first. */
+  pages?: { name: string; gzipBase64: string }[] | null;
 }
 
 export type SubmitResult =

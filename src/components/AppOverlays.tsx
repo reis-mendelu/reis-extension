@@ -8,6 +8,7 @@ import { ImpersonationDrawer } from './Impersonation/ImpersonationDrawer';
 import { ImpersonationBanner } from './Impersonation/ImpersonationBanner';
 import type { SelectedSubject } from '../types/app';
 import { currentSchool } from '../utils/school';
+import { SchoolPagesDialog } from './SendPage/SchoolPagesDialog';
 interface AppOverlaysProps {
   selectedSubject: SelectedSubject | null;
   setSelectedSubject: (subject: SelectedSubject | null) => void;
@@ -24,6 +25,7 @@ export function AppOverlays({ selectedSubject, setSelectedSubject }: AppOverlays
       {/* MENDELU's welcome (eduroam set-up) means nothing to another school. */}
       {currentSchool.has('welcome') && <WelcomeModal />}
       <FeedbackModalHost />
+      <SchoolPagesDialog />
       {currentSchool.has('eduroam') && <EduroamDrawer />}
       {currentSchool.has('reports') && <SuggestionsToast />}
       {currentSchool.has('studyDocuments') && <DocumentsDrawer />}

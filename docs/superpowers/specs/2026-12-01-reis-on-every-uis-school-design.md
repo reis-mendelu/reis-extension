@@ -158,6 +158,9 @@ phone shows it for MENDELU.
 5. **Transport:** a new `submit_suggestion_v5` with the page as a compressed attachment, capped at
    about 2 MB per page, with school, page name and app version, no install id. The guard
    (`noStudentDataLeaves.test.ts`) allows it through `src/api/suggestions.ts` only.
+   Since 5b the client sends every report through `submit_suggestion_v6` (`p_pages`: one
+   page from a screen, or the school's pages in one report; at most 12 pages and 8 MB a report,
+   a budget of 30 such reports an hour). v5 stays as it is for released builds.
 6. **Our side:** the admin console shows the page with its report. A script turns it into an
    anonymised fixture (a human checks it once more). The page is deleted when the fixture is made,
    or after 30 days by its **own** pg_cron prune aimed at the page attachment, or sooner on

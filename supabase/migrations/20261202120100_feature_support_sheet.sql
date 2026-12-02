@@ -8,8 +8,8 @@
 -- session. No new table, no new identifier.
 --
 -- Additive and safe for every released build: a wider whitelist, nothing existing
--- changes, and no released build sends the new label. Dated after #821's
--- 20261201130100. No begin/commit. Safe to re-run.
+-- changes, and no released build sends the new label. Dated after #823's
+-- 20261202120000 (versions must be unique). No begin/commit. Safe to re-run.
 
 CREATE OR REPLACE FUNCTION "public"."track_feature_usage"("p_install_id" "text", "p_feature" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER

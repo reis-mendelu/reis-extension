@@ -15,6 +15,7 @@ import type {
   SubmitResult,
   SuggestionAttachmentsDraft,
 } from '@/types/suggestions';
+import { DEV_SOCIETY } from '@/utils/mock/devSociety';
 
 // The host URL is deliberately NOT sent: on IS it carries
 // studium=/obdobi=/predmet=/termin=, which sanitize.ts redacts wholesale for
@@ -70,11 +71,11 @@ async function currentScreen(): Promise<ReportScreen> {
 }
 
 /**
- * Writes a suggestion through the `submit_suggestion_v5` RPC: a SECURITY
+ * Writes a suggestion through the `submit_suggestion_v6` RPC: a SECURITY
  * DEFINER function granted to `anon`, because an anonymous write needs no
  * shared secret. This is the ONLY thing reIS sends that a student composed.
  * v3 adds the platform and OS the report was sent from, v4 the school, v5 an
- * IS page. v1–v4 stay deployed for builds that have not updated.
+ * IS page, v6 several. v1–v5 stay deployed for builds that have not updated.
  *
  * `attachments` is what the student chose to add: a screenshot they picked,
  * only if they chose to, the cleaned diagnostics, and an IS page they saw
@@ -90,8 +91,8 @@ async function currentScreen(): Promise<ReportScreen> {
  * The RPC answers `ok`, `ok_without_screenshot` (the text and diagnostics were
  * kept but the image was refused — malformed, oversized, not a JPEG, or the
  * hourly screenshot budget is spent), `ok_without_page` (the report was kept
- * but the IS page was refused: not gzip, over 2 MB, a bad name, or the hourly
- * page budget is spent), `ok_without_page_or_screenshot` (both), or `rejected` (validation or the flood
+ * but at least one IS page was refused: not gzip, over 2 MB, a bad or repeated
+ * name, past 12 pages or 8 MB in all, or the hourly page budget is spent), `ok_without_page_or_screenshot` (both), or `rejected` (validation or the flood
  * guard — not distinguishable from here; 'rate_limited' is the honest guess,
  * and it is what the copy already tells the student).
  */
@@ -103,8 +104,21 @@ export async function submitSuggestion(
     const payload = buildSuggestionPayload(draft, await currentScreen());
     const env = await reportEnvironment().catch(() => ({ platform: '', os: '' }));
     const screenshot = attachments.screenshotBase64 ?? null;
-    const page = attachments.page ?? null;
-    const { data, error } = await supabase.rpc('submit_suggestion_v5', {
+    // One page from a screen, or every page for a school (UIS spec §5.1).
+    const pages = [
+      ...(attachments.page ? [attachments.page] : []),
+      ...(attachments.pages ?? []),
+    ].map((p) => ({ name: p.name, gz: p.gzipBase64 }));
+    // The dev webapp runs on a snapshot of a real student's IS and a made-up
+    // identity: its PAGES never leave for the real backend (dev:web routes
+    // writes to memory, see utils/mock/devSociety); the rest of the report goes
+    // as it always has. Stripped from every build.
+    const withheld = DEV_SOCIETY && pages.length > 0;
+    if (withheld) {
+      console.info('[reIS dev] pages not posted:', pages.map((p) => p.name).join(', '));
+    }
+    const page = !withheld && pages.length > 0;
+    const { data, error } = await supabase.rpc('submit_suggestion_v6', {
       // Which school's IS the report is about; the build's, never the student's.
       p_school: currentSchool.id,
       p_type: payload.type,
@@ -120,8 +134,7 @@ export async function submitSuggestion(
       p_os_version: env.os,
       p_diagnostics: attachments.diagnostics ?? null,
       p_screenshot: screenshot,
-      p_page_name: page?.name ?? null,
-      p_page: page?.gzipBase64 ?? null,
+      p_pages: page ? pages : null,
     });
     if (error) {
       logError('Api.submitSuggestion', error);
