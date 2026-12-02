@@ -80,7 +80,7 @@ export const FLOWS: Flow[] = [
     when: 'student-action',
     identifier: 'contact',
     files: ['src/api/suggestions.ts'],
-    calls: ['submit_suggestion_v5'],
+    calls: ['submit_suggestion_v6'],
     policyRows: [
       [
         'Feedback',
@@ -100,11 +100,11 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'report_attachments',
-    what: 'Only what the student adds to a report: a picked screenshot (re-encoded JPEG), and — only if the student chooses it (a box on an idea, the "Odeslat s technickými údaji" button on a bug) — the cleaned error/warning log with environment and sync flags. Kept 2 years, then deleted automatically; sooner on request. And, only when the student presses Odeslat after seeing it (the "Poslat nám tuto stránku" button on a screen reIS could not read, or a box on a bug report that starts unticked and the student ticks): the IS page behind that screen, fetched again with their session and cleaned on the device (scripts, hidden fields and link tokens removed; their name, student number, login, e-mail, study ids and date of birth replaced; other people as "Osoba N"; e-mails and phone numbers by pattern; free text is not cleaned, which the policy says; the student sees the cleaned page before sending), gzipped, with the page name and school. Pages are deleted after 30 days by their own job; the report keeps its 2 years.',
+    what: 'Only what the student adds to a report: a picked screenshot (re-encoded JPEG), and — only if the student chooses it (a box on an idea, the "Odeslat s technickými údaji" button on a bug) — the cleaned error/warning log with environment and sync flags. Kept 2 years, then deleted automatically; sooner on request. And, only when the student presses Odeslat after seeing it (the "Poslat nám tuto stránku" button on a screen reIS could not read, or a box on a bug report that starts unticked and the student ticks): the IS page behind that screen — or, from Profil at a school reIS reads only through the shared UIS logic ("Pomozte reIS s vaší školou"), the pages reIS reads there that it could load, at most twelve and 8 MB together, the rest left out — fetched again with their session and cleaned on the device (scripts, hidden fields and link tokens removed; their name, student number, login, e-mail, study ids and date of birth replaced; other people as "Osoba N"; e-mails and phone numbers by pattern; free text is not cleaned, which the policy says; the student sees the cleaned page before sending), gzipped, with the page name and school. Pages are deleted after 30 days by their own job; the report keeps its 2 years.',
     when: 'student-action',
     identifier: 'contact',
     files: ['src/api/suggestions.ts'],
-    calls: ['submit_suggestion_v5'],
+    calls: ['submit_suggestion_v6'],
     policyRows: [
       [
         'Report attachments',
@@ -113,8 +113,8 @@ export const FLOWS: Flow[] = [
       ],
       [
         'An IS page you send',
-        'only when you press *Send* after seeing it (on a screen reIS could not read, or ticked on a bug report)',
-        'the IS page behind that screen, **cleaned on your device first**: your name, student number, login, e-mail, study ids and date of birth are replaced, other people become "Osoba 1, 2, …", e-mail addresses and phone numbers are removed, and scripts and link tokens are taken out. Free text (a thesis title, a teacher\'s note) cannot be cleaned automatically, which is why you see the cleaned page before sending. Sent with the page name and school, **not linked to the install identifier**. **Deleted after 30 days** at most; the report it came with is kept 2 years.',
+        'only when you press *Send* after seeing it (on a screen reIS could not read, ticked on a bug report, or *Help reIS with your school* in Profile at a school reIS reads only through the shared UIS logic)',
+        'the IS page behind that screen, or the pages reIS reads at your school that it could load (at most twelve and 8 MB together), **each cleaned on your device first**: your name, student number, login, e-mail, study ids and date of birth are replaced, other people become "Osoba 1, 2, …", e-mail addresses and phone numbers are removed, and scripts and link tokens are taken out. Free text (a thesis title, a teacher\'s note) cannot be cleaned automatically, which is why you see the cleaned page before sending. Sent with the page name and school, **not linked to the install identifier**. **Deleted after 30 days** at most; the report it came with is kept 2 years.',
       ],
     ],
     stores: {
@@ -179,12 +179,17 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: "Thirty-three feature counters on the random install id and the school label, one whitelisted label each: twenty feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, and an IS page sent from a screen reIS could not read) and thirteen screens opened.",
+    what: "Thirty-four feature counters on the random install id and the school label, one whitelisted label each: twenty-one feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, an IS page sent from a screen reIS could not read, and a school's IS pages sent from Profil) and thirteen screens opened.",
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
     calls: ['track_feature_usage_v2'],
     policyRows: [
+      [
+        "A school's IS pages sent",
+        'you send us the IS pages reIS reads at your school, from Profile',
+        'the random install identifier, the school and the fixed `school_pages_sent` label',
+      ],
       [
         'IS page sent',
         'you send us an IS page reIS could not read, from that screen',

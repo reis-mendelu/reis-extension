@@ -37,6 +37,8 @@ describe('resolveScreen', () => {
 vi.mock('@/services/spolky/supabaseClient', () => ({
   supabase: { rpc: vi.fn() },
 }));
+// A local VITE_DEV_SOCIETY must not withhold the pages these tests send.
+vi.mock('@/utils/mock/devSociety', () => ({ DEV_SOCIETY: false }));
 vi.mock('@/utils/reportEnvironment', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/utils/reportEnvironment')>();
   return { ...actual, reportEnvironment: vi.fn(actual.reportEnvironment) };
@@ -69,7 +71,7 @@ describe('submitSuggestion', () => {
     await submitSuggestion({ type: 'bug', title: 'T', body: 'B' });
 
     const [fn, args] = vi.mocked(supabase.rpc).mock.calls[0]!;
-    expect(fn).toBe('submit_suggestion_v5');
+    expect(fn).toBe('submit_suggestion_v6');
     expect(args).toMatchObject({ p_school: 'vse' });
   });
 
@@ -101,7 +103,7 @@ describe('submitSuggestion', () => {
 
     expect(r).toEqual({ ok: true });
     const [fn, args] = vi.mocked(supabase.rpc).mock.calls[0]!;
-    expect(fn).toBe('submit_suggestion_v5');
+    expect(fn).toBe('submit_suggestion_v6');
     expect(args).toMatchObject({
       p_school: 'mendelu',
       p_type: 'bug',
@@ -150,20 +152,31 @@ describe('submitSuggestion', () => {
     expect(args).toMatchObject({ p_diagnostics: diagnostics, p_screenshot: '/9j/AAAA' });
   });
 
-  it('sends an IS page only when the student attached one', async () => {
+  it('sends IS pages only when the student attached them, one or every one', async () => {
     vi.mocked(supabase.rpc).mockResolvedValue({ data: 'ok', error: null } as never);
     await submitSuggestion({ type: 'bug', title: 'T', body: 'B' });
-    expect(vi.mocked(supabase.rpc).mock.calls[0]![1]).toMatchObject({
-      p_page_name: null,
-      p_page: null,
-    });
+    expect(vi.mocked(supabase.rpc).mock.calls[0]![1]).toMatchObject({ p_pages: null });
     await submitSuggestion(
       { type: 'bug', title: 'T', body: 'B' },
       { page: { name: 'exams', gzipBase64: 'H4sI' } }
     );
     expect(vi.mocked(supabase.rpc).mock.calls[1]![1]).toMatchObject({
-      p_page_name: 'exams',
-      p_page: 'H4sI',
+      p_pages: [{ name: 'exams', gz: 'H4sI' }],
+    });
+    await submitSuggestion(
+      { type: 'bug', title: 'T', body: 'B' },
+      {
+        pages: [
+          { name: 'exams', gzipBase64: 'A' },
+          { name: 'portal', gzipBase64: 'B' },
+        ],
+      }
+    );
+    expect(vi.mocked(supabase.rpc).mock.calls[2]![1]).toMatchObject({
+      p_pages: [
+        { name: 'exams', gz: 'A' },
+        { name: 'portal', gz: 'B' },
+      ],
     });
   });
 

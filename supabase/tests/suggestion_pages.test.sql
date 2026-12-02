@@ -89,4 +89,87 @@ begin
   end if;
 end $$;
 
+-- v6: several pages in one report; a refused one is dropped, the rest kept
+do $$
+declare v_r text; v_id bigint; v_n int; v_gz text := encode('\x1f8b0800'::bytea, 'base64');
+begin
+  set local role anon;
+  v_r := public.submit_suggestion_v6('bug', 'school-pages', 'body', 'profile', 'czu', null, '5.9.0',
+                                     'Chrome', '131', '1280x800', null, null, 'web', 'macOS',
+                                     jsonb_build_array(
+                                       jsonb_build_object('name', 'exams', 'gz', v_gz),
+                                       jsonb_build_object('name', 'schedule', 'gz', v_gz),
+                                       jsonb_build_object('name', 'bad name', 'gz', v_gz),
+                                       jsonb_build_object('name', 'portal', 'gz', encode('<html>'::bytea, 'base64'))));
+  reset role;
+  if v_r is distinct from 'ok_without_page' then raise exception 'v6 answered %', v_r; end if;
+  select id into v_id from public.suggestions where title = 'school-pages';
+  if (select array_agg(page_name order by page_name) from public.suggestion_pages
+       where suggestion_id = v_id) is distinct from array['exams', 'schedule'] then
+    raise exception 'v6 did not keep exactly exams and schedule';
+  end if;
+
+  set local role anon;
+  v_r := public.submit_suggestion_v6('bug', 'school-pages-13', 'body', 'profile', 'czu', null, '5.9.0',
+                                     'Chrome', '131', '1280x800', null, null, 'web', 'macOS',
+                                     (select jsonb_agg(jsonb_build_object('name', repeat('a', g), 'gz', v_gz))
+                                        from generate_series(1, 13) g));
+  reset role;
+  if v_r is distinct from 'ok_without_page' then raise exception '13 pages answered %', v_r; end if;
+  if exists (select 1 from public.suggestion_pages p join public.suggestions s on s.id = p.suggestion_id
+              where s.title = 'school-pages-13') then
+    raise exception 'more than 12 pages were kept';
+  end if;
+  -- twelve pages are fine
+  set local role anon;
+  v_r := public.submit_suggestion_v6('bug', 'school-pages-12', 'body', 'profile', 'czu', null, '5.9.0',
+                                     'Chrome', '131', '1280x800', null, null, 'web', 'macOS',
+                                     (select jsonb_agg(jsonb_build_object('name', repeat('a', g), 'gz', v_gz))
+                                        from generate_series(1, 12) g));
+  reset role;
+  if v_r is distinct from 'ok' then raise exception '12 pages answered %', v_r; end if;
+  select count(*) into v_n from public.suggestion_pages p join public.suggestions s on s.id = p.suggestion_id
+   where s.title = 'school-pages-12';
+  if v_n <> 12 then raise exception '12 pages kept %', v_n; end if;
+
+  -- 8 MB in all: five 1.9 MB pages keep four, drop the fifth, keep the report
+  set local role anon;
+  v_r := public.submit_suggestion_v6('bug', 'school-pages-big', 'body', 'profile', 'czu', null, '5.9.0',
+                                     'Chrome', '131', '1280x800', null, null, 'web', 'macOS',
+                                     (select jsonb_agg(jsonb_build_object('name', repeat('b', g),
+                                        'gz', encode('\x1f8b'::bytea || decode(repeat('00', 1992294), 'hex'), 'base64')))
+                                        from generate_series(1, 5) g));
+  reset role;
+  if v_r is distinct from 'ok_without_page' then raise exception 'over 8 MB answered %', v_r; end if;
+  select count(*) into v_n from public.suggestion_pages p join public.suggestions s on s.id = p.suggestion_id
+   where s.title = 'school-pages-big';
+  if v_n <> 4 then raise exception 'over 8 MB kept % pages, expected 4', v_n; end if;
+
+  if not has_function_privilege('anon', 'public.submit_suggestion_v6(text,text,text,text,text,text,text,text,text,text,jsonb,text,text,text,jsonb)', 'execute') then
+    raise exception 'anon cannot call v6';
+  end if;
+end $$;
+
+-- v6's budget is per report: 30 reports with pages in the hour refuse the next one's pages
+do $$
+declare v_r text;
+begin
+  delete from public.suggestion_pages;
+  insert into public.suggestions (type, title, body, screen, school)
+    select 'bug', 'budget-' || g, 'body', 'profile', 'czu' from generate_series(1, 30) g;
+  insert into public.suggestion_pages (suggestion_id, page_name, page_gz)
+    select s.id, 'exams', '\x1f8b00'::bytea
+      from public.suggestions s where s.title like 'budget-%';
+  set local role anon;
+  v_r := public.submit_suggestion_v6('bug', 'school-pages-budget', 'body', 'profile', 'czu', null, '5.9.0',
+                                     'Chrome', '131', '1280x800', null, null, 'web', 'macOS',
+                                     jsonb_build_array(jsonb_build_object('name', 'exams',
+                                       'gz', encode('\x1f8b0800'::bytea, 'base64'))));
+  reset role;
+  if v_r is distinct from 'ok_without_page' then raise exception 'past the report budget answered %', v_r; end if;
+  if not exists (select 1 from public.suggestions where title = 'school-pages-budget') then
+    raise exception 'the report past the budget was not kept';
+  end if;
+end $$;
+
 rollback;

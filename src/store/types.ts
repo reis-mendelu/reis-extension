@@ -828,6 +828,7 @@ export type AppState = ScheduleSlice &
   import('./slices/createRouteSlice').RouteSlice &
   import('./slices/createOsmTileAccessSlice').OsmTileAccessSlice &
   import('./slices/createReportSlice').ReportSlice &
+  import('./slices/createSchoolPagesSlice').SchoolPagesSlice &
   import('./slices/createImpersonationSlice').ImpersonationSlice &
   import('./slices/createPersonaSlice').PersonaSlice &
   DemoSlice;

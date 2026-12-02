@@ -109,7 +109,7 @@ export function SendPageDialog({ page, state, onRetry, onClose }: Props) {
             ref={firstRef}
             type="button"
             onClick={close}
-            disabled={sending}
+            aria-disabled={sending}
             aria-label={t('sendPage.consent.cancel')}
             className="btn btn-circle btn-ghost btn-sm text-base-content/75"
           >
@@ -138,18 +138,19 @@ export function SendPageDialog({ page, state, onRetry, onClose }: Props) {
             <button
               ref={ready ? undefined : lastRef}
               type="button"
-              className="btn btn-ghost"
+              className="btn btn-ghost aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
               onClick={close}
-              disabled={sending}
+              aria-disabled={sending}
             >
               {t('sendPage.consent.cancel')}
             </button>
             <button
               ref={ready ? lastRef : undefined}
               type="button"
-              className="btn btn-primary"
+              className="btn btn-primary aria-disabled:cursor-not-allowed aria-disabled:opacity-60"
               onClick={() => void send()}
-              disabled={!ready || sending}
+              disabled={!ready}
+              aria-disabled={sending}
             >
               {sending ? t('sendPage.consent.sending') : t('sendPage.consent.send')}
             </button>

@@ -67,6 +67,10 @@ export function isPageRequest(page: IsPageId, c: IsPageContext): IsPageRequest |
       if (!url || !url.startsWith(`${o}/`)) return null;
       return get(url);
     }
+    case 'portal':
+      return get(`${o}/auth/student/moje_studium.pl?studium=${s};lang=cz`);
+    case 'identity':
+      return get(`${o}/auth/student/studium.pl?studium=${s};lang=cz`);
     case 'odevzdavarny':
       return get(`${o}/auth/student/odevzdavarny.pl?studium=${s};obdobi=${c.obdobi};lang=cz`);
   }
