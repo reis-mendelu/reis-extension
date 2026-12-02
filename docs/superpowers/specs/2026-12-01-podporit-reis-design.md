@@ -75,7 +75,7 @@ None left. Reversible details (the badge art, counter labels, demo mode for App 
 | # | Step | PR | State |
 |---|---|---|---|
 | 1 | A student on the phone can buy a 30-day badge in three taps and sees it on Profil. | #824 | On test |
-| 2 | The phone shows the yearly appeal and the expiry notice in Novinky. | #PRNUM | On test |
+| 2 | The phone shows the yearly appeal and the expiry notice in Novinky. | #827 | On test |
 | 3 | Dominik: register as identifikovaná osoba before the first sale (§6l), then a souhrnné hlášení by the 25th after each month with a sale; Paid Apps Agreement + Small Business Program, the Play payments profile, the products in both consoles (`cz.reis.app.support.49`, `cz.reis.app.support.99`, `cz.reis.app.support.249`: App Store non-renewing subscriptions, Play one-time consumable products), the first IAP submitted by hand with its version (docs/release-pipeline.md), the trader declarations, then the release. | — | Not started (hard line) |
 
 ## Testing a purchase without the stores
