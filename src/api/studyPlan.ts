@@ -35,6 +35,8 @@ interface LangConstants {
   groupPrefix: string;
   noSubjectsMessage: string;
   fulfilledStatus: string;
+  /** Contains `fulfilledStatus`, so a plain substring test matches it too. */
+  notFulfilledStatus: string;
   enrolledStatus: string;
   notEnrolledStatus: string;
   dateRegex: RegExp;
@@ -54,6 +56,7 @@ const LANG: Record<Lang, LangConstants> = {
     groupPrefix: 'Skupina předmětů',
     noSubjectsMessage: 'V tomto semestru nejsou doporučené předměty',
     fulfilledStatus: 'SPLNĚNO',
+    notFulfilledStatus: 'NESPLNĚNO',
     enrolledStatus: 'ZAPSÁNO',
     notEnrolledStatus: 'NEZAPSÁNO',
     dateRegex: /(\d{2}\.\d{2}\.\d{4})/,
@@ -71,6 +74,7 @@ const LANG: Record<Lang, LangConstants> = {
     groupPrefix: 'A group of',
     noSubjectsMessage: 'There are no recommended subjects in this semester',
     fulfilledStatus: 'FULFILLED',
+    notFulfilledStatus: 'NOT FULFILLED',
     enrolledStatus: 'ENROLLED',
     notEnrolledStatus: 'NOT ENROLLED',
     dateRegex: /(\d{2}\/\d{2}\/\d{4})/,
@@ -289,7 +293,8 @@ export function parseStudyPlanDOM(doc: Document, lang: Lang): StudyPlan {
         const cleanName = (nameNode.textContent || '').trim();
 
         const rawStatus = (statusCell.textContent || '').trim();
-        const subjectFulfilled = rawStatus.includes(L.fulfilledStatus);
+        const subjectFulfilled =
+          rawStatus.includes(L.fulfilledStatus) && !rawStatus.includes(L.notFulfilledStatus);
         const isEnrolled =
           rawStatus.includes(L.enrolledStatus) && !rawStatus.includes(L.notEnrolledStatus);
 
