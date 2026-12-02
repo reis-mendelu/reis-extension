@@ -37,6 +37,8 @@ describe('resolveScreen', () => {
 vi.mock('@/services/spolky/supabaseClient', () => ({
   supabase: { rpc: vi.fn() },
 }));
+// A local VITE_DEV_SOCIETY must not withhold the pages these tests send.
+vi.mock('@/utils/mock/devSociety', () => ({ DEV_SOCIETY: false }));
 vi.mock('@/utils/reportEnvironment', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/utils/reportEnvironment')>();
   return { ...actual, reportEnvironment: vi.fn(actual.reportEnvironment) };

@@ -109,14 +109,15 @@ export async function submitSuggestion(
       ...(attachments.page ? [attachments.page] : []),
       ...(attachments.pages ?? []),
     ].map((p) => ({ name: p.name, gz: p.gzipBase64 }));
-    const page = pages.length > 0;
     // The dev webapp runs on a snapshot of a real student's IS and a made-up
-    // identity: its pages never leave for the real backend (dev:web routes
-    // writes to memory, see utils/mock/devSociety). Stripped from every build.
-    if (page && DEV_SOCIETY) {
-      console.info('[reIS dev] page send not posted:', pages.map((p) => p.name).join(', '));
-      return { ok: true };
+    // identity: its PAGES never leave for the real backend (dev:web routes
+    // writes to memory, see utils/mock/devSociety); the rest of the report goes
+    // as it always has. Stripped from every build.
+    const withheld = DEV_SOCIETY && pages.length > 0;
+    if (withheld) {
+      console.info('[reIS dev] pages not posted:', pages.map((p) => p.name).join(', '));
     }
+    const page = !withheld && pages.length > 0;
     const { data, error } = await supabase.rpc('submit_suggestion_v6', {
       // Which school's IS the report is about; the build's, never the student's.
       p_school: currentSchool.id,
