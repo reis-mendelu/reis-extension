@@ -28,6 +28,11 @@ export interface AppealClock {
   now: number;
 }
 const realClock = (): AppealClock => ({ today: pragueDay(new Date()), now: Date.now() });
+let clockNow: () => AppealClock = realClock;
+/** The dev webapp's calendar walk (dev/supportStub.ts) and nothing else: the answers then fall on its day too. */
+export function setAppealClock(clock: AppealClock): void {
+  clockNow = () => clock;
+}
 
 /** Every read-and-rewrite of the log runs one after another: a lost ask breaks the cap of 4. */
 let queue: Promise<unknown> = Promise.resolve();
@@ -51,7 +56,7 @@ const show = (log: AppealLog | null) =>
  * is due, closes one that is over. The log is written BEFORE a row shows; if
  * it cannot be written, no new row shows.
  */
-export function refreshSupportAppeal(clock: AppealClock = realClock()): Promise<void> {
+export function refreshSupportAppeal(clock: AppealClock = clockNow()): Promise<void> {
   if (!SUPPORT_APPEAL_ON) return Promise.resolve();
   return serially(async () => {
     if (isDemoMode()) return;
@@ -89,7 +94,7 @@ export function refreshSupportAppeal(clock: AppealClock = realClock()): Promise<
 }
 
 /** "Teď ne", or the tap that opened the sheet. Hidden at once, even if unrecorded. */
-export function answerSupportRow(today: string = realClock().today): Promise<void> {
+export function answerSupportRow(today: string = clockNow().today): Promise<void> {
   useAppStore.getState().setSupportRow(null, useAppStore.getState().supportRowSeenId);
   return serially(async () => {
     try {

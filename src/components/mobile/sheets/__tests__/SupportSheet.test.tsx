@@ -94,10 +94,11 @@ describe('SupportSheet', () => {
   });
 
   it('never uses the words of a gift or a subscription', async () => {
-    const cs = (await import('../../../../i18n/locales/cs.json')).default as {
-      mobile: { support: Record<string, string> };
+    const cs = (await import('../../../../i18n/locales/cs.json')).default as unknown as {
+      mobile: { support: unknown };
     };
-    const text = Object.values(cs.mobile.support).join(' ').toLowerCase();
+    // Every string, the Novinky rows' (step 2) nested under `row` included.
+    const text = JSON.stringify(cs.mobile.support).toLowerCase();
     for (const word of ['dar', 'sbírk', 'příspěv', 'předplat', 'donat'])
       expect(text, word).not.toMatch(new RegExp(`\\b${word}`));
   });

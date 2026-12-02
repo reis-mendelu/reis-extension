@@ -1,5 +1,5 @@
 import { loadSupport } from '../src/mobile/support';
-import { refreshSupportAppeal } from '../src/mobile/supportAppeal';
+import { refreshSupportAppeal, setAppealClock } from '../src/mobile/supportAppeal';
 import {
   IndexedDBService,
   STORE_REVIEW_KEY,
@@ -37,7 +37,8 @@ async function devAppeal(q: URLSearchParams): Promise<void> {
     });
   const end = q.get('supportEnd');
   if (end) useAppStore.getState().setSupporterUntil(new Date(end).toISOString());
-  await refreshSupportAppeal({ today: day, now: Date.parse(`${day}T11:00:00Z`) });
+  setAppealClock({ today: day, now: Date.parse(`${day}T11:00:00Z`) });
+  await refreshSupportAppeal();
 }
 
 const params = new URLSearchParams(window.location.search);
