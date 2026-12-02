@@ -81,15 +81,17 @@ export function SupportSheet({ onClose }: { onClose: () => void }) {
       <SheetHeader title={t('mobile.support.title')} onClose={close} />
       <div data-testid="support-sheet" className="flex flex-col gap-4 px-4 pb-5">
         <p className="text-sm text-base-content/70">{t('mobile.support.lead')}</p>
-        <div role="radiogroup" aria-label={t('mobile.support.amounts')} className="flex gap-2">
+        {/* Toggle buttons, not radios: each is its own Tab stop and a tap or
+            Enter picks it, which is what they do (no arrow-key roving). */}
+        <div role="group" aria-label={t('mobile.support.amounts')} className="flex gap-2">
           {products.map((p) => {
             const on = p.id === selected?.id;
             return (
               <button
                 key={p.id}
                 type="button"
-                role="radio"
-                aria-checked={on}
+                data-testid="support-amount"
+                aria-pressed={on}
                 disabled={busy}
                 onClick={() => setPicked(p.id)}
                 className={`min-h-11 flex-1 rounded-xl border-2 text-base font-semibold tabular-nums ${

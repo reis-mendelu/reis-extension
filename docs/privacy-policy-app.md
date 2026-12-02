@@ -132,8 +132,13 @@ only you see, on your own Profil. Apple (App Store) or Google (Google Play) take
 the payment in its own sheet, under its own privacy policy; reIS never sees your
 card, your name or your store account. The app keeps only the date the badge
 ends and, on Android, Google Play's references to your support purchases (so
-none is counted twice), on your device. Nothing about the purchase is sent to reIS: no "this
-install paid", no amount, no receipt. The only counter is that the Podpořit reIS
+none is counted twice), on your device. To show the badge, the app also asks
+your phone's own store, without you tapping anything, for your support
+purchases when it starts and when you return to it; that request goes to Apple
+or Google, not to reIS. Nothing about the purchase is sent to reIS on its own:
+no "this install paid", no amount, no receipt. (A problem report you choose to
+send with technical details may name a purchase step that failed, never an
+amount or account.) The only counter is that the Podpořit reIS
 sheet was opened (the feature counters above). On iPhone and iPad the store
 remembers the purchase, so "Obnovit nákupy" brings the badge back after a
 reinstall; on Android the badge is stored only on that phone.

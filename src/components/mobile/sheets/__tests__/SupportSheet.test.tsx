@@ -41,9 +41,9 @@ const renderSheet = () =>
 describe('SupportSheet', () => {
   it('offers three amounts with 99 Kč selected, and says the one line', () => {
     renderSheet();
-    const radios = screen.getAllByRole('radio');
+    const radios = screen.getAllByTestId('support-amount');
     expect(radios.map((r) => plain(r.textContent))).toEqual(['49 Kč', '99 Kč', '249 Kč']);
-    expect(radios.map((r) => r.getAttribute('aria-checked'))).toEqual(['false', 'true', 'false']);
+    expect(radios.map((r) => r.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false']);
     expect(plain(screen.getByTestId('support-buy').textContent)).toBe('Podpořit za 99 Kč');
     expect(
       screen.getByText('Dostaneš odznak podporovatele na 30 dní. Peníze jdou na provoz reIS.')
@@ -53,7 +53,7 @@ describe('SupportSheet', () => {
 
   it('a tap on another amount changes the button', () => {
     renderSheet();
-    fireEvent.click(screen.getAllByRole('radio')[2]!);
+    fireEvent.click(screen.getAllByTestId('support-amount')[2]!);
     expect(plain(screen.getByTestId('support-buy').textContent)).toBe('Podpořit za 249 Kč');
   });
 

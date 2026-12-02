@@ -130,7 +130,9 @@ third-party data, and there is no advertising SDK. Consequence worth knowing —
   queries it, amend; do not defend.
 - **Purchases — not collected** (Podpořit reIS, 2026-12). Apple processes the
   in-app purchase; the app keeps only the badge's end date on the device and
-  sends nothing about a purchase anywhere (`src/mobile/support.ts`). Data that
+  sends nothing about a purchase on its own (`src/mobile/support.ts`). A report
+  the student chooses to send with technical details may name a purchase step
+  that failed, never an amount, receipt or account. Data that
   stays on the device is not "collected" in Apple's sense. The only counter is
   `screen_support`, the sheet being opened: one of the feature counters, whose
   App Privacy type (Usage Data → Product Interaction) is set in
@@ -706,7 +708,9 @@ size, an unlisted link is accepted.
 > - *Login:* shown in the recording.
 > - *Account deletion:* there is no reIS account to delete. "Odhlásit se"
 >   (Sign out) is shown: it removes the session token from the iOS Keychain and
->   clears all locally cached data from the device.
+>   clears the locally cached data from the device. It keeps only per-install
+>   records with nothing about the student in them, among them the end date of a
+>   supporter badge the device paid for.
 > - *Paid content:* one optional in-app purchase, and nothing locked behind it.
 >   Profil → the "♡ Podpořit" chip under the student's name → three amounts
 >   (49, 99, 249 Kč) → "Podpořit za 99 Kč" → the App Store sheet. It buys a
@@ -868,7 +872,8 @@ Apple asked for exactly this):
 > badge (non-renewing subscriptions cz.reis.app.support.49 / .99 / .249) that only
 > the student sees and that unlocks nothing; "Obnovit nákupy" in the same sheet
 > restores it, and it works in the demo. It creates no account of its own, so there is nothing to
-> register or delete; signing out clears the Keychain token and all local data.
+> register or delete; signing out clears the Keychain token and the cached data,
+> keeping only per-install records such as a paid supporter badge's end date.
 > Users cannot create content in the app. Identical in every region.
 
 ### 11.4 Recorded for next time

@@ -152,5 +152,15 @@ describe('Podpořit reIS on iOS', () => {
         new Date(Date.parse(DATE) + 30 * DAY).toISOString()
       );
     });
+
+    it('a write that failed is tried again by the next read giving the same end', async () => {
+      const { IndexedDBService } = await import('../../services/storage/IndexedDBService');
+      vi.mocked(IndexedDBService.set).mockRejectedValueOnce(new Error('quota'));
+      setSupportStore(fakeStore({ restorable: true, history: vi.fn(async () => [p99]) }));
+      await recoverSupportPurchases();
+      expect(db.has('supporter_until')).toBe(false);
+      await recoverSupportPurchases();
+      expect(db.get('supporter_until')).toBe(useAppStore.getState().supporterUntil);
+    });
   });
 });

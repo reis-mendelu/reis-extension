@@ -84,17 +84,21 @@ export async function grant(purchaseDate: string, token: string | undefined): Pr
   // Unreadable: neither grant nor write, and keep Play's copy for a later start.
   if (!seen) return { end: null, saved: false };
   if (seen.includes(token)) return { end: current, saved: true };
-  const tokens = [...seen, token];
+  // Every token whose days are already in `current` goes into the same write:
+  // an end saved without them would let the next start grant them again.
+  const pending = [...unsaved].filter((t) => !seen.includes(t) && t !== token);
+  const tokens = [...seen, ...pending, token];
   if (unsaved.has(token) && current) {
     const saved = await save(current, tokens);
-    if (saved) unsaved.delete(token);
+    if (saved) unsaved.clear();
     return { end: current, saved };
   }
   const end = extendBadge(current, purchaseDate);
   // Shown at once either way: the student paid.
   useAppStore.getState().setSupporterUntil(end);
   const saved = await save(end, tokens);
-  if (!saved) unsaved.add(token);
+  if (saved) unsaved.clear();
+  else unsaved.add(token);
   return { end, saved };
 }
 

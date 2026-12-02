@@ -113,7 +113,7 @@ describe('Podpořit reIS on Android, saves', () => {
       await recoverSupportPurchases();
       expect(useAppStore.getState().supporterUntil).toBe(end);
       expect(db.get('supporter_until')).toBe(end);
-      expect(db.get('supporter_granted')).toEqual(['tok-7']);
+      expect(db.get('supporter_granted')).toContain('tok-7');
       expect(finish).toHaveBeenCalledWith('tok-7');
     });
 
@@ -138,6 +138,19 @@ describe('Podpořit reIS on Android, saves', () => {
       vi.mocked(IndexedDBService.get).mockImplementation(async (_s: string, key: string) =>
         db.get(key)
       );
+    });
+
+    it('a later save carries an earlier unsaved token, so neither is granted again', async () => {
+      const { IndexedDBService } = await import('../../services/storage/IndexedDBService');
+      vi.mocked(IndexedDBService.setMany).mockRejectedValueOnce(new Error('quota'));
+      const a = { kind: 'bought' as const, purchaseDate: DATE, token: 'tok-A' };
+      const b = { kind: 'bought' as const, purchaseDate: DATE, token: 'tok-B' };
+      const buy = vi.fn().mockResolvedValueOnce(a).mockResolvedValueOnce(b);
+      setSupportStore(fakeStore({ buy }));
+      await buySupport('cz.reis.app.support.49');
+      await buySupport('cz.reis.app.support.99');
+      expect(db.get('supporter_granted')).toEqual(['tok-A', 'tok-B']);
+      expect(db.get('supporter_until')).toBe(useAppStore.getState().supporterUntil);
     });
   });
 });

@@ -20,13 +20,21 @@ import { consume, grant, serially } from './supportGrant';
  */
 
 /** Sets the badge end exactly (null: no badge) and keeps it on the device. */
+/** The end last known to be on the device; `undefined` until a read or write says. */
+let onDevice: string | null | undefined;
+
 async function setEnd(end: string | null, where: string): Promise<void> {
-  if (end === useAppStore.getState().supporterUntil) return;
+  // Skipped only when both the screen and the device already hold it: a write
+  // that failed before is tried again by the next read that gives the same end.
+  if (end === useAppStore.getState().supporterUntil && end === onDevice) return;
   useAppStore.getState().setSupporterUntil(end);
   try {
     if (end) await IndexedDBService.set('meta', SUPPORTER_UNTIL_KEY, end);
     else await IndexedDBService.delete('meta', SUPPORTER_UNTIL_KEY);
+    onDevice = end;
   } catch (e) {
+    // What the device holds is unknown now, so the next read writes again.
+    onDevice = undefined;
     // Shown for this session anyway; the next read of the history sets it again.
     logError(where, e);
   }
@@ -99,6 +107,7 @@ export async function recoverSupportPurchases(given?: SupportStore | null): Prom
 export async function loadSupport(): Promise<void> {
   try {
     const kept = (await IndexedDBService.get('meta', SUPPORTER_UNTIL_KEY)) as string | undefined;
+    onDevice = kept ?? null;
     if (kept)
       useAppStore
         .getState()
