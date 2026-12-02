@@ -1,12 +1,13 @@
 import { isBadgeValid } from './supportBadge';
 import { SUPPORT_APPEAL_ON } from './supportAppealSwitch';
-import { isExamMonth, pragueDay, type SupportRow } from './supportAppeal';
+import { EXPIRY_ROW_DAYS, isExamMonth, pragueDay, type SupportRow } from './supportAppeal';
 
 /**
  * Whether Novinky shows Podpořit reIS's open row right now (step 2; when a row
  * opens is utils/supportAppeal). Checked at every render, not only when the
  * log is evaluated: a badge bought from Profil, the clock passing into
- * January, or entering the demo hides it at once.
+ * January, an expiry notice's 14 days running out, or entering the demo
+ * hides it at once.
  */
 export function supportRowShows(
   row: SupportRow | null,
@@ -14,7 +15,13 @@ export function supportRowShows(
 ): boolean {
   if (!SUPPORT_APPEAL_ON || !row || !s.hasProducts || s.demo) return false;
   if (isBadgeValid(s.badgeEnd, s.now)) return false;
-  return row.kind === 'expiry' || !isExamMonth(pragueDay(new Date(s.now)));
+  if (row.kind === 'expiry') {
+    // Its id carries the badge's end: past its 14 days it goes, even while
+    // reIS stays open across them.
+    const end = Date.parse(row.id.slice('expiry:'.length));
+    return Number.isFinite(end) && s.now - end < EXPIRY_ROW_DAYS * 86_400_000;
+  }
+  return !isExamMonth(pragueDay(new Date(s.now)));
 }
 
 /** The row Novinky shows, from the store's state; the same object, so a selector re-renders only on a change. */

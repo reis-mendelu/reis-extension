@@ -48,18 +48,9 @@ async function readLog(): Promise<AppealLog | null> {
   );
 }
 
-/**
- * Rows answered and seen in this session. A refresh queued before a tap reads
- * the log from before it; these keep that read from bringing the row (or the
- * bell's count) back.
- */
-const answered = new Set<string>();
-const seenHere = new Set<string>();
-
+/** Puts the log's open row in the store, which leaves out what this session answered or saw. */
 function show(log: AppealLog | null): void {
-  const open = log?.open && !answered.has(log.open.id) ? log.open : null;
-  const seenId = open && seenHere.has(open.id) ? open.id : (log?.seenId ?? null);
-  useAppStore.getState().setSupportRow(open, seenId);
+  useAppStore.getState().setSupportRow(log?.open ?? null, log?.seenId ?? null);
 }
 
 /**
@@ -110,11 +101,10 @@ export function refreshSupportAppeal(clock: AppealClock = clockNow()): Promise<v
  * answers a newer row the log has opened since.
  */
 export function answerSupportRow(today: string = clockNow().today): Promise<void> {
-  const { supportRow, supportRowSeenId, setSupportRow } = useAppStore.getState();
+  const { supportRow, noteSupportRowAnswered } = useAppStore.getState();
   if (!supportRow) return Promise.resolve();
   const id = supportRow.id;
-  answered.add(id);
-  setSupportRow(null, supportRowSeenId);
+  noteSupportRowAnswered(id);
   return serially(async () => {
     try {
       const log = await readLog();
@@ -128,10 +118,9 @@ export function answerSupportRow(today: string = clockNow().today): Promise<void
 
 /** Novinky was opened with the row in it: the bell stops counting it. */
 export function markSupportRowSeen(): Promise<void> {
-  const { supportRow, supportRowSeenId, setSupportRow } = useAppStore.getState();
+  const { supportRow, supportRowSeenId, noteSupportRowSeen } = useAppStore.getState();
   if (!supportRow || supportRowSeenId === supportRow.id) return Promise.resolve();
-  seenHere.add(supportRow.id);
-  setSupportRow(supportRow, supportRow.id);
+  noteSupportRowSeen(supportRow.id);
   return serially(async () => {
     try {
       const log = await readLog();

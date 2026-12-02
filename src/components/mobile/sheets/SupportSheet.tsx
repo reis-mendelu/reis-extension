@@ -6,6 +6,7 @@ import { useAppStore } from '../../../store/useAppStore';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
 import { buySupport } from '../../../mobile/support';
+import { refreshSupportAppeal } from '../../../mobile/supportAppeal';
 import { formatBadgeDate, PRESELECTED_PRODUCT_ID } from '../../../utils/supportBadge';
 import { priceLabel } from './supportPrice';
 
@@ -55,6 +56,9 @@ export function SupportSheet({ onClose }: { onClose: () => void }) {
     const r = await buySupport(selected.id);
     setBusy(false);
     if (r.kind === 'bought') {
+      // Recorded now, not at the next start: a badge seen inside a window
+      // ends that window's asks, even if reIS next opens after it lapsed.
+      void refreshSupportAppeal();
       toast.success(t('mobile.support.thanks', { date: formatBadgeDate(r.end, language) }));
       closeIfTop();
     } else if (r.kind === 'deferred') {

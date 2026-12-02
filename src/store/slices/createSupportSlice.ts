@@ -24,7 +24,15 @@ export interface SupportSlice {
   setSupporterUntil: (end: string | null) => void;
   supportRow: SupportRow | null;
   supportRowSeenId: string | null;
+  /** Rows answered and seen in this session. A refresh queued before a tap
+   *  reads the log from before it; these keep it from bringing the row, or
+   *  the bell's count, back. */
+  supportRowsAnswered: string[];
+  supportRowsSeen: string[];
+  /** The row the device log has open, less what this session answered or saw. */
   setSupportRow: (row: SupportRow | null, seenId: string | null) => void;
+  noteSupportRowAnswered: (id: string) => void;
+  noteSupportRowSeen: (id: string) => void;
 }
 
 export const createSupportSlice: AppSlice<SupportSlice> = (set) => ({
@@ -34,5 +42,19 @@ export const createSupportSlice: AppSlice<SupportSlice> = (set) => ({
   setSupporterUntil: (supporterUntil) => set({ supporterUntil }),
   supportRow: null,
   supportRowSeenId: null,
-  setSupportRow: (supportRow, supportRowSeenId) => set({ supportRow, supportRowSeenId }),
+  supportRowsAnswered: [],
+  supportRowsSeen: [],
+  setSupportRow: (row, seenId) =>
+    set((s) => {
+      const open = row && !s.supportRowsAnswered.includes(row.id) ? row : null;
+      const seen = open && s.supportRowsSeen.includes(open.id) ? open.id : seenId;
+      return { supportRow: open, supportRowSeenId: seen };
+    }),
+  noteSupportRowAnswered: (id) =>
+    set((s) => ({
+      supportRowsAnswered: [...s.supportRowsAnswered, id],
+      supportRow: s.supportRow?.id === id ? null : s.supportRow,
+    })),
+  noteSupportRowSeen: (id) =>
+    set((s) => ({ supportRowsSeen: [...s.supportRowsSeen, id], supportRowSeenId: id })),
 });

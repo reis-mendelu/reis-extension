@@ -8,6 +8,8 @@ const signal = vi.hoisted(() => vi.fn());
 vi.mock('../../../../hooks/useScreenSignal', () => ({ useScreenSignal: signal }));
 const buySupport = vi.hoisted(() => vi.fn());
 vi.mock('../../../../mobile/support', () => ({ buySupport }));
+const refreshSupportAppeal = vi.hoisted(() => vi.fn(async () => {}));
+vi.mock('../../../../mobile/supportAppeal', () => ({ refreshSupportAppeal }));
 
 import { SupportSheet } from '../SupportSheet';
 import { priceLabel } from '../supportPrice';
@@ -62,6 +64,9 @@ describe('SupportSheet', () => {
     await waitFor(() => expect(useAppStore.getState().mobileSheets).toEqual([]));
     expect(buySupport).toHaveBeenCalledWith('cz.reis.app.support.99');
     expect(toast.success).toHaveBeenCalledWith('Díky za podporu! Odznak máš do 1. 1.');
+    // Recorded at once: the badge ends this window's asks even if reIS next
+    // opens after it lapsed.
+    expect(refreshSupportAppeal).toHaveBeenCalledTimes(1);
   });
 
   it('a deferred purchase says the badge comes at the next open, and closes', async () => {
