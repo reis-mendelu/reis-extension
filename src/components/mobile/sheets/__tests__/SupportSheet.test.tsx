@@ -7,8 +7,7 @@ vi.mock('sonner', () => ({ toast }));
 const signal = vi.hoisted(() => vi.fn());
 vi.mock('../../../../hooks/useScreenSignal', () => ({ useScreenSignal: signal }));
 const buySupport = vi.hoisted(() => vi.fn());
-const restoreSupport = vi.hoisted(() => vi.fn());
-vi.mock('../../../../mobile/support', () => ({ buySupport, restoreSupport }));
+vi.mock('../../../../mobile/support', () => ({ buySupport }));
 
 import { SupportSheet } from '../SupportSheet';
 import { priceLabel } from '../supportPrice';
@@ -26,7 +25,6 @@ beforeEach(() => {
   useAppStore.setState({
     language: 'cz',
     supportProducts: [product(49), product(99), product(249)],
-    supportRestorable: false,
     mobileSheets: [{ kind: 'support' }],
   });
 });
@@ -88,32 +86,11 @@ describe('SupportSheet', () => {
     expect(useAppStore.getState().mobileSheets).toEqual([{ kind: 'support' }]);
   });
 
-  it('Obnovit nákupy restores and says until when', async () => {
-    restoreSupport.mockResolvedValue({ kind: 'restored', end: '2026-12-31T23:30:00.000Z' });
-    useAppStore.setState({ supportRestorable: true });
-    renderSheet();
-    fireEvent.click(screen.getByText('Obnovit nákupy'));
-    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Odznak máš do 1. 1.'));
-    expect(restoreSupport).toHaveBeenCalledTimes(1);
-  });
-
-  it('a failed restore says so, not that a purchase failed', async () => {
-    restoreSupport.mockResolvedValue({ kind: 'failed' });
-    useAppStore.setState({ supportRestorable: true });
-    renderSheet();
-    fireEvent.click(screen.getByText('Obnovit nákupy'));
-    await waitFor(() =>
-      expect(toast.error).toHaveBeenCalledWith('Obnovení se nepovedlo. Zkus to znovu.')
-    );
-  });
-
-  it('Obnovit nákupy only where the store keeps a history (iOS)', () => {
+  // Dominik, 2026-12-02: "remove that". On iOS the badge comes back by itself
+  // from the Apple ID's history at every start.
+  it('has no Obnovit nákupy link', () => {
     renderSheet();
     expect(screen.queryByText('Obnovit nákupy')).toBeNull();
-    cleanup();
-    useAppStore.setState({ supportRestorable: true });
-    renderSheet();
-    expect(screen.getByText('Obnovit nákupy')).toBeTruthy();
   });
 
   it('never uses the words of a gift or a subscription', async () => {

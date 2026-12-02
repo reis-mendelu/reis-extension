@@ -94,10 +94,9 @@ export function nativeSupportStore(): SupportStore {
       }
     },
 
-    async history({ sync }) {
+    async history() {
       if (android) return [];
       const { NativePurchases } = await load();
-      if (sync) await NativePurchases.restorePurchases();
       const { purchases } = await NativePurchases.getPurchases();
       return purchases.map((p) => ({
         productIdentifier: p.productIdentifier,

@@ -1803,14 +1803,10 @@
       "buy": "Podpořit za {price}",
       "buying": "Čekám na obchod…",
       "note": "Dostaneš odznak podporovatele na 30 dní. Peníze jdou na provoz reIS.",
-      "restore": "Obnovit nákupy",
       "thanks": "Díky za podporu! Odznak máš do {date}",
       "deferred": "Platba prošla. Odznak se ukáže při příštím otevření reISu.",
       "pending": "Platba čeká na potvrzení v obchodě.",
       "failed": "Nákup se nepovedl. Zkus to znovu.",
-      "restored": "Odznak máš do {date}",
-      "nothingToRestore": "Žádný platný odznak k obnovení.",
-      "restoreFailed": "Obnovení se nepovedlo. Zkus to znovu.",
       "badgeLabel": "Podporovatel reIS"
     }
   },

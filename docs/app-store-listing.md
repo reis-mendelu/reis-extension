@@ -715,9 +715,10 @@ size, an unlisted link is accepted.
 >   Profil → the "♡ Podpořit" chip under the student's name → three amounts
 >   (49, 99, 249 Kč) → "Podpořit za 99 Kč" → the App Store sheet. It buys a
 >   supporter badge for 30 days, shown only to that student on their own
->   Profil. The products are non-renewing subscriptions; "Obnovit nákupy"
->   (Restore purchases) in the same sheet restores them through StoreKit. It
->   works in the demo. No auto-renewing subscription, no paid tier, no
+>   Profil. The products are non-renewing subscriptions. They restore
+>   themselves: at every start the app reads the Apple ID's purchase history
+>   through StoreKit 2 (no sign-in prompt), so a reinstall or a new device shows
+>   the badge again without a button. It works in the demo. No auto-renewing subscription, no paid tier, no
 >   advertising.
 > - *User-generated content:* the app has no user-to-user content and no way to
 >   create content inside it. Two adjacent things exist and both are shown: the
@@ -870,8 +871,8 @@ Apple asked for exactly this):
 > ONE OPTIONAL PURCHASE, NO REGISTRATION, NO USER-TO-USER CONTENT. The app is
 > free. Profil → "♡ Podpořit" (the chip under the name) sells a 30-day supporter
 > badge (non-renewing subscriptions cz.reis.app.support.49 / .99 / .249) that only
-> the student sees and that unlocks nothing; "Obnovit nákupy" in the same sheet
-> restores it, and it works in the demo. It creates no account of its own, so there is nothing to
+> the student sees and that unlocks nothing; it restores itself from the Apple
+> ID's purchase history at every start, and it works in the demo. It creates no account of its own, so there is nothing to
 > register or delete; signing out clears the Keychain token and the cached data,
 > keeping only per-install records such as a paid supporter badge's end date.
 > Users cannot create content in the app. Identical in every region.

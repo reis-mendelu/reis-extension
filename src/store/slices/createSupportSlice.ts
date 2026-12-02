@@ -13,18 +13,14 @@ import type { SupportProduct } from '../../mobile/purchases';
  */
 export interface SupportSlice {
   supportProducts: SupportProduct[];
-  /** The store keeps a history to restore from (iOS): Obnovit nákupy shows. */
-  supportRestorable: boolean;
   supporterUntil: string | null;
-  setSupportProducts: (products: SupportProduct[], restorable: boolean) => void;
+  setSupportProducts: (products: SupportProduct[]) => void;
   setSupporterUntil: (end: string | null) => void;
 }
 
 export const createSupportSlice: AppSlice<SupportSlice> = (set) => ({
   supportProducts: [],
-  supportRestorable: false,
   supporterUntil: null,
-  setSupportProducts: (supportProducts, supportRestorable) =>
-    set({ supportProducts, supportRestorable }),
+  setSupportProducts: (supportProducts) => set({ supportProducts }),
   setSupporterUntil: (supporterUntil) => set({ supporterUntil }),
 });

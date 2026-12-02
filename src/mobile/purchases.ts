@@ -40,9 +40,9 @@ export interface SupportStore {
   /** The support products the store sells, cheapest first; [] for none. */
   products(): Promise<SupportProduct[]>;
   buy(productId: string): Promise<BuyResult>;
-  /** The support purchases the store remembers. `sync` asks the store to
-   *  refresh first (Obnovit nákupy), which may ask for the Apple ID password. */
-  history(opts: { sync: boolean }): Promise<SupportPurchaseRecord[]>;
+  /** The support purchases the store remembers, read quietly (no sign-in
+   *  prompt). iOS: the Apple ID's history; [] on Android. */
+  history(): Promise<SupportPurchaseRecord[]>;
   /**
    * Android: paid support purchases Play still holds unconsumed, e.g. a
    * pending payment approved later, the app killed before the purchase call

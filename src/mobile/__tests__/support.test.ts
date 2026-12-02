@@ -22,7 +22,7 @@ vi.mock('../../services/storage/IndexedDBService', () => ({
   },
 }));
 
-import { buySupport, loadSupport, recoverSupportPurchases, restoreSupport } from '../support';
+import { buySupport, loadSupport, recoverSupportPurchases } from '../support';
 import { setSupportStore } from '../purchases';
 import { useAppStore } from '../../store/useAppStore';
 
@@ -73,7 +73,7 @@ describe('Podpořit reIS on the phone', () => {
     ]);
     setSupportStore(fakeStore({ restorable: true, history }));
     await loadSupport();
-    expect(history).toHaveBeenCalledWith({ sync: false });
+    expect(history).toHaveBeenCalled();
     const end = useAppStore.getState().supporterUntil!;
     expect(Date.parse(end)).toBe(Date.parse('2026-12-01T00:00:00Z') + 30 * DAY);
     expect(db.get('supporter_until')).toBe(end);
@@ -119,40 +119,6 @@ describe('Podpořit reIS on the phone', () => {
     expect(logError).toHaveBeenCalled();
   });
 
-  it('Obnovit nákupy asks the store to sync, and says when there was nothing', async () => {
-    const history = vi.fn(async () => []);
-    setSupportStore(fakeStore({ restorable: true, history }));
-    expect(await restoreSupport()).toEqual({ kind: 'none' });
-    expect(history).toHaveBeenCalledWith({ sync: true });
-  });
-
-  it('Obnovit nákupy brings back a valid badge', async () => {
-    const recent = new Date(Date.now() - DAY).toISOString();
-    setSupportStore(
-      fakeStore({
-        restorable: true,
-        history: vi.fn(async () => [
-          { productIdentifier: 'cz.reis.app.support.249', purchaseDate: recent },
-        ]),
-      })
-    );
-    const r = await restoreSupport();
-    expect(r.kind).toBe('restored');
-    expect(useAppStore.getState().supporterUntil).not.toBeNull();
-  });
-
-  it('a store failure during restore is reported, not thrown', async () => {
-    setSupportStore(
-      fakeStore({
-        restorable: true,
-        history: vi.fn(async () => {
-          throw new Error('offline');
-        }),
-      })
-    );
-    expect(await restoreSupport()).toEqual({ kind: 'failed' });
-  });
-
   it('on iOS a resume re-reads the history: an Ask to Buy approved while away shows', async () => {
     const recent = new Date(Date.now() - DAY).toISOString();
     const history = vi.fn(async () => [
@@ -160,7 +126,7 @@ describe('Podpořit reIS on the phone', () => {
     ]);
     setSupportStore(fakeStore({ restorable: true, history }));
     await recoverSupportPurchases();
-    expect(history).toHaveBeenCalledWith({ sync: false });
+    expect(history).toHaveBeenCalled();
     expect(useAppStore.getState().supporterUntil).not.toBeNull();
   });
 });
