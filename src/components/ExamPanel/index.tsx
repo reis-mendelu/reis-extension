@@ -21,7 +21,7 @@ import { useMarkExamTermsSeen } from '../../hooks/ui/useMarkExamTermsSeen';
 import { useRefreshAtExamOpening } from '../../hooks/ui/useRefreshAtExamOpening';
 import { UnreadablePage } from '../SendPage/UnreadablePage';
 import { useUnreadable } from '../SendPage/useUnreadable';
-import { schoolOrigin } from '../../utils/school';
+import { currentSchool, schoolOrigin } from '../../utils/school';
 
 interface RegisteredExam extends TimelineExam {
   subject: ExamSubject;
@@ -39,7 +39,7 @@ function PanelTopBar({ href }: { href: string }) {
         rel="noopener noreferrer"
         className="btn btn-ghost btn-sm gap-2 text-base-content/70 hover:text-primary normal-case font-bold"
       >
-        <span>IS MENDELU</span>
+        <span>IS {currentSchool.name}</span>
         <ExternalLink size={16} />
       </a>
     </div>
