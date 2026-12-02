@@ -11,8 +11,8 @@ import { logError } from '../utils/reportError';
  *
  * iOS: non-renewing subscriptions. Auto-finished by the plugin; they stay in
  * the Apple ID's transaction history, so a reinstall reads the badge back.
- * Android: consumables, consumed right away so the same amount can be bought
- * again; Play keeps no history the app can read, so the end date lives on the
+ * Android: consumables, acknowledged here and consumed once the badge is saved
+ * on the device, so the same amount can be bought again; Play keeps no history the app can read, so the end date lives on the
  * device (mobile/support.ts).
  */
 
@@ -76,8 +76,10 @@ export function nativeSupportStore(): SupportStore {
         const tx = await NativePurchases.purchaseProduct({
           productIdentifier: productId,
           productType: PURCHASE_TYPE.INAPP,
-          // Android: consume it, so the same amount can be bought again.
-          isConsumable: true,
+          // Android: acknowledged only (so Play does not refund it). It is
+          // consumed by mobile/support.ts once the badge is saved on the device,
+          // so a failed save leaves Play's copy for the next start.
+          isConsumable: false,
         });
         return {
           kind: 'bought',

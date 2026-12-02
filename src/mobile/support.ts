@@ -1,13 +1,10 @@
 import { useAppStore } from '../store/useAppStore';
-import {
-  IndexedDBService,
-  SUPPORT_GRANTED_KEY,
-  SUPPORTER_UNTIL_KEY,
-} from '../services/storage/IndexedDBService';
+import { IndexedDBService, SUPPORTER_UNTIL_KEY } from '../services/storage/IndexedDBService';
 import { logError } from '../utils/reportError';
-import { badgeEndFromPurchases, extendBadge, isBadgeValid, laterEnd } from '../utils/supportBadge';
+import { badgeEndFromPurchases, isBadgeValid, laterEnd } from '../utils/supportBadge';
 import { supportStore } from './purchases';
 import type { BuyResult, SupportStore } from './purchases';
+import { consume, grant, serially } from './supportGrant';
 
 /**
  * Podpořit reIS: loading the products, buying a badge and restoring it (spec
@@ -38,60 +35,6 @@ async function merge(end: string | null, where: string): Promise<void> {
   const current = useAppStore.getState().supporterUntil;
   const next = laterEnd(current, end);
   if (next && next !== current) await keep(next, where);
-}
-
-/**
- * One grant at a time: a purchase call and the boot/resume recovery can see the
- * same Play purchase, and both must not add its 30 days.
- */
-let chain: Promise<unknown> = Promise.resolve();
-function serially<T>(fn: () => Promise<T>): Promise<T> {
-  const run = chain.then(fn, fn);
-  chain = run.catch(() => undefined);
-  return run;
-}
-
-/** Play tokens already turned into days, newest last; a few dozen at most. */
-async function grantedTokens(): Promise<string[]> {
-  try {
-    const t = (await IndexedDBService.get('meta', SUPPORT_GRANTED_KEY)) as string[] | undefined;
-    return Array.isArray(t) ? t : [];
-  } catch (e) {
-    logError('Mobile.support.granted', e);
-    return [];
-  }
-}
-
-interface Grant {
-  end: string;
-  /** Both the end and the token are on the device. Only then may Play's copy be consumed. */
-  saved: boolean;
-}
-
-/**
- * Adds 30 days for a purchase, once per Play token (none on iOS). The new end
- * and the token are written in ONE transaction: a token saved without its
- * days would make the next recovery skip them and consume a paid purchase.
- */
-async function grant(purchaseDate: string, token: string | undefined): Promise<Grant> {
-  const seen = token ? await grantedTokens() : [];
-  if (token && seen.includes(token))
-    return { end: useAppStore.getState().supporterUntil ?? purchaseDate, saved: true };
-  const end = extendBadge(useAppStore.getState().supporterUntil, purchaseDate);
-  // Shown at once either way: the student paid.
-  useAppStore.getState().setSupporterUntil(end);
-  try {
-    await IndexedDBService.setMany('meta', [
-      [SUPPORTER_UNTIL_KEY, end],
-      ...(token ? ([[SUPPORT_GRANTED_KEY, [...seen, token].slice(-50)]] as const) : []),
-    ]);
-    return { end, saved: true };
-  } catch (e) {
-    // On iOS the next start reads it back from the store; on Android Play
-    // keeps the purchase unconsumed, so the next recovery grants it again.
-    logError('Mobile.support.grant', e);
-    return { end, saved: false };
-  }
 }
 
 /**
@@ -126,13 +69,7 @@ export async function recoverSupportPurchases(given?: SupportStore | null): Prom
   for (const p of held) {
     const { saved } = await serially(() => grant(p.purchaseDate, p.token));
     // Never consume what the device could not record: Play's copy is the only one.
-    if (!saved) continue;
-    try {
-      await store.finish(p.token);
-    } catch (e) {
-      // Granted already; the consume is retried at the next start.
-      logError('Mobile.support.finish', e);
-    }
+    if (saved) await consume(store, p.token);
   }
 }
 
@@ -162,7 +99,10 @@ export async function buySupport(productId: string): Promise<SupportBuyResult> {
   if (!store) return { kind: 'failed' };
   const r = await store.buy(productId);
   if (r.kind !== 'bought') return r;
-  const { end } = await serially(() => grant(r.purchaseDate, r.token));
+  const { end, saved } = await serially(() => grant(r.purchaseDate, r.token));
+  // Android: Play only acknowledged it (no refund). Consumed once the days are
+  // on the device, so the same amount can be bought again.
+  if (r.token && saved) await consume(store, r.token);
   return { kind: 'bought', end };
 }
 

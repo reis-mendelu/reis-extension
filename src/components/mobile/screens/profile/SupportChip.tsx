@@ -22,9 +22,9 @@ export function SupportChip() {
   const until = useAppStore((s) => s.supporterUntil);
   const pushSheet = useAppStore((s) => s.pushSheet);
   // The app's clock, not Date.now(): a badge that ends while Profil stays
-  // open goes with the next tick instead of waiting for a re-render.
-  const now = useAppStore((s) => s.now);
-  const supporter = isBadgeValid(until, now.getTime());
+  // open goes with the next tick. A boolean, so the tick re-renders nothing
+  // until the badge flips.
+  const supporter = useAppStore((s) => isBadgeValid(s.supporterUntil, s.now.getTime()));
   if (!products.length && !supporter) return null;
 
   const label = supporter
@@ -70,9 +70,8 @@ export function SupportChip() {
 /** The small heart on the avatar while the badge is valid. */
 export function SupporterHeart() {
   const { t } = useTranslation();
-  const until = useAppStore((s) => s.supporterUntil);
-  const now = useAppStore((s) => s.now);
-  if (!isBadgeValid(until, now.getTime())) return null;
+  const valid = useAppStore((s) => isBadgeValid(s.supporterUntil, s.now.getTime()));
+  if (!valid) return null;
   return (
     <span
       data-testid="supporter-heart"

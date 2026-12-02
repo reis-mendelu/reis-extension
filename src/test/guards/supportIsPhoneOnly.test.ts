@@ -26,6 +26,7 @@ const PHONE_FILES = [
   'src/components/mobile/sheets/SheetHost.tsx',
   'src/mobile/support.ts',
   'src/mobile/supportResume.ts',
+  'src/mobile/supportGrant.ts',
   'src/mobile/purchases.ts',
   'src/mobile/purchasesNative.ts',
   'src/mobile/purchasesDevStub.ts',

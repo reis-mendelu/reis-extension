@@ -68,6 +68,11 @@ None left. Reversible details (the badge art, counter labels, demo mode for App 
 | 2 | The phone shows the yearly appeal and the expiry notice in Novinky. | — | Defining |
 | 3 | Dominik: register as identifikovaná osoba before the first sale (§6l), then a souhrnné hlášení by the 25th after each month with a sale; Paid Apps Agreement + Small Business Program, the Play payments profile, the products in both consoles (`cz.reis.app.support.49`, `cz.reis.app.support.99`, `cz.reis.app.support.249`: App Store non-renewing subscriptions, Play one-time consumable products), the first IAP submitted by hand with its version (docs/release-pipeline.md), the trader declarations, then the release. | — | Not started (hard line) |
 
+## Testing a purchase without the stores
+
+- **Xcode (iPhone, iPad):** `ios/App/App/Support.storekit` holds the three products. The project has no shared scheme, so select it by hand once: Product → Scheme → Edit Scheme → Run → Options → StoreKit Configuration → `Support.storekit`, then Run on the device. Purchases are local and free, and the chip appears.
+- **Dev webapp:** `?support=stub` (and `?support=restore` for the iOS link) answers with a stub store; DEV builds only.
+
 ## Not in this version
 
 The extension (Stripe or Ko-fi link), a monthly tier, a badge other students can see, gift badges,

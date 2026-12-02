@@ -57,7 +57,7 @@ describe('the native store adapter', () => {
       token: 'tok',
     });
     expect(plugin.purchaseProduct).toHaveBeenCalledWith(
-      expect.objectContaining({ isConsumable: true, productType: 'inapp' })
+      expect.objectContaining({ isConsumable: false, productType: 'inapp' })
     );
   });
 

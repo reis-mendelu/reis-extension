@@ -36,12 +36,13 @@ export function SupportSheet({ onClose }: { onClose: () => void }) {
   // the store sheet was up, and a support sheet opened since is a new one, not
   // ours to close. Mounted is the instance check; on top is the stack check.
   const mounted = useRef(true);
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    // Set again on setup: StrictMode runs setup, cleanup, setup in dev.
+    mounted.current = true;
+    return () => {
       mounted.current = false;
-    },
-    []
-  );
+    };
+  }, []);
   const closeIfTop = () => {
     if (!mounted.current) return;
     const st = useAppStore.getState();
