@@ -40,14 +40,26 @@ async function setEnd(end: string | null, where: string): Promise<void> {
  * nothing, so a saved badge survives being offline. Read and update are
  * serialised with each other and with the grants.
  */
-async function adoptHistory(store: SupportStore, sync: boolean, where: string) {
+/**
+ * iOS purchases already counted in this session, by product and purchase date:
+ * by a history read, or by the buy itself when its read failed. The buy checks
+ * it, so one payment never adds its 30 days twice.
+ */
+const counted = new Set<string>();
+const keyOf = (p: { productIdentifier: string; purchaseDate: string }) =>
+  `${p.productIdentifier}@${p.purchaseDate}`;
+
+/** One history read and its update. Call it inside the queue only. */
+async function readHistory(store: SupportStore, sync: boolean, where: string): Promise<void> {
+  const purchases = await store.history({ sync });
+  for (const p of purchases) if (!p.revocationDate) counted.add(keyOf(p));
+  await setEnd(badgeEndFromPurchases(purchases), where);
+}
+
+function adoptHistory(store: SupportStore, sync: boolean, where: string): Promise<void> {
   // The read is inside the queue too: an older read must never land after a
   // newer one and take back days a purchase just added.
-  return serially(async () => {
-    const purchases = await store.history({ sync });
-    await setEnd(badgeEndFromPurchases(purchases), where);
-    return purchases;
-  });
+  return serially(() => readHistory(store, sync, where));
 }
 
 /**
@@ -114,19 +126,22 @@ export async function buySupport(productId: string): Promise<SupportBuyResult> {
   const r = await store.buy(productId);
   if (r.kind !== 'bought') return r;
   if (!r.token && store.restorable) {
-    // iOS: the end comes from the history, which now holds this purchase, so a
-    // resume that already counted it cannot add its 30 days a second time.
-    try {
-      const purchases = await adoptHistory(store, false, 'Mobile.support.buy');
-      const end = useAppStore.getState().supporterUntil;
-      const counted = purchases.some(
-        (p) => p.productIdentifier === productId && p.purchaseDate === r.purchaseDate
-      );
-      if (counted && end) return { kind: 'bought', end };
-    } catch (e) {
-      logError('Mobile.support.buy', e);
-    }
-    // The history could not be read, or does not show it yet: count it here.
+    // iOS: the end comes from the history, which now holds this purchase. The
+    // read, the check and the fallback are one step in the queue, so a resume
+    // that already counted it cannot make the buy add its 30 days again.
+    const key = keyOf({ productIdentifier: productId, purchaseDate: r.purchaseDate });
+    const end = await serially(async () => {
+      try {
+        await readHistory(store, false, 'Mobile.support.buy');
+      } catch (e) {
+        logError('Mobile.support.buy', e);
+      }
+      if (counted.has(key)) return useAppStore.getState().supporterUntil;
+      // No read has shown it (the history failed, or lags): count it here, once.
+      counted.add(key);
+      return (await grant(r.purchaseDate, undefined)).end;
+    });
+    return end ? { kind: 'bought', end } : { kind: 'deferred' };
   }
   const { end, saved } = await serially(() => grant(r.purchaseDate, r.token));
   // Android: Play only acknowledged it (no refund). Consumed once the days are

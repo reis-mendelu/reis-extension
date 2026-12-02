@@ -101,6 +101,34 @@ describe('Podpořit reIS on iOS', () => {
       });
     });
 
+    it("a purchase a resume counted is not counted again when the buy's own read fails", async () => {
+      const p249 = {
+        productIdentifier: 'cz.reis.app.support.249',
+        purchaseDate: new Date(Date.now() - 2 * DAY).toISOString(),
+      };
+      let reads = 0;
+      const history = vi.fn(async () => {
+        reads += 1;
+        if (reads > 1) throw new Error('offline');
+        return [p249];
+      });
+      setSupportStore(
+        fakeStore({
+          restorable: true,
+          history,
+          buy: vi.fn(async () => {
+            await recoverSupportPurchases();
+            return { kind: 'bought' as const, purchaseDate: p249.purchaseDate };
+          }),
+        })
+      );
+      const r = await buySupport('cz.reis.app.support.249');
+      expect(r).toEqual({
+        kind: 'bought',
+        end: new Date(Date.parse(p249.purchaseDate) + 30 * DAY).toISOString(),
+      });
+    });
+
     it('an older history read never lands after a newer one', async () => {
       const p49 = { productIdentifier: 'cz.reis.app.support.49', purchaseDate: DATE };
       let releaseOld: () => void = () => {};
