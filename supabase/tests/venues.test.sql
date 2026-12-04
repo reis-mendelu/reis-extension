@@ -16,6 +16,17 @@ begin
   end if;
 end $$;
 
+-- the migration seeds Design Lab, with its own society for posting events
+do $$
+begin
+  if not exists (select 1 from public.venues where id = 'designlab' and association_id = 'designlab' and is_active) then
+    raise exception 'Design Lab was not seeded';
+  end if;
+  if not exists (select 1 from public.societies where id = 'designlab' and faculty_key = 'ldf') then
+    raise exception 'Design Lab has no society';
+  end if;
+end $$;
+
 -- a student sees only active venues
 do $$
 declare n int; t text;

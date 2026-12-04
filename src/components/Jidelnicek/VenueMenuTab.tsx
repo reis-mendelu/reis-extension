@@ -2,6 +2,7 @@ import { ChevronRight, MapPin, Utensils } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useSociety } from '../../hooks/useSociety';
+import { useVenueSignal } from '../../hooks/useVenueSignal';
 import { SocietyLogo } from '../SocietyLogo';
 import { floorText } from '../CampusMap/floorText';
 import { pragueClock, venueStatus } from '../../utils/venues/venueStatus';
@@ -27,18 +28,23 @@ export function VenueMenuTab({
   dayIso,
   variant,
   onOpenMap,
+  shown = true,
 }: {
   pin: SocietyPin;
   venue: Venue;
   dayIso: string;
   variant: 'sheet' | 'popover';
   onOpenMap: () => void;
+  /** False for a panel the phone's sheet keeps mounted but hidden (MenuOutletPanel). */
+  shown?: boolean;
 }) {
   const { t, language } = useTranslation();
   const lang = language === 'en' ? 'en' : 'cz';
   const now = useAppStore((s) => s.now);
   const society = useSociety(pin.societyId);
   const sheet = variant === 'sheet';
+  // Counted when the tab is the one shown, not when it is merely mounted.
+  useVenueSignal(pin.id, 'lunch', shown);
   const lunch = venue.lunch;
   const scraped = useAppStore((s) => s.sklubMenu);
   const day = venueLunchDays(pin, scraped).find((d) => d.date === dayIso);

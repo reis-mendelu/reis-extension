@@ -18,8 +18,11 @@ export function priceRange(items: VenueMenuItem[]): string {
   return lo === hi ? `${lo} Kč` : `${lo}–${hi} Kč`;
 }
 
-export const formatPrice = (price: VenueMenuItem['price']) =>
-  typeof price === 'number' ? `${price} Kč` : `${price.replace('/', ' / ')} Kč`;
+/** 89 → '89 Kč', '45/55' → '45 / 55 Kč'; a text with no number ('–': not known yet) as it is. */
+export const formatPrice = (price: VenueMenuItem['price']) => {
+  if (typeof price === 'number') return `${price} Kč`;
+  return /\d/.test(price) ? `${price.replace('/', ' / ')} Kč` : price;
+};
 
 /** 'Po–Pá 8:00–18:00', groups joined by ', '. */
 export function hoursSummary(hours: Venue['hours'], t: T): string {
