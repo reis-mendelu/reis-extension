@@ -10,9 +10,10 @@
 -- PLACEHOLDERS, to be replaced in Supabase by whoever runs the espresso bar:
 --   * the espresso bar's menu: the page lists none, so the items are plain
 --     drink names with a price of '–' (the card shows it as it is);
---   * the pin's position: between buildings C and T as the architects' article
---     describes it, worked out from reIS's own building outlines as the open spot between C and T
---     (a ~10 m gap), not surveyed;
+--   * the pin's position: the footprint of the container building as the
+--     OpenStreetMap basemap draws it (a ~9 x 12 m rectangle between building C
+--     and building T, the place the architects' article describes), read off
+--     reIS's own map at zoom 19. Not surveyed: check it on the campus;
 --   * no photos yet (the venue-photos bucket is written with the service role);
 --   * no logo yet: the society shows its glyph tile until one is uploaded.
 -- The hours are the espresso bar's; the page gives none for the building.
@@ -37,8 +38,8 @@ values (
   '{"cz": "Budova F10", "en": "Building F10"}'::jsonb,
   '{"cz": "Kampus Černá Pole · mezi budovami C a T", "en": "Černá Pole campus · between buildings C and T"}'::jsonb,
   null,
-  16.61662,
-  49.21208,
+  16.61667,
+  49.21200,
   '[{"day": 1, "open": "07:30", "close": "18:00"}, {"day": 2, "open": "07:30", "close": "18:00"}, {"day": 3, "open": "07:30", "close": "18:00"}, {"day": 4, "open": "07:30", "close": "18:00"}, {"day": 5, "open": "07:30", "close": "15:00"}]'::jsonb,
   null,
   '[{"id": "espresso", "title": {"cz": "Espresso bar", "en": "Espresso bar"}, "photo": null, "items": [{"name": "Espresso", "price": "–"}, {"name": "Cappuccino", "price": "–"}, {"name": "Caffè Latte", "price": "–"}, {"name": "Čaj", "price": "–"}]}, {"id": "rental", "title": {"cz": "Pronájem a výstavy", "en": "Rental & exhibitions"}, "photo": null, "items": [{"name": "Prostory v 2. NP, den 8–16 h (bez DPH)", "price": 5000}, {"name": "Každá další hodina (bez DPH)", "price": 1000}, {"name": "Výstava MENDELU, 2 týdny (bez DPH)", "price": 10000}, {"name": "Výstava externí, 2 týdny (bez DPH)", "price": 20000}]}]'::jsonb,

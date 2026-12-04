@@ -25,8 +25,8 @@ export const DESIGNLAB_VENUE_ROW: VenueRow = {
     en: 'Černá Pole campus · between buildings C and T',
   },
   room_code: null,
-  coord_lng: 16.61662,
-  coord_lat: 49.21208,
+  coord_lng: 16.61667,
+  coord_lat: 49.212,
   hours: [
     {
       day: 1,
