@@ -13,8 +13,8 @@ export const DESIGNLAB_VENUE_ROW: VenueRow = {
   association_id: 'designlab',
   title: 'Design Lab MENDELU',
   kind: {
-    cz: 'Espresso bar a galerie',
-    en: 'Espresso bar & gallery',
+    cz: 'Espresso bar',
+    en: 'Espresso bar',
   },
   place: {
     cz: 'Budova F10',
@@ -25,8 +25,8 @@ export const DESIGNLAB_VENUE_ROW: VenueRow = {
     en: 'Černá Pole campus · between buildings C and T',
   },
   room_code: null,
-  coord_lng: 16.61668,
-  coord_lat: 49.21189,
+  coord_lng: 16.61662,
+  coord_lat: 49.21208,
   hours: [
     {
       day: 1,

@@ -46,7 +46,7 @@ afterEach(cleanup);
 describe('Design Lab venue card', () => {
   it('shows what is there: the espresso bar, rental prices, hours, Instagram', () => {
     render(<SocietyPinCard pin={designLab} />);
-    expect(screen.getByText('Espresso bar a galerie · Budova F10')).toBeTruthy();
+    expect(screen.getByText('Espresso bar · Budova F10')).toBeTruthy();
     expect(screen.getByText('Espresso bar')).toBeTruthy();
     expect(screen.getByText('Pronájem a výstavy')).toBeTruthy();
     expect(screen.getByText(/Po–Čt 7:30–18:00, Pá 7:30–15:00/)).toBeTruthy();
@@ -72,8 +72,8 @@ describe('Design Lab venue card', () => {
     expect(screen.getAllByText('–').length).toBeGreaterThan(0);
     expect(screen.queryByText('– Kč')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Pronájem a výstavy' }));
-    expect(screen.getByText('5000 Kč')).toBeTruthy();
-    expect(screen.getByText('20000 Kč')).toBeTruthy();
+    expect(screen.getByText('5 000 Kč')).toBeTruthy();
+    expect(screen.getByText('20 000 Kč')).toBeTruthy();
   });
 });
 
