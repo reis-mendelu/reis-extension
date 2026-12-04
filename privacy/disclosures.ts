@@ -221,6 +221,11 @@ export const FLOWS: Flow[] = [
         'the random install identifier, the school and one fixed label naming the screen (`screen_calendar`, `screen_subjects`, `screen_menu`, `screen_search`, `screen_bulletin`, `screen_notifications`, `screen_internships`, `screen_exams`, `screen_study_plan`, `screen_documents`, `screen_isic`, `screen_library`, `screen_support`) — nothing about what was on it, whether you bought anything, what you searched for or how long you stayed',
       ],
       [
+        'Venue opened',
+        'you open the card of S-klub Pixie or of Design Lab MENDELU on the map, tap a category of its menu, tap its directions or Instagram button, or (S-klub only) see its tab in the Jídelníček, once per app session for each; stored as one row per install per day for each',
+        'the random install identifier, the school and a fixed label naming the venue and what you did (`venue_sklub_card`, `venue_sklub_menu`, `venue_sklub_link`, `venue_sklub_lunch`, `venue_designlab_card`, `venue_designlab_menu`, `venue_designlab_link`). We count how many installs did it, which the venue is told as a number; we never tell the venue who, which category or which link, and we cannot see what you do in the map app or on Instagram',
+      ],
+      [
         'Study room booked',
         'you book a study room from the library card on the map (mobile app), once per app session; stored as one row per install per day',
         'the random install identifier, the school and the fixed `library_booking_made` label. We never see which room, which hours or any booking detail, and the booking itself goes from your phone to the library, not through us',

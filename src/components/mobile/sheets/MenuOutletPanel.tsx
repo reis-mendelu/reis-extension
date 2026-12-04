@@ -74,6 +74,7 @@ export function MenuOutletPanel({
           venue={current.venue}
           dayIso={dayIso}
           variant="sheet"
+          shown={shown}
           onOpenMap={() => onOpenMap(current.pin)}
         />
       ) : (

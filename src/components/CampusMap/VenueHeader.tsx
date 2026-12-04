@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import { Camera, CircleAlert, Navigation } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useSociety } from '../../hooks/useSociety';
@@ -6,6 +7,7 @@ import { openVenue } from '../../mobile/openVenue';
 import { openExternal } from '../../mobile/openExternal';
 import { logError } from '../../utils/reportError';
 import { venueMapUrl } from '../../utils/venueMapUrl';
+import { trackVenueSignal } from '../../data/venueSignals';
 import { closureNotice, venueStatus } from '../../utils/venues/venueStatus';
 import { hoursSummary, shortDate, whenLine } from '../../utils/venues/venueText';
 import { SocietyLogo } from '../SocietyLogo';
@@ -24,6 +26,12 @@ export function VenueHeader({ pin, venue, now }: { pin: SocietyPin; venue: Venue
   const notice = closureNotice(venue.closure, now);
   const when = whenLine(status, t, locale);
   const hours = hoursSummary(venue.hours, t);
+  // The primary click counts (above, on the anchor) and so does a middle-click
+  // (opens a tab); a right-click only opens the context menu, and `auxclick`
+  // fires for it too (docs/feature-counters.md).
+  const countMiddleClick = (e: MouseEvent) => {
+    if (e.button === 1) trackVenueSignal(pin.id, 'link');
+  };
 
   return (
     <div className="space-y-3">
@@ -97,6 +105,7 @@ export function VenueHeader({ pin, venue, now }: { pin: SocietyPin; venue: Venue
           rel="noopener noreferrer"
           data-native-open="true"
           onClick={(e) => {
+            trackVenueSignal(pin.id, 'link');
             if (getPlatform().kind !== 'capacitor') return;
             e.preventDefault();
             void openVenue(pin.coord, pin.title).catch((err) => {
@@ -106,6 +115,7 @@ export function VenueHeader({ pin, venue, now }: { pin: SocietyPin; venue: Venue
               );
             });
           }}
+          onAuxClick={countMiddleClick}
           className="btn btn-primary min-h-11 flex-nowrap gap-1.5 whitespace-nowrap px-2"
         >
           <Navigation size={16} aria-hidden /> {t('map.venueRoute')}
@@ -115,6 +125,8 @@ export function VenueHeader({ pin, venue, now }: { pin: SocietyPin; venue: Venue
             href={`https://www.instagram.com/${venue.instagram}/`}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackVenueSignal(pin.id, 'link')}
+            onAuxClick={countMiddleClick}
             className="btn btn-outline min-h-11 flex-nowrap gap-1.5 whitespace-nowrap border-base-300 px-2"
           >
             <Camera size={16} aria-hidden /> Instagram

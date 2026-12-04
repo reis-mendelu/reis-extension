@@ -130,6 +130,27 @@ export const FEATURE_SIGNALS = [
    * purchase counts come from App Store Connect and Play Console.
    */
   'screen_support',
+  /*
+   * Podniky na mapě (2026-12-04): what students open at S-klub Pixie and at
+   * Design Lab MENDELU. One label per venue and per thing counted, never a
+   * shared one, because each count is handed to that venue (data/venueSignals.ts
+   * says which label belongs to which venue). Both trees: the card is one
+   * shared component, VenueCard.
+   */
+  /** S-klub's card opened on the map (phone sheet, iPad rail, extension panel). */
+  'venue_sklub_card',
+  /** A menu category on S-klub's card tapped. */
+  'venue_sklub_menu',
+  /** Directions or Instagram on S-klub's card tapped. */
+  'venue_sklub_link',
+  /** S-klub's tab in the Jídelníček shown (the lunch offer and the day's dishes). */
+  'venue_sklub_lunch',
+  /** Design Lab's card opened on the map. */
+  'venue_designlab_card',
+  /** A category on Design Lab's card tapped (the espresso bar, rental and exhibitions). */
+  'venue_designlab_menu',
+  /** Directions or Instagram on Design Lab's card tapped. */
+  'venue_designlab_link',
 ] as const;
 
 /** Each label must also be in the database whitelist (featureSignalWhitelist.test.ts). */

@@ -6,6 +6,12 @@ import type { DateInfo } from '../../../types/calendarTypes';
 import type { OutletMenu } from '../../../types/menuTypes';
 import { venueRowToPin } from '../../../api/venues';
 import { SKLUB_VENUE_ROW } from '../../../test/fixtures/sklubVenueRow';
+import { trackFeatureSignal } from '../../../api/featureUsage';
+
+vi.mock('../../../api/featureUsage', async (orig) => ({
+  ...(await orig<typeof import('../../../api/featureUsage')>()),
+  trackFeatureSignal: vi.fn(async () => true),
+}));
 
 /** Mon 7.9.2026 – Fri 11.9.2026, the shape useCalendarData hands the header. */
 const WEEK: DateInfo[] = [7, 8, 9, 10, 11].map((d) => ({
@@ -136,6 +142,16 @@ describe('WeeklyCalendarHeader — S-klub', () => {
     expect(focusSocietyPin).toHaveBeenCalledWith(SKLUB);
     // The popover closes behind the jump.
     expect(screen.queryByTestId('menu-venue')).not.toBeInTheDocument();
+  });
+
+  // The extension's half of the phone's counter (MenuSheet.sklubSignal.test.tsx).
+  it("counts S-klub's tab when it is shown", () => {
+    renderHeader();
+    fireEvent.click(screen.getByTitle('Jídelníček'));
+    const sent = () => vi.mocked(trackFeatureSignal).mock.calls.map((c) => c[0]);
+    expect(sent()).not.toContain('venue_sklub_lunch');
+    fireEvent.click(screen.getByRole('button', { name: 'S-klub' }));
+    expect(sent()).toContain('venue_sklub_lunch');
   });
 
   it('clicking the place ("Budova Z, přízemí") shows the venue on the map', () => {
