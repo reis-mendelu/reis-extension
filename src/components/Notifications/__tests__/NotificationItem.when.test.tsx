@@ -27,14 +27,19 @@ describe('NotificationItem: when and where', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('second line says the day, date, time and place', () => {
+  it('second line says the day, date, time and place (m1)', () => {
     render(
       <NotificationItem
         notification={event({ time: '17:00', location: 'Orlí 36', venueKind: 'offcampus' })}
         onClick={vi.fn()}
       />
     );
-    expect(screen.getByText('St 9. 12. · 17:00 · Orlí 36')).toBeInTheDocument();
+    // When in full strength, the place muted after it: one line, two weights.
+    expect(screen.getByText('St 9. 12. · 17:00')).toBeInTheDocument();
+    expect(screen.getByText('· Orlí 36')).toBeInTheDocument();
+    expect(screen.getByText('St 9. 12. · 17:00').parentElement).toHaveTextContent(
+      'St 9. 12. · 17:00 · Orlí 36'
+    );
   });
 
   it('the right column counts down', () => {
@@ -69,7 +74,8 @@ describe('NotificationItem: when and where', () => {
       />
     );
     expect(screen.getByText('Probíhá · do ne 20. 12.')).toBeInTheDocument();
-    expect(screen.getByText('Dnes')).toBeInTheDocument();
+    // No countdown beside it: "Probíhá" already says it.
+    expect(screen.queryByText('Dnes')).toBeNull();
   });
 
   // A cache written before startsAt existed, or a reIS row with no event day:

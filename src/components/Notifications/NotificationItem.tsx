@@ -99,20 +99,17 @@ export function NotificationItem({
   const when = eventWhen(notification);
   const locale = language === 'en' ? 'en-US' : 'cs-CZ';
   const place = notification.venueKind === 'tba' ? null : notification.location?.trim() || null;
-  const subline = when
-    ? [formatEventWhen(when, locale, t, now, { absolute: true }), place].filter(Boolean).join(' · ')
-    : source;
+  const whenText = when ? formatEventWhen(when, locale, t, now, { absolute: true }) : null;
+  // Null for an event already running: its "Probíhá" says it, so the right
+  // column stays empty rather than repeat it with the expiry date.
   const countdown = when ? formatEventCountdown(when, t, now) : null;
-  const dateLabel = countdown ?? expiryLabel;
 
   const isClickable = clickable ?? !!notification.link;
   // Today and tomorrow are the rows a student is deciding about right now, so
   // they get the full-strength weight; a date three weeks out is reference, not
   // a prompt. Weight rather than colour, for the same reason the deadline row's
   // time is not amber — lime on the light theme's base-100 does not reach AA.
-  const isSoon = when
-    ? countdown === t('map.today') || countdown === t('map.tomorrow')
-    : diffDays <= 1;
+  const isSoon = !when && diffDays <= 1;
 
   return (
     <button
@@ -148,13 +145,31 @@ export function NotificationItem({
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-md font-bold text-base-content">{notification.title}</span>
-        <span className="truncate text-2sm text-base-content/60">{subline}</span>
+        {whenText ? (
+          // The when in full strength, the place muted after it (mockup m1).
+          <span className="truncate text-2sm">
+            <span className="font-semibold text-base-content">{whenText}</span>
+            {place && <span className="text-base-content/60">{` · ${place}`}</span>}
+          </span>
+        ) : (
+          <span className="truncate text-2sm text-base-content/60">{source}</span>
+        )}
       </span>
-      <span
-        className={`flex-shrink-0 whitespace-nowrap text-2sm ${isSoon ? 'font-bold text-base-content' : 'text-base-content/60'}`}
-      >
-        {dateLabel}
-      </span>
+      {when ? (
+        // The countdown as a soft badge ("za 3 dny"), the one thing on the
+        // row that says how soon (mockup m1).
+        countdown && (
+          <span className="badge badge-soft badge-primary badge-sm flex-shrink-0 whitespace-nowrap font-bold">
+            {countdown}
+          </span>
+        )
+      ) : (
+        <span
+          className={`flex-shrink-0 whitespace-nowrap text-2sm ${isSoon ? 'font-bold text-base-content' : 'text-base-content/60'}`}
+        >
+          {expiryLabel}
+        </span>
+      )}
       {isClickable && (
         <ChevronRight
           size={16}

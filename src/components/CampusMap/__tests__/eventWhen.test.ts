@@ -19,6 +19,10 @@ describe('formatEventWhen', () => {
     expect(formatEventWhen(ev('2026-12-09', '17:00'), 'cs-CZ', cz, NOW)).toBe('St 9. 12. · 17:00');
   });
 
+  it('writes "9:00", not the stored "09:00"', () => {
+    expect(formatEventWhen(ev('2026-12-09', '09:00'), 'cs-CZ', cz, NOW)).toBe('St 9. 12. · 9:00');
+  });
+
   it('shows only the date when the event has no time', () => {
     expect(formatEventWhen(ev('2026-12-09'), 'cs-CZ', cz, NOW)).toBe('St 9. 12.');
   });
@@ -26,7 +30,7 @@ describe('formatEventWhen', () => {
   it('says "Dnes 17:00" and "Zítra" for the next two days', () => {
     expect(formatEventWhen(ev('2026-12-05', '17:00'), 'cs-CZ', cz, NOW)).toBe('Dnes 17:00');
     expect(formatEventWhen(ev('2026-12-06'), 'cs-CZ', cz, NOW)).toBe('Zítra');
-    expect(formatEventWhen(ev('2026-12-06', '08:30'), 'cs-CZ', cz, NOW)).toBe('Zítra 08:30');
+    expect(formatEventWhen(ev('2026-12-06', '08:30'), 'cs-CZ', cz, NOW)).toBe('Zítra 8:30');
   });
 
   it('keeps the date instead of "Dnes" when asked for the absolute form', () => {
@@ -81,8 +85,8 @@ describe('formatEventCountdown', () => {
     expect(formatEventCountdown(ev('2026-12-10'), en, NOW)).toBe('in 5 days');
   });
 
-  it('a running multi-day event counts as today', () => {
-    expect(formatEventCountdown(ev('2026-12-01', null, '2026-12-20'), cz, NOW)).toBe('Dnes');
+  it('a running multi-day event has none: its "Probíhá" says it', () => {
+    expect(formatEventCountdown(ev('2026-12-01', null, '2026-12-20'), cz, NOW)).toBeNull();
   });
 
   it('nothing for a past or undateable event', () => {

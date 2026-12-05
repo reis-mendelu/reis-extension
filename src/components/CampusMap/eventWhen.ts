@@ -46,6 +46,9 @@ function isRunning(e: EventWhenInput, now: Date): boolean {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** "09:00" as stored, "9:00" as written in Czech (and in the mockups). */
+const clock = (time: string) => time.replace(/^0(\d):/, '$1:');
+
 /** "st 9. 12." / "Wed, 12/9": the locale orders weekday and date itself. */
 function weekdayDate(iso: string, locale: string): string {
   return parseEventDate(iso).toLocaleDateString(locale, {
@@ -68,23 +71,23 @@ export function formatEventWhen(
   const days = daysFromToday(e.date, now);
   if (!opts.absolute && (days === 0 || days === 1)) {
     const day = t(days === 0 ? 'map.today' : 'map.tomorrow');
-    return e.time ? `${day} ${e.time}` : day;
+    return e.time ? `${day} ${clock(e.time)}` : day;
   }
   const date = cap(weekdayDate(e.date, locale));
-  return e.time ? `${date} · ${e.time}` : date;
+  return e.time ? `${date} · ${clock(e.time)}` : date;
 }
 
 /**
- * How far off it is: "Dnes", "Zítra", "za 3 dny", "za 5 dní". A running
- * multi-day event is "Dnes". `null` for a past or undateable one, where any
- * countdown would be wrong.
+ * How far off it is: "Dnes", "Zítra", "za 3 dny", "za 5 dní". `null` for a
+ * running multi-day event (its "Probíhá · do …" already says it), and for a
+ * past or undateable one, where any countdown would be wrong.
  */
 export function formatEventCountdown(
   e: EventWhenInput,
   t: T,
   now: Date = new Date()
 ): string | null {
-  if (isRunning(e, now)) return t('map.today');
+  if (isRunning(e, now)) return null;
   const days = daysFromToday(e.date, now);
   if (!Number.isFinite(days) || days < 0) return null;
   if (days === 0) return t('map.today');
