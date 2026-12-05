@@ -3,6 +3,7 @@ import { Bell, ChevronRight } from 'lucide-react';
 import type { SpolekNotification } from '../../services/spolky';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
+import { formatEventWhen, formatEventCountdown } from '../CampusMap/eventWhen';
 
 /**
  * `clickable` is the affordance, not the link. A notification IS a
@@ -45,7 +46,7 @@ export function NotificationItem({
   /** No card of its own: the row sits inside one that also holds its text. */
   bare?: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!onVisible || !ref.current) return;
@@ -81,19 +82,37 @@ export function NotificationItem({
       new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) /
       86400000
   );
-  const dateLabel =
+  const expiryLabel =
     diffDays === 0
       ? t('common.today')
       : diffDays === 1
         ? t('notifications.tomorrow')
         : `${d.getDate()}.${d.getMonth() + 1}.`;
 
+  // An event says WHEN and WHERE on its second line ("St 9. 12. · 17:00 ·
+  // Orlí 36") and how far off it is on the right ("za 4 dny"), in the same
+  // words as the map (formatEventWhen). The row used to show the society's name
+  // and a bare "9.12." taken from its expiry: no weekday, no time, no place.
+  // The society is still the logo in the leading slot.
+  // A row with no event day (reIS's own, or a cache from before startsAt) keeps
+  // the sender and the expiry date.
+  const when = eventWhen(notification);
+  const locale = language === 'en' ? 'en-US' : 'cs-CZ';
+  const place = notification.venueKind === 'tba' ? null : notification.location?.trim() || null;
+  const subline = when
+    ? [formatEventWhen(when, locale, t, now, { absolute: true }), place].filter(Boolean).join(' · ')
+    : source;
+  const countdown = when ? formatEventCountdown(when, t, now) : null;
+  const dateLabel = countdown ?? expiryLabel;
+
   const isClickable = clickable ?? !!notification.link;
   // Today and tomorrow are the rows a student is deciding about right now, so
   // they get the full-strength weight; a date three weeks out is reference, not
   // a prompt. Weight rather than colour, for the same reason the deadline row's
   // time is not amber — lime on the light theme's base-100 does not reach AA.
-  const isSoon = diffDays <= 1;
+  const isSoon = when
+    ? countdown === t('map.today') || countdown === t('map.tomorrow')
+    : diffDays <= 1;
 
   return (
     <button
@@ -129,7 +148,7 @@ export function NotificationItem({
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-md font-bold text-base-content">{notification.title}</span>
-        <span className="truncate text-2sm text-base-content/60">{source}</span>
+        <span className="truncate text-2sm text-base-content/60">{subline}</span>
       </span>
       <span
         className={`flex-shrink-0 whitespace-nowrap text-2sm ${isSoon ? 'font-bold text-base-content' : 'text-base-content/60'}`}
@@ -145,4 +164,14 @@ export function NotificationItem({
       )}
     </button>
   );
+}
+
+/** The event's day, end and time, or null for a row that is not a dated event. */
+function eventWhen(n: SpolekNotification) {
+  if (!n.startsAt || n.source === 'is') return null;
+  // A cache written before endDate was fetched still knows the end: it is the
+  // expiry (end_date || date), and differs from the start only on a trip.
+  const expiry = n.expiresAt?.slice(0, 10) ?? null;
+  const endDate = n.endDate !== undefined ? n.endDate : expiry !== n.startsAt ? expiry : null;
+  return { date: n.startsAt, endDate, time: n.time ?? null };
 }

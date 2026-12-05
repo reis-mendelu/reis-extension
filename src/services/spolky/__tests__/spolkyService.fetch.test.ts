@@ -9,6 +9,9 @@ const sampleRow = {
   created_at: '2026-09-01T00:00:00Z',
   date: '2026-09-30',
   end_date: null,
+  time: '17:00',
+  location: 'Budova Q',
+  venue_kind: 'campus',
 };
 
 const fallbackRow = {
@@ -115,6 +118,9 @@ describe('fetchNotifications (repointed to spolky_events)', () => {
       `and(date.gte.${today},${visible}),and(end_date.gte.${today},${visible})`
     );
     expect(order).toHaveBeenCalledWith('date', { ascending: true });
+    // When and where, so a Novinky row can say "St 30. 9. · 17:00 · Budova Q".
+    const cols = String(select.mock.calls[0]?.[0]);
+    for (const c of ['time', 'location', 'venue_kind', 'end_date']) expect(cols).toContain(c);
     expect(limit).toHaveBeenCalledWith(200);
 
     expect(result).toEqual([
@@ -127,6 +133,10 @@ describe('fetchNotifications (repointed to spolky_events)', () => {
         createdAt: '2026-09-10T00:00:00Z',
         expiresAt: '2026-09-30',
         startsAt: '2026-09-26',
+        endDate: '2026-09-30',
+        time: null,
+        location: null,
+        venueKind: null,
         priority: 'normal',
         subscribersOnly: false,
       },
@@ -139,6 +149,10 @@ describe('fetchNotifications (repointed to spolky_events)', () => {
         createdAt: '2026-09-01T00:00:00Z',
         expiresAt: '2026-09-30',
         startsAt: '2026-09-30',
+        endDate: null,
+        time: '17:00',
+        location: 'Budova Q',
+        venueKind: 'campus',
         priority: 'normal',
         subscribersOnly: false,
       },
@@ -151,6 +165,10 @@ describe('fetchNotifications (repointed to spolky_events)', () => {
         createdAt: '2026-09-02T00:00:00Z',
         expiresAt: '2026-10-03',
         startsAt: '2026-10-03',
+        endDate: null,
+        time: null,
+        location: null,
+        venueKind: null,
         priority: 'normal',
         subscribersOnly: false,
       },

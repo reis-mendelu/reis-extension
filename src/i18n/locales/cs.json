@@ -1051,6 +1051,8 @@
     "today": "Dnes",
     "tomorrow": "Zítra",
     "ongoingUntil": "Probíhá · do {date}",
+    "inDaysFew": "za {n} dny",
+    "inDaysMany": "za {n} dní",
     "moreHere": "dalších zde",
     "moreInfo": "Více informací",
     "moreOnInstagram": "Více na Instagramu",

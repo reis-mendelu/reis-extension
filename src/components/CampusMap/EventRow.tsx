@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ExternalLink, MapPin } from 'lucide-react';
 import { eventEmojiSrc } from '../../data/eventEmoji';
-import { eventWhenLabel } from './eventHelpers';
+import { formatEventWhen } from './eventWhen';
 import type { MapEvent } from '../../types/events';
 
 // Shared list row for both the public Events tab (MapEventsSection) and the
@@ -35,7 +35,7 @@ export function EventRow({
   footer?: ReactNode;
   href?: string;
 }) {
-  const day = subline ?? eventWhenLabel(event, locale, t);
+  const day = subline ?? formatEventWhen(event, locale, t);
   // Blank is none, as in EventVenueLine: "   " is not a place to show.
   const location = event.location?.trim() || null;
   return (

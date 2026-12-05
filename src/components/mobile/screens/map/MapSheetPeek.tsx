@@ -1,5 +1,6 @@
 import { eventEmojiSrc } from '../../../../data/eventEmoji';
-import { eventWhenLabel, sortByDate } from '../../../CampusMap/eventHelpers';
+import { sortByDate } from '../../../CampusMap/eventHelpers';
+import { formatEventWhen } from '../../../CampusMap/eventWhen';
 import { useVisibleMapEvents } from '../../../../hooks/useVisibleMapEvents';
 import { useTranslation } from '../../../../hooks/useTranslation';
 import { useAppStore } from '../../../../store/useAppStore';
@@ -51,7 +52,7 @@ export function MapSheetPeek() {
   }
 
   const locale = language === 'en' ? 'en-US' : 'cs-CZ';
-  const when = eventWhenLabel(next, locale, t);
+  const when = formatEventWhen(next, locale, t);
 
   return (
     <>

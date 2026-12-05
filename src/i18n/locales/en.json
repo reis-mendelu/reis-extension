@@ -1051,6 +1051,8 @@
     "today": "Today",
     "tomorrow": "Tomorrow",
     "ongoingUntil": "Ongoing · until {date}",
+    "inDaysFew": "in {n} days",
+    "inDaysMany": "in {n} days",
     "moreHere": "more here",
     "moreInfo": "More info",
     "moreOnInstagram": "More on Instagram",
