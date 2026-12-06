@@ -6,6 +6,8 @@ import { roomCodeToCoord, roomLabel, searchRooms } from './mapHelpers';
 import { searchPlaces, type PlaceResult } from '../../api/placeSearch';
 import { isLink, parseCoordinate } from './parseCoordinate';
 import { ComposerPastedPoint } from './ComposerPastedPoint';
+import { searchCampusBuildings } from './eventBuilding';
+import { ComposerBuildingHits } from './ComposerBuildingHits';
 import type { RoomIndexEntry, BuildingsMeta } from '../../types/campusMap';
 
 const INDEX = roomsIndexJson as RoomIndexEntry[];
@@ -39,7 +41,8 @@ export function ComposerVenueSearch({
 }: {
   /** Display name of the chosen venue, or null while none is chosen. */
   selected: string | null;
-  onSelectRoom: (sel: { code: string; name: string; coord: Coord }) => void;
+  /** A hall, or with `building` a whole building (`code` is its letter). */
+  onSelectRoom: (sel: { code: string; name: string; coord: Coord; building?: boolean }) => void;
   onSelectPlace: (sel: { name: string; coord: Coord }) => void;
   /** A pasted coordinate with no name: the same venue as a hand-dropped pin. */
   onSelectPoint: (coord: Coord) => void;
@@ -109,9 +112,11 @@ export function ComposerVenueSearch({
           .filter((x): x is { r: RoomIndexEntry; coord: Coord } => !!x.coord)
           .slice(0, MAX_ROOMS)
       : [];
+  // A whole building, for a society that knows "budova Q" and not the hall.
+  const buildings = q.trim() && !point && !link ? searchCampusBuildings(q) : [];
+  const campus = buildings.length + rooms.length > 0;
   const searched = q.trim().length >= 2;
-  const nothing =
-    searched && !point && !link && !loading && !failed && !rooms.length && !places.length;
+  const nothing = searched && !point && !link && !loading && !failed && !campus && !places.length;
   // A link we read no point from: a short link (its place is behind a
   // redirect) or a maps site the parser does not know.
   const note =
@@ -133,7 +138,7 @@ export function ComposerVenueSearch({
           autoComplete="off"
         />
       </label>
-      {(rooms.length > 0 || searched) && (
+      {(campus || searched) && (
         <div className="mt-1 flex max-h-56 flex-col overflow-y-auto">
           {point && (
             <ComposerPastedPoint
@@ -144,7 +149,13 @@ export function ComposerVenueSearch({
               t={t}
             />
           )}
-          {rooms.length > 0 && <div className={group}>{t('map.venueCampus')}</div>}
+          {campus && <div className={group}>{t('map.venueCampus')}</div>}
+          <ComposerBuildingHits
+            buildings={buildings}
+            className={hit}
+            onSelect={onSelectRoom}
+            t={t}
+          />
           {rooms.map(({ r, coord }) => {
             const label = roomLabel(r.name, r.code, r.nickname);
             return (

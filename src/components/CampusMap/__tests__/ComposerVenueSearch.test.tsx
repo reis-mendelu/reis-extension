@@ -151,3 +151,25 @@ describe('ComposerVenueSearch', () => {
     expect(container.querySelector('label.input')?.className).toContain('w-full');
   });
 });
+
+// Elijah, 6 December 2026: "celá budova" beside the halls.
+describe('ComposerVenueSearch: a whole building', () => {
+  beforeEach(() => vi.mocked(searchPlaces).mockResolvedValue([]));
+
+  it('offers budova Q as a whole, above its halls, and hands back its letter', () => {
+    const p = props();
+    render(<ComposerVenueSearch {...p} />);
+    type('budova q');
+    const hit = screen.getByRole('button', { name: /Budova Q.*map\.wholeBuilding/ });
+    fireEvent.click(hit);
+    expect(p.onSelectRoom).toHaveBeenCalledWith(
+      expect.objectContaining({ code: 'Q', name: 'Budova Q', building: true })
+    );
+  });
+
+  it('a room code names a hall, not a building', () => {
+    render(<ComposerVenueSearch {...props()} />);
+    type('Q01');
+    expect(screen.queryByText('map.wholeBuilding')).toBeNull();
+  });
+});
