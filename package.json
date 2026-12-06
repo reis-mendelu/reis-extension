@@ -87,7 +87,7 @@
     "@capacitor/filesystem": "^8.1.5",
     "@capacitor/ios": "^8.6.3",
     "@capacitor/local-notifications": "^8.3.1",
-    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/preferences": "^9.0.2",
     "@capacitor/share": "^8.0.3",
     "@capacitor/splash-screen": "^8.0.2",
     "@capawesome/capacitor-app-update": "^8.1.1",
