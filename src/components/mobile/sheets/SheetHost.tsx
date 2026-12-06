@@ -20,6 +20,7 @@ import { LibraryBookSheet } from './LibraryBookSheet';
 import { LibraryCancelSheet } from './LibraryCancelSheet';
 import { LibraryBookingSheet } from './LibraryBookingSheet';
 import { SupportSheet } from './SupportSheet';
+import { DayEventsSheet } from './DayEventsSheet';
 import { useEscapeClosesSheet } from './useEscapeClosesSheet';
 
 /**
@@ -84,6 +85,8 @@ export function SheetHost() {
             return <LibraryCancelSheet key={index} eventId={sheet.eventId} onClose={popSheet} />;
           case 'support':
             return <SupportSheet key={index} onClose={popSheet} />;
+          case 'dayEvents':
+            return <DayEventsSheet key={index} sheet={sheet} onClose={popSheet} />;
           default:
             return null;
         }

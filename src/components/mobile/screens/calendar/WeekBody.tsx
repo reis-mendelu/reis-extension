@@ -9,6 +9,7 @@ import { NowNextCard } from './NowNextCard';
 import { WeekNowStrip } from './WeekNowStrip';
 import { DayChips } from './DayChips';
 import { WeekGrid } from './WeekGrid';
+import { WeekEventEmojiRow } from './WeekEventEmojiRow';
 import { weekColumnMinWidths } from './weekLayout';
 import { toIso, weekDays } from '../../../../utils/mobile/weekDays';
 
@@ -81,6 +82,12 @@ export function WeekBody({
         // swipe move the week; a tapped day opens in Den.
         view="week"
         onOpenDay={onOpenDay}
+        columnMinWidths={columnMinWidths}
+      />
+      {/* Society events, as emoji under each day (RE-006, m6). */}
+      <WeekEventEmojiRow
+        selectedIso={selectedIso}
+        lessonDates={lessonDates}
         columnMinWidths={columnMinWidths}
       />
       {/* The indicator is the grid's SIBLING, as in DayBody: the refresh
