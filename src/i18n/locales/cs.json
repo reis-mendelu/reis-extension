@@ -1552,7 +1552,11 @@
       "dayView": "Den",
       "weekView": "Týden",
       "nowLabel": "Teď",
-      "thisLesson": "Tato hodina"
+      "thisLesson": "Tato hodina",
+      "eventsOn": "Akce · {day}",
+      "eventsOnCount": "Akce tento den: {n}",
+      "moreEvents": "Další akce: {n}",
+      "noEventsOnDay": "Tento den žádná akce není"
     },
     "exams": {
       "title": "Zkoušky",
