@@ -35,10 +35,10 @@ describe('NotificationItem: when and where', () => {
       />
     );
     // When in full strength, the place muted after it: one line, two weights.
-    expect(screen.getByText('St 9. 12. · 17:00')).toBeInTheDocument();
+    expect(screen.getByText('St 9. 12. · od 17:00')).toBeInTheDocument();
     expect(screen.getByText('· Orlí 36')).toBeInTheDocument();
-    expect(screen.getByText('St 9. 12. · 17:00').parentElement).toHaveTextContent(
-      'St 9. 12. · 17:00 · Orlí 36'
+    expect(screen.getByText('St 9. 12. · od 17:00').parentElement).toHaveTextContent(
+      'St 9. 12. · od 17:00 · Orlí 36'
     );
   });
 
@@ -59,7 +59,7 @@ describe('NotificationItem: when and where', () => {
         onClick={vi.fn()}
       />
     );
-    expect(screen.getByText('St 9. 12. · 17:00')).toBeInTheDocument();
+    expect(screen.getByText('St 9. 12. · od 17:00')).toBeInTheDocument();
   });
 
   it('a running multi-day event reads as ongoing', () => {
@@ -73,7 +73,7 @@ describe('NotificationItem: when and where', () => {
         onClick={vi.fn()}
       />
     );
-    expect(screen.getByText('Probíhá · do ne 20. 12.')).toBeInTheDocument();
+    expect(screen.getByText('Probíhá · do Ne 20. 12.')).toBeInTheDocument();
     // No countdown beside it: "Probíhá" already says it.
     expect(screen.queryByText('Dnes')).toBeNull();
   });
