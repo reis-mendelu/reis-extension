@@ -3,6 +3,7 @@ import type { SocietyPin } from '../../types/campusMap';
 import { fetchSocietyPins } from '../../api/mapEvents';
 import { fetchVenuePins } from '../../api/venues';
 import { SKLUB_PIN_ID } from '../../utils/menuTabs';
+import { trackVenueSignal } from '../../data/venueSignals';
 
 /** How old S-klub's scraped menu may get before a venue load refetches it. */
 const SKLUB_MENU_GAP = 10 * 60 * 1000;
@@ -76,5 +77,12 @@ export const createSocietyPinsSlice: AppSlice<SocietyPinsSlice> = (set, get) => 
       // pin under it (cubic on #660).
       mapRailOpen: true,
     }),
-  setVenueMenuSection: (id) => set({ venueMenuSection: id }),
+  setVenueMenuSection: (id) => {
+    // Every menu-category tap on every surface comes through here, so this is
+    // the one place it is counted (data/venueSignals.ts). Closing a category
+    // (null) and the first category a wide layout opens on its own are not taps.
+    const selection = get().mapSelection;
+    if (id !== null && selection?.kind === 'societyPin') trackVenueSignal(selection.pin.id, 'menu');
+    set({ venueMenuSection: id });
+  },
 });

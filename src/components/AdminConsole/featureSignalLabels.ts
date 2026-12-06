@@ -38,4 +38,11 @@ export const SIGNAL_LABEL_KEY: Record<FeatureSignal, string> = {
   school_enabled: 'signalSchoolEnabled',
   page_sent: 'signalPageSent',
   school_pages_sent: 'signalSchoolPagesSent',
+  venue_sklub_card: 'signalVenueSklubCard',
+  venue_sklub_menu: 'signalVenueSklubMenu',
+  venue_sklub_link: 'signalVenueSklubLink',
+  venue_sklub_lunch: 'signalVenueSklubLunch',
+  venue_designlab_card: 'signalVenueDesignlabCard',
+  venue_designlab_menu: 'signalVenueDesignlabMenu',
+  venue_designlab_link: 'signalVenueDesignlabLink',
 };
