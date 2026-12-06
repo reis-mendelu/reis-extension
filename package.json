@@ -84,7 +84,7 @@
     "@capacitor/browser": "^8.0.5",
     "@capacitor/calendar": "^1.0.1",
     "@capacitor/cli": "^8.6.3",
-    "@capacitor/core": "^8.6.3",
+    "@capacitor/core": "^9.0.0",
     "@capacitor/filesystem": "^8.1.5",
     "@capacitor/ios": "^8.6.3",
     "@capacitor/local-notifications": "^8.3.1",
