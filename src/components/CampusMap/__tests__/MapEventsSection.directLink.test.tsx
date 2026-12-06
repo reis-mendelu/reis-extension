@@ -18,7 +18,13 @@ const bare: MapEvent = {
   id: 'bare',
   title: 'Boat Party',
   url: '',
-  date: localTodayIso(),
+  // Tomorrow, so the soonest event ("detailed", today) is the Nejbližší card
+  // and this one is a row of the day list.
+  date: (() => {
+    const d = new Date(`${localTodayIso()}T12:00:00`);
+    d.setDate(d.getDate() + 1);
+    return d.toLocaleDateString('sv-SE');
+  })(),
   time: null,
   location: null,
   coord: null,
@@ -39,12 +45,14 @@ beforeEach(() => {
 });
 
 describe('MapEventsSection rows with nothing to expand', () => {
-  it('link straight to the society and say they leave the app', () => {
+  it('link straight to the society, with the same chevron as every other row', () => {
     render(<MapEventsSection />);
     const row = screen.getByRole('link', { name: /Boat Party/ });
     expect(row.getAttribute('href')).toBe('https://www.instagram.com/esnmendelubrno/');
     expect(row.getAttribute('target')).toBe('_blank');
-    expect(row.querySelector('[data-testid="event-row-external"]')).toBeTruthy();
+    // Elijah (6 December 2026): one ending for every row of the day list.
+    expect(row.querySelector('[data-testid="event-row-external"]')).toBeNull();
+    expect(row.querySelector('.lucide-chevron-right')).toBeTruthy();
   });
 
   it('do not open a card behind the link', async () => {
