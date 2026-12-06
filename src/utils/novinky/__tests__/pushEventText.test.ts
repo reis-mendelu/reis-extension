@@ -46,7 +46,7 @@ describe('one society event (m4)', () => {
       feedRow({ startsAt: '2026-11-25', endDate: '2026-12-18', time: null, location: null })
     );
     expect(pushText(one(row!), t, 'cs-CZ', NOW).title).toBe(
-      'Workshop EY · Probíhá · do pá 18. 12.'
+      'Workshop EY · Probíhá · do Pá 18. 12.'
     );
   });
 
