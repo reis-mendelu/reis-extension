@@ -110,9 +110,10 @@ export function MapEventsScreen() {
           </>
         )}
       </div>
-      {/* The bottom padding clears the floating BottomNav, which stays: this
-          is a page of the Mapa tab, not a modal over the app. */}
-      <div className="flex-1 overflow-y-auto pb-[calc(6rem_+_var(--safe-bottom,0px))]">
+      {/* No BottomNav over this page (usePhoneEventsPage): it hid "Do
+          kalendáře" and "Více informací" at the foot of an event. The page
+          pads only for the gesture bar. */}
+      <div className="flex-1 overflow-y-auto pb-[calc(1.5rem_+_var(--safe-bottom,0px))]">
         {event ? (
           <div className="px-4 pt-1">
             <EventDetailCard event={event} />

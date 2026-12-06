@@ -1,4 +1,4 @@
-import { ExternalLink, Clock } from 'lucide-react';
+import { ExternalLink, CalendarDays } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useSociety } from '../../hooks/useSociety';
 import { SocietyLogo } from '../SocietyLogo';
@@ -82,7 +82,7 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
         <div className="space-y-1.5">
           {/* The when is the card's headline fact (mockup m2): full strength. */}
           <div className="flex items-center gap-1.5 text-sm font-semibold text-base-content">
-            <Clock size={13} className="shrink-0 text-base-content/70" />
+            <CalendarDays size={13} className="shrink-0 text-base-content/70" />
             <span>{dateLabel}</span>
           </div>
           <EventVenueLine event={event} />
