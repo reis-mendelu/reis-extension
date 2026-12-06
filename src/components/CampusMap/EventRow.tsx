@@ -114,10 +114,13 @@ export function EventRow({
           )}
           {footer}
         </span>
-        {dayList && !href && (
+        {/* Every row of the day list ends in the same chevron, a link out
+            too (Elijah, 6 December 2026): a ↗ on two rows of ten read as a
+            different kind of event, not as a different kind of tap. */}
+        {dayList && (
           <ChevronRight size={16} aria-hidden className="flex-shrink-0 text-base-content/40" />
         )}
-        {href && (
+        {href && !dayList && (
           <ExternalLink
             size={14}
             aria-hidden
