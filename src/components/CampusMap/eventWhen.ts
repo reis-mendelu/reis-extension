@@ -9,10 +9,11 @@ import { parseEventDate } from './eventHelpers';
  * time at all. A student reading Novinky could not tell whether the thing was
  * tomorrow morning or next week's evening without opening it.
  *
- * - "Dnes 17:00", "Zítra", for the two days a student is deciding about now;
- * - "St 9. 12. · 17:00" otherwise: weekday AND date, so it is unambiguous at
+ * - "Dnes · od 17:00", "Zítra", for the two days a student is deciding about now;
+ * - "St 9. 12. · od 17:00" otherwise: weekday AND date, so it is unambiguous at
  *   any distance (a bare weekday was ambiguous past seven days);
- * - "Probíhá · do ne 20. 12." for a multi-day event that has started: its
+ * - "Po 7. 12. – Ne 13. 12." for a multi-day event, its whole span;
+ * - "Probíhá · do Ne 20. 12." for a multi-day event that has started: its
  *   start is in the past and no longer the news.
  *
  * There is no end time in the data. The label never invents one and never says
@@ -50,13 +51,19 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** "09:00" as stored, "9:00" as written in Czech (and in the mockups). */
 const clock = (time: string) => time.replace(/^0(\d):/, '$1:');
 
-/** "st 9. 12." / "Wed, 12/9": the locale orders weekday and date itself. */
+/**
+ * "St 9. 12." / "Wed, 12/9": the locale orders weekday and date itself.
+ * Capitalised wherever it sits, so the card, the detail and Novinky never
+ * write "Po" in one place and "po" in another (Elijah, 2026-12-06).
+ */
 function weekdayDate(iso: string, locale: string): string {
-  return parseEventDate(iso).toLocaleDateString(locale, {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'numeric',
-  });
+  return cap(
+    parseEventDate(iso).toLocaleDateString(locale, {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'numeric',
+    })
+  );
 }
 
 export function formatEventWhen(
@@ -64,23 +71,26 @@ export function formatEventWhen(
   locale: string,
   t: T,
   now: Date = new Date(),
-  opts: { absolute?: boolean; from?: boolean; compact?: boolean } = {}
+  opts: { absolute?: boolean; compact?: boolean } = {}
 ): string {
   if (isRunning(e, now)) {
     return t('map.ongoingUntil', { date: weekdayDate(e.endDate!, locale) });
   }
   const days = daysFromToday(e.date, now);
-  if (!opts.absolute && (days === 0 || days === 1)) {
-    const day = t(days === 0 ? 'map.today' : 'map.tomorrow');
-    return e.time ? `${day} ${clock(e.time)}` : day;
-  }
-  const date = cap(weekdayDate(e.date, locale));
-  // `from`: "od 9:00", for the timetable strip (RE-006), where a lone time
-  // could read as the whole slot. There is never an end to show.
-  const time = e.time && (opts.from ? t('map.fromTime', { time: clock(e.time) }) : clock(e.time));
+  // A multi-day event reads as its range everywhere it is shown, the way the
+  // detail card always did: "Po 7. 12. – Ne 13. 12.". Never "Zítra – …".
+  const day =
+    e.endDate && e.endDate > e.date
+      ? `${weekdayDate(e.date, locale)} – ${weekdayDate(e.endDate, locale)}`
+      : !opts.absolute && (days === 0 || days === 1)
+        ? t(days === 0 ? 'map.today' : 'map.tomorrow')
+        : weekdayDate(e.date, locale);
+  if (!e.time) return day;
   // `compact`: "St 9. 12. 17:00", for a notification (RE-004, mockup m4),
   // whose own " · " already separates the title and the place.
-  return time ? `${date}${opts.compact ? ' ' : ' · '}${time}` : date;
+  if (opts.compact) return `${day} ${clock(e.time)}`;
+  // The time is a start, never a slot: "od 17:00" (mockups m2, m7).
+  return `${day} · ${t('map.fromTime', { time: clock(e.time) })}`;
 }
 
 /**

@@ -15,6 +15,7 @@ alter table public.spolky_events
     or (
       image_path ~ '^[A-Za-z0-9][A-Za-z0-9/_.-]*$'
       and position('..' in image_path) = 0
+      and position('//' in image_path) = 0
       and length(image_path) <= 200
     )
   );
@@ -27,7 +28,10 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 on conflict (id) do nothing;
 
 -- Writes: the service role only (reIS staff, Claude in Supabase), which bypasses
--- RLS. No write policy here: creating one on storage.objects needs its owner,
+-- RLS. storage.objects has RLS on, and every policy on it names its own bucket
+-- (checked in prod 2026-12-06: tutorial-images, society-logos), so with none
+-- naming event-posters, anon and authenticated can neither insert, update nor
+-- delete here (supabase/tests/event_posters.test.sql pins it). No write policy here: creating one on storage.objects needs its owner,
 -- supabase_storage_admin, which the release's db push is not (same as
 -- venue-photos in 20261109120000_venues.sql). A reis_admin upload from the
 -- console would need that policy added in the dashboard by its owner.

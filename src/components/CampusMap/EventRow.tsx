@@ -63,6 +63,13 @@ export function EventRow({
       >
         {dayList && (
           <span className="w-10 flex-shrink-0 text-[13px] font-bold tabular-nums text-base-content">
+            {/* A start, never a slot (Elijah): a small "od" over the time
+                keeps the 40px column. */}
+            {lead && (
+              <span className="block text-[11px] font-medium text-base-content/60">
+                {t('map.fromWord')}
+              </span>
+            )}
             {lead}
           </span>
         )}
