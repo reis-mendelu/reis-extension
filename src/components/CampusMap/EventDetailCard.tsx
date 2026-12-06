@@ -2,7 +2,6 @@ import { ExternalLink, CalendarDays } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useSociety } from '../../hooks/useSociety';
 import { SocietyLogo } from '../SocietyLogo';
-import { parseEventDate } from './eventHelpers';
 import { formatEventWhen, formatEventCountdown } from './eventWhen';
 import { AddToCalendarButton } from './AddToCalendarButton';
 import { EventVenueLine } from './EventVenueLine';
@@ -29,24 +28,12 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
   // A non-empty id always resolves: unknown ids get the neutral society.
   const soc = useSociety(event.societyId)!;
   const locale = language === 'en' ? 'en-US' : 'cs-CZ';
-  // A multi-day event (a trip) shows its whole span, so the card never reads as
-  // a one-evening event; formatRange keeps it one locale-ordered line
-  // ("po 23. 11. – ne 29. 11.", "Mon, November 23 – Sun, November 29"). `>`
-  // rather than `!==`: older engines throw on a reversed range.
-  const dateFormat = new Intl.DateTimeFormat(locale, {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'long',
-  });
-  const isSpan = !!event.endDate && event.endDate > event.date;
-  // One day: "St 9. 12. · 17:00 · za 4 dny", in formatEventWhen's words (mockup
-  // m2). A span keeps its locale-ordered range; a trip under way says "Probíhá".
-  const day = isSpan
-    ? dateFormat.formatRange(parseEventDate(event.date), parseEventDate(event.endDate!))
-    : formatEventWhen(event, locale, t, undefined, { absolute: true });
+  // One way to say when, the same as the card, the rows and Novinky
+  // (formatEventWhen): "St 9. 12. · od 17:00 · za 4 dny" (mockup m2), a trip
+  // as its range ("Po 7. 12. – Ne 13. 12."), one under way as "Probíhá".
+  const when = formatEventWhen(event, locale, t, undefined, { absolute: true });
   const countdown = formatEventCountdown(event, t);
-  const spanTime = isSpan && event.time ? event.time.replace(/^0(\d):/, '$1:') : null;
-  const dateLabel = [day, spanTime, countdown].filter(Boolean).join(' · ');
+  const dateLabel = [when, countdown].filter(Boolean).join(' · ');
   const details = eventDetailsLink(event, soc);
 
   return (
@@ -65,7 +52,7 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
               {event.title}
             </h3>
             <span className="block min-w-0 truncate text-xs text-base-content/60">
-              {t('map.hostedBy')} {soc.shortName}
+              {t('map.hostedBy')} {soc.name}
             </span>
           </div>
         </div>
