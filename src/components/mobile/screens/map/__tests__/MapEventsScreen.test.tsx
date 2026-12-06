@@ -118,4 +118,25 @@ describe('an event on the phone', () => {
     expect(screen.queryByTestId('map-events-screen')).not.toBeInTheDocument();
     expect(useAppStore.getState().mapEventsOpen).toBe(false);
   });
+
+  // Elijah: a room on campus closes the page and shows it on the map; a
+  // place off campus keeps the navigation link from RE-005.
+  it('shows a room on campus on the map, from the venue line', () => {
+    useAppStore.setState({
+      mapEvents: [{ ...CITY_GAME, roomCode: 'Q01', venueKind: 'campus', location: null }],
+    } as never);
+    renderMap();
+    act(() => useAppStore.getState().focusEventById('evt-city', {}));
+    fireEvent.click(screen.getByRole('button', { name: /Q01/ }));
+    expect(screen.queryByTestId('map-events-screen')).not.toBeInTheDocument();
+    expect(useAppStore.getState().mapSelection?.kind).not.toBe('event');
+  });
+
+  it('keeps navigation for a place off campus', () => {
+    useAppStore.setState({ mapEvents: [{ ...CITY_GAME, location: 'Kluziště Vodova' }] } as never);
+    renderMap();
+    act(() => useAppStore.getState().focusEventById('evt-city', {}));
+    const venue = screen.getByText('Kluziště Vodova').closest('a')!;
+    expect(venue.getAttribute('href')).toMatch(/google\.com\/maps|maps/);
+  });
 });

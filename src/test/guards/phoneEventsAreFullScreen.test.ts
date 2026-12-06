@@ -71,10 +71,16 @@ describe('phone events placement', () => {
     'components/mobile/screens/map/MapEventsScreen.tsx',
     'components/mobile/screens/map/MapPanelBody.tsx',
     'components/mobile/screens/map/MapSheetHeader.tsx',
+    // The nav steps aside for the page: a full screen has its own way out.
+    'components/mobile/screens/map/usePhoneEventsPage.ts',
+    'components/mobile/nav/BottomNav.tsx',
   ])('%s belongs to the phone tree only', (file) => {
     expect(read(file).length).toBeGreaterThan(0);
     expect(read('components/CampusMap/CampusMapView.tsx')).not.toContain(
-      file.split('/').pop()!.replace('.tsx', '')
+      file
+        .split('/')
+        .pop()!
+        .replace(/\.tsx?$/, '')
     );
   });
   it('the sheet header falls back to "Mapa", where Back leads', () => {

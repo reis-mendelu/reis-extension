@@ -3,6 +3,7 @@ import { useAppStore } from '../../../store/useAppStore';
 import { useTranslation } from '../../../hooks/useTranslation';
 import type { MobileTab } from '../../../store/types';
 import { useCalendarToday } from '../screens/calendar/useCalendarToday';
+import { usePhoneEventsPage } from '../screens/map/usePhoneEventsPage';
 
 // Order and membership are checked against MOBILE_TABS below, so this table
 // and the store's list cannot drift apart.
@@ -34,10 +35,12 @@ export function BottomNav() {
   const activeTab = useAppStore((s) => s.mobileTab);
   const setMobileTab = useAppStore((s) => s.setMobileTab);
   const keyboardOpen = useAppStore((s) => s.keyboardOpen);
+  // The phone's events page is a full screen with its own way out.
+  const eventsPage = usePhoneEventsPage();
   const { goToday } = useCalendarToday();
   const { t } = useTranslation();
 
-  if (keyboardOpen) return null;
+  if (keyboardOpen || eventsPage) return null;
 
   return (
     <nav
