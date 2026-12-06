@@ -562,6 +562,10 @@
     "boxesOne": "Nová odevzdávárna: {subject}",
     "boxesMany": "Nové odevzdávárny",
     "societiesMany": "Novinky od spolků",
+    "societiesWeekFew": "{n} akce tento týden",
+    "societiesWeekMany": "{n} akcí tento týden",
+    "societiesNewFew": "{n} nové akce",
+    "societiesNewMany": "{n} nových akcí",
     "societiesSwitch": "Od spolků a MENDELU",
     "societiesSwitchHint": "Akce spolků a oznámení školy"
   },
@@ -1050,7 +1054,14 @@
     "later": "Později",
     "today": "Dnes",
     "tomorrow": "Zítra",
+    "fromWord": "od",
+    "fromTime": "od {time}",
     "ongoingUntil": "Probíhá · do {date}",
+    "nextUp": "Nejbližší",
+    "posterAlt": "Plakát: {title}",
+    "inDaysFew": "za {n} dny",
+    "inDaysMany": "za {n} dní",
+    "addToCalendar": "Do kalendáře",
     "moreHere": "dalších zde",
     "moreInfo": "Více informací",
     "moreOnInstagram": "Více na Instagramu",
@@ -1628,7 +1639,6 @@
     "map": {
       "searchPlaceholder": "Najdi místnost, budovu, akci…",
       "tabEvents": "Akce",
-      "peekEmpty": "Zatím žádné akce na kampusu",
       "thisWeek": "Tenhle týden",
       "emptyTitle": "Mapa se nenačetla",
       "emptyBody": "Zkus to prosím znovu.",
@@ -1636,7 +1646,10 @@
       "sheetCollapse": "Sbalit panel mapy",
       "railResize": "Změnit šířku panelu",
       "railClose": "Skrýt panel",
-      "railOpen": "Zobrazit panel"
+      "railOpen": "Zobrazit panel",
+      "eventsOpen": "Akce, {count} tento týden",
+      "eventsClose": "Zavřít akce",
+      "eventsBack": "Zpět na akce"
     },
     "welcome": {
       "title": "Vítej v reISu",

@@ -30,6 +30,15 @@ export interface PushRow {
    * one drops out; it is news only while it holds a part not announced yet.
    */
   parts?: string[];
+  /** A society event's when and where (RE-004): the notification says them. */
+  event?: PushEvent;
+}
+
+export interface PushEvent {
+  date: string;
+  endDate: string | null;
+  time: string | null;
+  place: string | null;
 }
 
 export interface PushGroup {

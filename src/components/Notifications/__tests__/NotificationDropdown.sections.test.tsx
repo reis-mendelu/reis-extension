@@ -48,7 +48,7 @@ describe('extension bell: sections', () => {
     expect(screen.getByText('Blížící se termíny')).toBeInTheDocument();
     // Their own exam: section and room, and when — "Zítra", not a countdown.
     expect(screen.getByText(/Obhajoba práce · Q05 \(ČP\)/)).toBeInTheDocument();
-    expect(screen.getByText('Zítra 11:00')).toBeInTheDocument();
+    expect(screen.getByText('Zítra · 11:00')).toBeInTheDocument();
   });
 
   it('shows no empty "Od spolků" heading when there are no society rows', () => {

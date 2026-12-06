@@ -62,16 +62,18 @@ describe('MapSheet — arriving on the map', () => {
     act(() => useAppStore.getState().setMobileTab('map'));
     render(<MapSheet />);
     act(() => useAppStore.getState().focusSocietyPin(SKLUB));
-    fireEvent.click(screen.getByRole('button', { name: /Akce/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mapa' }));
     expect(useAppStore.getState().mapSelection).toBeNull();
     expect(useAppStore.getState().mapSheetState).toBe('peek');
   });
 
-  it('Back from a card opened off the list goes back to the list', () => {
+  // The phone's sheet has no list since RE-002, but Back still restores the
+  // stop the card opened from rather than inventing one.
+  it('Back from a card opened on the open sheet restores that stop', () => {
     useAppStore.setState({ mobileTab: 'map', mapSheetState: 'half' } as never);
     render(<MapSheet />);
     act(() => useAppStore.getState().focusSocietyPin(SKLUB));
-    fireEvent.click(screen.getByRole('button', { name: /Akce/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mapa' }));
     expect(useAppStore.getState().mapSheetState).toBe('half');
   });
 

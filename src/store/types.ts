@@ -604,6 +604,9 @@ export interface MobileUiSlice {
   /** Whether the tablet rail is showing. A rail has exactly two states — the
    *  sheet's three detents are a phone answer to a phone problem. */
   mapRailOpen: boolean;
+  /** Phone only: the full-screen events overview over the map (RE-002). The
+   *  phone has no events sheet; an event selected anywhere also shows here. */
+  mapEventsOpen: boolean;
   /** Dev-only forced phone/desktop branch. null = defer to viewport. */
   devPhoneOverride: boolean | null;
   /**
@@ -648,6 +651,7 @@ export interface MobileUiSlice {
   setMapCardReturn: (state: MapSheetState | null) => void;
   setMapRailWidth: (px: number) => void;
   setMapRailOpen: (open: boolean) => void;
+  setMapEventsOpen: (open: boolean) => void;
   setDevPhoneOverride: (value: boolean | null) => void;
 }
 

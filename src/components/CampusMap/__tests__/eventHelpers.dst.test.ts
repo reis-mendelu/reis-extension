@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { weekSections, relativeDayLabel } from '../eventHelpers';
+import { weekSections } from '../eventHelpers';
+import { formatEventWhen } from '../eventWhen';
 import { MOCK_MAP_EVENTS } from './fixtures/mockMapEvents';
 import type { MapEvent } from '../../../types/events';
 
@@ -38,7 +39,10 @@ describe('weekSections across a clock change (Europe/Prague)', () => {
       ['nextWeek', ['d7']],
       ['later', ['d14']],
     ]);
-    expect(relativeDayLabel('2026-03-30', 'en-US', t, now)).not.toBe('Monday');
+    // Day 7 is a week out: it names its date, never a bare "Monday".
+    expect(
+      formatEventWhen({ date: '2026-03-30', endDate: null, time: null }, 'en-US', t, now)
+    ).toBe('Mon, 3/30');
   });
 
   // Clocks go back on Sun 25 Oct 2026: that day has 25 hours.

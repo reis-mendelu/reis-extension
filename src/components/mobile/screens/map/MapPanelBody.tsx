@@ -18,6 +18,9 @@ export interface MapPanelBodyProps {
   selectedLibrary?: LibraryView | null;
   /** The rail frames its own content, so the card inside it renders flush. */
   flush?: boolean;
+  /** The events list under nothing selected. The rail only: the phone shows
+   *  its events on a page of their own (MapEventsScreen). */
+  events?: boolean;
 }
 
 /**
@@ -42,6 +45,7 @@ export function MapPanelBody({
   selectedSportPlace = null,
   selectedLibrary = null,
   flush = false,
+  events = true,
 }: MapPanelBodyProps) {
   if (selectedEvent) {
     return (
@@ -74,7 +78,7 @@ export function MapPanelBody({
       <div className={`${flush ? 'px-5' : 'px-4'} empty:hidden pb-3`}>
         <RoomDirections />
       </div>
-      <MapEventsSection />
+      {events && <MapEventsSection />}
     </>
   );
 }

@@ -3,6 +3,8 @@ import { Bell, ChevronRight } from 'lucide-react';
 import type { SpolekNotification } from '../../services/spolky';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
+import { formatEventWhen, formatEventCountdown } from '../CampusMap/eventWhen';
+import { eventWhenOf, eventPlaceOf } from '../../utils/novinky/eventWhenOf';
 
 /**
  * `clickable` is the affordance, not the link. A notification IS a
@@ -45,7 +47,7 @@ export function NotificationItem({
   /** No card of its own: the row sits inside one that also holds its text. */
   bare?: boolean;
 }) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const ref = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!onVisible || !ref.current) return;
@@ -81,19 +83,34 @@ export function NotificationItem({
       new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()) /
       86400000
   );
-  const dateLabel =
+  const expiryLabel =
     diffDays === 0
       ? t('common.today')
       : diffDays === 1
         ? t('notifications.tomorrow')
         : `${d.getDate()}.${d.getMonth() + 1}.`;
 
+  // An event says WHEN and WHERE on its second line ("St 9. 12. · 17:00 ·
+  // Orlí 36") and how far off it is on the right ("za 4 dny"), in the same
+  // words as the map (formatEventWhen). The row used to show the society's name
+  // and a bare "9.12." taken from its expiry: no weekday, no time, no place.
+  // The society is still the logo in the leading slot.
+  // A row with no event day (reIS's own, or a cache from before startsAt) keeps
+  // the sender and the expiry date.
+  const when = eventWhenOf(notification);
+  const locale = language === 'en' ? 'en-US' : 'cs-CZ';
+  const place = eventPlaceOf(notification);
+  const whenText = when ? formatEventWhen(when, locale, t, now, { absolute: true }) : null;
+  // Null for an event already running: its "Probíhá" says it, so the right
+  // column stays empty rather than repeat it with the expiry date.
+  const countdown = when ? formatEventCountdown(when, t, now) : null;
+
   const isClickable = clickable ?? !!notification.link;
   // Today and tomorrow are the rows a student is deciding about right now, so
   // they get the full-strength weight; a date three weeks out is reference, not
   // a prompt. Weight rather than colour, for the same reason the deadline row's
   // time is not amber — lime on the light theme's base-100 does not reach AA.
-  const isSoon = diffDays <= 1;
+  const isSoon = !when && diffDays <= 1;
 
   return (
     <button
@@ -129,13 +146,31 @@ export function NotificationItem({
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="truncate text-md font-bold text-base-content">{notification.title}</span>
-        <span className="truncate text-2sm text-base-content/60">{source}</span>
+        {whenText ? (
+          // The when in full strength, the place muted after it (mockup m1).
+          <span className="truncate text-2sm">
+            <span className="font-semibold text-base-content">{whenText}</span>
+            {place && <span className="text-base-content/60">{` · ${place}`}</span>}
+          </span>
+        ) : (
+          <span className="truncate text-2sm text-base-content/60">{source}</span>
+        )}
       </span>
-      <span
-        className={`flex-shrink-0 whitespace-nowrap text-2sm ${isSoon ? 'font-bold text-base-content' : 'text-base-content/60'}`}
-      >
-        {dateLabel}
-      </span>
+      {when ? (
+        // The countdown as a soft badge ("za 3 dny"), the one thing on the
+        // row that says how soon (mockup m1).
+        countdown && (
+          <span className="badge badge-soft badge-primary badge-sm flex-shrink-0 whitespace-nowrap font-bold">
+            {countdown}
+          </span>
+        )
+      ) : (
+        <span
+          className={`flex-shrink-0 whitespace-nowrap text-2sm ${isSoon ? 'font-bold text-base-content' : 'text-base-content/60'}`}
+        >
+          {expiryLabel}
+        </span>
+      )}
       {isClickable && (
         <ChevronRight
           size={16}

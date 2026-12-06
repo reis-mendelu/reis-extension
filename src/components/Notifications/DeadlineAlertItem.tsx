@@ -11,15 +11,27 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { daysUntil, useBoxLabels } from '../SubmissionBoxes/useBoxLabels';
 import { useAppStore } from '../../store/useAppStore';
 
-/** When the student's own exam is: "Zítra 11:00", "Dnes 8:00", "so 21. 11. 8:00". */
+/**
+ * When the student's own exam is, in the events' words (formatEventWhen):
+ * "Zítra · 11:00", "Dnes · 8:00", "So 21. 11. · 8:00". No "od": an exam's
+ * time is when it starts, and it has a fixed length.
+ */
 function examWhen(at: Date, now: number, language: string, t: (key: string) => string): string {
   const locale = language === 'cz' ? 'cs' : 'en';
   const clock = at.toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });
   const days = daysUntil(at, now);
-  if (days <= 0) return `${t('deadlines.today')} ${clock}`;
-  if (days === 1) return `${t('deadlines.tomorrow')} ${clock}`;
-  const day = at.toLocaleDateString(locale, { weekday: 'short', day: 'numeric', month: 'numeric' });
-  return `${day} ${clock}`;
+  const date = at.toLocaleDateString(locale, {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'numeric',
+  });
+  const day =
+    days <= 0
+      ? t('deadlines.today')
+      : days === 1
+        ? t('deadlines.tomorrow')
+        : date.charAt(0).toUpperCase() + date.slice(1);
+  return `${day} · ${clock}`;
 }
 
 const TYPE_KEY: Record<DeadlineAlert['type'], string> = {

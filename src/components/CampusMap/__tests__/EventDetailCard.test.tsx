@@ -174,7 +174,7 @@ describe('EventDetailCard', () => {
 
   // A TBA event has no room, no coordinate, and no url: everything a society
   // knows so far is "watch our Instagram". There is no venue line, and the
-  // More-info button becomes the Instagram link.
+  // small "More info" link under "Add to calendar" goes to the Instagram.
   it('links to Instagram, with no venue line, for a TBA event with no url', () => {
     const tbaEvent: MapEvent = {
       ...ev,
@@ -187,7 +187,8 @@ describe('EventDetailCard', () => {
     };
     render(<EventDetailCard event={tbaEvent} />);
     expect(screen.queryByText(/venue tba/i)).toBeNull();
-    const link = screen.getByRole('link', { name: /more on instagram/i });
+    // "Více informací" leads to the society's Instagram when the event has no page.
+    const link = screen.getByRole('link', { name: /more info/i });
     expect(link).toHaveAttribute('href', 'https://www.instagram.com/esnmendelubrno/');
   });
 
@@ -211,18 +212,20 @@ describe('EventDetailCard', () => {
   // one-evening event, and the list only says "ongoing until" once it began.
   it('shows the whole date range on one line for a multi-day event', () => {
     render(<EventDetailCard event={{ ...ev, date: '2026-11-23', endDate: '2026-11-29' }} />);
+    // The same range the card and the rows show (formatEventWhen).
     const line = screen.getByText(/23.*29/);
-    expect(line.textContent).toMatch(/Mon.*November 23.*Sun.*November 29/);
+    expect(line.textContent).toBe('Mon, 11/23 – Sun, 11/29');
   });
 
   it('shows a single date for a one-day event', () => {
     render(<EventDetailCard event={{ ...ev, date: '2026-11-23', endDate: null, time: '18:00' }} />);
-    expect(screen.getByText(/November 23/).textContent).toBe('Mon, November 23 · 18:00');
+    // One day reads like everywhere else (mockup m2): a start, never an end.
+    expect(screen.getByText(/11\/23/).textContent).toBe('Mon, 11/23 · from 18:00');
   });
 
   it('treats an end date equal to the start as a one-day event', () => {
     render(<EventDetailCard event={{ ...ev, date: '2026-11-23', endDate: '2026-11-23' }} />);
-    expect(screen.getByText(/November 23/).textContent).toBe('Mon, November 23');
+    expect(screen.getByText(/11\/23/).textContent).toBe('Mon, 11/23');
   });
 
   // Reduced on purpose (spec 2026-10-08): an event to go to, shown quietly.
@@ -232,5 +235,20 @@ describe('EventDetailCard', () => {
     expect(screen.queryByRole('button', { name: /follow/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /interested/i })).toBeNull();
     expect(screen.queryByText(/interested/i)).toBeNull();
+  });
+
+  // RE-005: one way to keep the event. In the extension it is Google Calendar's
+  // prefilled page; on a phone the tap opens the system editor instead.
+  it('has one "Add to calendar" link, prefilled for Google Calendar in Prague time', () => {
+    render(
+      <EventDetailCard event={{ ...ev, date: '2026-12-09', time: '17:00', location: 'Q01' }} />
+    );
+    const links = screen.getAllByRole('link', { name: /add to calendar/i });
+    expect(links).toHaveLength(1);
+    const u = new URL(links[0]!.getAttribute('href')!);
+    expect(u.searchParams.get('action')).toBe('TEMPLATE');
+    expect(u.searchParams.get('ctz')).toBe('Europe/Prague');
+    expect(u.searchParams.get('dates')).toBe('20261209T170000/20261209T190000');
+    expect(screen.queryByText(/\.ics/)).toBeNull();
   });
 });
