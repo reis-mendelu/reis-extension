@@ -63,7 +63,7 @@ export function formatEventWhen(
   locale: string,
   t: T,
   now: Date = new Date(),
-  opts: { absolute?: boolean } = {}
+  opts: { absolute?: boolean; from?: boolean } = {}
 ): string {
   if (isRunning(e, now)) {
     return t('map.ongoingUntil', { date: weekdayDate(e.endDate!, locale) });
@@ -74,7 +74,10 @@ export function formatEventWhen(
     return e.time ? `${day} ${clock(e.time)}` : day;
   }
   const date = cap(weekdayDate(e.date, locale));
-  return e.time ? `${date} · ${clock(e.time)}` : date;
+  // `from`: "od 9:00", for the timetable strip (RE-006), where a lone time
+  // could read as the whole slot. There is never an end to show.
+  const time = e.time && (opts.from ? t('map.fromTime', { time: clock(e.time) }) : clock(e.time));
+  return time ? `${date} · ${time}` : date;
 }
 
 /**

@@ -1053,6 +1053,8 @@
     "ongoingUntil": "Probíhá · do {date}",
     "inDaysFew": "za {n} dny",
     "inDaysMany": "za {n} dní",
+    "fromTime": "od {time}",
+    "addToCalendar": "Do kalendáře",
     "moreHere": "dalších zde",
     "moreInfo": "Více informací",
     "moreOnInstagram": "Více na Instagramu",

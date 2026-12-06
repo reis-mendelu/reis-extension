@@ -3,6 +3,8 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { useSociety } from '../../hooks/useSociety';
 import { SocietyLogo } from '../SocietyLogo';
 import { parseEventDate } from './eventHelpers';
+import { formatEventWhen, formatEventCountdown } from './eventWhen';
+import { AddToCalendarButton } from './AddToCalendarButton';
 import { EventVenueLine } from './EventVenueLine';
 import { eventDetailsLink } from './eventLinks';
 import type { MapEvent } from '../../types/events';
@@ -35,11 +37,15 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
     day: 'numeric',
     month: 'long',
   });
-  const start = parseEventDate(event.date);
-  const dateLabel =
-    event.endDate && event.endDate > event.date
-      ? dateFormat.formatRange(start, parseEventDate(event.endDate))
-      : dateFormat.format(start);
+  const isSpan = !!event.endDate && event.endDate > event.date;
+  // One day: "St 9. 12. · 17:00 · za 4 dny", in formatEventWhen's words (mockup
+  // m2). A span keeps its locale-ordered range; a trip under way says "Probíhá".
+  const day = isSpan
+    ? dateFormat.formatRange(parseEventDate(event.date), parseEventDate(event.endDate!))
+    : formatEventWhen(event, locale, t, undefined, { absolute: true });
+  const countdown = formatEventCountdown(event, t);
+  const spanTime = isSpan && event.time ? event.time.replace(/^0(\d):/, '$1:') : null;
+  const dateLabel = [day, spanTime, countdown].filter(Boolean).join(' · ');
   const details = eventDetailsLink(event, soc);
 
   return (
@@ -49,7 +55,7 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
         <div className="flex items-center gap-3">
           <SocietyLogo
             society={soc}
-            className="h-11 w-11 rounded-full ring-1 ring-base-300 text-sm"
+            className="h-11 w-11 rounded-xl ring-1 ring-base-300 text-sm"
           />
           <div className="min-w-0 flex-1">
             <h3 className="line-clamp-2 font-bold leading-tight text-base-content">
@@ -71,16 +77,18 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
 
         {/* the facts */}
         <div className="space-y-1.5">
-          <div className="flex items-center gap-1.5 text-sm text-base-content/70">
-            <Clock size={13} className="shrink-0" />
-            <span>
-              {dateLabel}
-              {event.time ? ` · ${event.time}` : ''}
-            </span>
+          {/* The when is the card's headline fact (mockup m2): full strength. */}
+          <div className="flex items-center gap-1.5 text-sm font-semibold text-base-content">
+            <Clock size={13} className="shrink-0 text-base-content/70" />
+            <span>{dateLabel}</span>
           </div>
           <EventVenueLine event={event} />
         </div>
 
+        <AddToCalendarButton event={event} />
+
+        {/* Small, under the one button: "Více informací", to the event's own
+            page or, with none, the society's Instagram (eventDetailsLink). */}
         {details && (
           <a
             href={details.href}
@@ -89,10 +97,9 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
             // No onClick of its own: on Capacitor installExternalLinkHandler
             // (capture phase) already opens every target=_blank link in the
             // in-app browser, and a second open here showed the page twice.
-            className="btn btn-primary btn-sm btn-block"
+            className="flex items-center justify-center gap-1 text-sm text-base-content/60 hover:underline"
           >
-            {details.kind === 'instagram' ? t('map.moreOnInstagram') : t('map.moreInfo')}{' '}
-            <ExternalLink size={13} />
+            {t('map.moreInfo')} <ExternalLink size={12} aria-hidden />
           </a>
         )}
       </div>

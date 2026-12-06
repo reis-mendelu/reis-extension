@@ -53,6 +53,12 @@ describe('formatEventWhen', () => {
     );
   });
 
+  it('the card says "od 17:00": a start, never a made-up end', () => {
+    expect(
+      formatEventWhen(ev('2026-12-09', '17:00'), 'cs-CZ', cz, NOW, { absolute: true, from: true })
+    ).toBe('St 9. 12. · od 17:00');
+  });
+
   it('never prints an end it does not know', () => {
     for (const e of [ev('2026-12-09'), ev('2026-12-09', '17:00'), ev('2026-12-05')]) {
       expect(formatEventWhen(e, 'cs-CZ', cz, NOW)).not.toMatch(/konec|neznám/i);
