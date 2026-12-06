@@ -16,7 +16,8 @@ export interface ComposerDraft {
   date: string;
   endDate: string;
   time: string;
-  room: { code: string; coord: [number, number] } | null;
+  /** A hall, or with `building` a whole building ('Q'). */
+  room: { code: string; coord: [number, number]; name?: string; building?: boolean } | null;
   coord: [number, number] | null;
   placeName: string | null;
   url: string;
@@ -76,10 +77,14 @@ export function buildPostInput(d: ComposerDraft): PostInput {
     endDate: d.endDate && d.endDate > d.date ? d.endDate : null,
     time: notice ? null : d.time || null,
     venueKind,
-    roomCode: room?.code ?? null,
+    roomCode: room && !room.building ? room.code : null,
+    buildingCode: room?.building ? room.code : null,
     coordLng: coord?.[0] ?? null,
     coordLat: coord?.[1] ?? null,
-    location: room ? null : placeName,
+    // A whole building keeps its name in `location`, with its coordinate: a
+    // build that predates building_code then shows "Budova Q" as a pin with a
+    // navigation link, rather than an event with no place.
+    location: room?.building ? (room.name ?? null) : room ? null : placeName,
     url: d.url.trim() || null,
     subscribersOnly: d.subscribersOnly,
     kind,

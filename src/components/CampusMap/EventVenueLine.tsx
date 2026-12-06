@@ -3,6 +3,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
 import roomsIndexJson from '../../data/map/rooms-index.json';
 import { roomCodeToName } from './mapHelpers';
+import { eventBuilding } from './eventBuilding';
 import type { RoomIndexEntry } from '../../types/campusMap';
 import { openExternal } from '../../mobile/openExternal';
 import { getPlatform } from '../../platform';
@@ -23,6 +24,7 @@ const VENUE_LINK = 'flex items-center gap-1.5 text-sm font-bold text-[var(--tone
 
 export function EventVenueLine({ event }: { event: MapEvent }) {
   const focusRoom = useAppStore((s) => s.focusRoomByCode);
+  const focusBuilding = useAppStore((s) => s.focusBuildingByCode);
   const { t } = useTranslation();
   /**
    * The venue row is gated on the COORDINATE, not on the name.
@@ -41,10 +43,17 @@ export function EventVenueLine({ event }: { event: MapEvent }) {
    * need a backfill to reach them.
    */
   const venueName = event.location?.trim() ? event.location.trim() : null;
+  // A whole campus building, no hall: shown on reIS's map like a room, never
+  // handed to a maps app, though the row also carries its coordinate.
+  const building = eventBuilding(event);
 
   return event.roomCode ? (
     <button className={VENUE_LINK} onClick={() => focusRoom(event.roomCode!)}>
       <MapPin size={13} className="shrink-0" /> {roomCodeToName(event.roomCode, INDEX)}
+    </button>
+  ) : building ? (
+    <button className={VENUE_LINK} onClick={() => focusBuilding(building.code)}>
+      <MapPin size={13} className="shrink-0" /> {building.label}
     </button>
   ) : event.coord ? (
     // Off-campus venue: open it in a map app so the student can

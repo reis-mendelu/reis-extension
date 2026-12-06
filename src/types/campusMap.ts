@@ -298,7 +298,15 @@ export type MapSelection =
   | { kind: 'roomRef'; entry: RoomIndexEntry } // from search/deep-link before geometry loads
   // `forRoom`: the timetable room this place was shown FOR — a room with no
   // floor plan, so the map shows its building ("T18" → pin T). See focusRoomPlace.
-  | { kind: 'poi'; poi: PoiProperties; coord: [number, number]; forRoom?: string }
+  // `buildingId`: a whole campus building shown as a place (an event in
+  // "Budova Q"), its outline highlighted on the overview. See focusBuildingByCode.
+  | {
+      kind: 'poi';
+      poi: PoiProperties;
+      coord: [number, number];
+      forRoom?: string;
+      buildingId?: number;
+    }
   | { kind: 'landmark'; landmark: Landmark } // search result only; resolves to a poi selection on focus
   // search result only: a room with no floor plan (D05), focused through
   // focusRoomByCode so the card names the room over its building
