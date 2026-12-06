@@ -44,6 +44,8 @@ describe('MapEventsSection', () => {
     useAppStore.setState({
       language,
       mapEvents: [
+        // The soonest leads as the "Nejbližší" card (RE-002), above the windows.
+        { ...MOCK_MAP_EVENTS[0]!, id: 'first', title: 'First', date: isoDaysFromNow(1) },
         { ...MOCK_MAP_EVENTS[0]!, id: 'soon', title: 'Soon', date: isoDaysFromNow(5) },
         { ...MOCK_MAP_EVENTS[0]!, id: 'after', title: 'After', date: isoDaysFromNow(9) },
       ],
@@ -107,7 +109,9 @@ describe('MapEventsSection', () => {
   it('opens Later when a far event is selected, and the header still collapses it', async () => {
     const base = MOCK_MAP_EVENTS[0]!;
     const far: MapEvent = { ...base, id: 'far', title: 'Far Event', date: isoDaysFromNow(40) };
-    useAppStore.setState({ mapEvents: [far] });
+    // A nearer event takes the "Nejbližší" card, so the far one is a Later row.
+    const near: MapEvent = { ...base, id: 'near', title: 'Near Event', date: isoDaysFromNow(3) };
+    useAppStore.setState({ mapEvents: [near, far] });
     useAppStore.getState().focusEventById('far', { fly: true });
     render(<MapEventsSection />);
 

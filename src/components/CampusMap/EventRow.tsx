@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ExternalLink, MapPin } from 'lucide-react';
+import { ChevronRight, ExternalLink, MapPin } from 'lucide-react';
 import { eventEmojiSrc } from '../../data/eventEmoji';
 import { formatEventWhen } from './eventWhen';
 import type { MapEvent } from '../../types/events';
@@ -13,7 +13,10 @@ import type { MapEvent } from '../../types/events';
 // `footer` is a last line under the venue — the console's views/clicks. The
 // public Events tab never passes it. `href` turns the body into a link out of
 // the app for an event with nothing to expand (eventDirectLink), marked ↗ so
-// leaving reIS is not a surprise.
+// leaving reIS is not a surprise. `lead` is the map list's day-group layout
+// (RE-002, mockup m3): the time in a column on the left, a chevron on the
+// right, and the day line only when `subline` gives one (null hides it: the
+// day is the group's heading).
 export function EventRow({
   event,
   locale,
@@ -24,18 +27,22 @@ export function EventRow({
   actions,
   footer,
   href,
+  lead,
 }: {
   event: MapEvent;
   locale: string;
   t: (k: string, p?: Record<string, string | number>) => string;
   selected: boolean;
   onClick: () => void;
-  subline?: string;
   actions?: ReactNode;
   footer?: ReactNode;
   href?: string;
+  /** Day-list layout: the time column ("" keeps the column, empty). */
+  lead?: string | null;
+  subline?: string | null;
 }) {
-  const day = subline ?? formatEventWhen(event, locale, t);
+  const day = subline === undefined ? formatEventWhen(event, locale, t) : subline;
+  const dayList = lead !== undefined;
   // Blank is none, as in EventVenueLine: "   " is not a place to show.
   const location = event.location?.trim() || null;
   return (
@@ -49,6 +56,11 @@ export function EventRow({
         onClick={onClick}
         className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left"
       >
+        {dayList && (
+          <span className="w-10 flex-shrink-0 text-[13px] font-bold tabular-nums text-base-content">
+            {lead}
+          </span>
+        )}
         {/* poster thumbnail; falls back to a neutral tile with the colour emoji */}
         <span className="h-[52px] w-[52px] flex-shrink-0 overflow-hidden rounded-lg">
           {event.imageUrl ? (
@@ -67,7 +79,9 @@ export function EventRow({
           <span className="block truncate text-[13px] font-semibold text-base-content">
             {event.title}
           </span>
-          <span className="mt-0.5 block truncate text-[11px] text-base-content/60">{day}</span>
+          {day && (
+            <span className="mt-0.5 block truncate text-[11px] text-base-content/60">{day}</span>
+          )}
           {/* A venue the society dropped on the map by hand carries a
               coordinate and no name. Gated on the name alone, the line simply
               vanished — so in a list beside a named venue the event read as
@@ -82,6 +96,9 @@ export function EventRow({
           )}
           {footer}
         </span>
+        {dayList && !href && (
+          <ChevronRight size={16} aria-hidden className="flex-shrink-0 text-base-content/40" />
+        )}
         {href && (
           <ExternalLink
             size={14}
@@ -97,7 +114,7 @@ export function EventRow({
 }
 
 /** The clickable body: a button that opens the card, or a link out of the app. */
-function Body({
+export function Body({
   href,
   onClick,
   className,

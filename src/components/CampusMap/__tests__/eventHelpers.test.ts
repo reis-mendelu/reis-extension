@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { sortByDate, groupEventsByVenue, weekSections } from '../eventHelpers';
+import { sortByDate, groupEventsByVenue, weekSections, dayGroups } from '../eventHelpers';
 import { formatEventWhen } from '../eventWhen';
 import { MOCK_MAP_EVENTS } from './fixtures/mockMapEvents';
 import type { MapEvent } from '../../../types/events';
@@ -74,5 +74,27 @@ describe('eventHelpers', () => {
     // …and the bucket agrees: This week, not Next week (the old calendar bug)
     const sections = weekSections([{ ...MOCK_MAP_EVENTS[0], id: 'a', date: tomorrow }], sun);
     expect(sections[0].key).toBe('thisWeek');
+  });
+});
+
+describe('dayGroups (RE-002)', () => {
+  const NOW = new Date('2026-12-05T12:00:00');
+  const at = (id: string, date: string, time: string | null, endDate: string | null = null) =>
+    ({ ...MOCK_MAP_EVENTS[0]!, id, date, time, endDate }) as MapEvent;
+
+  it('one group per day, soonest first, each day by time', () => {
+    const groups = dayGroups(
+      [at('c', '2026-12-09', null), at('b', '2026-12-08', '18:00'), at('a', '2026-12-08', '09:00')],
+      NOW
+    );
+    expect(groups.map((g) => [g.day, g.events.map((e) => e.id)])).toEqual([
+      ['2026-12-08', ['a', 'b']],
+      ['2026-12-09', ['c']],
+    ]);
+  });
+
+  it('a trip that started earlier is grouped under today', () => {
+    const groups = dayGroups([at('trip', '2026-12-01', '10:00', '2026-12-20')], NOW);
+    expect(groups[0]!.day).toBe('2026-12-05');
   });
 });

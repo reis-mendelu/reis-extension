@@ -15,7 +15,7 @@ import { useRoomDirections } from '../../../CampusMap/useRoomDirections';
  * The band used to read "Akce na kampusu" and nothing else, over the ~96px it
  * reserves for the floating BottomNav — a heading for content it did not show,
  * on a sheet whose whole job at rest is to answer "is anything on?". Answering
- * it costs one row, and the row is the same first row the list opens with, so
+ * it costs one row, and the event is the same one the list opens with (its "Nejbližší" card), so
  * tapping the band never contradicts what it promised.
  *
  * Deliberately NOT `EventRow`: that row is a link into an event (it focuses the

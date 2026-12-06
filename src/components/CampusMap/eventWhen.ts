@@ -40,7 +40,8 @@ function daysFromToday(iso: string, now: Date): number {
   return Math.round((parseEventDate(iso).getTime() - startOfDay(now)) / DAY_MS);
 }
 
-function isRunning(e: EventWhenInput, now: Date): boolean {
+/** A multi-day event that started before today and has not ended yet. */
+export function isRunning(e: EventWhenInput, now: Date = new Date()): boolean {
   return !!e.endDate && daysFromToday(e.date, now) < 0 && daysFromToday(e.endDate, now) >= 0;
 }
 
@@ -96,4 +97,22 @@ export function formatEventCountdown(
   if (days === 0) return t('map.today');
   if (days === 1) return t('map.tomorrow');
   return t(days < 5 ? 'map.inDaysFew' : 'map.inDaysMany', { n: days });
+}
+
+/**
+ * The time column of the map list's day groups (RE-002): "9:00", or null when
+ * there is no time to put there (none given, or a trip already running, whose
+ * row says "Probíhá · do …" instead).
+ */
+export function formatEventClock(e: EventWhenInput, now: Date = new Date()): string | null {
+  return e.time && !isRunning(e, now) ? clock(e.time) : null;
+}
+
+/** A day group's heading: "úterý 8. 12." / "Tuesday, 12/8" (shown in capitals). */
+export function formatDayHeading(iso: string, locale: string): string {
+  return parseEventDate(iso).toLocaleDateString(locale, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'numeric',
+  });
 }

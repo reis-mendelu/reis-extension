@@ -86,4 +86,31 @@ export function weekSections(events: MapEvent[], now: Date = new Date()): WeekSe
   return order.filter((k) => buckets.has(k)).map((k) => ({ key: k, events: buckets.get(k)! }));
 }
 
+export interface DayGroup {
+  /** ISO date of the day. */
+  day: string;
+  events: MapEvent[];
+}
+
+/**
+ * The map list's day groups (RE-002, mockup m3), soonest first. A multi-day
+ * event that is already running sits under TODAY, not under the day it
+ * started: that day is past, and a heading for it would read as a mistake.
+ */
+export function dayGroups(events: MapEvent[], now: Date = new Date()): DayGroup[] {
+  // Local calendar day, as eventWindow's localTodayIso (not imported: that
+  // file imports this one).
+  const d = startOfDay(now);
+  const p2 = (n: number) => String(n).padStart(2, '0');
+  const today = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  const groups: DayGroup[] = [];
+  for (const e of sortByDate(events)) {
+    const day = e.date < today ? today : e.date;
+    const last = groups[groups.length - 1];
+    if (last?.day === day) last.events.push(e);
+    else groups.push({ day, events: [e] });
+  }
+  return groups;
+}
+
 // How an event's day and time read on screen: see ./eventWhen (formatEventWhen).

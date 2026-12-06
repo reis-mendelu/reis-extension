@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { formatEventWhen, formatEventCountdown } from '../eventWhen';
+import {
+  formatDayHeading,
+  formatEventClock,
+  formatEventWhen,
+  formatEventCountdown,
+} from '../eventWhen';
 import { translate } from '../../../i18n/translate';
 
 // The real Czech and English strings, so the tests read like the screen.
@@ -98,5 +103,23 @@ describe('formatEventCountdown', () => {
   it('nothing for a past or undateable event', () => {
     expect(formatEventCountdown(ev('2026-12-01'), cz, NOW)).toBeNull();
     expect(formatEventCountdown(ev('not-a-date'), cz, NOW)).toBeNull();
+  });
+});
+
+describe("formatEventClock (the list's time column)", () => {
+  it('"9:00", without the stored leading zero', () => {
+    expect(formatEventClock(ev('2026-12-09', '09:00'), NOW)).toBe('9:00');
+  });
+
+  it('nothing for an event without a time, or a trip already running', () => {
+    expect(formatEventClock(ev('2026-12-09'), NOW)).toBeNull();
+    expect(formatEventClock(ev('2026-12-01', '10:00', '2026-12-20'), NOW)).toBeNull();
+  });
+});
+
+describe('formatDayHeading', () => {
+  it('the whole weekday and the date', () => {
+    expect(formatDayHeading('2026-12-08', 'cs-CZ')).toBe('úterý 8. 12.');
+    expect(formatDayHeading('2026-12-08', 'en-US')).toBe('Tuesday, 12/8');
   });
 });

@@ -1051,6 +1051,7 @@
     "today": "Dnes",
     "tomorrow": "Zítra",
     "ongoingUntil": "Probíhá · do {date}",
+    "nextUp": "Nejbližší",
     "inDaysFew": "za {n} dny",
     "inDaysMany": "za {n} dní",
     "fromTime": "od {time}",
