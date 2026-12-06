@@ -1642,7 +1642,10 @@
       "sheetCollapse": "Sbalit panel mapy",
       "railResize": "Změnit šířku panelu",
       "railClose": "Skrýt panel",
-      "railOpen": "Zobrazit panel"
+      "railOpen": "Zobrazit panel",
+      "eventsOpen": "Akce, {count} tento týden",
+      "eventsClose": "Zavřít akce",
+      "eventsBack": "Zpět na akce"
     },
     "welcome": {
       "title": "Vítej v reISu",

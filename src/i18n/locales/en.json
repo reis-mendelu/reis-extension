@@ -1642,7 +1642,10 @@
       "sheetCollapse": "Collapse map sheet",
       "railResize": "Resize the panel",
       "railClose": "Hide panel",
-      "railOpen": "Show panel"
+      "railOpen": "Show panel",
+      "eventsOpen": "Events, {count} this week",
+      "eventsClose": "Close events",
+      "eventsBack": "Back to events"
     },
     "welcome": {
       "title": "Welcome to reIS",

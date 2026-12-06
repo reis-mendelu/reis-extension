@@ -3,7 +3,9 @@ import { useAppStore } from '../../../../store/useAppStore';
 import type { MapSelection } from '../../../../types/campusMap';
 import { libraryOf } from './library/libraryOf';
 
-const CARD_KINDS = new Set<MapSelection['kind']>(['event', 'societyPin', 'sportPlace', 'library']);
+// Not 'event': an event opens the phone's full-screen events page instead
+// (MapEventsScreen), and the sheet stays where it was.
+const CARD_KINDS = new Set<MapSelection['kind']>(['societyPin', 'sportPlace', 'library']);
 const ROOM_KINDS = new Set<MapSelection['kind']>(['room', 'roomRef']);
 
 /**

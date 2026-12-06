@@ -63,7 +63,7 @@ describe('MapSheet — a venue menu category', () => {
 
   it('from the card itself, Back still closes it', () => {
     render(<MapSheet />);
-    fireEvent.click(screen.getByRole('button', { name: /^Akce$/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Mapa$/ }));
     expect(useAppStore.getState().mapSelection).toBeNull();
   });
 });

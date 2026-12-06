@@ -37,7 +37,7 @@ import type { MapEvent } from '../../types/events';
 // (NextEventCard) and is not repeated below it. Inside each window the rest
 // are grouped by day, a heading with its countdown ("ÚTERÝ 8. 12.  za 3 dny"),
 // and each row starts with its time.
-export function MapEventsSection() {
+export function MapEventsSection({ fill = false }: { fill?: boolean } = {}) {
   // This panel only ever renders on the student map — the admin console has its
   // own list — so the public feed is the only source, filtered to what this
   // student should be shown (a society can mark an event for its followers).
@@ -67,7 +67,8 @@ export function MapEventsSection() {
   const nextHref = next ? directOf(next)?.href : undefined;
 
   return (
-    <div className="flex max-h-[60vh] flex-col">
+    // `fill`: the phone's full-screen page (MapEventsScreen) scrolls itself.
+    <div className={`flex flex-col ${fill ? '' : 'max-h-[60vh]'}`}>
       <div className="overflow-y-auto">
         {!next ? (
           <div className="flex flex-col items-center gap-1 px-4 py-8 text-center text-base-content/60">
