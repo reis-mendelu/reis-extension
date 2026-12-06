@@ -1050,6 +1050,7 @@
     "later": "Later",
     "today": "Today",
     "tomorrow": "Tomorrow",
+    "fromTime": "from {time}",
     "ongoingUntil": "Ongoing · until {date}",
     "inDaysFew": "in {n} days",
     "inDaysMany": "in {n} days",

@@ -15,41 +15,52 @@ const ev = (date: string, time: string | null = null, endDate: string | null = n
 });
 
 describe('formatEventWhen', () => {
-  it('names the weekday and date, then the time: "St 9. 12. · 17:00"', () => {
-    expect(formatEventWhen(ev('2026-12-09', '17:00'), 'cs-CZ', cz, NOW)).toBe('St 9. 12. · 17:00');
+  // There is no end time in the data, so a time is always a start: "od".
+  it('names the weekday and date, then the start: "St 9. 12. · od 17:00"', () => {
+    expect(formatEventWhen(ev('2026-12-09', '17:00'), 'cs-CZ', cz, NOW)).toBe(
+      'St 9. 12. · od 17:00'
+    );
   });
 
   it('writes "9:00", not the stored "09:00"', () => {
-    expect(formatEventWhen(ev('2026-12-09', '09:00'), 'cs-CZ', cz, NOW)).toBe('St 9. 12. · 9:00');
+    expect(formatEventWhen(ev('2026-12-09', '09:00'), 'cs-CZ', cz, NOW)).toBe(
+      'St 9. 12. · od 9:00'
+    );
   });
 
   it('shows only the date when the event has no time', () => {
     expect(formatEventWhen(ev('2026-12-09'), 'cs-CZ', cz, NOW)).toBe('St 9. 12.');
   });
 
-  it('says "Dnes 17:00" and "Zítra" for the next two days', () => {
-    expect(formatEventWhen(ev('2026-12-05', '17:00'), 'cs-CZ', cz, NOW)).toBe('Dnes 17:00');
+  it('says "Dnes · od 17:00" and "Zítra" for the next two days', () => {
+    expect(formatEventWhen(ev('2026-12-05', '17:00'), 'cs-CZ', cz, NOW)).toBe('Dnes · od 17:00');
     expect(formatEventWhen(ev('2026-12-06'), 'cs-CZ', cz, NOW)).toBe('Zítra');
-    expect(formatEventWhen(ev('2026-12-06', '08:30'), 'cs-CZ', cz, NOW)).toBe('Zítra 8:30');
+    expect(formatEventWhen(ev('2026-12-06', '08:30'), 'cs-CZ', cz, NOW)).toBe('Zítra · od 8:30');
   });
 
   it('keeps the date instead of "Dnes" when asked for the absolute form', () => {
     expect(formatEventWhen(ev('2026-12-05', '17:00'), 'cs-CZ', cz, NOW, { absolute: true })).toBe(
-      'So 5. 12. · 17:00'
+      'So 5. 12. · od 17:00'
     );
   });
 
-  it('reads a running multi-day event as "Probíhá · do ne 20. 12."', () => {
+  // Every weekday abbreviation is capitalised, wherever it sits (Elijah).
+  it('reads a running multi-day event as "Probíhá · do Ne 20. 12."', () => {
     const trip = ev('2026-12-01', '10:00', '2026-12-20');
-    expect(formatEventWhen(trip, 'cs-CZ', cz, NOW)).toBe('Probíhá · do ne 20. 12.');
+    expect(formatEventWhen(trip, 'cs-CZ', cz, NOW)).toBe('Probíhá · do Ne 20. 12.');
     expect(formatEventWhen(trip, 'cs-CZ', cz, NOW, { absolute: true })).toBe(
-      'Probíhá · do ne 20. 12.'
+      'Probíhá · do Ne 20. 12.'
     );
   });
 
-  it('a multi-day event that has not started reads by its start', () => {
+  // The card, the rows and the detail show the same range (Elijah).
+  it('a multi-day event that has not started reads as its range', () => {
     expect(formatEventWhen(ev('2026-12-09', '17:00', '2026-12-11'), 'cs-CZ', cz, NOW)).toBe(
-      'St 9. 12. · 17:00'
+      'St 9. 12. – Pá 11. 12. · od 17:00'
+    );
+    // Starting tomorrow: still the range, never "Zítra – Pá 11. 12.".
+    expect(formatEventWhen(ev('2026-12-06', null, '2026-12-11'), 'cs-CZ', cz, NOW)).toBe(
+      'Ne 6. 12. – Pá 11. 12.'
     );
   });
 
@@ -60,8 +71,10 @@ describe('formatEventWhen', () => {
   });
 
   it('speaks English to Erasmus students', () => {
-    expect(formatEventWhen(ev('2026-12-09', '17:00'), 'en-US', en, NOW)).toBe('Wed, 12/9 · 17:00');
-    expect(formatEventWhen(ev('2026-12-05', '17:00'), 'en-US', en, NOW)).toBe('Today 17:00');
+    expect(formatEventWhen(ev('2026-12-09', '17:00'), 'en-US', en, NOW)).toBe(
+      'Wed, 12/9 · from 17:00'
+    );
+    expect(formatEventWhen(ev('2026-12-05', '17:00'), 'en-US', en, NOW)).toBe('Today · from 17:00');
   });
 
   it('counts calendar days across the autumn clock change', () => {
