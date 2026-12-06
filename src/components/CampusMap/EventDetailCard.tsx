@@ -6,6 +6,7 @@ import { parseEventDate } from './eventHelpers';
 import { formatEventWhen, formatEventCountdown } from './eventWhen';
 import { AddToCalendarButton } from './AddToCalendarButton';
 import { EventVenueLine } from './EventVenueLine';
+import { EventPoster } from './EventImage';
 import { eventDetailsLink } from './eventLinks';
 import type { MapEvent } from '../../types/events';
 
@@ -50,6 +51,8 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
 
   return (
     <div className={flush ? '' : 'overflow-hidden rounded-lg border border-base-300 bg-base-100'}>
+      {/* The society's poster leads the card when it has one (RE-007, m7). */}
+      <EventPoster event={event} alt={t('map.posterAlt', { title: event.title })} />
       <div className="space-y-3 p-3">
         {/* identity: avatar + title + host */}
         <div className="flex items-center gap-3">

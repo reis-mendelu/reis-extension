@@ -1,4 +1,4 @@
-import { eventEmojiSrc } from '../../../../data/eventEmoji';
+import { EventThumb } from '../../../CampusMap/EventImage';
 import { sortByDate } from '../../../CampusMap/eventHelpers';
 import { formatEventWhen } from '../../../CampusMap/eventWhen';
 import { useVisibleMapEvents } from '../../../../hooks/useVisibleMapEvents';
@@ -61,15 +61,11 @@ export function MapSheetPeek() {
           were both truncated — "Kvíz v ..." over "Úterý · 1...", a time cut
           mid-digit, which is worse than no time. Same breakpoint BottomNav
           tightens at, for the same reason. */}
-      <span className="h-11 w-11 flex-shrink-0 overflow-hidden rounded-xl max-[359px]:hidden">
-        {next.imageUrl ? (
-          <img src={next.imageUrl} alt="" className="h-full w-full object-cover" />
-        ) : (
-          <span className="flex h-full w-full items-center justify-center bg-base-content/5">
-            <img src={eventEmojiSrc(next)} alt="" className="h-6 w-6" />
-          </span>
-        )}
-      </span>
+      <EventThumb
+        event={next}
+        className="h-11 w-11 rounded-xl max-[359px]:hidden"
+        emojiClassName="h-6 w-6"
+      />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13.5px] font-semibold text-base-content">
           {next.title}

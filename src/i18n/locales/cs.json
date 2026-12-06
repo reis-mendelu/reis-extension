@@ -1052,6 +1052,7 @@
     "tomorrow": "Zítra",
     "ongoingUntil": "Probíhá · do {date}",
     "nextUp": "Nejbližší",
+    "posterAlt": "Plakát: {title}",
     "inDaysFew": "za {n} dny",
     "inDaysMany": "za {n} dní",
     "fromTime": "od {time}",

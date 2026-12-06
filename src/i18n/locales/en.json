@@ -1052,6 +1052,7 @@
     "tomorrow": "Tomorrow",
     "ongoingUntil": "Ongoing · until {date}",
     "nextUp": "Up next",
+    "posterAlt": "Poster: {title}",
     "inDaysFew": "in {n} days",
     "inDaysMany": "in {n} days",
     "fromTime": "from {time}",

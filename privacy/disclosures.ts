@@ -333,7 +333,7 @@ export const EXEMPT: Exempt[] = [
       'src/services/spolky/spolkyService.ts',
       'src/api/societyPosts.ts',
     ],
-    why: 'Public society feed reads; writes are by reIS staff or a society login, never a student.',
+    why: 'Public society feed reads (posters are paths in the public event-posters bucket, loaded as plain image GETs from the same project); writes are by reIS staff or a society login, never a student.',
   },
   {
     call: 'societies',

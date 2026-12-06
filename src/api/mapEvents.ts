@@ -2,6 +2,7 @@ import type { MapEvent, EventCategory, Society, PostKind } from '../types/events
 import type { SocietyPin } from '../types/campusMap';
 import { resolveSociety } from '../utils/societies/resolveSociety';
 import { supabase } from '../services/spolky/supabaseClient';
+import { SUPABASE_URL } from '../services/supabase/config';
 import { logError } from '../utils/reportError';
 import { isFinishedEvent, localTodayIso } from '../components/CampusMap/eventWindow';
 
@@ -25,6 +26,21 @@ interface SpolkyEventRow {
   created_at?: string | null;
   /** Absent before the column existed (and in an old console's view of it). */
   kind?: string | null;
+  /** A path in the public event-posters bucket (RE-007); absent before the column existed. */
+  image_path?: string | null;
+}
+
+export const EVENT_POSTER_BUCKET = 'event-posters';
+
+/**
+ * A path in the public `event-posters` bucket, as a URL. Paths only, as for
+ * venue photos: a full URL in the row would make the app load an image from a
+ * host reIS does not disclose, so anything but a plain path reads as no poster.
+ */
+export function eventPosterUrl(path: unknown): string | null {
+  if (typeof path !== 'string' || !/^[a-z0-9][a-z0-9/_.-]*$/i.test(path) || path.includes('..'))
+    return null;
+  return `${SUPABASE_URL}/storage/v1/object/public/${EVENT_POSTER_BUCKET}/${path}`;
 }
 
 /** Anything but an explicit 'notice' is an event: every row written before the
@@ -49,7 +65,7 @@ export function toMapEvent(row: SpolkyEventRow, societies: Record<string, Societ
     endDate: row.end_date,
     time: row.time,
     location: row.location,
-    imageUrl: null,
+    imageUrl: eventPosterUrl(row.image_path),
     // Unread for map events (the map's faculty filter is gone); display
     // resolves the society reactively through useSociety.
     organizerKey: soc.facultyKey,

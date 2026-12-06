@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ChevronRight, ExternalLink, MapPin } from 'lucide-react';
-import { eventEmojiSrc } from '../../data/eventEmoji';
+import { EventThumb } from './EventImage';
 import { formatEventWhen } from './eventWhen';
 import type { MapEvent } from '../../types/events';
 
@@ -62,19 +62,11 @@ export function EventRow({
           </span>
         )}
         {/* poster thumbnail; falls back to a neutral tile with the colour emoji */}
-        <span className="h-[52px] w-[52px] flex-shrink-0 overflow-hidden rounded-lg">
-          {event.imageUrl ? (
-            <img src={event.imageUrl} alt="" className="h-full w-full object-cover" />
-          ) : (
-            // A tint of the ink, not a base tone: this row sits on the
-            // desktop panel (base-100) AND on the phone's map sheet
-            // (base-200), and any fixed base tone is invisible on one of them
-            // in one of the themes.
-            <span className="flex h-full w-full items-center justify-center bg-base-content/5">
-              <img src={eventEmojiSrc(event)} alt="" className="h-7 w-7" />
-            </span>
-          )}
-        </span>
+        <EventThumb
+          event={event}
+          className="h-[52px] w-[52px] rounded-lg"
+          emojiClassName="h-7 w-7"
+        />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13px] font-semibold text-base-content">
             {event.title}
