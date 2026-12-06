@@ -70,7 +70,7 @@ export function EventRow({
         <span className="relative flex-shrink-0">
           <EventThumb
             event={event}
-            className="h-[52px] w-[52px] rounded-lg"
+            className="block h-[52px] w-[52px] rounded-lg"
             emojiClassName="h-7 w-7"
           />
           {society && (

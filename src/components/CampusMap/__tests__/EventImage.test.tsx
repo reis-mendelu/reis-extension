@@ -46,4 +46,24 @@ describe('the poster on a list row', () => {
     expect(container.querySelector(`img[src="${POSTER}"]`)).toBeNull();
     expect(container.querySelector('img[src^="/emoji/"]')).toBeTruthy();
   });
+
+  // The society badge wraps the tile in an inline span (RE-002). Inside it the
+  // tile is no longer a flex item, so without `block` its 52px box collapsed
+  // and the poster drew at full size across the list. happy-dom has no
+  // layout, so the class is what can be asserted.
+  it('keeps the tile a 52px block inside the badge wrapper', () => {
+    const { container } = render(
+      <EventRow
+        event={withPoster}
+        locale="cs-CZ"
+        t={t}
+        selected={false}
+        onClick={() => {}}
+        lead=""
+      />
+    );
+    const tile = container.querySelector(`img[src="${POSTER}"]`)!.parentElement!;
+    expect(tile.className).toMatch(/\bblock\b/);
+    expect(tile.className).toContain('h-[52px]');
+  });
 });
