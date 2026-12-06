@@ -13,6 +13,14 @@ import type { MapEvent } from '../../types/events';
 
 const INDEX = roomsIndexJson as RoomIndexEntry[];
 
+/**
+ * Mockup m2: the place in lime and bold, with no underline. `hover:underline`
+ * is gone because a tap on a phone leaves the hover state behind, so the
+ * phone showed an underline the extension did not (Elijah, 6 December 2026).
+ * The same class on both kinds of venue, so a room and a street look alike.
+ */
+const VENUE_LINK = 'flex items-center gap-1.5 text-sm font-bold text-[var(--tone-primary)]';
+
 export function EventVenueLine({ event }: { event: MapEvent }) {
   const focusRoom = useAppStore((s) => s.focusRoomByCode);
   const { t } = useTranslation();
@@ -35,10 +43,7 @@ export function EventVenueLine({ event }: { event: MapEvent }) {
   const venueName = event.location?.trim() ? event.location.trim() : null;
 
   return event.roomCode ? (
-    <button
-      className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-      onClick={() => focusRoom(event.roomCode!)}
-    >
+    <button className={VENUE_LINK} onClick={() => focusRoom(event.roomCode!)}>
       <MapPin size={13} className="shrink-0" /> {roomCodeToName(event.roomCode, INDEX)}
     </button>
   ) : event.coord ? (
@@ -74,14 +79,14 @@ export function EventVenueLine({ event }: { event: MapEvent }) {
           );
         });
       }}
-      className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+      className={VENUE_LINK}
     >
       <MapPin size={13} className="shrink-0" /> {venueName ?? t('map.openInMaps')}
       {/* Navigation, not ExternalLink. The ↗ is the app's mark for
           "this leaves for a web page", and it was promising exactly
           the wrong thing on the one control whose job is to start a
           journey. */}
-      <Navigation size={11} className="shrink-0 opacity-60" />
+      <Navigation size={11} className="shrink-0 opacity-40" />
     </a>
   ) : venueName ? (
     // A name and nothing to open it with. Not reachable from the
