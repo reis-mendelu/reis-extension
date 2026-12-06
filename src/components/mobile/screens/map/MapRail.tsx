@@ -205,7 +205,9 @@ export function MapRail() {
         </div>
       )}
 
-      <div className="flex-1 overflow-y-auto pb-4 pl-1">
+      {/* pb-6: the last line of a card (an event's "Více informací") clears
+          the rail's rounded bottom edge when scrolled to the end. */}
+      <div className="flex-1 overflow-y-auto pb-6 pl-1">
         <MapPanelBody
           selectedEvent={selectedEvent}
           selectedSocietyPin={selectedSocietyPin}

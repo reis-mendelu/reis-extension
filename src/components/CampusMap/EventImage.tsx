@@ -53,7 +53,21 @@ export function EventThumb({
  * runs to its edges. Nothing when there is no poster (or it failed): the card
  * then leads with the society logo, as it always has.
  */
-export function EventPoster({ event, alt }: { event: MapEvent; alt: string }) {
+export function EventPoster({
+  event,
+  alt,
+  inPanel = false,
+}: {
+  event: MapEvent;
+  alt: string;
+  /**
+   * In the iPad's rail, which itself stops at 55% of the screen: a 55vh
+   * poster there filled the whole rail and pushed "Do kalendáře" and "Více
+   * informací" out of it (Elijah's review). A third of the screen leaves both
+   * in view.
+   */
+  inPanel?: boolean;
+}) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const failed = failedSrc === event.imageUrl;
   if (!event.imageUrl || failed) return null;
@@ -64,7 +78,7 @@ export function EventPoster({ event, alt }: { event: MapEvent; alt: string }) {
       loading="lazy"
       onError={() => setFailedSrc(event.imageUrl)}
       data-testid="event-poster"
-      className="aspect-[4/5] max-h-[55vh] w-full bg-base-content/5 object-contain"
+      className={`aspect-[4/5] w-full bg-base-content/5 object-contain ${inPanel ? 'max-h-[32vh]' : 'max-h-[55vh]'}`}
     />
   );
 }

@@ -40,4 +40,19 @@ describe('event posters', () => {
     expect(eventPosterUrl('//cdn.example.com/poster.jpg')).toBeNull();
     expect(eventPosterUrl('supef/../../society-logos/x.png')).toBeNull();
   });
+
+  // Elijah's review: fixed origin and bucket; "/…", "//" and "://" refused.
+  it('refuses a leading slash, a double slash and a scheme anywhere', () => {
+    expect(eventPosterUrl('/supef/x.webp')).toBeNull();
+    expect(eventPosterUrl('supef//x.webp')).toBeNull();
+    expect(eventPosterUrl('supef/https://evil.example/x.webp')).toBeNull();
+    expect(eventPosterUrl('supef/x.webp?y=1')).toBeNull();
+    expect(eventPosterUrl(`supef/${'a'.repeat(200)}.webp`)).toBeNull();
+  });
+
+  it("only ever points into the event-posters bucket of reIS's own project", () => {
+    const url = eventPosterUrl('supef/pro-dobro-vanoc.webp')!;
+    expect(new URL(url).origin).toBe(new URL(SUPABASE_URL).origin);
+    expect(new URL(url).pathname).toMatch(/^\/storage\/v1\/object\/public\/event-posters\//);
+  });
 });

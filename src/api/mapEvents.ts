@@ -32,15 +32,23 @@ interface SpolkyEventRow {
 
 export const EVENT_POSTER_BUCKET = 'event-posters';
 
+/** The one place a poster may come from: reIS's own project, its own bucket. */
+const POSTER_BASE = `${SUPABASE_URL}/storage/v1/object/public/${EVENT_POSTER_BUCKET}/`;
+
 /**
  * A path in the public `event-posters` bucket, as a URL. Paths only, as for
  * venue photos: a full URL in the row would make the app load an image from a
  * host reIS does not disclose, so anything but a plain path reads as no poster.
+ * Refused: a leading "/", "//" or "://" anywhere, a ".." climb, any character
+ * outside [A-Za-z0-9/_.-] (the database's own check is the same), and a result
+ * that would not sit under POSTER_BASE.
  */
 export function eventPosterUrl(path: unknown): string | null {
-  if (typeof path !== 'string' || !/^[a-z0-9][a-z0-9/_.-]*$/i.test(path) || path.includes('..'))
-    return null;
-  return `${SUPABASE_URL}/storage/v1/object/public/${EVENT_POSTER_BUCKET}/${path}`;
+  if (typeof path !== 'string' || path.length > 200) return null;
+  if (path.startsWith('/') || path.includes('//') || path.includes('://')) return null;
+  if (path.includes('..') || !/^[a-z0-9][a-z0-9/_.-]*$/i.test(path)) return null;
+  const url = POSTER_BASE + path;
+  return new URL(url).href.startsWith(POSTER_BASE) ? url : null;
 }
 
 /** Anything but an explicit 'notice' is an event: every row written before the

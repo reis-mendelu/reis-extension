@@ -39,7 +39,7 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
   return (
     <div className={flush ? '' : 'overflow-hidden rounded-lg border border-base-300 bg-base-100'}>
       {/* The society's poster leads the card when it has one (RE-007, m7). */}
-      <EventPoster event={event} alt={t('map.posterAlt', { title: event.title })} />
+      <EventPoster event={event} alt={t('map.posterAlt', { title: event.title })} inPanel={flush} />
       <div className="space-y-3 p-3">
         {/* identity: avatar + title + host */}
         <div className="flex items-center gap-3">

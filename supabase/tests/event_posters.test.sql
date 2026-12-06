@@ -35,4 +35,41 @@ begin
 exception when check_violation then null;
 end $$;
 
+do $$
+begin
+  insert into public.spolky_events (association_id, title, category, date, venue_kind, image_path)
+  values ('poster_test', 'x', 'party', current_date + 3, 'tba', 'poster_test//x.webp');
+  raise exception 'accepted a double slash in a poster path';
+exception when check_violation then null;
+end $$;
+
+do $$
+begin
+  insert into public.spolky_events (association_id, title, category, date, venue_kind, image_path)
+  values ('poster_test', 'x', 'party', current_date + 3, 'tba', '/poster_test/x.webp');
+  raise exception 'accepted a leading slash in a poster path';
+exception when check_violation then null;
+end $$;
+
+-- nobody but the service role writes posters: RLS is on, no policy names the
+-- bucket, and no write policy on storage.objects leaves its bucket open
+do $$
+declare p record;
+begin
+  if not (select relrowsecurity from pg_class where oid = 'storage.objects'::regclass) then
+    raise exception 'RLS is off on storage.objects';
+  end if;
+  for p in
+    select policyname, cmd, coalesce(qual, '') || ' ' || coalesce(with_check, '') as rule
+    from pg_policies where schemaname = 'storage' and tablename = 'objects'
+  loop
+    if p.rule like '%event-posters%' then
+      raise exception 'policy % (%) names event-posters', p.policyname, p.cmd;
+    end if;
+    if p.cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL') and p.rule not like '%bucket_id = %' then
+      raise exception 'write policy % is not scoped to a bucket', p.policyname;
+    end if;
+  end loop;
+end $$;
+
 rollback;

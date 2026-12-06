@@ -67,3 +67,15 @@ describe('the poster on a list row', () => {
     expect(tile.className).toContain('h-[52px]');
   });
 });
+
+// Elijah's review (RE-007): in the iPad rail, itself capped at 55vh, a 55vh
+// poster left no room for "Do kalendáře" and "Více informací".
+describe('the poster in the rail', () => {
+  it('takes a third of the screen there, and 55% on a page of its own', () => {
+    const { unmount } = render(<EventDetailCard event={withPoster} flush />);
+    expect(screen.getByTestId('event-poster').className).toContain('max-h-[32vh]');
+    unmount();
+    render(<EventDetailCard event={withPoster} />);
+    expect(screen.getByTestId('event-poster').className).toContain('max-h-[55vh]');
+  });
+});
