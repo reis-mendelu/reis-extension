@@ -562,6 +562,10 @@
     "boxesOne": "New submission box: {subject}",
     "boxesMany": "New submission boxes",
     "societiesMany": "News from societies",
+    "societiesWeekFew": "{n} events this week",
+    "societiesWeekMany": "{n} events this week",
+    "societiesNewFew": "{n} new events",
+    "societiesNewMany": "{n} new events",
     "societiesSwitch": "From societies and MENDELU",
     "societiesSwitchHint": "Society events and school notices"
   },

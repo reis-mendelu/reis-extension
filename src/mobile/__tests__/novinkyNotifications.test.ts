@@ -216,6 +216,30 @@ describe('Novinky rows as phone notifications', () => {
     expect(posted()).toHaveLength(1);
   });
 
+  // RE-004 (m4): what, when and where; the tap finds the event by its id.
+  it('a dated society event says when and where, and carries its id', async () => {
+    await settle();
+    const dated = {
+      ...event,
+      startsAt: '2026-12-03',
+      time: '17:00',
+      location: 'Orlí 36',
+      venueKind: 'offcampus',
+      expiresAt: '2026-12-03T23:59:00Z',
+    };
+    useAppStore.setState({
+      notifications: { ...useAppStore.getState().notifications, data: [dated] },
+    } as never);
+    await settle();
+    expect(posted()).toEqual([
+      expect.objectContaining({
+        title: 'Deskovky · Čt 3. 12. 17:00 · Orlí 36',
+        body: 'SU PEF',
+        extra: expect.objectContaining({ group: 'societies', eventId: 'ev1' }),
+      }),
+    ]);
+  });
+
   it('sign-out clears what it posted and the record', async () => {
     await settle();
     // 5.7.x posted points under its own kind; one may still be in the tray.

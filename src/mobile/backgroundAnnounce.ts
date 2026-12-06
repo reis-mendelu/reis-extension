@@ -70,7 +70,7 @@ export async function announceNovinky(
   });
   const seenSet = new Set(seenIds);
   const seen = new Set(alerts.filter((a) => isAlertSeen(a, seenSet)).map((a) => a.id));
-  const t = (key: string, p?: Record<string, string>) => translate(language, key, p);
+  const t = (key: string, p?: Record<string, string | number>) => translate(language, key, p);
 
   await withKnownStateLock(async () => {
     const before = await readRecord();

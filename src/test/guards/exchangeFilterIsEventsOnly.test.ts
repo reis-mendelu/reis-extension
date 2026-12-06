@@ -22,6 +22,8 @@ const READERS: Record<string, string> = {
   'src/utils/novinky/buildFeed.ts':
     "the Novinky seam, both trees and the phone's system notifications: filters through canSee",
   'src/hooks/useOpenNotification.ts': 'looks up the event of a row the feed already filtered',
+  'src/mobile/novinkyTaps.ts':
+    'looks up the event of a notification posted from a row the feed already filtered (RE-004)',
   'src/store/slices/createMapSlice.ts': 'owns mapEvents: loads and focuses, shows nothing',
   'src/store/slices/createNotificationSlice.ts':
     'owns the feed: loads and marks read, shows nothing',

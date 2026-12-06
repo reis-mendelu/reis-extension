@@ -562,6 +562,10 @@
     "boxesOne": "Nová odevzdávárna: {subject}",
     "boxesMany": "Nové odevzdávárny",
     "societiesMany": "Novinky od spolků",
+    "societiesWeekFew": "{n} akce tento týden",
+    "societiesWeekMany": "{n} akcí tento týden",
+    "societiesNewFew": "{n} nové akce",
+    "societiesNewMany": "{n} nových akcí",
     "societiesSwitch": "Od spolků a MENDELU",
     "societiesSwitchHint": "Akce spolků a oznámení školy"
   },

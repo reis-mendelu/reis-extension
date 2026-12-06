@@ -34,7 +34,7 @@ describe('pushRowsOf: which Novinky rows are notified', () => {
 });
 
 describe('pushText: one notification per kind', () => {
-  const t = (key: string, p?: Record<string, string>) =>
+  const t = (key: string, p?: Record<string, string | number>) =>
     `${key}${p?.subject ? `(${p.subject})` : ''}`;
 
   it('names the one subject and keeps the row’s own line', () => {

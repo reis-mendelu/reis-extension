@@ -4,6 +4,7 @@ import type { SpolekNotification } from '../../services/spolky';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
 import { formatEventWhen, formatEventCountdown } from '../CampusMap/eventWhen';
+import { eventWhenOf, eventPlaceOf } from '../../utils/novinky/eventWhenOf';
 
 /**
  * `clickable` is the affordance, not the link. A notification IS a
@@ -96,9 +97,9 @@ export function NotificationItem({
   // The society is still the logo in the leading slot.
   // A row with no event day (reIS's own, or a cache from before startsAt) keeps
   // the sender and the expiry date.
-  const when = eventWhen(notification);
+  const when = eventWhenOf(notification);
   const locale = language === 'en' ? 'en-US' : 'cs-CZ';
-  const place = notification.venueKind === 'tba' ? null : notification.location?.trim() || null;
+  const place = eventPlaceOf(notification);
   const whenText = when ? formatEventWhen(when, locale, t, now, { absolute: true }) : null;
   // Null for an event already running: its "Probíhá" says it, so the right
   // column stays empty rather than repeat it with the expiry date.
@@ -179,14 +180,4 @@ export function NotificationItem({
       )}
     </button>
   );
-}
-
-/** The event's day, end and time, or null for a row that is not a dated event. */
-function eventWhen(n: SpolekNotification) {
-  if (!n.startsAt || n.source === 'is') return null;
-  // A cache written before endDate was fetched still knows the end: it is the
-  // expiry (end_date || date), and differs from the start only on a trip.
-  const expiry = n.expiresAt?.slice(0, 10) ?? null;
-  const endDate = n.endDate !== undefined ? n.endDate : expiry !== n.startsAt ? expiry : null;
-  return { date: n.startsAt, endDate, time: n.time ?? null };
 }

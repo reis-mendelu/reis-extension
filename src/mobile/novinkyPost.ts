@@ -51,7 +51,9 @@ export async function postGroups(
   language: string,
   current: () => boolean
 ): Promise<void> {
-  const t = (key: string, params?: Record<string, string>) => translate(language, key, params);
+  const t = (key: string, params?: Record<string, string | number>) =>
+    translate(language, key, params);
+  const locale = language === 'en' ? 'en-US' : 'cs-CZ';
   if (!current()) return;
   // Seconds since the epoch fit the plugin's int32 id and grow across launches;
   // never below the last id used, so a batch a second later cannot reuse one
@@ -61,9 +63,10 @@ export async function postGroups(
   await LocalNotifications.schedule({
     notifications: groups.map((g, i) => {
       const codes = [...new Set(g.rows.map((r) => r.courseCode).filter(Boolean))];
+      const [only] = g.rows;
       return {
         id: base + i,
-        ...pushText(g, t),
+        ...pushText(g, t, locale),
         channelId: CHANNEL[g.kind].id,
         // The plugin defaults this to true and, on Android 12+ without
         // SCHEDULE_EXACT_ALARM, opens "Alarms & reminders" first.
@@ -72,6 +75,8 @@ export async function postGroups(
           kind: NOVINKY_KIND,
           group: g.kind,
           courseCode: codes.length === 1 ? codes[0] : null,
+          // One society event: a tap opens its card (novinkyTaps, RE-004).
+          ...(g.kind === 'societies' && g.rows.length === 1 && only ? { eventId: only.id } : {}),
         },
       };
     }),
