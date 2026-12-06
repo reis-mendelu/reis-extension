@@ -55,14 +55,16 @@ export function MapSheet() {
   const clearMapSelection = useAppStore((s) => s.clearMapSelection);
   const { t } = useTranslation();
   const directions = useRoomDirections();
-  const selectedEvent = selection?.kind === 'event' ? selection.event : null;
+  // No event here: on a phone an event opens a page of its own over the map
+  // (MapEventsScreen, RE-002), and the sheet is only for the rest.
   // A society pin likewise.
   const selectedSocietyPin = selection?.kind === 'societyPin' ? selection.pin : null;
   // A Sportera place likewise.
   const selectedSportPlace = selection?.kind === 'sportPlace' ? selection.place : null;
   // The library's room list, or one of its rooms (also when tapped on the plan).
   const selectedLibrary = libraryOf(selection);
-  const selectedCard = selectedEvent || selectedSocietyPin || selectedSportPlace || selectedLibrary;
+  const selectedCard = selectedSocietyPin || selectedSportPlace || selectedLibrary;
+  const canExpand = !!selectedCard || !!directions;
   const booking = useLibraryStore((s) => !!selectedLibrary && s.room !== null && s.day !== null);
   // The phone shows a venue's menu category as a page of its own (VenueCard).
   const venueMenuSection = useAppStore((s) => s.venueMenuSection);
@@ -96,6 +98,10 @@ export function MapSheet() {
   // and a tap on that row reaches here first as a zero-travel drag settling on
   // `peek` — clearing then turned "open this event's card" into "open the list".
   const goToDetent = (next: Detent) => {
+    // A room note alone (a lesson shown at its building) has nothing above the
+    // band now that the events are a page of their own: opening would show an
+    // empty panel.
+    if (next !== 'peek' && !canExpand) return;
     if (next === 'peek' && sheetState !== 'peek' && selectedCard) clearMapSelection();
     setSheetState(next);
   };
@@ -194,6 +200,18 @@ export function MapSheet() {
   // AT peek, above the row, and the fixed band has no room for both.
   const hugContent = (!!selectedCard && expanded) || routePickerOpen || routeStatus !== 'idle';
 
+  // With the events gone (MapEventsScreen), a sheet with nothing selected and
+  // no room, directions or route would be an empty band over the map: so there
+  // is none. The map owns the screen until something gives the sheet a job.
+  const hasContent =
+    !!selectedCard ||
+    !!directions ||
+    !!forRoom ||
+    routePickerOpen ||
+    routeStatus !== 'idle' ||
+    !!routeSuggestion;
+  if (!hasContent) return null;
+
   return (
     <div
       ref={panelRef}
@@ -285,11 +303,13 @@ export function MapSheet() {
             className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left"
           >
             <MapSheetPeek />
-            <ChevronUp
-              size={18}
-              className="flex-shrink-0 text-base-content/40"
-              aria-hidden="true"
-            />
+            {canExpand && (
+              <ChevronUp
+                size={18}
+                className="flex-shrink-0 text-base-content/40"
+                aria-hidden="true"
+              />
+            )}
           </button>
           {CAMPUS_NAVIGATION_ENABLED && <RouteDismiss />}
         </div>
@@ -331,7 +351,8 @@ export function MapSheet() {
             }`}
           >
             <MapPanelBody
-              selectedEvent={selectedEvent}
+              selectedEvent={null}
+              events={false}
               selectedSocietyPin={selectedSocietyPin}
               selectedSportPlace={selectedSportPlace}
               selectedLibrary={selectedLibrary}

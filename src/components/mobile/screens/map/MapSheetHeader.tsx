@@ -36,7 +36,10 @@ export function MapSheetHeader({
   const { t } = useTranslation();
   const title = (
     <span className="font-display text-lg font-bold tracking-tight text-base-content">
-      {heading ?? t('mobile.map.tabEvents')}
+      {/* "Mapa", where Back leads: the events are a page of their own on a
+          phone now (MapEventsScreen), so the sheet's list is gone and Back from
+          a card returns to the bare map. */}
+      {heading ?? t('map.title')}
     </span>
   );
 
