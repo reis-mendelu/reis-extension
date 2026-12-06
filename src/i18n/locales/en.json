@@ -1050,6 +1050,7 @@
     "later": "Later",
     "today": "Today",
     "tomorrow": "Tomorrow",
+    "fromWord": "from",
     "fromTime": "from {time}",
     "ongoingUntil": "Ongoing · until {date}",
     "nextUp": "Up next",

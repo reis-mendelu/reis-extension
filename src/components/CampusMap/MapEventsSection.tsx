@@ -128,10 +128,13 @@ export function MapEventsSection({ fill = false }: { fill?: boolean } = {}) {
                               selected={e.id === selectedId}
                               href={href}
                               lead={formatEventClock(e, now) ?? ''}
-                              // The day is the heading; only a running trip
-                              // needs its own line ("Probíhá · do …").
+                              // The day is the heading; a trip adds its span
+                              // ("Po 7. 12. – Ne 13. 12.", as on the card and
+                              // in the detail) or "Probíhá · do …".
                               subline={
-                                isRunning(e, now) ? formatEventWhen(e, locale, t, now) : null
+                                isRunning(e, now) || (e.endDate && e.endDate > e.date)
+                                  ? formatEventWhen({ ...e, time: null }, locale, t, now)
+                                  : null
                               }
                               onClick={() => open(e, !!href)}
                             />

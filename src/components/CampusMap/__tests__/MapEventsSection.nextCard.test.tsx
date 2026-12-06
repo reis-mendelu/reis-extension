@@ -49,7 +49,7 @@ describe('the "Nejbližší" card', () => {
     render(<MapEventsSection />);
     expect(within(card()).getByText('Workshop EY')).toBeTruthy();
     expect(within(card()).getByText('Nejbližší · za 3 dny')).toBeTruthy();
-    expect(card().textContent).toContain('· 9:00 · Q01 · SU PEF');
+    expect(card().textContent).toContain('· od 9:00 · Q01 · SU PEF');
   });
 
   it('is not repeated in the list below it', () => {
@@ -73,7 +73,7 @@ describe('the "Nejbližší" card', () => {
   // m3: the line reads when (bold, in the ink), where (lime), who (grey).
   it('puts the day and time in bold, ahead of the place', () => {
     render(<MapEventsSection />);
-    const when = within(card()).getByText(/· 9:00$/);
+    const when = within(card()).getByText(/· od 9:00$/);
     expect(when.className).toContain('font-bold');
     expect(within(card()).getByText('Q01').className).toContain('font-bold');
   });
@@ -95,7 +95,7 @@ describe('the list under it', () => {
 
   it('puts the time in front of the row, and no day line under the title', () => {
     render(<MapEventsSection />);
-    expect(rowText('Kvíz')).toMatch(/^18:30Kvíz/);
+    expect(rowText('Kvíz')).toMatch(/^od18:30Kvíz/);
     expect(rowText('Kvíz')).not.toMatch(/za 3 dny|·/);
   });
 
@@ -121,5 +121,21 @@ describe('the list under it', () => {
     // The other is a row under today's heading, with no time in front.
     expect(screen.getByText('Dnes')).toBeTruthy();
     expect(rowText('Vodák')).toMatch(/^Vodák.*Probíhá · do/);
+  });
+
+  // Elijah: a trip shows its span on the card and in the row, as the detail does.
+  it('a trip that has not started shows its range, on the card and in its row', () => {
+    const trip = (id: string, title: string, from: number, to: number): MapEvent => ({
+      ...base,
+      id,
+      title,
+      date: inDays(from),
+      endDate: inDays(to),
+      time: null,
+    });
+    useAppStore.setState({ mapEvents: [trip('t1', 'Lyžák', 2, 6), trip('t2', 'Vodák', 3, 5)] });
+    render(<MapEventsSection />);
+    expect(card().textContent).toMatch(/Lyžák.* – /);
+    expect(rowText('Vodák')).toMatch(/^Vodák.+ – .+/);
   });
 });
