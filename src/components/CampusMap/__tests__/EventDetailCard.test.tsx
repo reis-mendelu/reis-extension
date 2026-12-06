@@ -212,14 +212,15 @@ describe('EventDetailCard', () => {
   // one-evening event, and the list only says "ongoing until" once it began.
   it('shows the whole date range on one line for a multi-day event', () => {
     render(<EventDetailCard event={{ ...ev, date: '2026-11-23', endDate: '2026-11-29' }} />);
+    // The same range the card and the rows show (formatEventWhen).
     const line = screen.getByText(/23.*29/);
-    expect(line.textContent).toMatch(/Mon.*November 23.*Sun.*November 29/);
+    expect(line.textContent).toBe('Mon, 11/23 – Sun, 11/29');
   });
 
   it('shows a single date for a one-day event', () => {
     render(<EventDetailCard event={{ ...ev, date: '2026-11-23', endDate: null, time: '18:00' }} />);
     // One day reads like everywhere else (mockup m2): a start, never an end.
-    expect(screen.getByText(/11\/23/).textContent).toBe('Mon, 11/23 · 18:00');
+    expect(screen.getByText(/11\/23/).textContent).toBe('Mon, 11/23 · from 18:00');
   });
 
   it('treats an end date equal to the start as a one-day event', () => {
