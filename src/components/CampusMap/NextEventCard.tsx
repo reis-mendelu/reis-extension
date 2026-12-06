@@ -70,12 +70,14 @@ export function NextEventCard({
             {event.title}
           </span>
         </span>
-        <span className="mt-2 block text-[12.5px] text-base-content/70">
-          {when}
+        {/* m3: the when bold and in the ink, the place in lime, who runs it
+            grey — the line is read left to right as "when, where, who". */}
+        <span className="mt-2 block text-[12.5px] text-base-content/60">
+          <span className="font-bold text-base-content">{when}</span>
           {place && (
             <>
               {' · '}
-              <span className="font-semibold text-[var(--tone-primary)]">{place}</span>
+              <span className="font-bold text-[var(--tone-primary)]">{place}</span>
             </>
           )}
           {society && ` · ${society.name}`}

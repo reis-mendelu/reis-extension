@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { ChevronRight, ExternalLink, MapPin } from 'lucide-react';
 import { eventEmojiSrc } from '../../data/eventEmoji';
 import { formatEventWhen } from './eventWhen';
+import { SocietyLogo } from '../SocietyLogo';
+import { useSociety } from '../../hooks/useSociety';
 import type { MapEvent } from '../../types/events';
 
 // Shared list row for both the public Events tab (MapEventsSection) and the
@@ -45,6 +47,9 @@ export function EventRow({
   const dayList = lead !== undefined;
   // Blank is none, as in EventVenueLine: "   " is not a place to show.
   const location = event.location?.trim() || null;
+  // Mockup m3: who runs it, as a badge on the tile. The day list only — the
+  // organizer's own list (MyEventsPanel) is all one society.
+  const society = useSociety(dayList ? event.societyId : null);
   return (
     <div
       className={`flex items-stretch border-l-2 transition-colors ${
@@ -62,16 +67,30 @@ export function EventRow({
           </span>
         )}
         {/* poster thumbnail; falls back to a neutral tile with the colour emoji */}
-        <span className="h-[52px] w-[52px] flex-shrink-0 overflow-hidden rounded-lg">
-          {event.imageUrl ? (
-            <img src={event.imageUrl} alt="" className="h-full w-full object-cover" />
-          ) : (
-            // A tint of the ink, not a base tone: this row sits on the
-            // desktop panel (base-100) AND on the phone's map sheet
-            // (base-200), and any fixed base tone is invisible on one of them
-            // in one of the themes.
-            <span className="flex h-full w-full items-center justify-center bg-base-content/5">
-              <img src={eventEmojiSrc(event)} alt="" className="h-7 w-7" />
+        <span className="relative flex-shrink-0">
+          <span className="block h-[52px] w-[52px] overflow-hidden rounded-lg">
+            {event.imageUrl ? (
+              <img src={event.imageUrl} alt="" className="h-full w-full object-cover" />
+            ) : (
+              // A tint of the ink, not a base tone: this row sits on the
+              // desktop panel (base-100) AND on the phone's map sheet
+              // (base-200), and any fixed base tone is invisible on one of them
+              // in one of the themes.
+              <span className="flex h-full w-full items-center justify-center bg-base-content/5">
+                <img src={eventEmojiSrc(event)} alt="" className="h-7 w-7" />
+              </span>
+            )}
+          </span>
+          {society && (
+            <span
+              data-testid="event-row-society"
+              aria-hidden
+              className="absolute -bottom-1 -right-1"
+            >
+              <SocietyLogo
+                society={society}
+                className="h-5 w-5 rounded-md text-[7px] font-bold ring-2 ring-base-100"
+              />
             </span>
           )}
         </span>

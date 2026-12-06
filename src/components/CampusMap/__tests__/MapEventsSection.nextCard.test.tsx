@@ -37,6 +37,12 @@ beforeEach(() => {
 });
 
 const card = () => screen.getByTestId('next-event-card');
+// A row's words, without the society badge's glyph on its tile.
+const rowText = (title: string) => {
+  const row = screen.getByText(title).closest('button')!.cloneNode(true) as HTMLElement;
+  row.querySelector('[data-testid="event-row-society"]')?.remove();
+  return row.textContent ?? '';
+};
 
 describe('the "Nejbližší" card', () => {
   it('is the soonest event, with its countdown, place and society', () => {
@@ -64,6 +70,14 @@ describe('the "Nejbližší" card', () => {
     expect(trackMapEventView).toHaveBeenCalledWith('a');
   });
 
+  // m3: the line reads when (bold, in the ink), where (lime), who (grey).
+  it('puts the day and time in bold, ahead of the place', () => {
+    render(<MapEventsSection />);
+    const when = within(card()).getByText(/· 9:00$/);
+    expect(when.className).toContain('font-bold');
+    expect(within(card()).getByText('Q01').className).toContain('font-bold');
+  });
+
   it('says "Dnes" for an event today', () => {
     useAppStore.setState({ mapEvents: [{ ...first, date: localTodayIso() }] });
     render(<MapEventsSection />);
@@ -81,9 +95,14 @@ describe('the list under it', () => {
 
   it('puts the time in front of the row, and no day line under the title', () => {
     render(<MapEventsSection />);
+    expect(rowText('Kvíz')).toMatch(/^18:30Kvíz/);
+    expect(rowText('Kvíz')).not.toMatch(/za 3 dny|·/);
+  });
+
+  it('badges each row with the society that runs it (m3)', () => {
+    render(<MapEventsSection />);
     const row = screen.getByText('Kvíz').closest('button')!;
-    expect(row.textContent).toMatch(/^18:30Kvíz/);
-    expect(row.textContent).not.toMatch(/za 3 dny|·/);
+    expect(within(row).getByTestId('event-row-society')).toHaveTextContent(/SU|S/);
   });
 
   it('a running trip sits under today and says until when', () => {
@@ -101,7 +120,6 @@ describe('the list under it', () => {
     expect(card().textContent).toMatch(/Lyžák.*Probíhá · do/);
     // The other is a row under today's heading, with no time in front.
     expect(screen.getByText('Dnes')).toBeTruthy();
-    const row = screen.getByText('Vodák').closest('button')!;
-    expect(row.textContent).toMatch(/^Vodák.*Probíhá · do/);
+    expect(rowText('Vodák')).toMatch(/^Vodák.*Probíhá · do/);
   });
 });
