@@ -100,7 +100,11 @@ describe('the registry', () => {
   // The open questions for Dominik. Settling one changes this list on purpose.
   it('pins the undecided cases', () => {
     const undecided = reasons().filter((r) => r.startsWith('undecided:'));
-    expect(undecided).toHaveLength(2);
+    expect(undecided).toHaveLength(3);
+    // RE-006: the extension's calendar without society events, until Elijah says.
+    expect(CAPABILITIES.calendarEvents.desktop).toMatchObject({
+      omitted: expect.stringMatching(/^undecided:/),
+    });
     expect(DESKTOP_VIEW_CAPABILITY.settings).toMatchObject({
       unrendered: expect.stringMatching(/^undecided:/),
     });

@@ -1554,7 +1554,11 @@
       "dayView": "Day",
       "weekView": "Week",
       "nowLabel": "Now",
-      "thisLesson": "This lesson"
+      "thisLesson": "This lesson",
+      "eventsOn": "Events · {day}",
+      "eventsOnCount": "Events this day: {n}",
+      "moreEvents": "More events: {n}",
+      "noEventsOnDay": "No events on this day"
     },
     "exams": {
       "title": "Exams",

@@ -582,7 +582,11 @@ export type MobileSheet =
   | { kind: 'libraryBook'; featureId: number; day: string; from: number; to: number }
   | { kind: 'libraryCancel'; eventId: string }
   // A library booking's own drawer (from its calendar block or "Máš rezervováno").
-  | { kind: 'libraryBooking'; eventId: string };
+  | { kind: 'libraryBooking'; eventId: string }
+  // The society events on one day of the calendar (RE-006), over Den or Týden:
+  // the list, or one event's card when `eventId` names it. Never the map: the
+  // week the student was reading stays where it was.
+  | { kind: 'dayEvents'; dayIso: string; eventId?: string };
 
 export type MobileCalendarView = 'day' | 'week';
 

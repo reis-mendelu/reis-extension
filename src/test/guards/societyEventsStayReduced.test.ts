@@ -5,7 +5,8 @@ import { execSync } from 'node:child_process';
  * Society events were reduced on purpose (spec 2026-10-08,
  * docs/superpowers/specs/2026-10-08-society-events-reduction-design.md): no RSVP,
  * no attendee counts, no reminders. Students are shown that an event exists,
- * quietly. A returning RSVP call or a scheduled local notification means someone
+ * quietly — on the map, in Novinky, and (RE-006) as a strip and emoji in the
+ * phone calendar, never as a block among its hours. A returning RSVP call or a scheduled local notification means someone
  * rebuilt what was removed — read the spec before loosening this.
  *
  * The patterns match comments too: reword a doc comment that names a removed
@@ -53,6 +54,42 @@ describe('society events stay reduced', () => {
       execSync('git grep -n -E "schedule: \\{|\\bat:" -- src/mobile/novinkyPost.ts || true', {
         encoding: 'utf8',
       })
+    ).toBe('');
+  });
+
+  // The one exception to "no timetable block" (RE-006, amended 2026-12-06): Den's
+  // strip above the agenda and Týden's emoji under the day chips, nothing else.
+  // Any other calendar file reading the events is a block among the hours on its
+  // way back, and so is a society event turned into a lesson or a custom event.
+  it('the calendar shows events only in the Den strip and the Týden emoji row', () => {
+    const readers = grep('useVisibleMapEvents|mapEvents|dayEvents', [
+      'src/components/mobile/screens/calendar/__tests__',
+    ])
+      .split('\n')
+      .filter((l) =>
+        /^src\/components\/(mobile\/screens\/(calendar\/|CalendarScreen)|WeeklyCalendar\/)/.test(l)
+      )
+      .map((l) => l.split(':')[0])
+      .filter((f, i, all) => all.indexOf(f) === i)
+      .sort();
+    expect(readers).toEqual([
+      'src/components/mobile/screens/calendar/DayEventStrip.tsx',
+      'src/components/mobile/screens/calendar/WeekEventEmojiRow.tsx',
+    ]);
+  });
+
+  it('a society event never becomes a lesson or a custom event in the calendar', () => {
+    const files = [
+      'src/utils/mobile/dayEvents.ts',
+      'src/components/mobile/screens/calendar/DayEventStrip.tsx',
+      'src/components/mobile/screens/calendar/WeekEventEmojiRow.tsx',
+      'src/components/mobile/sheets/DayEventsSheet.tsx',
+    ].join(' ');
+    expect(
+      execSync(
+        `git grep -n -E "BlockLesson|customEvent|CustomEvent|addCalendar" -- ${files} || true`,
+        { encoding: 'utf8' }
+      )
     ).toBe('');
   });
 

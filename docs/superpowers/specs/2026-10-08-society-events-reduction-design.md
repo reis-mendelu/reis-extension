@@ -25,6 +25,14 @@ Production numbers, 2026-10-08:
   - the Akce list, covering the semester. Dnes and Zítra are labelled, followed by Tento týden and Příští týden, with Později folded. This is unchanged.
   - the phone's peek band
 - **No follow, no RSVP, no count, no timetable block, no reminders, no digest.**
+  - **Amended 2026-12-06 (RE-006, Elijah 5. 12.):** the phone calendar shows the events a
+    student may see, by the same audience rule, in two places and no others: a one-line
+    strip above Den's agenda (the first event, "od 10:00", +N) and up to two emoji (then
+    +N) under each day's chip in Týden. A tap opens the day's events in a sheet over the
+    calendar. Never a block among the hours, never written to the student's own calendar
+    entries, and still no RSVP, count, follow or reminder.
+    `src/test/guards/societyEventsStayReduced.test.ts` pins where they may appear. The
+    extension's calendar does not show them (`desktopHasNoCalendarEvents.test.ts`).
 - **Novinky lists events from the next 7 days** that pass the audience rule, with no follow filter. The unread badge stays. Taps cluster in the week before an event (see the data below). Impersonation applies to Novinky as well.
 - **The card shows:** logo, title, "Pořádá X", description, date and time, category, place, and the Instagram or more-info link.
 - **Profile has no Spolky section.**

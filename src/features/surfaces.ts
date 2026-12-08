@@ -45,6 +45,7 @@ export const PHONE_SHEET_CAPABILITY = {
   libraryCancel: 'libraryBooking',
   libraryBooking: 'libraryBooking',
   support: 'support',
+  dayEvents: 'calendarEvents',
   confirm: {
     unrendered:
       "Exam register/unregister confirm: ConfirmSheet mounts inside ExamsScreen from useExamActions' pendingAction, so this union member is unused (components/mobile/sheets/ConfirmSheet.tsx).",
