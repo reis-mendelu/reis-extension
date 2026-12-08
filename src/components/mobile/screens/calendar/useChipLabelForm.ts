@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useLayoutEffect, useState, type RefObject } from 'react';
 
 /**
  * How a day chip names its day: "Mon 21", "Mo 21", or "Mo 21" one size
@@ -17,13 +17,20 @@ export const CHIP_LABEL_FORMS: readonly ChipLabelForm[] = ['full', 'short', 'sma
  */
 export const LABEL_ROOM_PX = 2;
 
-/** Every label fits its chip with the room to spare. A chip of 0px is not laid out yet. */
+/** Every label fits its chip with the room to spare. */
 export function labelsFit(sizes: { line: number; chip: number }[]): boolean {
-  return sizes.every((s) => s.chip === 0 || s.line + LABEL_ROOM_PX <= s.chip);
+  return sizes.every((s) => s.line + LABEL_ROOM_PX <= s.chip);
 }
 
-/** The widest form whose lines all fit, from each chip's measured copies; the last if none does. */
-export function fittingForm(widthOf: (form: ChipLabelForm) => { line: number; chip: number }[]) {
+/**
+ * The widest form whose lines all fit, from each chip's measured copies; the
+ * last if none does. Null while a chip has no width yet: it is not laid out,
+ * and "fits" or "does not" would both be a guess.
+ */
+export function fittingForm(
+  widthOf: (form: ChipLabelForm) => { line: number; chip: number }[]
+): ChipLabelForm | null {
+  if (widthOf('full').some((s) => s.chip === 0)) return null;
   return CHIP_LABEL_FORMS.find((form) => labelsFit(widthOf(form))) ?? 'small';
 }
 
@@ -34,9 +41,11 @@ export function fittingForm(widthOf: (form: ChipLabelForm) => { line: number; ch
  * one day and "Tu" on the next.
  *
  * Each chip carries its line in every form, unseen (DayChip `measureForms`).
- * A ResizeObserver on the chips and on those copies measures them whenever a
- * width changes, the screen's, the week's or the language's, and before the
- * browser paints, so no form is seen and then replaced.
+ * The first measurement is in a layout effect, which runs after layout and
+ * before the browser paints, so the first frame already shows the form that
+ * fits ("Mon" is never seen and then replaced by "Mo"). After that a
+ * ResizeObserver on the chips and the copies measures again whenever a width
+ * changes: the screen's, the week's or the language's.
  */
 export function useChipLabelForm(
   stripRef: RefObject<HTMLElement | null>,
@@ -45,16 +54,26 @@ export function useChipLabelForm(
 ): ChipLabelForm {
   const [form, setForm] = useState<ChipLabelForm>('full');
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const strip = stripRef.current;
-    if (!strip || !enabled || typeof ResizeObserver === 'undefined') return;
+    if (!strip || !enabled) return;
     const chips = Array.from(strip.children) as HTMLElement[];
     const widthOf = (f: ChipLabelForm) =>
       chips.map((chip) => ({
         chip: chip.clientWidth,
         line: chip.querySelector(`[data-measure="${f}"]`)?.getBoundingClientRect().width ?? 0,
       }));
-    const observer = new ResizeObserver(() => setForm(fittingForm(widthOf)));
+    const measure = () => {
+      const fit = fittingForm(widthOf);
+      if (fit) setForm(fit);
+    };
+    // Measuring the DOM before paint and setting state from it is what a
+    // layout effect is for (react.dev, useLayoutEffect: "measure layout
+    // before the browser repaints the screen"); the alternative is a frame of
+    // the wrong label.
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
     for (const chip of chips) {
       observer.observe(chip);
       chip.querySelectorAll('[data-measure]').forEach((copy) => observer.observe(copy));

@@ -32,7 +32,9 @@ describe('chip label form', () => {
     expect(fittingForm(at(31))).toBe('small');
   });
 
-  it('does not judge chips that have no width yet', () => {
-    expect(labelsFit([{ line: 40, chip: 0 }])).toBe(true);
+  // Review of v2: a chip of 0px is not laid out, so it neither fits nor not.
+  it('decides nothing while a chip has no width yet', () => {
+    expect(labelsFit([{ line: 40, chip: 0 }])).toBe(false);
+    expect(fittingForm(() => [{ line: 40, chip: 0 }])).toBeNull();
   });
 });
