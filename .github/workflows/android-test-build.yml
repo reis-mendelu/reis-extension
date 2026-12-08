@@ -26,6 +26,9 @@ concurrency:
 jobs:
   apk:
     name: Signed APK -> pre-release
+    # A manual run from another branch would publish that code as the newest
+    # "test build". Only `test` may.
+    if: github.ref == 'refs/heads/test'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -82,16 +85,24 @@ jobs:
         run: |
           version="$(node -p "require('./package.json').version")"
           tag="test-android-$SHORT"
-          gh release create "$tag" "$RUNNER_TEMP/reis-test-$SHORT.apk" \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --prerelease \
-            --title "Test build $SHORT" \
-            --notes "reIS ${version}-test.${SHORT}, built from \`test\` at ${GITHUB_SHA}. Signed with the upload key, installs over the existing reIS. Not a store release."
+          # A re-run of a commit that already has its release (a retry, or a
+          # manual dispatch) replaces the APK instead of failing on the tag.
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "$RUNNER_TEMP/reis-test-$SHORT.apk" \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" "$RUNNER_TEMP/reis-test-$SHORT.apk" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --title "Test build $SHORT" \
+              --notes "reIS ${version}-test.${SHORT}, built from \`test\` at ${GITHUB_SHA}. Signed with the upload key, installs over the existing reIS. Not a store release."
+          fi
       - name: Keep only the five newest test builds
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail
           gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
             --json tagName,createdAt \
             --jq '[.[] | select(.tagName | startswith("test-android-"))] | sort_by(.createdAt) | reverse | .[5:] | .[].tagName' \

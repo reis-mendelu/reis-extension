@@ -1,6 +1,7 @@
 # Android test builds without a cable
 
-Every push to `test` runs `.github/workflows/android-test-build.yml`: it builds
+Every push to `test` runs `.github/workflows/android-test-build.yml` (a build
+superseded by a newer push is cancelled, so the newest push is what gets published): it builds
 the signed release APK (the artifact `npm run android:push` installs) and
 publishes it as a GitHub **pre-release** "Test build `<sha>`". About ten
 minutes after a merge the phone can have it.
