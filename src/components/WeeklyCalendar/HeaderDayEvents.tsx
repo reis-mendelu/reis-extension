@@ -1,31 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronLeft, X } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
-import { eventEmojiSrc } from '../../data/eventEmoji';
+import { useAppStore } from '../../store/useAppStore';
 import { DayEventsBody } from '../CampusMap/DayEventsBody';
-import { EventMoreCount } from '../CampusMap/EventMoreCount';
+import { DayEventsPill } from '../CampusMap/DayEventsPill';
 import { dayEventsTitle } from '../../utils/dayEvents';
 import type { MapEvent } from '../../types/events';
 
-/** Two pictures and then a count, as on the phone's Týden. */
-const MAX_EMOJI = 2;
-
 /**
- * The extension's society events in its week (RE-006, the phone's rule):
- * under a day's name in the header, the emoji of what is on, at most two and
- * then "+N". A click opens the day's list in a popover under the header, and
- * from it one event's card. Nothing among the hours: a block there would sit
- * on a lesson.
+ * The extension's society events in its week (RE-006, RE-009, the phone's
+ * rule): under a day's name in the header, the emoji of what is on on a pill,
+ * at most two and then "+N".
+ *
+ * The whole day's header is the control, its date, its name and its pill
+ * (RE-009): a click opens a popover under the header, with the event's card
+ * at once when there is one, or the day's list (emoji, title, time, place)
+ * and from it a card. A day with none is a plain label with an empty slot of
+ * the pill's height, so the row lines up across the week. Nothing among the
+ * hours: a block there would sit on a lesson.
  *
  * `events` are already the day's visible ones (`eventsOnDay` over
- * `useVisibleMapEvents`), so an empty day renders an empty slot of the same
- * height and the row lines up across the week.
+ * `useVisibleMapEvents`); `children` is the day's date and name.
  */
 export function HeaderDayEvents({
   dayIso,
   events,
   alignLeft,
   onShowMap,
+  children,
 }: {
   dayIso: string;
   events: MapEvent[];
@@ -33,8 +35,10 @@ export function HeaderDayEvents({
   alignLeft: boolean;
   /** The extension's map view; a campus venue on the card goes there. */
   onShowMap?: () => void;
+  children: ReactNode;
 }) {
   const { t, language } = useTranslation();
+  const markHintSeen = useAppStore((s) => s.markEventTapHintSeen);
   const [isOpen, setIsOpen] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -43,6 +47,12 @@ export function HeaderDayEvents({
   const close = () => {
     setIsOpen(false);
     setOpenId(null);
+  };
+  const show = () => {
+    markHintSeen();
+    // One event is its card straight away; the back chevron needs a list.
+    setOpenId(events.length === 1 ? (events[0]?.id ?? null) : null);
+    setIsOpen(true);
   };
 
   // Close on a click outside or on Escape, as the menu's popover does.
@@ -62,30 +72,30 @@ export function HeaderDayEvents({
     };
   }, [isOpen]);
 
-  if (events.length === 0) return <div className="h-[22px]" />;
-  const more = events.length - MAX_EMOJI;
+  if (events.length === 0)
+    return (
+      <div className="flex h-full flex-col items-center justify-center">
+        {children}
+        <div className="mt-1 h-[22px]" />
+      </div>
+    );
 
   return (
     // Not positioned: the popover hangs from the day's cell, under the header.
-    <div ref={ref}>
+    <div ref={ref} className="h-full">
       <button
         type="button"
         data-testid="header-event-day"
         data-day-iso={dayIso}
-        onClick={() => (isOpen ? close() : setIsOpen(true))}
+        onClick={() => (isOpen ? close() : show())}
         aria-label={t('mobile.calendar.eventsOnCount', { n: events.length })}
         aria-expanded={isOpen}
         title={t('mobile.calendar.eventsOnCount', { n: events.length })}
-        className={`mx-auto flex h-[22px] items-center rounded-md px-1.5 transition-colors ${
-          isOpen ? 'bg-primary/10' : 'hover:bg-base-content/10'
-        }`}
+        className="group flex h-full w-full flex-col items-center justify-center rounded-md"
       >
-        {/* "+N" after the pictures in grey, the phone's look (EventMoreCount). */}
-        <span className="flex items-center gap-0.5">
-          {events.slice(0, MAX_EMOJI).map((e) => (
-            <img key={e.id} src={eventEmojiSrc(e)} alt="" className="h-[18px] w-[18px]" />
-          ))}
-          <EventMoreCount n={more} testId="header-event-more" />
+        {children}
+        <span className="mt-1 flex w-full">
+          <DayEventsPill events={events} anchorIso={dayIso} />
         </span>
       </button>
 

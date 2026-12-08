@@ -90,8 +90,9 @@ export function CalendarScreen() {
   const lessonDates = new Set(dayLessons.map((l) => l.date));
   const header = useCalendarTitle({ selectedIso, lessonDates, isAway });
   const eventDays = useEventStartDays();
-  // Leaving Týden for Den: by tapping or spreading on a day, that day; by the
-  // switch, today in this week or the shown week's first lesson day. Pinching
+  // Leaving Týden for Den: by spreading on a day, that day; by the switch,
+  // today in this week or the shown week's first lesson day. A tap on a day is
+  // no longer one of them: it opens the day's events or does nothing (RE-009). Pinching
   // in on Den is the way the other way. Every one of them is remembered
   // (spec 2026-10-30). Before the early returns: usePinchView is a hook.
   const openDay = (iso: string) => {
@@ -243,7 +244,6 @@ export function CalendarScreen() {
           nowNext={nowNext}
           onRoute={openRoute}
           onSelectDay={setMobileSelectedDay}
-          onOpenDay={openDay}
           pullSurfaceRef={screenRef}
         />
         <CalendarViewSwitch onDay={switchToDen} />

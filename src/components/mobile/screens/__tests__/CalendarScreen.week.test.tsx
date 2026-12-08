@@ -146,17 +146,18 @@ describe('CalendarScreen — week view', () => {
   });
 
   /**
-   * Spec 2026-10-30, decision 4: tapping a day in Týden IS the choice to look
-   * at that day — Den opens on it and Den is remembered. (Until then a chip
-   * was a label here, and before that a peek that left Týden saved.)
+   * RE-009 (Elijah, 8 December 2026) replaces spec 2026-10-30's decision 4: a
+   * tap on a day in Týden no longer opens it in Den. A day with events opens
+   * them; a day without does nothing. Den is the bottom switch's (and the
+   * spread's) alone.
    */
-  it('tapping a day opens it in Den and remembers Den', () => {
+  it('tapping a day without events stays in Týden', () => {
     useAppStore.setState({ mobileCalendarView: 'week' } as never);
     render(<CalendarScreen />);
     const chip = within(screen.getByTestId('day-strip')).getByRole('button', { name: /Út 6/ });
     fireEvent.click(chip);
-    expect(useAppStore.getState().mobileCalendarView).toBe('day');
-    expect(useAppStore.getState().mobileSelectedDayIso).toBe('2026-10-06');
+    expect(useAppStore.getState().mobileCalendarView).toBe('week');
+    expect(useAppStore.getState().mobileSelectedDayIso).not.toBe('2026-10-06');
   });
 
   it('the week view is titled with the week the strip shows', () => {

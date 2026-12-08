@@ -831,6 +831,7 @@ export type AppState = ScheduleSlice &
   import('./slices/createIsNoticesSlice').IsNoticesSlice &
   ViewportSlice &
   MobileUiSlice &
+  import('./slices/createEventTapHintSlice').EventTapHintSlice &
   import('./slices/createSearchSlice').SearchSlice &
   import('./slices/createRecentPdfsSlice').RecentPdfsSlice &
   import('./slices/createPdfPositionsSlice').PdfPositionsSlice &

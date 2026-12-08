@@ -78,7 +78,7 @@ describe('society events stay reduced', () => {
       'src/components/WeeklyCalendar/HeaderDayEvents.tsx',
       'src/components/WeeklyCalendar/WeeklyCalendarHeader.tsx',
       'src/components/mobile/screens/calendar/DayEventStrip.tsx',
-      'src/components/mobile/screens/calendar/WeekEventEmojiRow.tsx',
+      'src/components/mobile/screens/calendar/useWeekDayEvents.ts',
     ]);
   });
 
@@ -86,7 +86,7 @@ describe('society events stay reduced', () => {
     const files = [
       'src/utils/dayEvents.ts',
       'src/components/mobile/screens/calendar/DayEventStrip.tsx',
-      'src/components/mobile/screens/calendar/WeekEventEmojiRow.tsx',
+      'src/components/mobile/screens/calendar/useWeekDayEvents.ts',
       'src/components/mobile/sheets/DayEventsSheet.tsx',
       'src/components/CampusMap/DayEventsBody.tsx',
       'src/components/WeeklyCalendar/HeaderDayEvents.tsx',

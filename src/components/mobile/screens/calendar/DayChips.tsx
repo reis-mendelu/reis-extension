@@ -8,6 +8,8 @@ import { useSwipeSteps } from '../../primitives/useSwipeSteps';
 import { DayChip } from './DayChip';
 import { useChipLabelForm } from './useChipLabelForm';
 import { WEEK_ROW_VARS } from './weekLayout';
+import { WeekDaySlot, WeekEventHint } from './WeekDayEvents';
+import type { WeekDayEvents } from './useWeekDayEvents';
 
 export interface DayChipsProps {
   selectedIso: string;
@@ -17,15 +19,15 @@ export interface DayChipsProps {
   /**
    * The week view marks no selection and no dots: Týden is about the week, so
    * the selected day is only the week's anchor, moved by the arrows and the
-   * swipe, and the grid below already shows each day's lessons. Its chips are
-   * still controls — a tapped day opens in Den (`onOpenDay`).
+   * swipe, and the grid below already shows each day's lessons.
    */
   view?: 'day' | 'week';
   /**
-   * Týden only: a tapped day opens in Den, and Den is remembered — tapping the
-   * day is the choice to look at it (spec 2026-10-30, decision 4).
+   * Týden only: the week's society events (useWeekDayEvents). A day that has
+   * some is a control that opens them; every other Týden day is a label
+   * (RE-009: a tap on the day no longer switches to Den).
    */
-  onOpenDay?: (iso: string) => void;
+  week?: WeekDayEvents;
   /**
    * Týden only: each chip's `min-width`, the same as its column's below, so a
    * day widened for a clash keeps its chip over it (weekLayout's weekColumnMinWidths).
@@ -37,31 +39,23 @@ export interface DayChipsProps {
  * Five weekday chips (Mon–Fri) plus the arrows that move a week at a time —
  * the phone's whole day/week switcher.
  *
- * The week is derived from the SELECTED day, not from a stored anchor — see
- * `utils/mobile/weekDays`, which now owns that arithmetic because the screen
- * header labels the same week and the two must not compute it separately.
- *
- * Moving a week needs no fetch: `syncSchedule` already stores the whole
- * semester in one go, so every week the arrows can reach is already local.
+ * The week is derived from the SELECTED day (`utils/mobile/weekDays`, which
+ * the screen header shares). Moving a week needs no fetch: `syncSchedule`
+ * already stores the whole semester, so every week is already local.
  *
  * Two routes to a different week, because the old single route was a 28px
- * chevron — "switching to the next week in the calendar has a small '>' button.
- * It feels a bit unintuitive". The strip now SWIPES, which is the gesture a
- * horizontal row of days invites and the one both native calendars use, and
- * the chevrons stay as the visible affordance that teaches it.
- *
- * They stay at the two ends, flanking the strip, and only grew: collecting them
- * into one pill on the right — the desktop header's arrangement — was tried and
- * rejected outright. On a phone the arrow on the side you are heading towards
- * is the arrow you reach for, and a pill breaks that mapping for the sake of a
- * tidier row. 44px tall now, the touch minimum the old 36px missed.
+ * chevron ("a small '>' button. It feels a bit unintuitive"): the strip
+ * SWIPES, the gesture a row of days invites, and the chevrons stay as the
+ * visible affordance that teaches it. They flank the strip: collecting them
+ * into one pill on the right was tried and rejected, since on a phone the
+ * arrow on the side you are heading towards is the one you reach for.
  */
 export function DayChips({
   selectedIso,
   onSelect,
   lessonDates,
   view = 'day',
-  onOpenDay,
+  week,
   columnMinWidths,
 }: DayChipsProps) {
   const { t, language } = useTranslation();
@@ -71,9 +65,9 @@ export function DayChips({
   const todayIso = toIso(useAppStore((s) => s.now));
   const eventDays = useEventStartDays();
   const days = weekDays(selectedIso, lessonDates, todayIso, eventDays);
-  // Týden with the event row under it (WeekEventEmojiRow renders exactly when
-  // there is a visible event): no slot and no padding under the chips, so the
-  // emoji sit right under the day's name. The holiday word moves to that row.
+  // Týden with events anywhere in the feed: each chip carries its day's pill
+  // (or a holiday's word) under its name, 4px down (WeekDaySlot), and loses
+  // the slot it has otherwise.
   const tight = view === 'week' && eventDays.size > 0;
 
   const elementRef = useRef<HTMLDivElement>(null);
@@ -104,10 +98,8 @@ export function DayChips({
       return;
     }
     strip.style.transition = 'none';
-    // Damped rather than 1:1. The strip is not a carousel — the next week does
-    // not exist beside it to be dragged into view — so following the finger
-    // exactly would promise a filmstrip that is not there. A third of the
-    // travel reads as "this is about to turn over".
+    // Damped, not 1:1: the strip is no carousel, so following the finger would
+    // promise a filmstrip that is not there. A third reads as "about to turn".
     strip.style.transform = `translateX(${px / 3}px)`;
   };
 
@@ -123,15 +115,17 @@ export function DayChips({
 
   // Was h-9 w-7 — 36x28, under the 44pt touch minimum on both axes. Same
   // place, same look, bigger target and a slightly bigger glyph.
-  // Tight, the arrows keep their 44px but stop setting the row's height: the
-  // chips are 32px then, and an arrow hangs into the empty slot the event row
-  // keeps under it.
+  // Tight, the chips carry their events under the name and are taller than an
+  // arrow, which then sits level with the day names rather than mid-chip.
   const arrowClass = `flex h-11 w-8 flex-shrink-0 items-center justify-center rounded-full text-base-content/60 active:bg-base-200 active:text-[var(--tone-primary)] ${
-    tight ? '-mb-2.5 -mt-0.5' : ''
+    tight ? '-mt-1 self-start' : ''
   }`;
 
   return (
-    <div className={`flex flex-shrink-0 items-center gap-1 px-2 pt-4 ${tight ? 'pb-0' : 'pb-2.5'}`}>
+    // Positioned: the one-time bubble hangs from it (WeekEventHint).
+    <div
+      className={`relative flex flex-shrink-0 items-center gap-1 px-2 pt-4 ${tight ? 'pb-1' : 'pb-2.5'}`}
+    >
       <button
         type="button"
         onClick={() => onSelect(stepWeek(selectedIso, -1, lessonDates, todayIso, eventDays))}
@@ -179,9 +173,13 @@ export function DayChips({
                 view === 'week' && !tight ? t('mobile.calendar.holidayShort') : undefined
               }
               tight={tight}
+              below={
+                tight ? <WeekDaySlot iso={iso} events={week?.byDay.get(iso) ?? []} /> : undefined
+              }
+              ariaLabel={week?.labelOf(iso)}
               labelForm={labelForm}
               measureForms={language === 'en'}
-              onClick={view === 'day' ? () => onSelect(iso) : onOpenDay && (() => onOpenDay(iso))}
+              onClick={view === 'day' ? () => onSelect(iso) : week?.openOf(iso)}
               minWidth={columnMinWidths?.[iso]}
             />
           );
@@ -195,6 +193,7 @@ export function DayChips({
       >
         <ChevronRight size={22} />
       </button>
+      {view === 'week' && week && <WeekEventHint week={week} />}
     </div>
   );
 }

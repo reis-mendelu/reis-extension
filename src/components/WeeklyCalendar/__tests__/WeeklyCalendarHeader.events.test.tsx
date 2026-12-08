@@ -61,6 +61,7 @@ const setEvents = (mapEvents: MapEvent[]) =>
   useAppStore.setState({
     language: 'cz',
     menu: [],
+    eventTapHintSeen: true,
     mapEvents,
     now: new Date('2026-12-07T09:00:00'),
   } as never);
@@ -74,8 +75,8 @@ describe('WeeklyCalendarHeader — society events', () => {
   it('two emoji and +N under the day, a trip on each of its days', () => {
     renderHeader();
     const tue = day('2026-12-08')!;
-    expect(tue.querySelectorAll('img')).toHaveLength(2);
-    expect(within(tue).getByTestId('header-event-more').textContent).toBe('+1');
+    expect(within(tue).getByTestId('day-events-two').querySelectorAll('img')).toHaveLength(2);
+    expect(within(tue).getByTestId('day-events-more-2').textContent).toBe('+1');
     expect(day('2026-12-09')).toBeTruthy();
     expect(day('2026-12-10')).toBeTruthy();
     expect(day('2026-12-07')).toBeUndefined();
@@ -83,7 +84,7 @@ describe('WeeklyCalendarHeader — society events', () => {
 
   it('the header grows only while there are events to show', () => {
     const { unmount } = renderHeader();
-    expect(screen.getByTestId('weekly-calendar-header').className).toContain('h-[68px]');
+    expect(screen.getByTestId('weekly-calendar-header').className).toContain('h-[72px]');
     unmount();
     setEvents([]);
     renderHeader();
@@ -123,8 +124,8 @@ describe('WeeklyCalendarHeader — society events', () => {
         onShowMap={() => (shown = true)}
       />
     );
+    // One event: its card at once (RE-009).
     fireEvent.click(day('2026-12-08')!);
-    fireEvent.click(screen.getByText('Pro Dobro Vánoc'));
     fireEvent.click(screen.getByText('Q6.06'));
     expect(shown).toBe(true);
     expect(screen.queryByTestId('header-events-popover')).toBeNull();
@@ -138,5 +139,55 @@ describe('WeeklyCalendarHeader — society events', () => {
     fireEvent.click(day('2026-12-08')!);
     fireEvent.mouseDown(document.body);
     expect(screen.queryByTestId('header-events-popover')).toBeNull();
+  });
+});
+
+/**
+ * RE-009: the whole header cell — date, name and pill — is the control, one
+ * event opens its card at once, a day without events is a plain label, and a
+ * one-time bubble says so ("Klikni", it is a mouse here).
+ */
+describe('WeeklyCalendarHeader — RE-009', () => {
+  beforeEach(() => setEvents([ice, pdv, quiz, { ...trip, date: '2026-12-10', endDate: null }]));
+
+  it('the date and the name are inside the control, on a chip-style pill', () => {
+    renderHeader();
+    const tue = day('2026-12-08')!;
+    expect(tue.textContent).toContain('8');
+    expect(tue.textContent).toContain('Úterý');
+    const pill = within(tue).getByTestId('day-events-pill');
+    expect(pill.className).toContain('bg-base-content/10');
+    expect(pill.className).toContain('group-active:');
+    expect(pill.className).not.toMatch(/primary/);
+  });
+
+  it('one event opens its card at once, with no way back to a list', () => {
+    renderHeader();
+    fireEvent.click(day('2026-12-10')!);
+    const pop = screen.getByTestId('header-events-popover');
+    expect(within(pop).getByRole('heading', { name: 'Výlet' })).toBeInTheDocument();
+    expect(within(pop).queryByLabelText('Zpět')).toBeNull();
+  });
+
+  it('a day without events is no control at all', () => {
+    renderHeader();
+    expect(day('2026-12-07')).toBeUndefined();
+    fireEvent.click(screen.getByText('Pondělí'));
+    expect(screen.queryByTestId('header-events-popover')).toBeNull();
+  });
+
+  it('the one-time bubble: shown while unseen, gone on a click or an opened day', () => {
+    useAppStore.setState({ eventTapHintSeen: false } as never);
+    const { unmount } = renderHeader();
+    expect(screen.getByTestId('event-tap-hint').textContent).toContain('Klikni a uvidíš akci');
+    fireEvent.click(screen.getByTestId('event-tap-hint'));
+    expect(screen.queryByTestId('event-tap-hint')).toBeNull();
+    expect(useAppStore.getState().eventTapHintSeen).toBe(true);
+    unmount();
+    useAppStore.setState({ eventTapHintSeen: false } as never);
+    renderHeader();
+    fireEvent.click(day('2026-12-08')!);
+    expect(screen.queryByTestId('event-tap-hint')).toBeNull();
+    expect(useAppStore.getState().eventTapHintSeen).toBe(true);
   });
 });
