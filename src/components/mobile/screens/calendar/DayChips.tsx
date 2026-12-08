@@ -6,6 +6,7 @@ import { useEventStartDays } from '../../../../hooks/useEventStartDays';
 import { toIso, toCompact, stepWeek, weekDays } from '../../../../utils/mobile/weekDays';
 import { useSwipeSteps } from '../../primitives/useSwipeSteps';
 import { DayChip } from './DayChip';
+import { useChipLabelForm } from './useChipLabelForm';
 import { WEEK_ROW_VARS } from './weekLayout';
 
 export interface DayChipsProps {
@@ -76,6 +77,13 @@ export function DayChips({
   const tight = view === 'week' && eventDays.size > 0;
 
   const elementRef = useRef<HTMLDivElement>(null);
+  // English only: "Mon 21" is 37px on a 320pt phone and 45 on a 390, where a
+  // week of seven gives a day 31 and 38.
+  const labelForm = useChipLabelForm(
+    elementRef,
+    language === 'en',
+    `${language}|${days.map(toIso).join()}`
+  );
   /**
    * Written straight to the node, never through state.
    *
@@ -171,6 +179,8 @@ export function DayChips({
                 view === 'week' && !tight ? t('mobile.calendar.holidayShort') : undefined
               }
               tight={tight}
+              labelForm={labelForm}
+              measureForms={language === 'en'}
               onClick={view === 'day' ? () => onSelect(iso) : onOpenDay && (() => onOpenDay(iso))}
               minWidth={columnMinWidths?.[iso]}
             />

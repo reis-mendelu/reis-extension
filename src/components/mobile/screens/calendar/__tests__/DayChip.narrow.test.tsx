@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { DayChip } from '../DayChip';
+import { DayChip, type DayChipProps } from '../DayChip';
 
-const chip = (locale: string, language: 'cz' | 'en') =>
+const chip = (locale: string, language: 'cz' | 'en', labelForm?: DayChipProps['labelForm']) =>
   render(
     <DayChip
       date={new Date(2026, 11, 21)}
@@ -12,32 +12,36 @@ const chip = (locale: string, language: 'cz' | 'en') =>
       isToday={false}
       hasLessons={false}
       showDot={false}
+      labelForm={labelForm}
     />
   );
 
-// A seventh of a 320pt phone is 31px. "Mon 21" at 11px is about 37, and seven
-// of them pushed the right arrow off the screen (Týden in English, 8 Dec 2026).
-describe('DayChip in a narrow column', () => {
-  it('names an English day in two letters under 46px, in three from there', () => {
+// The strip measures its labels (useChipLabelForm) and hands each chip a form.
+describe('DayChip label form', () => {
+  it('says "Mon" in full, "Mo" short, and "Mo" one size down small', () => {
+    const { unmount } = chip('en-US', 'en');
+    expect(screen.getByText('Mon')).toBeTruthy();
+    unmount();
+    const short = chip('en-US', 'en', 'short');
+    expect(screen.getByText('Mo')).toBeTruthy();
+    short.unmount();
+    chip('en-US', 'en', 'small');
+    const line = screen.getByText('Mo').closest('[data-chip-line]')!;
+    expect(line.className).toContain('max-[359px]:text-[10px]');
+  });
+
+  it('marks the line the strip measures', () => {
     chip('en-US', 'en');
-    const full = screen.getByText('Mon');
-    const short = screen.getByText('Mo');
-    expect(full.className).toContain('@[46px]:inline');
-    expect(full.className).toMatch(/(^| )hidden( |$)/);
-    expect(short.className).toContain('@[46px]:hidden');
-    expect(screen.getByRole('button').className).toContain('@container');
+    expect(screen.getByRole('button').querySelector('[data-chip-line]')).not.toBeNull();
   });
 
   it('leaves a Czech day, already two letters, as it is', () => {
-    chip('cs-CZ', 'cz');
-    expect(screen.getByText('Po').className).not.toContain('hidden');
+    chip('cs-CZ', 'cz', 'short');
+    expect(screen.getByText('Po')).toBeTruthy();
   });
 
   it('lets the chip shrink, so the strip never pushes the arrows out', () => {
     chip('en-US', 'en');
     expect(screen.getByRole('button').className).toContain('min-w-0');
-    // The strip around the chips carries min-w-0 too (DayChips): otherwise its
-    // minimum is the labels' sum, and at 390pt in English it pushed the arrow
-    // out.
   });
 });
