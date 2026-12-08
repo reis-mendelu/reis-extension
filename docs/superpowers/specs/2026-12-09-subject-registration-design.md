@@ -19,8 +19,10 @@ second the faculty opens, while reIS is open.
 
 - One screen shows the student's whole registration: what is in the arch, what is
   waiting to be sent, and what is still missing from their plan.
-- Pick from the plan (grouped the way IS groups it, by zaměření for Otevřená
-  informatika) or by searching the whole university.
+- Lead with the **requirements**: what IS says the student still needs for the next
+  semester, group by group ("chybí N"). That is the input a student cares about most.
+- Pick from those groups (for Otevřená informatika only from the student's own two
+  zaměření), or by searching the whole university.
 - Send at the opening second, with fast retries for 5 s, and show per subject what
   happened.
 - Remove a subject explicitly, wherever it is.
@@ -49,14 +51,14 @@ second the faculty opens, while reIS is open.
 | # | Decision | Source |
 | --- | --- | --- |
 | 1 | A new standalone feature, reached from a row on Předměty that exists only while a registration window is open or announced. Not part of StudyPlanPage. | Dominik 2026-12-08 |
-| 2 | **One Registrace screen** in every state: a status banner on top, then "Čeká na odeslání", then "V archu", then one bottom bar with what is still missing and **Přidat**. Results are row states on this screen, not screens of their own. | Dominik 2026-12-09 ("make it dead simple") |
-| 3 | **One Přidat screen**: a search field on top (the whole university), the student's plan below. Done returns to Registrace. | same |
+| 2 | **One Registrace screen** in every state: a status banner on top, then **"Na N. semestr potřebuješ"** (one line per requirement group from IS, with "chybí N" counting the waiting picks; each line opens Přidat at that group), then "Čeká na odeslání", then "V archu", then one bottom bar with what is still missing and **Přidat**. Results are row states on this screen, not screens of their own. | Dominik 2026-12-09 ("make it dead simple"; "requirements are the input I care about the most") |
+| 3 | **One Přidat screen, ordered by requirement:** search on top, then the groups IS sets for the semester being registered (Povinné, Povinně volitelné, Pro celé studium), each with "chybí N". Later semesters are folded below. Done returns to Registrace. | Dominik 2026-12-09 |
 | 4 | **No Naplánovat button.** Anything in "Čeká na odeslání" is scheduled. | Dominik 2026-12-09 ("I love this") |
 | 5 | Sends only while reIS is open. If reIS was closed at the opening, it sends as soon as Registrace is opened, without asking. | Dominik 2026-12-08; simplification 2026-12-09 |
 | 6 | Retry: fire at the opening second on **IS's clock** (`src/utils/serverTime.ts`); a new try every 0.4 s, at most 3 in flight, stop after **5 s**. | Dominik 2026-12-08 ("max 5 seconds") |
 | 7 | Partial success is the normal case: each subject shows its own result. A refused subject shows IS's reason and a link to the IS page. | Dominik 2026-12-08 |
 | 8 | Removal is a visible text button "Odebrat" on every row that can be removed (waiting or in the arch). Removing from the arch asks first (the place in the queue is lost); removing a waiting pick does not. Mandatory rows show a lock. | Dominik 2026-12-08 |
-| 9 | Povinně volitelné for B-OI are grouped by **zaměření**; other programmes by IS's groups. A credit minimum is shown in credits. | Dominik 2026-12-08 |
+| 9 | **Zaměření:** Povinně volitelné shows only the subjects of the student's own zaměření for that semester, tagged with the zaměření. The choice is the one Studijní plán already stores (`useZameraniPicks`, IndexedDB `subjects_zamerani_picks`; IS does not record it), so a pick in one place holds in both. A student with fewer picks than the minimum chooses first, inside the group: each zaměření with IS's description, its subjects across semesters and their failure rates. Other programmes show IS's groups; a credit minimum is shown in credits. A whole-plan group notes a subject the student is enrolled in now ("když ho uděláš, je splněno"). | Dominik 2026-12-08, 2026-12-09 |
 | 10 | No reassurance lines ("jsi přihlášený v IS"). A signed-out student gets the app's existing sign-in handling. | Dominik 2026-12-08 |
 | 11 | Both trees: phone/iPad first, then the extension. | Dominik 2026-12-09 |
 | 12 | Notifications a, b, c (below), phone and iPad only, each also a Novinky row. | Dominik 2026-12-09 |
@@ -104,9 +106,10 @@ See the mockup, rows 1–5. In short:
 
 - **Registrace** (`1b`–`1d`, `3a`–`3d`): banner (opening time / countdown / sending /
   result), "Čeká na odeslání" (or "Nepřidáno" after a refusal), "V archu" with rank and
-  limit, bottom bar ("Chybí ti 3 povinně volitelné" + Přidat).
-- **Přidat** (`2a`, `2b`, `5b`): search on top; plan groups below; a picked row is
-  tinted and its button reads "Odebrat".
+  limit, with the requirements card above them and a bottom bar (what is missing + Přidat).
+- **Přidat** (`2a`–`2c`, `5b`): search on top; then one card per requirement group
+  with "chybí N"; the zaměření chooser inside Povinně volitelné until enough are picked
+  (`2a`); later semesters folded. A picked row is tinted and its button reads "Odebrat".
 - **Remove from the arch** (`4a`): a confirm sheet.
 
 ## Notifications (phone and iPad)
