@@ -108,6 +108,10 @@ export interface MapEvent extends MendeluEvent {
   societyId: string;
   coord: [number, number] | null; // [lng, lat]
   roomCode: string | null;
+  /** A campus event held in a whole building, with no hall named: its letter
+   *  ('Q'), spolky_events.building_code. Read only on a campus event with no
+   *  room (eventBuilding). Optional so hand-built fixtures need not carry it. */
+  buildingCode?: string | null;
   /** 'tba' = the society has not said where yet: no pin, list-only. */
   venueKind: 'campus' | 'online' | 'offcampus' | 'tba';
   category: EventCategory;

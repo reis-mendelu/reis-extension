@@ -3,8 +3,10 @@ import type { EventCategory, MapEvent, PostKind } from '../../types/events';
 import type { RoomIndexEntry } from '../../types/campusMap';
 import { eventEmojiCode } from '../../data/eventEmoji';
 import { roomCodeToName } from './mapHelpers';
+import { eventBuilding } from './eventBuilding';
 
-export type Room = { code: string; name: string; coord: [number, number] };
+/** A picked hall, or a whole building (`building`: `code` is its letter, 'Q'). */
+export type Room = { code: string; name: string; coord: [number, number]; building?: boolean };
 
 /**
  * The composer's initial room, derived from the event being edited or
@@ -13,6 +15,15 @@ export type Room = { code: string; name: string; coord: [number, number] };
  * two) starts with no room picked.
  */
 export function initialRoom(source: MapEvent | null, index: RoomIndexEntry[]): Room | null {
+  const building = source ? eventBuilding(source) : null;
+  if (building) {
+    return {
+      code: building.code,
+      name: source?.location?.trim() || building.label,
+      coord: source?.coord ?? building.coord,
+      building: true,
+    };
+  }
   if (source?.venueKind !== 'campus' || !source.roomCode || !source.coord) return null;
   return {
     code: source.roomCode,
@@ -43,7 +54,11 @@ export function initialKind(source: MapEvent | null): PostKind {
  * which the composer has no field for: writing it would null a value the
  * society never saw.
  */
-export function toPatch(input: PostInput, sourceKind: PostKind = 'event') {
+export function toPatch(
+  input: PostInput,
+  sourceKind: PostKind = 'event',
+  sourceBuilding: string | null = null
+) {
   return {
     title: input.title,
     body: input.body,
@@ -54,6 +69,10 @@ export function toPatch(input: PostInput, sourceKind: PostKind = 'event') {
     time: input.time ?? null,
     venue_kind: input.venueKind,
     room_code: input.roomCode ?? null,
+    // Written when a building is involved, either way round: set, or cleared
+    // when the event moves to a room or into town. Otherwise left out, so an
+    // edit works against a database without the column.
+    ...(input.buildingCode || sourceBuilding ? { building_code: input.buildingCode ?? null } : {}),
     coord_lng: input.coordLng ?? null,
     coord_lat: input.coordLat ?? null,
     location: input.location ?? null,

@@ -17,6 +17,8 @@ interface SpolkyEventRow {
   time: string | null;
   venue_kind: string;
   room_code: string | null;
+  /** Absent until the 20261206130000 migration is applied. */
+  building_code?: string | null;
   coord_lng: number | null;
   coord_lat: number | null;
   location: string | null;
@@ -80,6 +82,7 @@ export function toMapEvent(row: SpolkyEventRow, societies: Record<string, Societ
     societyId: row.association_id,
     coord,
     roomCode: row.room_code,
+    buildingCode: row.building_code ?? null,
     venueKind: row.venue_kind as MapEvent['venueKind'],
     category: row.category as EventCategory,
     // Absent before the column existed; none either way.

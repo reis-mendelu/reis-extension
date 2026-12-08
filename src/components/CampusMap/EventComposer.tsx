@@ -113,7 +113,10 @@ export function EventComposer({ onDone }: { onDone: () => void }) {
     });
     try {
       const res = editId
-        ? await updatePost(editId, toPatch(input, initialKind(source)))
+        ? await updatePost(
+            editId,
+            toPatch(input, initialKind(source), source?.buildingCode ?? null)
+          )
         : await createPost(input, associationId, email);
       if (res.error) {
         setError(true);
