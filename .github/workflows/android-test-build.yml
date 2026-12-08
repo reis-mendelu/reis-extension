@@ -20,7 +20,7 @@ permissions:
 # Only the newest `test` matters; a build for a commit that is already
 # superseded is wasted minutes.
 concurrency:
-  group: android-test-build
+  group: android-test-build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

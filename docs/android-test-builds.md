@@ -18,9 +18,10 @@ minutes after a merge the phone can have it.
 ## Phone, once (Obtainium)
 
 1. Install **Obtainium** (github.com/ImranR98/Obtainium/releases, or F-Droid).
-2. Add app, source `https://github.com/reis-mendelu/reis-extension`.
-3. In the app's settings turn on **Include prereleases**.
-4. Settings → turn on background update checks (and unattended updates on
+2. Add app, source `https://github.com/reis-mendelu/reis-extension`. On the add
+   form, turn on **Include prereleases** _before_ tapping Add: every build is a
+   pre-release, and with the switch off Add finds nothing and creates no app.
+3. Settings → turn on background update checks (and unattended updates on
    Android 12+).
 
 After that Obtainium offers each new test build; one tap installs it.
