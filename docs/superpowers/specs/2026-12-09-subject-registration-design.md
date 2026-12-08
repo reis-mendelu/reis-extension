@@ -1,0 +1,186 @@
+# Subject registration (Registrace předmětů) – design
+
+Date: 2026-12-09. Agreed with Dominik on 2026-12-08 and 2026-12-09.
+Mockup of every state: https://claude.ai/artifact/PXi7EUYXNahG6YvdHvAafY
+IS research (fields, actions, live tests): shared Drive `Funkce/Registrace předmětů/`,
+"Registrace předmětů – výzkum IS (2026-12)". Raw HTML of every page state is Dominik's
+personal data and stays in his own Drive (`IS snímky/registrace/`).
+
+## Why
+
+Once a semester every student builds next semester's **arch** in IS (`registrace.pl`).
+The arch is a **queue**: each row has an insert time and a rank (`Pořadí 22/40`), and
+for a subject with a limit, whoever inserts first is ahead. Faculties open an hour apart
+in the night (PEF at 2:45), so being first means being awake at 2:45 and finding your
+way around a 1990s form. reIS lets the student pick ahead and sends the picks at the
+second the faculty opens, while reIS is open.
+
+## Goals
+
+- One screen shows the student's whole registration: what is in the arch, what is
+  waiting to be sent, and what is still missing from their plan.
+- Pick from the plan (grouped the way IS groups it, by zaměření for Otevřená
+  informatika) or by searching the whole university.
+- Send at the opening second, with fast retries for 5 s, and show per subject what
+  happened.
+- Remove a subject explicitly, wherever it is.
+- Notifications that bring the student into reIS when it matters.
+
+## Non-goals (v1)
+
+- January **zápis** and schedule choice (unseen until January).
+- Favourites (the IS star), exception requests (Žádost), prerequisite detail.
+- Notifying when a rank changes.
+- Schools other than MENDELU.
+- reIS for Claude stays read-only: no registration tools there
+  (`src/test/guards/mcpStaysReadOnly.test.ts`).
+
+## Anti-goals (a failure even if it works)
+
+- Submitting IS's whole form: the page is one form, and an unfinished subject
+  (`EBC-AOS`) has a **pre-checked** box. reIS builds its own minimal POST; it never
+  submits the page's form.
+- Retrying a subject IS refused. Only "not open yet" and network failures retry.
+- A separate screen for each step. The student has two screens in total.
+- Anything sent anywhere but IS. No server takes part in sending.
+
+## Decisions
+
+| # | Decision | Source |
+| --- | --- | --- |
+| 1 | A new standalone feature, reached from a row on Předměty that exists only while a registration window is open or announced. Not part of StudyPlanPage. | Dominik 2026-12-08 |
+| 2 | **One Registrace screen** in every state: a status banner on top, then "Čeká na odeslání", then "V archu", then one bottom bar with what is still missing and **Přidat**. Results are row states on this screen, not screens of their own. | Dominik 2026-12-09 ("make it dead simple") |
+| 3 | **One Přidat screen**: a search field on top (the whole university), the student's plan below. Done returns to Registrace. | same |
+| 4 | **No Naplánovat button.** Anything in "Čeká na odeslání" is scheduled. | Dominik 2026-12-09 ("I love this") |
+| 5 | Sends only while reIS is open. If reIS was closed at the opening, it sends as soon as Registrace is opened, without asking. | Dominik 2026-12-08; simplification 2026-12-09 |
+| 6 | Retry: fire at the opening second on **IS's clock** (`src/utils/serverTime.ts`); a new try every 0.4 s, at most 3 in flight, stop after **5 s**. | Dominik 2026-12-08 ("max 5 seconds") |
+| 7 | Partial success is the normal case: each subject shows its own result. A refused subject shows IS's reason and a link to the IS page. | Dominik 2026-12-08 |
+| 8 | Removal is a visible text button "Odebrat" on every row that can be removed (waiting or in the arch). Removing from the arch asks first (the place in the queue is lost); removing a waiting pick does not. Mandatory rows show a lock. | Dominik 2026-12-08 |
+| 9 | Povinně volitelné for B-OI are grouped by **zaměření**; other programmes by IS's groups. A credit minimum is shown in credits. | Dominik 2026-12-08 |
+| 10 | No reassurance lines ("jsi přihlášený v IS"). A signed-out student gets the app's existing sign-in handling. | Dominik 2026-12-08 |
+| 11 | Both trees: phone/iPad first, then the extension. | Dominik 2026-12-09 |
+| 12 | Notifications a, b, c (below), phone and iPad only, each also a Novinky row. | Dominik 2026-12-09 |
+| 13 | During the last 15 minutes before opening, with Registrace open, the screen stays on (small native plugin). | Dominik 2026-12-09 |
+| 14 | All MENDELU faculties, since everything comes from the student's own page. Tested on PEF and CSA only. | Dominik 2026-12-09 |
+| 15 | Talk to IS in Czech only (`lang=cz`): `lang=en` changes both the messages and the arch headers. Known IS messages get reIS's own Czech and English text; an unknown refusal is shown word for word in Czech, marked "IS:". | Dominik 2026-12-09 |
+| 16 | One install-level feature counter when a send goes out, with its disclosure. | Dominik 2026-12-09 |
+
+## How it talks to IS
+
+All on `/auth/student/registrace.pl`, `application/x-www-form-urlencoded`, through
+`fetchWithAuth` (`src/api/client.ts`), so the same code works in the extension and the
+app. Common fields: `lang=cz`, `_pzu=1`, `studium`, `predane_obdobi`.
+
+| Need | Request |
+| --- | --- |
+| Windows (when each faculty opens and closes) | GET page: tables "Nyní je možné pracovat…" and "Termíny budoucích akcí › Registrace" |
+| Arch | GET page: the table whose header has "Pořadí". Mandatory rows have no `_mazane_predmety` box. |
+| What the student may register from the plan | POST `_zobraz_plan`: groups with "min. N př." / "min. N kr.", "chybí N", rows with a checkbox value `<id>:5`. Zaměření rows have no checkbox. |
+| Search | POST `_predm_vzorek=<text>`, `_predm_dohledat`, `_mezifakultni_zapis=1` |
+| Add | POST `_predm_pridat=<id>` (repeatable), `_pridat_oznacene`. The plan sends `<id>:5`, search the bare id; IS accepts both. |
+| Remove | POST `_mazane_predmety=<arch row id>`, `_odebrat_predmety` |
+
+Reading the answer to an add, per subject:
+
+- **In the arch** (row with that code and an insert time): done. Over the limit is still
+  in the arch (orange, "za limitem"), not a failure.
+- "…bude jej možné přidat od DD.MM.YYYY HH:MM." → **not yet**: retry.
+- "Předmět je již přidaný." → **done** (IS keeps the first insert time, so retries are safe).
+- Any other line `<font color=red><b>KÓD název: důvod</b></font>` → **refused**: no retry.
+- 403 / no arch table → **signed out**: stop, hand over to the app's sign-in.
+- Network error or timeout → retry within the 5 s.
+
+Facts measured on 2026-12-08: an add takes 0.9–1.4 s, a plain round trip ~0.15 s, IS's
+clock runs ~0.1 s behind the phone, and IS stamps the insert time when it processes the
+request. Prerequisites did not block adding. IS inserts the plan's mandatory subjects on
+its own before the opening (FJP and ST were in the arch on 5 December).
+
+New parsers follow the Parser Rules in CLAUDE.md. Fixtures are built from the real
+HTML with every person replaced by a made-up one.
+
+## Screens
+
+See the mockup, rows 1–5. In short:
+
+- **Registrace** (`1b`–`1d`, `3a`–`3d`): banner (opening time / countdown / sending /
+  result), "Čeká na odeslání" (or "Nepřidáno" after a refusal), "V archu" with rank and
+  limit, bottom bar ("Chybí ti 3 povinně volitelné" + Přidat).
+- **Přidat** (`2a`, `2b`, `5b`): search on top; plan groups below; a picked row is
+  tinted and its button reads "Odebrat".
+- **Remove from the arch** (`4a`): a confirm sheet.
+
+## Notifications (phone and iPad)
+
+Built on the existing model (CLAUDE.md, "Ask whether it notifies"): scheduled on the
+device from the student's data, each also a Novinky row, grouped, never repeated.
+
+| | When | Who | Text (cs) |
+| --- | --- | --- | --- |
+| a | 18:00 the day before the faculty opens | missing a required group and nothing picked | Registrace předmětů otevírá zítra · PEF otevírá ve 2:45. Vyber si předměty, odešleme je sami. |
+| b | 15 min before the opening | something in "Čeká na odeslání" | Registrace otevírá za 15 min · Otevři reIS, výběr odešleme sami. |
+| c | the day before the window closes | a required group still unmet | Registrace předmětů končí zítra · Povinně volitelné: chybí ti N. |
+
+15 minutes, not 10, because Android delivers inexactly. A tap opens Registrace.
+The extension shows the same rows in its bell.
+
+## Keeping the screen on
+
+iOS suspends the WebView once the phone locks, and nothing is sent. While Registrace is
+open and the opening is under 15 minutes away, the app keeps the screen on (iOS
+`isIdleTimerDisabled`, Android `FLAG_KEEP_SCREEN_ON`) and releases it after the send or
+when the screen closes. A new native plugin next to the others in `native/`.
+
+## Counting and privacy
+
+One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out, per
+`docs/feature-counters.md`, with its migration and the entry in
+`privacy/disclosures.ts`. Nothing about which subjects is sent anywhere.
+
+## Pieces (one PR each)
+
+1. Shared: parsers (windows, arch, plan groups, search results, add answer), the API
+   (`src/api/registration*.ts`, write actions in their own file like `examSwap.ts`), a
+   store slice. Tests from anonymised real HTML.
+2. Phone: Registrace + Přidat screens, the Předměty row, the sender
+   (reusing the clock sync of `useAutoRegistration.ts`), removal, the counter.
+3. Phone: notifications a–c and their Novinky rows.
+4. Native: keep the screen on.
+5. Extension: the same two screens in the desktop tree, the bell rows.
+
+## Still unseen (check when possible, not blockers)
+
+- A successful PEF add after the opening, and the PEF rank rule (two mandatory subjects
+  inserted in the same second have different ranks).
+- What "poukázky 100" means and when they are spent.
+- More refusal wordings than "not open yet" and "already added".
+- Whether every faculty's page looks the same (two studies, FRRMS, AF).
+
+## Claude's calls (from the builder check; reversible, Dominik may veto)
+
+1. **The opening time belongs to the subject, not the student.** IS opens by the
+   subject's catalog faculty (CSA on 7 December 00:00, PEF on 9 December 2:45), and the
+   refusal names it ("Předmět je z katalogu PEF a bude jej možné přidat od …"). Each pick
+   fires at its own faculty's window from the page's window tables. A pick whose window
+   is already open is sent at once. The banner counts down to the next upcoming one.
+2. **Still missing after 5 s** (still "not yet", or the network failed): the pick stays in
+   "Čeká na odeslání" and the screen shows the "nothing sent" state (3d): Zkusit znovu
+   plus Dokončit v IS. No automatic retries after that, except the send-on-open rule
+   (decision 5).
+3. **One POST carries every pick due at that second.** Tested on 2026-12-08: a mixed add
+   returns the arch plus a refusal per subject, and the rest are added. Retries resend
+   only the picks not yet in the arch. No ordering or priority within a send in v1.
+4. **Background reads:** at most one GET of `registrace.pl` a day in sync, to learn the
+   windows (it carries the row on Předměty and notifications a–c). The plan POST
+   (`_zobraz_plan`) runs only while Registrace or Přidat is open. Notifications a and c
+   use the study plan reIS already syncs ("chybí N" per group). Nothing new runs when
+   no window is announced.
+5. **Two studies:** Registrace follows the study the app already has selected, like the
+   other screens (`studium` comes from there).
+6. **Picks live on the device that made them.** There is no server, by design. In the
+   extension one sender runs per browser (a lock across tabs). Duplicates across devices
+   are harmless ("Předmět je již přidaný." keeps the first insert time).
+
+## Left to the builder
+
+Component and file names, the store shape, how the sender is scheduled inside the app,
+and how plan groups are matched to zaměření.
