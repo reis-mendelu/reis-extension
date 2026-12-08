@@ -63,7 +63,8 @@ const ASKED_SIGNAL: Record<StoreReviewMoment, FeatureSignal> = {
 
 /** Lets the success toast land and the sheet close before the OS dialog. */
 export const ASK_DELAY_MS = 1500;
-/** The open moment first lets the home screen load and the student look at it. */
+/** The open moment first lets the home screen load and the student look at it.
+ *  It is the only wait: unlike a success moment there is no toast to let land. */
 export const ENGAGED_OPEN_DELAY_MS = 4000;
 
 const KEY = STORE_REVIEW_KEY;
@@ -106,15 +107,21 @@ export async function noteAppUsedToday(): Promise<void> {
 }
 
 /**
- * Asks a few seconds after the open, and only if reIS is still the app in
- * front: the OS shows its dialog to the foreground app only, and the ask would
- * be written down as made while nothing showed, costing 120 days.
+ * Asks a few seconds after the open. maybeAskForStoreReview checks that reIS is
+ * still the app in front at the moment it commits the ask (see there).
  */
 function scheduleOpenAsk(): void {
-  setTimeout(() => {
-    if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
-    void maybeAskForStoreReview('engaged_open');
-  }, ENGAGED_OPEN_DELAY_MS);
+  setTimeout(() => void maybeAskForStoreReview('engaged_open'), ENGAGED_OPEN_DELAY_MS);
+}
+
+/**
+ * The OS shows its dialog to the foreground app only, and an ask is written
+ * down as made while nothing showed, costing 120 days: so the open moment,
+ * which is not tied to something the student just did, asks only while reIS is
+ * in front.
+ */
+function inBackground(): boolean {
+  return typeof document !== 'undefined' && document.visibilityState !== 'visible';
 }
 
 /**
@@ -138,6 +145,9 @@ export async function maybeAskForStoreReview(moment: StoreReviewMoment): Promise
       const needsFiles = moment === 'file_reader_closed';
       const needsEngaged = moment === 'engaged_open';
       if (!state || !shouldAskForReview(state, day, { needsFiles, needsEngaged })) return false;
+      // Checked here, right before the ask is written down, and the OS is then
+      // asked with no further wait: nothing can send the app away in between.
+      if (needsEngaged && inBackground()) return false;
       // Written BEFORE the OS is asked, so a crash or a rejection cannot turn
       // into an ask on every following success.
       await IndexedDBService.set('meta', KEY, markAsked(state, day));
@@ -152,6 +162,7 @@ export async function maybeAskForStoreReview(moment: StoreReviewMoment): Promise
     logError('Mobile.storeReview', e);
     return false;
   }
+  const delay = moment === 'engaged_open' ? 0 : ASK_DELAY_MS;
   setTimeout(() => {
     void import('@capacitor-community/in-app-review')
       .then(({ InAppReview }) => InAppReview.requestReview())
@@ -163,7 +174,7 @@ export async function maybeAskForStoreReview(moment: StoreReviewMoment): Promise
       .finally(() => {
         asking = false;
       });
-  }, ASK_DELAY_MS);
+  }, delay);
   return true;
 }
 

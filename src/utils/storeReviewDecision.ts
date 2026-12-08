@@ -11,8 +11,8 @@
  * still show nothing (Apple: at most 3 times in 365 days).
  *
  * Days are Prague calendar days, `YYYY-MM-DD`, the same day the daily count
- * uses. A day count rather than a list of dates: nothing here needs to know
- * which days they were.
+ * uses. The record keeps a count of the days used, and the dates of the last
+ * ENGAGED_WINDOW_DAYS of them (`recentDays`), which only the open moment needs.
  */
 
 /** The app has been opened on at least this many different days. */
@@ -75,7 +75,14 @@ export function noteDayUsed(state: StoreReviewState | null, today: string): Stor
     };
   }
   // Today already counted, or a clock set back: count nothing.
-  if (!(daysFrom(state.lastDay, today) > 0)) return state;
+  if (!(daysFrom(state.lastDay, today) > 0)) {
+    // A record from before the dates were kept, already counted today: note
+    // today in it, so the update does not cost the first day of the window.
+    if (state.recentDays === undefined && state.lastDay === today) {
+      return { ...state, recentDays: [today] };
+    }
+    return state;
+  }
   const recentDays = [...(state.recentDays ?? []), today].filter((d) => inWindow(d, today));
   return { ...state, lastDay: today, daysUsed: state.daysUsed + 1, recentDays };
 }
