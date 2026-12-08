@@ -23,7 +23,16 @@ import type { MapEvent } from '../../types/events';
  * floating DetailPanel and the phone's sheet both still want it — there the
  * card IS the surface.
  */
-export function EventDetailCard({ event, flush = false }: { event: MapEvent; flush?: boolean }) {
+export function EventDetailCard({
+  event,
+  flush = false,
+  onShowMap,
+}: {
+  event: MapEvent;
+  flush?: boolean;
+  /** Off the map (the calendar's day list): bring the map up for a campus venue. */
+  onShowMap?: () => void;
+}) {
   const { t, language } = useTranslation();
   // A non-empty id always resolves: unknown ids get the neutral society.
   const soc = useSociety(event.societyId)!;
@@ -72,7 +81,7 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
             <CalendarDays size={13} className="shrink-0 text-base-content/70" />
             <span>{dateLabel}</span>
           </div>
-          <EventVenueLine event={event} />
+          <EventVenueLine event={event} onShowMap={onShowMap} />
         </div>
 
         <AddToCalendarButton event={event} />

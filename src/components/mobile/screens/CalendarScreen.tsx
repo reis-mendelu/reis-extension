@@ -1,5 +1,6 @@
 import { useRef, type ReactNode } from 'react';
 import { useAppStore } from '../../../store/useAppStore';
+import { useEventStartDays } from '../../../hooks/useEventStartDays';
 import { ScreenError } from '../primitives/ScreenError';
 import { RefreshButton } from '../primitives/RefreshButton';
 import { useTranslation } from '../../../hooks/useTranslation';
@@ -88,6 +89,7 @@ export function CalendarScreen() {
   const dayLessons = [...visibleSchedule, ...customLessons];
   const lessonDates = new Set(dayLessons.map((l) => l.date));
   const header = useCalendarTitle({ selectedIso, lessonDates, isAway });
+  const eventDays = useEventStartDays();
   // Leaving Týden for Den: by tapping or spreading on a day, that day; by the
   // switch, today in this week or the shown week's first lesson day. Pinching
   // in on Den is the way the other way. Every one of them is remembered
@@ -97,7 +99,7 @@ export function CalendarScreen() {
     setMobileCalendarView('day');
   };
   const switchToDen = () =>
-    setMobileSelectedDay(denLandingDay(selectedIso, lessonDates, toIso(now)));
+    setMobileSelectedDay(denLandingDay(selectedIso, lessonDates, toIso(now), eventDays));
   usePinchView({
     surfaceRef: screenRef,
     onPinchIn: view === 'day' ? () => setMobileCalendarView('week') : undefined,

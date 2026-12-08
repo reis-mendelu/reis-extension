@@ -58,12 +58,14 @@ describe('society events stay reduced', () => {
   });
 
   // The one exception to "no timetable block" (RE-006, amended 2026-12-06): Den's
-  // strip above the agenda and Týden's emoji under the day chips, nothing else.
+  // strip above the agenda and Týden's emoji under the day chips, and since
+  // 2026-12-08 the extension's emoji under each day in its week header, nothing else.
   // Any other calendar file reading the events is a block among the hours on its
   // way back, and so is a society event turned into a lesson or a custom event.
-  it('the calendar shows events only in the Den strip and the Týden emoji row', () => {
+  it('the calendar shows events only in the Den strip and the week emoji rows', () => {
     const readers = grep('useVisibleMapEvents|mapEvents|dayEvents', [
       'src/components/mobile/screens/calendar/__tests__',
+      'src/components/WeeklyCalendar/__tests__',
     ])
       .split('\n')
       .filter((l) =>
@@ -73,6 +75,8 @@ describe('society events stay reduced', () => {
       .filter((f, i, all) => all.indexOf(f) === i)
       .sort();
     expect(readers).toEqual([
+      'src/components/WeeklyCalendar/HeaderDayEvents.tsx',
+      'src/components/WeeklyCalendar/WeeklyCalendarHeader.tsx',
       'src/components/mobile/screens/calendar/DayEventStrip.tsx',
       'src/components/mobile/screens/calendar/WeekEventEmojiRow.tsx',
     ]);
@@ -80,10 +84,13 @@ describe('society events stay reduced', () => {
 
   it('a society event never becomes a lesson or a custom event in the calendar', () => {
     const files = [
-      'src/utils/mobile/dayEvents.ts',
+      'src/utils/dayEvents.ts',
       'src/components/mobile/screens/calendar/DayEventStrip.tsx',
       'src/components/mobile/screens/calendar/WeekEventEmojiRow.tsx',
       'src/components/mobile/sheets/DayEventsSheet.tsx',
+      'src/components/CampusMap/DayEventsBody.tsx',
+      'src/components/WeeklyCalendar/HeaderDayEvents.tsx',
+      'src/hooks/useEventStartDays.ts',
     ].join(' ');
     expect(
       execSync(

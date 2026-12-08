@@ -65,6 +65,7 @@ export function AppMain({
               countVisit={viewRestored}
               onPrevWeek={handlePrevWeek}
               onNextWeek={handleNextWeek}
+              onShowMap={() => setCurrentView?.('map')}
             />
           )}
           {currentView === 'exams' && <ExamPanel />}

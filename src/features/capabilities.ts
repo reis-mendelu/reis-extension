@@ -92,14 +92,12 @@ export const CAPABILITIES = {
     },
     mobile: 'present',
   },
-  /** RE-006: society events in the calendar (Den strip, Týden emoji, the day's sheet). */
-  calendarEvents: {
-    desktop: {
-      omitted:
-        "undecided: Elijah's brief of 2026-12-05 (mockups m5/m6) named the phone's Den and Týden only; the extension's campus map and its Akce list are a click from its calendar (src/test/guards/desktopHasNoCalendarEvents.test.ts).",
-    },
-    mobile: 'present',
-  },
+  /**
+   * RE-006: society events in the calendar. Phone: the Den strip, the Týden
+   * emoji and the day's sheet. Extension: the emoji under each day in the week
+   * header and the day's popover (src/test/guards/calendarEventsOnBothTrees.test.ts).
+   */
+  calendarEvents: { desktop: 'present', mobile: 'present' },
   /** A control, not a surface: no sheet or view names it. */
   showOnMap: {
     desktop: {

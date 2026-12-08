@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from '../../../../hooks/useTranslation';
 import { useAppStore } from '../../../../store/useAppStore';
+import { useEventStartDays } from '../../../../hooks/useEventStartDays';
 import { toIso, toCompact, stepWeek, weekDays } from '../../../../utils/mobile/weekDays';
 import { useSwipeSteps } from '../../primitives/useSwipeSteps';
 import { DayChip } from './DayChip';
@@ -67,7 +68,12 @@ export function DayChips({
   // The store's clock, as the week grid's now-line reads it: the pulse moves it,
   // so the mark crosses midnight in an app left open.
   const todayIso = toIso(useAppStore((s) => s.now));
-  const days = weekDays(selectedIso, lessonDates, todayIso);
+  const eventDays = useEventStartDays();
+  const days = weekDays(selectedIso, lessonDates, todayIso, eventDays);
+  // Týden with the event row under it (WeekEventEmojiRow renders exactly when
+  // there is a visible event): no slot and no padding under the chips, so the
+  // emoji sit right under the day's name. The holiday word moves to that row.
+  const tight = view === 'week' && eventDays.size > 0;
 
   const elementRef = useRef<HTMLDivElement>(null);
   /**
@@ -102,21 +108,25 @@ export function DayChips({
     onMove: setOffset,
     onEnd: (steps) => {
       setOffset(null);
-      if (steps !== 0) onSelect(stepWeek(selectedIso, steps, lessonDates, todayIso));
+      if (steps !== 0) onSelect(stepWeek(selectedIso, steps, lessonDates, todayIso, eventDays));
     },
     onCancel: () => setOffset(null),
   });
 
   // Was h-9 w-7 — 36x28, under the 44pt touch minimum on both axes. Same
   // place, same look, bigger target and a slightly bigger glyph.
-  const arrowClass =
-    'flex h-11 w-8 flex-shrink-0 items-center justify-center rounded-full text-base-content/60 active:bg-base-200 active:text-[var(--tone-primary)]';
+  // Tight, the arrows keep their 44px but stop setting the row's height: the
+  // chips are 32px then, and an arrow hangs into the empty slot the event row
+  // keeps under it.
+  const arrowClass = `flex h-11 w-8 flex-shrink-0 items-center justify-center rounded-full text-base-content/60 active:bg-base-200 active:text-[var(--tone-primary)] ${
+    tight ? '-mb-2.5 -mt-0.5' : ''
+  }`;
 
   return (
-    <div className="flex flex-shrink-0 items-center gap-1 px-2 pb-2.5 pt-4">
+    <div className={`flex flex-shrink-0 items-center gap-1 px-2 pt-4 ${tight ? 'pb-0' : 'pb-2.5'}`}>
       <button
         type="button"
-        onClick={() => onSelect(stepWeek(selectedIso, -1, lessonDates, todayIso))}
+        onClick={() => onSelect(stepWeek(selectedIso, -1, lessonDates, todayIso, eventDays))}
         aria-label={t('mobile.calendar.prevWeek')}
         className={arrowClass}
       >
@@ -157,7 +167,10 @@ export function DayChips({
               isToday={iso === todayIso}
               hasLessons={lessonDates.has(toCompact(iso))}
               showDot={view === 'day'}
-              holidayWord={view === 'week' ? t('mobile.calendar.holidayShort') : undefined}
+              holidayWord={
+                view === 'week' && !tight ? t('mobile.calendar.holidayShort') : undefined
+              }
+              tight={tight}
               onClick={view === 'day' ? () => onSelect(iso) : onOpenDay && (() => onOpenDay(iso))}
               minWidth={columnMinWidths?.[iso]}
             />
@@ -166,7 +179,7 @@ export function DayChips({
       </div>
       <button
         type="button"
-        onClick={() => onSelect(stepWeek(selectedIso, 1, lessonDates, todayIso))}
+        onClick={() => onSelect(stepWeek(selectedIso, 1, lessonDates, todayIso, eventDays))}
         aria-label={t('mobile.calendar.nextWeek')}
         className={arrowClass}
       >
