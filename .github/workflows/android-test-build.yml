@@ -1,0 +1,111 @@
+name: Android test build
+
+# Every push to `test` builds the signed release APK (the same artifact
+# `npm run android:push` installs) and publishes it as a GitHub *pre-release*
+# named "Test build <sha>". The phone picks it up with Obtainium, no cable:
+# docs/android-test-builds.md.
+#
+# It signs with the upload key, the one the sideloaded phone already carries, so
+# it updates in place and keeps the login. It is never a Play upload: ship.yml
+# stays the only path to a store.
+
+on:
+  push:
+    branches: [test]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Only the newest `test` matters; a build for a commit that is already
+# superseded is wasted minutes.
+concurrency:
+  group: android-test-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: Signed APK -> pre-release
+    # A manual run from another branch would publish that code as the newest
+    # "test build". Only `test` may.
+    if: github.ref == 'refs/heads/test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Dependency scripts run below (npm ci, Gradle): no stored git token
+          # for them to find. The release step passes its own token.
+          persist-credentials: false
+      - name: Check secrets
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          missing=""
+          for v in ANDROID_KEYSTORE_B64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS; do
+            [ -n "${!v:-}" ] || missing="$missing $v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing. See docs/release-pipeline.md."
+            exit 1
+          fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm ci
+      - name: Name the build
+        id: build
+        run: |
+          short="$(git rev-parse --short=7 HEAD)"
+          echo "short=$short" >> "$GITHUB_OUTPUT"
+          echo "REIS_VERSION_SUFFIX=-test.$short" >> "$GITHUB_ENV"
+      - name: Build the signed APK
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          REIS_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          REIS_KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          REIS_KEYSTORE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          export REIS_KEYSTORE_FILE="$RUNNER_TEMP/upload.jks"
+          node scripts/android-release.mjs apk
+          cp android/app/build/outputs/apk/release/app-release.apk \
+            "$RUNNER_TEMP/reis-test-${{ steps.build.outputs.short }}.apk"
+      - name: Publish the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHORT: ${{ steps.build.outputs.short }}
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          tag="test-android-$SHORT"
+          # A re-run of a commit that already has its release (a retry, or a
+          # manual dispatch) replaces the APK instead of failing on the tag.
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" "$RUNNER_TEMP/reis-test-$SHORT.apk" \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" "$RUNNER_TEMP/reis-test-$SHORT.apk" \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --title "Test build $SHORT" \
+              --notes "reIS ${version}-test.${SHORT}, built from \`test\` at ${GITHUB_SHA}. Signed with the upload key, installs over the existing reIS. Not a store release."
+          fi
+      - name: Keep only the five newest test builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 100 \
+            --json tagName,createdAt \
+            --jq '[.[] | select(.tagName | startswith("test-android-"))] | sort_by(.createdAt) | reverse | .[5:] | .[].tagName' \
+            | while read -r old; do
+                gh release delete "$old" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag
+              done
