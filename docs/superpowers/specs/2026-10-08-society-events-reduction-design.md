@@ -31,8 +31,12 @@ Production numbers, 2026-10-08:
     +N) under each day's chip in Týden. A tap opens the day's events in a sheet over the
     calendar. Never a block among the hours, never written to the student's own calendar
     entries, and still no RSVP, count, follow or reminder.
-    `src/test/guards/societyEventsStayReduced.test.ts` pins where they may appear. The
-    extension's calendar does not show them (`desktopHasNoCalendarEvents.test.ts`).
+    `src/test/guards/societyEventsStayReduced.test.ts` pins where they may appear.
+  - **Amended 2026-12-08 (Elijah 8. 12.):** the extension's week shows them by the same
+    rule: up to two emoji (then +N) under each day's name in the header, a click opening
+    the day's list and from it the card in a popover under the header. Nothing among the
+    hours. Phone and extension share the list and card (`DayEventsBody`);
+    `calendarEventsOnBothTrees.test.ts` pins both halves.
 - **Novinky lists events from the next 7 days** that pass the audience rule, with no follow filter. The unread badge stays. Taps cluster in the week before an event (see the data below). Impersonation applies to Novinky as well.
 - **The card shows:** logo, title, "Pořádá X", description, date and time, category, place, and the Instagram or more-info link.
 - **Profile has no Spolky section.**

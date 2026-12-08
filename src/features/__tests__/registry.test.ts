@@ -100,17 +100,18 @@ describe('the registry', () => {
   // The open questions for Dominik. Settling one changes this list on purpose.
   it('pins the undecided cases', () => {
     const undecided = reasons().filter((r) => r.startsWith('undecided:'));
-    expect(undecided).toHaveLength(3);
-    // RE-006: the extension's calendar without society events, until Elijah says.
-    expect(CAPABILITIES.calendarEvents.desktop).toMatchObject({
-      omitted: expect.stringMatching(/^undecided:/),
-    });
+    expect(undecided).toHaveLength(2);
     expect(DESKTOP_VIEW_CAPABILITY.settings).toMatchObject({
       unrendered: expect.stringMatching(/^undecided:/),
     });
     expect(DESKTOP_VIEW_CAPABILITY['timeline-demo']).toMatchObject({
       unrendered: expect.stringMatching(/^undecided:/),
     });
+  });
+
+  // Settled 2026-12-08 (Elijah): the extension's week shows society events too.
+  it('shows society events in the calendar on both trees', () => {
+    expect(CAPABILITIES.calendarEvents).toEqual({ desktop: 'present', mobile: 'present' });
   });
 
   // Settled 2026-11-15: a person's photo enlarges in the extension too (PR 699).
