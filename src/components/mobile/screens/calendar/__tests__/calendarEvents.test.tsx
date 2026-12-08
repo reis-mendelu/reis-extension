@@ -3,6 +3,7 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 import { useAppStore } from '../../../../../store/useAppStore';
 import { DayEventStrip } from '../DayEventStrip';
 import { WeekEventEmojiRow } from '../WeekEventEmojiRow';
+import { DayChips } from '../DayChips';
 import { DayEventsSheet } from '../../../sheets/DayEventsSheet';
 import type { MapEvent } from '../../../../../types/events';
 
@@ -116,7 +117,8 @@ describe('Týden emoji row', () => {
     setEvents([pdv]);
     render(<WeekEventEmojiRow {...props} />);
     const row = screen.getByTestId('week-event-row');
-    expect(row.className).toContain('h-8');
+    // 18px, straight under the chips (Elijah 8. 12.: the gap was 33px).
+    expect(row.className).toContain('h-[18px]');
     // Five weekdays: one button, four empty slots of the same flex share.
     expect(row.querySelectorAll('[data-testid="week-event-day"]')).toHaveLength(1);
     expect(row.lastElementChild?.previousElementSibling?.children).toHaveLength(5);
@@ -134,7 +136,7 @@ describe('Týden emoji row', () => {
   // Elijah 8. 12.: by the column's width, not the day count. Both layouts are
   // rendered and the cell's container query picks one, so a wide iPad week of
   // seven keeps two emoji and a narrow phone one shows one and the count.
-  it('renders both layouts: two emoji and a badge, or one and the count beside it', () => {
+  it('renders both layouts: two emoji and a count, or one and the count beside it', () => {
     const quiz = ev({ id: 'quiz', title: 'Kvíz', time: '19:00', emoji: '2753' });
     setEvents([pdv, ice, quiz]);
     render(<WeekEventEmojiRow {...props} />);
@@ -144,12 +146,47 @@ describe('Týden emoji row', () => {
     expect(tue.className).toContain('@container');
     const two = within(tue).getByTestId('week-event-two');
     const one = within(tue).getByTestId('week-event-one');
-    expect(two.className).toContain('@[38px]:flex');
-    expect(one.className).toContain('@[38px]:hidden');
+    expect(two.className).toContain('@[44px]:flex');
+    expect(one.className).toContain('@[44px]:hidden');
     expect(two.querySelectorAll('img')).toHaveLength(2);
-    expect(within(two).getByTestId('week-event-more').textContent).toBe('+1');
+    const more = within(two).getByTestId('week-event-more');
+    expect(more.textContent).toBe('+1');
     expect(one.querySelectorAll('img')).toHaveLength(1);
     expect(one.textContent).toBe('+2');
+    // Grey text, not a lime pill: lime in the calendar is today (Elijah 8. 12.).
+    for (const count of [more, one.querySelector('span')!]) {
+      expect(count.className).toContain('text-base-content/70');
+      expect(count.className).not.toMatch(/bg-primary|text-primary-content/);
+    }
+  });
+
+  // The chips lose their holiday slot when this row is there, so a holiday
+  // without events says its word here instead.
+  it('says "svátek" on a holiday without events', () => {
+    const xmas = ev({ id: 'xmas', title: 'Vánoční trh', date: '2026-12-21', emoji: '1f384' });
+    setEvents([xmas]);
+    render(<WeekEventEmojiRow {...props} selectedIso="2026-12-21" />);
+    const holidays = screen
+      .getAllByTestId('week-event-holiday')
+      .filter((h) => h.textContent !== '');
+    expect(holidays).toHaveLength(2); // Thursday 24 and Friday 25 December
+  });
+
+  // Elijah 8. 12.: the emoji 4–6px under the day's name. With the row there
+  // the chips keep no slot and no padding under them; without it, as before.
+  it('the week chips drop their bottom slot only when the row is there', () => {
+    const slotOf = () =>
+      screen.getByRole('button', { name: /\b9\b/ }).querySelectorAll(':scope > span').length;
+    const chips = (
+      <DayChips selectedIso="2026-12-08" onSelect={() => {}} lessonDates={new Set()} view="week" />
+    );
+    const { unmount } = render(chips);
+    expect(slotOf()).toBe(1);
+    expect(screen.getByRole('button', { name: /\b9\b/ }).className).toContain('pb-0');
+    unmount();
+    setEvents([]);
+    render(chips);
+    expect(slotOf()).toBe(2);
   });
 
   it('no row at all when there are no events anywhere', () => {

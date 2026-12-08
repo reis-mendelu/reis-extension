@@ -3,6 +3,7 @@ import { ChevronLeft, X } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { eventEmojiSrc } from '../../data/eventEmoji';
 import { DayEventsBody } from '../CampusMap/DayEventsBody';
+import { EventMoreCount } from '../CampusMap/EventMoreCount';
 import { dayEventsTitle } from '../../utils/dayEvents';
 import type { MapEvent } from '../../types/events';
 
@@ -61,7 +62,7 @@ export function HeaderDayEvents({
     };
   }, [isOpen]);
 
-  if (events.length === 0) return <div className="h-6" />;
+  if (events.length === 0) return <div className="h-[22px]" />;
   const more = events.length - MAX_EMOJI;
 
   return (
@@ -75,24 +76,16 @@ export function HeaderDayEvents({
         aria-label={t('mobile.calendar.eventsOnCount', { n: events.length })}
         aria-expanded={isOpen}
         title={t('mobile.calendar.eventsOnCount', { n: events.length })}
-        className={`mx-auto flex h-6 items-center rounded-md px-1.5 transition-colors ${
+        className={`mx-auto flex h-[22px] items-center rounded-md px-1.5 transition-colors ${
           isOpen ? 'bg-primary/10' : 'hover:bg-base-content/10'
         }`}
       >
-        {/* "+N" beside the pictures, not a badge on them as on the phone: a
-            desktop column is wide enough, and a badge reached into the name. */}
+        {/* "+N" after the pictures in grey, the phone's look (EventMoreCount). */}
         <span className="flex items-center gap-0.5">
           {events.slice(0, MAX_EMOJI).map((e) => (
             <img key={e.id} src={eventEmojiSrc(e)} alt="" className="h-[18px] w-[18px]" />
           ))}
-          {more > 0 && (
-            <span
-              data-testid="header-event-more"
-              className="ml-0.5 rounded-full bg-primary px-1 text-[10px] font-bold leading-[14px] text-primary-content"
-            >
-              +{more}
-            </span>
-          )}
+          <EventMoreCount n={more} testId="header-event-more" />
         </span>
       </button>
 

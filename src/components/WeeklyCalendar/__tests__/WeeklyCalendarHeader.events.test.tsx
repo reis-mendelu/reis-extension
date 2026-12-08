@@ -83,7 +83,7 @@ describe('WeeklyCalendarHeader — society events', () => {
 
   it('the header grows only while there are events to show', () => {
     const { unmount } = renderHeader();
-    expect(screen.getByTestId('weekly-calendar-header').className).toContain('h-[72px]');
+    expect(screen.getByTestId('weekly-calendar-header').className).toContain('h-[68px]');
     unmount();
     setEvents([]);
     renderHeader();

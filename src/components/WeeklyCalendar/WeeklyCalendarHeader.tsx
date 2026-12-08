@@ -59,7 +59,7 @@ export function WeeklyCalendarHeader({
 
   return (
     <div
-      className={`relative z-20 flex border-b border-base-300 bg-base-100 flex-shrink-0 ${showEvents ? 'h-[72px]' : 'h-[48px]'}`}
+      className={`relative z-20 flex border-b border-base-300 bg-base-100 flex-shrink-0 ${showEvents ? 'h-[68px]' : 'h-[48px]'}`}
       data-testid="weekly-calendar-header"
     >
       {/* The corner above the hours never holds a day or a lesson, which is

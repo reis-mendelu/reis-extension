@@ -2,45 +2,38 @@ import { useAppStore } from '../../../../store/useAppStore';
 import { useTranslation } from '../../../../hooks/useTranslation';
 import { useVisibleMapEvents } from '../../../../hooks/useVisibleMapEvents';
 import { eventEmojiSrc } from '../../../../data/eventEmoji';
+import { getCzechHoliday } from '../../../../utils/holidays';
 import { toIso, weekDays } from '../../../../utils/mobile/weekDays';
 import { eventsOnDay, eventStartDays } from '../../../../utils/dayEvents';
 import { WEEK_ROW_VARS } from './weekLayout';
+import { EventMoreCount } from '../../../CampusMap/EventMoreCount';
 import type { MapEvent } from '../../../../types/events';
 
-/** Two pictures and then a count: a third emoji no longer fits a 42px column. */
+/** Two pictures and then a count: a third emoji no longer fits a 44px column. */
 const MAX_EMOJI = 2;
 
 /**
- * Two emoji and a "+N" badge on them. 18px from a 46px column up (2 × 18 + the
- * padding), 14px between 38 and 46: two 14px emoji with their padding are 38px.
- * Below 38 (a week of six or seven on a 320pt phone) the row shows one picture
- * instead, see below. The badge hugs the pictures, not the cell: on an iPad a
- * column is 145px wide and a corner badge drifted away.
+ * The pictures and the "+N" on one line, the count after them in grey
+ * (`EventMoreCount`), never a badge on them. Which line a cell shows is its
+ * own width (`@container`), not the number of days:
+ *  - under 44px (a week of six or seven on a 320pt phone): one 14px picture
+ *    and the rest as a count, 14 + 2 + "+12" fits a 31px column;
+ *  - 44px up: two pictures, 14px, 18px from 56px (a 390pt phone's five, an
+ *    iPad), then the count: 2 x 18 + "+9" with the gaps is 52px.
  */
-function EmojiPair({ events }: { events: MapEvent[] }) {
-  const more = events.length - MAX_EMOJI;
+function EmojiLine({ events, max }: { events: MapEvent[]; max: number }) {
   return (
-    <span className="relative flex items-center gap-0.5 px-1">
-      {events.slice(0, MAX_EMOJI).map((e) => (
+    <>
+      {events.slice(0, max).map((e) => (
         <img
           key={e.id}
           src={eventEmojiSrc(e)}
           alt=""
-          className="h-[14px] w-[14px] flex-shrink-0 @[46px]:h-[18px] @[46px]:w-[18px]"
+          className="h-[14px] w-[14px] flex-shrink-0 @[56px]:h-[18px] @[56px]:w-[18px]"
         />
       ))}
-      {/* A badge on the pictures, not a third thing beside them: two 18px
-          emoji and "+3" are 52px, wider than a 42px column on a 320pt phone,
-          and the brief forbids anything cut off. */}
-      {more > 0 && (
-        <span
-          data-testid="week-event-more"
-          className="absolute -top-2 right-0 rounded-full bg-primary px-1 text-[10px] font-bold leading-[14px] text-primary-content @[46px]:-right-1.5"
-        >
-          +{more}
-        </span>
-      )}
-    </span>
+      <EventMoreCount n={events.length - max} testId={max === 1 ? undefined : 'week-event-more'} />
+    </>
   );
 }
 
@@ -72,7 +65,7 @@ export function WeekEventEmojiRow({
   lessonDates,
   columnMinWidths,
 }: WeekEventEmojiRowProps) {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const pushSheet = useAppStore((s) => s.pushSheet);
   const todayIso = toIso(useAppStore((s) => s.now));
   const visible = useVisibleMapEvents();
@@ -80,8 +73,14 @@ export function WeekEventEmojiRow({
   const days = weekDays(selectedIso, lessonDates, todayIso, eventStartDays(visible)).map(toIso);
   return (
     // DayChips' box model exactly — px-2, a w-8 slot for each arrow, gap-1 —
-    // so each cell sits under its chip and over its column.
-    <div data-testid="week-event-row" className="flex h-8 flex-shrink-0 items-center gap-1 px-2">
+    // so each cell sits under its chip and over its column. 18px, the larger
+    // picture, and straight under the chips (DayChips' `tight`): the pictures
+    // sit 4–6px under the day's name and the grid starts under them (Elijah
+    // 8. 12.: the gap was 33px). One height in every week, events or not.
+    <div
+      data-testid="week-event-row"
+      className="flex h-[18px] flex-shrink-0 items-start gap-1 px-2"
+    >
       <span aria-hidden className="w-8 flex-shrink-0" />
       <div className={`flex h-full flex-1 gap-[var(--wk-gap)] ${WEEK_ROW_VARS}`}>
         {days.map((iso) => {
@@ -89,7 +88,19 @@ export function WeekEventEmojiRow({
           const minWidth = columnMinWidths[iso];
           if (events.length === 0)
             return (
-              <span key={iso} className="flex-1" style={minWidth ? { minWidth } : undefined} />
+              // A holiday's word moves here from the chip: with this row the
+              // chips have no slot of their own (DayChips' `tight`). A holiday
+              // that also has events shows them; its column stays washed red.
+              <span
+                key={iso}
+                data-testid="week-event-holiday"
+                className="flex-1 text-center text-[10px] font-medium leading-[14px] text-[var(--tone-error)]"
+                style={minWidth ? { minWidth } : undefined}
+              >
+                {getCzechHoliday(new Date(`${iso}T00:00:00`), language === 'en' ? 'en' : 'cz')
+                  ? t('mobile.calendar.holidayShort')
+                  : null}
+              </span>
             );
           return (
             <button
@@ -100,32 +111,24 @@ export function WeekEventEmojiRow({
               onClick={() => pushSheet({ kind: 'dayEvents', dayIso: iso })}
               aria-label={t('mobile.calendar.eventsOnCount', { n: events.length })}
               style={minWidth ? { minWidth } : undefined}
-              className="@container flex h-full min-w-0 flex-1 items-center justify-center rounded-lg active:bg-base-content/10"
+              // The row is 18px; the tap reaches 6px further each way (the
+              // chips' and the grid's empty edges), so the target is 30px.
+              className="@container relative z-[1] flex h-full min-w-0 flex-1 items-start justify-center rounded-md before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-[''] active:bg-base-content/10"
             >
-              {/* Two pictures and a badge where the column is at least 38px
-                  wide, one picture with the count under it where it is not
+              {/* Both lines are rendered; the cell's own width picks one
                   (Elijah 8. 12.: by the column's width, not the day count, so
-                  a wide iPad week of seven keeps two). Both are rendered; the
-                  cell's own width picks one (`@container`). */}
-              <span data-testid="week-event-two" className="hidden @[38px]:flex">
-                <EmojiPair events={events} />
+                  a wide iPad week of seven keeps two). */}
+              <span
+                data-testid="week-event-two"
+                className="hidden items-center gap-0.5 @[44px]:flex"
+              >
+                <EmojiLine events={events} max={MAX_EMOJI} />
               </span>
               <span
                 data-testid="week-event-one"
-                // The count UNDER the picture: a seventh of a 320pt phone is
-                // 31px, and emoji and count side by side are 34.
-                className="flex flex-col items-center gap-px @[38px]:hidden"
+                className="flex items-center gap-0.5 @[44px]:hidden"
               >
-                <img
-                  src={eventEmojiSrc(events[0]!)}
-                  alt=""
-                  className="h-[14px] w-[14px] flex-shrink-0"
-                />
-                {events.length > 1 && (
-                  <span className="rounded-full bg-primary px-1 text-[9px] font-bold leading-[12px] text-primary-content">
-                    +{events.length - 1}
-                  </span>
-                )}
+                <EmojiLine events={events} max={1} />
               </span>
             </button>
           );
