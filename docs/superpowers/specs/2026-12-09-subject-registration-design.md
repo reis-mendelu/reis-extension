@@ -112,6 +112,27 @@ See the mockup, rows 1–5. In short:
   (`2a`); later semesters folded. A picked row is tinted and its button reads "Odebrat".
 - **Remove from the arch** (`4a`): a confirm sheet.
 
+### Requirement shapes (mockup rows 5–6)
+
+Přidat draws one card per group IS sets for the semester, whatever the programme. From the
+reis-scraper export (ZS 2026/27, 90 plans, 224 spring semesters): 138 have compulsory
+subjects only, 36 one group with a minimum in subjects, 35 one group with a minimum in
+credits, and the rest combine two groups (two credit groups, credits plus subjects, two
+subject groups, or an optional group with no minimum). The cards follow from that:
+
+- **Compulsory only:** one line "v archu" and "Na N. semestr ti nic nechybí"; search for extras.
+- **Minimum in subjects:** "chybí N"; **minimum in credits:** "chybí N kr." with a bar.
+- **A large group** (B-AII 19 subjects, B-METS 51): a search inside the group and the first six.
+  B-METS lists most subjects twice (Czech and "v AJ"): shown once, with a language switch.
+- **A language group** (B-METS "min. 1 př." of 18): chips per language.
+- **Optional with no minimum** (N-SNBD): "nepovinné", never counted as missing.
+- Recognised exchange placeholders (`EXA-UP*`, 999 kr.) are hidden.
+- An English programme (N-OIA) gets the whole screen in English (reIS's text).
+
+The export holds no whole-plan groups and no zaměření; those come only from the live
+`_zobraz_plan` answer, as on B-OI.
+
+
 ## Notifications (phone and iPad)
 
 Built on the existing model (CLAUDE.md, "Ask whether it notifies"): scheduled on the
