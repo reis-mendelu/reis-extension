@@ -170,6 +170,8 @@ describe('Týden emoji row', () => {
       .getAllByTestId('week-event-holiday')
       .filter((h) => h.textContent !== '');
     expect(holidays).toHaveLength(2); // Thursday 24 and Friday 25 December
+    // "holiday" at 10px is 35px, a seventh of a 320pt phone is 31.
+    expect(holidays[0]!.className).toContain('max-[359px]:text-[9px]');
   });
 
   // Elijah 8. 12.: the emoji 4–6px under the day's name. With the row there

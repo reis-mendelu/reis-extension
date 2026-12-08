@@ -94,7 +94,10 @@ export function WeekEventEmojiRow({
               <span
                 key={iso}
                 data-testid="week-event-holiday"
-                className="flex-1 text-center text-[10px] font-medium leading-[14px] text-[var(--tone-error)]"
+                // 9px and tight below 360pt: "holiday" at 10px is 35px, wider
+                // than a seventh of a 320pt phone (31px). A flex box centres
+                // whatever is left over both ways instead of to the right.
+                className="flex flex-1 justify-center whitespace-nowrap text-[10px] font-medium leading-[14px] text-[var(--tone-error)] max-[359px]:text-[9px] max-[359px]:tracking-tight"
                 style={minWidth ? { minWidth } : undefined}
               >
                 {getCzechHoliday(new Date(`${iso}T00:00:00`), language === 'en' ? 'en' : 'cz')
