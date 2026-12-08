@@ -123,7 +123,7 @@ subject groups, or an optional group with no minimum). The cards follow from tha
 - **Compulsory only:** one line "v archu" and "Na N. semestr ti nic nechybí"; search for extras.
 - **Minimum in subjects:** "chybí N"; **minimum in credits:** "chybí N kr." with a bar.
 - **A large group** (B-AII 19 subjects, B-METS 51): a search inside the group and the first six.
-  B-METS lists most subjects twice (Czech and "v AJ"): shown once, with a language switch.
+  B-METS lists most subjects twice (Czech and "v AJ"): shown once, in the version that matches the student's reIS language.
 - **A language group** (B-METS "min. 1 př." of 18): chips per language.
 - **Optional with no minimum** (N-SNBD): "nepovinné", never counted as missing.
 - Recognised exchange placeholders (`EXA-UP*`, 999 kr.) are hidden.
