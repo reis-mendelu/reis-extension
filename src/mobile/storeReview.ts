@@ -8,6 +8,8 @@ import { IndexedDBService, STORE_REVIEW_KEY } from '../services/storage/IndexedD
 import {
   markAsked,
   noteDayUsed,
+  engagedDays,
+  ENGAGED_DAYS,
   filesToCredit,
   noteFilesOpened,
   shouldAskForReview,
@@ -42,16 +44,27 @@ export const STORE_REVIEW_MOMENTS = {
    * send the student into another app, where an ask would be wasted.
    */
   file_reader_closed: true,
+  /**
+   * The first open of a day on which the student has used reIS on 3 different
+   * days within the last 7 (noteAppUsedToday). Added 2026-12-08 because the
+   * exam and file moments reach few students; this one reaches everyone who
+   * comes back regularly. Not tied to something the student just did, so it
+   * waits for the home screen and for the app to still be in front.
+   */
+  engaged_open: true,
 } as const;
 export type StoreReviewMoment = keyof typeof STORE_REVIEW_MOMENTS;
 
 const ASKED_SIGNAL: Record<StoreReviewMoment, FeatureSignal> = {
   exam_registered: 'store_review_asked_exam',
   file_reader_closed: 'store_review_asked_file',
+  engaged_open: 'store_review_asked_open',
 };
 
 /** Lets the success toast land and the sheet close before the OS dialog. */
 export const ASK_DELAY_MS = 1500;
+/** The open moment first lets the home screen load and the student look at it. */
+export const ENGAGED_OPEN_DELAY_MS = 4000;
 
 const KEY = STORE_REVIEW_KEY;
 
@@ -80,12 +93,28 @@ export async function noteAppUsedToday(): Promise<void> {
     await serially(async () => {
       const before = await read();
       const after = noteDayUsed(before, today());
-      if (after !== before) await IndexedDBService.set('meta', KEY, after);
+      if (after !== before) {
+        await IndexedDBService.set('meta', KEY, after);
+        // A new day, and the first open of it: the one chance of the open moment.
+        if (engagedDays(after, today()) >= ENGAGED_DAYS) scheduleOpenAsk();
+      }
     });
     await sendUnreportedAsk();
   } catch (e) {
     logError('Mobile.storeReview.noteDay', e);
   }
+}
+
+/**
+ * Asks a few seconds after the open, and only if reIS is still the app in
+ * front: the OS shows its dialog to the foreground app only, and the ask would
+ * be written down as made while nothing showed, costing 120 days.
+ */
+function scheduleOpenAsk(): void {
+  setTimeout(() => {
+    if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
+    void maybeAskForStoreReview('engaged_open');
+  }, ENGAGED_OPEN_DELAY_MS);
 }
 
 /**
@@ -107,7 +136,8 @@ export async function maybeAskForStoreReview(moment: StoreReviewMoment): Promise
       const state = await read();
       const day = today();
       const needsFiles = moment === 'file_reader_closed';
-      if (!state || !shouldAskForReview(state, day, { needsFiles })) return false;
+      const needsEngaged = moment === 'engaged_open';
+      if (!state || !shouldAskForReview(state, day, { needsFiles, needsEngaged })) return false;
       // Written BEFORE the OS is asked, so a crash or a rejection cannot turn
       // into an ask on every following success.
       await IndexedDBService.set('meta', KEY, markAsked(state, day));

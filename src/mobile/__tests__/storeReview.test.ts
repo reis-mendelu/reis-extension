@@ -71,6 +71,7 @@ describe('noteAppUsedToday', () => {
       lastDay: '2026-11-15',
       daysUsed: 1,
       lastAskedDay: null,
+      recentDays: ['2026-11-15'],
     });
   });
 
@@ -79,6 +80,75 @@ describe('noteAppUsedToday', () => {
     const { noteAppUsedToday } = await load();
     await noteAppUsedToday();
     expect(db.has(KEY)).toBe(false);
+  });
+});
+
+describe('the open moment (3 different days within a week)', () => {
+  // The 3rd day of the week arrives on 15 Nov (the fake clock's day).
+  const twoDays: StoreReviewState = {
+    firstDay: '2026-11-10',
+    lastDay: '2026-11-12',
+    daysUsed: 2,
+    lastAskedDay: null,
+    recentDays: ['2026-11-10', '2026-11-12'],
+  };
+  let visibility = 'visible';
+  beforeEach(() => {
+    visibility = 'visible';
+    Object.defineProperty(document, 'visibilityState', {
+      get: () => visibility,
+      configurable: true,
+    });
+  });
+
+  it('asks the OS some seconds after the open that is the 3rd day', async () => {
+    db.set(KEY, twoDays);
+    const { noteAppUsedToday, ENGAGED_OPEN_DELAY_MS, ASK_DELAY_MS } = await load();
+    await noteAppUsedToday();
+    expect(requestReview).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(ENGAGED_OPEN_DELAY_MS + ASK_DELAY_MS);
+    expect(requestReview).toHaveBeenCalledTimes(1);
+    expect((db.get(KEY) as StoreReviewState).lastAskedDay).toBe('2026-11-15');
+    expect(trackFeatureSignal).toHaveBeenCalledWith('store_review_asked_open');
+  });
+
+  it('does not ask on the 2nd day', async () => {
+    db.set(KEY, { ...twoDays, recentDays: ['2026-11-12'], daysUsed: 1 });
+    const { noteAppUsedToday } = await load();
+    await noteAppUsedToday();
+    await vi.runAllTimersAsync();
+    expect(requestReview).not.toHaveBeenCalled();
+  });
+
+  it('does not ask on a second open the same day', async () => {
+    db.set(KEY, {
+      ...twoDays,
+      lastDay: '2026-11-15',
+      recentDays: ['2026-11-10', '2026-11-12', '2026-11-15'],
+    });
+    const { noteAppUsedToday } = await load();
+    await noteAppUsedToday();
+    await vi.runAllTimersAsync();
+    expect(requestReview).not.toHaveBeenCalled();
+  });
+
+  it('does not ask if the student has left the app in the meantime, and keeps the ask', async () => {
+    db.set(KEY, twoDays);
+    const { noteAppUsedToday, ENGAGED_OPEN_DELAY_MS } = await load();
+    await noteAppUsedToday();
+    visibility = 'hidden';
+    await vi.advanceTimersByTimeAsync(ENGAGED_OPEN_DELAY_MS + 5000);
+    expect(requestReview).not.toHaveBeenCalled();
+    expect((db.get(KEY) as StoreReviewState).lastAskedDay).toBeNull();
+  });
+
+  it('never in the extension', async () => {
+    kind = 'extension';
+    db.set(KEY, twoDays);
+    const { noteAppUsedToday } = await load();
+    await noteAppUsedToday();
+    await vi.runAllTimersAsync();
+    expect(requestReview).not.toHaveBeenCalled();
   });
 });
 
@@ -192,6 +262,7 @@ describe('storeReviewAfterReaderClosed', () => {
   it('eduroam is no longer a moment', async () => {
     const { STORE_REVIEW_MOMENTS } = await load();
     expect(Object.keys(STORE_REVIEW_MOMENTS).sort()).toEqual([
+      'engaged_open',
       'exam_registered',
       'file_reader_closed',
     ]);

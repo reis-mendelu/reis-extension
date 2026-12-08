@@ -1361,6 +1361,7 @@
       "signalProjectDataOpened": "Klik na „Data pro projekt“ u odevzdávárny",
       "signalStoreReviewAskedExam": "Žádost o hodnocení v obchodě po přihlášení na zkoušku (jen mobilní aplikace)",
       "signalStoreReviewAskedFile": "Žádost o hodnocení v obchodě po čtení souborů (jen mobilní aplikace)",
+      "signalStoreReviewAskedOpen": "Žádost o hodnocení v obchodě při otevření aplikace po třech dnech používání (jen mobilní aplikace)",
       "signalScreenPopup": "Otevřené okno reISu v liště prohlížeče (jen rozšíření)",
       "signalScreenSupport": "Otevřená nabídka Podpořit reIS (jen mobilní aplikace)",
       "signalPopupOpenIs": "Klik na „Otevřít reIS v IS“ v okně rozšíření",

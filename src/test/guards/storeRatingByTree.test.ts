@@ -64,6 +64,17 @@ describe('store rating, by tree', () => {
     expect(read('src/mobile/storeReview.ts')).not.toMatch(/eduroam|grade/i);
   });
 
+  // Dominik, 2026-12-08: as many ratings as we can get, so a student who comes back
+  // on 3 days within a week is asked on the first open of that day. Phone and iPad
+  // only: it runs from noteAppUsedToday, which returns early outside Capacitor, and
+  // the extension keeps its quiet link.
+  it('the open moment asks from the day count, never from the extension', () => {
+    const src = read('src/mobile/storeReview.ts');
+    expect(src).toMatch(/engaged_open: true/);
+    expect(src).toMatch(/scheduleOpenAsk\(\)/);
+    expect(read('src/components/Sidebar/Profile/RateReisLink.tsx')).not.toMatch(/storeReview/);
+  });
+
   it('days of use are counted at boot after the demo return, and on resume', () => {
     const src = read('capacitor/startApp.ts');
     const demoReturn = src.indexOf('if (demo) return;');
