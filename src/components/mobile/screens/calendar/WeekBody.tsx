@@ -3,12 +3,14 @@ import type { BlockLesson } from '../../../../types/calendarTypes';
 import type { NowNext } from '../../../../utils/mobile/nowNext';
 import { useWideViewport } from '../../../../hooks/ui/useWideViewport';
 import { useAppStore } from '../../../../store/useAppStore';
+import { useEventStartDays } from '../../../../hooks/useEventStartDays';
 import { trackFeatureSignal } from '../../../../api/featureUsage';
 import { PullRefreshIndicator } from '../../primitives/PullRefreshIndicator';
 import { NowNextCard } from './NowNextCard';
 import { WeekNowStrip } from './WeekNowStrip';
 import { DayChips } from './DayChips';
 import { WeekGrid } from './WeekGrid';
+import { WeekEventEmojiRow } from './WeekEventEmojiRow';
 import { weekColumnMinWidths } from './weekLayout';
 import { toIso, weekDays } from '../../../../utils/mobile/weekDays';
 
@@ -52,11 +54,12 @@ export function WeekBody({
   const scheduleRefreshing = useAppStore((s) => s.scheduleRefreshing);
   const triggerScheduleRefresh = useAppStore((s) => s.triggerScheduleRefresh);
   const todayIso = toIso(useAppStore((s) => s.now));
+  const eventDays = useEventStartDays();
   // One answer for the grid's columns and the chips above them, so a day that
   // widens for a clash keeps its chip over it (weekLayout's weekColumnMinWidths).
   const columnMinWidths = weekColumnMinWidths(
     lessons,
-    weekDays(selectedIso, lessonDates, todayIso).map(toIso),
+    weekDays(selectedIso, lessonDates, todayIso, eventDays).map(toIso),
     todayIso
   );
   // How many installs use Týden at all — Tonda's "people pick a view once and
@@ -81,6 +84,12 @@ export function WeekBody({
         // swipe move the week; a tapped day opens in Den.
         view="week"
         onOpenDay={onOpenDay}
+        columnMinWidths={columnMinWidths}
+      />
+      {/* Society events, as emoji under each day (RE-006, m6). */}
+      <WeekEventEmojiRow
+        selectedIso={selectedIso}
+        lessonDates={lessonDates}
         columnMinWidths={columnMinWidths}
       />
       {/* The indicator is the grid's SIBLING, as in DayBody: the refresh

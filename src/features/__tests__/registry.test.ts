@@ -109,6 +109,11 @@ describe('the registry', () => {
     });
   });
 
+  // Settled 2026-12-08 (Elijah): the extension's week shows society events too.
+  it('shows society events in the calendar on both trees', () => {
+    expect(CAPABILITIES.calendarEvents).toEqual({ desktop: 'present', mobile: 'present' });
+  });
+
   // Settled 2026-11-15: a person's photo enlarges in the extension too (PR 699).
   it('enlarges a photo on both trees', () => {
     expect(CAPABILITIES.personPhoto).toEqual({ desktop: 'present', mobile: 'present' });

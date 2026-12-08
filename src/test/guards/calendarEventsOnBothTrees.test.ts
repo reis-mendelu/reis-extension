@@ -1,0 +1,53 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+/**
+ * Society events in the calendar (RE-006) are on BOTH trees, by the same rule:
+ * the emoji of a day's events under that day, at most two and then "+N"; a
+ * click or tap opens the day's list and from it the card; nothing among the
+ * hours.
+ *
+ * - phone and iPad: the Den strip above the agenda and the Týden emoji row
+ *   under the day chips, opening a sheet over the calendar;
+ * - extension: the emoji under each day's name in the week header, opening a
+ *   popover under it (Elijah, 8 December 2026).
+ *
+ * Both show the list and the card through one body, `DayEventsBody`, so the
+ * two cannot drift apart. This pins every half, so none goes by accident.
+ */
+const read = (p: string) => readFileSync(resolve(process.cwd(), 'src', p), 'utf8');
+
+describe('calendar events placement', () => {
+  it.each([
+    ['components/mobile/screens/CalendarScreen.tsx', 'DayEventStrip'],
+    ['components/mobile/screens/calendar/WeekBody.tsx', 'WeekEventEmojiRow'],
+    ['components/WeeklyCalendar/WeeklyCalendarHeader.tsx', 'HeaderDayEvents'],
+    ['components/mobile/sheets/DayEventsSheet.tsx', 'DayEventsBody'],
+    ['components/WeeklyCalendar/HeaderDayEvents.tsx', 'DayEventsBody'],
+  ])('%s shows them (%s)', (file, name) => {
+    expect(read(file)).toContain(name);
+  });
+
+  // A weekend day a visible event starts on gets its column on both trees, so
+  // its emoji has somewhere to be (review of #846). Which days, never a block.
+  it.each([
+    'components/WeeklyCalendar/useCalendarData.ts',
+    'components/mobile/screens/calendar/DayChips.tsx',
+    'components/mobile/screens/calendar/WeekGrid.tsx',
+    'components/mobile/screens/calendar/WeekBody.tsx',
+  ])('%s shows a weekend day an event starts on', (file) => {
+    expect(read(file)).toContain('useEventStartDays');
+  });
+
+  // Among the hours a block would sit on a lesson: the week's grid, its days
+  // and the extension's day view stay without events.
+  it.each([
+    'components/WeeklyCalendar/index.tsx',
+    'components/WeeklyCalendar/WeeklyCalendarGrid.tsx',
+    'components/WeeklyCalendar/WeeklyCalendarDay.tsx',
+    'components/WeeklyCalendar/DailyView.tsx',
+  ])('%s shows none', (file) => {
+    expect(read(file)).not.toMatch(/useVisibleMapEvents|dayEvents|DayEventsBody|HeaderDayEvents/);
+  });
+});

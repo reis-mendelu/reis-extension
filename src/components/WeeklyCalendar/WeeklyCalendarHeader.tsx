@@ -7,6 +7,9 @@ import { useIsHalloween } from '../../hooks/ui/useHalloween';
 import { Cobweb } from '../halloween/HalloweenArt';
 import { menuForDay } from '../../utils/menuForDay';
 import { MenuPopoverContent } from './MenuPopoverContent';
+import { HeaderDayEvents } from './HeaderDayEvents';
+import { useVisibleMapEvents } from '../../hooks/useVisibleMapEvents';
+import { eventsOnDay } from '../../utils/dayEvents';
 
 // ─── WeeklyCalendarHeader ────────────────────────────────────────────────────
 
@@ -16,6 +19,8 @@ interface WeeklyCalendarHeaderProps {
   holidaysByDay: (string | null)[];
   /** Columns to label — five, or six/seven when the weekend is taught. */
   dayCount: number;
+  /** Switches the extension to its map view (AppMain). */
+  onShowMap?: () => void;
 }
 
 export function WeeklyCalendarHeader({
@@ -23,11 +28,17 @@ export function WeeklyCalendarHeader({
   todayIndex,
   holidaysByDay,
   dayCount,
+  onShowMap,
 }: WeeklyCalendarHeaderProps) {
   const { t, language } = useTranslation();
   const dayKeys = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
   const menu = useAppStore((s) => s.menu);
   const halloween = useIsHalloween();
+  // Society events (RE-006): a row of emoji under each day's name. The header
+  // grows for it whenever any event is visible at all, in every week, so the
+  // hours below never jump when the student pages to a week with none.
+  const visibleEvents = useVisibleMapEvents();
+  const showEvents = visibleEvents.length > 0;
 
   const locale = language === 'en' ? 'en-GB' : 'cs-CZ';
 
@@ -47,7 +58,10 @@ export function WeeklyCalendarHeader({
   }, [openDayKey]);
 
   return (
-    <div className="relative z-20 flex border-b border-base-300 bg-base-100 flex-shrink-0 h-[48px]">
+    <div
+      className={`relative z-20 flex border-b border-base-300 bg-base-100 flex-shrink-0 ${showEvents ? 'h-[68px]' : 'h-[48px]'}`}
+      data-testid="weekly-calendar-header"
+    >
       {/* The corner above the hours never holds a day or a lesson, which is
           why the Halloween week's cobweb lives here. */}
       <div className="w-12 border-r border-base-300 bg-base-200">
@@ -83,6 +97,14 @@ export function WeeklyCalendarHeader({
               >
                 {t(`days.${dayKeys[index]}`)}
               </div>
+              {showEvents && dateInfo && (
+                <HeaderDayEvents
+                  dayIso={colDateKey}
+                  events={eventsOnDay(visibleEvents, colDateKey)}
+                  alignLeft={index <= 1}
+                  onShowMap={onShowMap}
+                />
+              )}
             </div>
 
             {/* ChefHat — on every day with menu data */}

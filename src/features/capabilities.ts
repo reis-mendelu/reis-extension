@@ -92,6 +92,12 @@ export const CAPABILITIES = {
     },
     mobile: 'present',
   },
+  /**
+   * RE-006: society events in the calendar. Phone: the Den strip, the Týden
+   * emoji and the day's sheet. Extension: the emoji under each day in the week
+   * header and the day's popover (src/test/guards/calendarEventsOnBothTrees.test.ts).
+   */
+  calendarEvents: { desktop: 'present', mobile: 'present' },
   /** A control, not a surface: no sheet or view names it. */
   showOnMap: {
     desktop: {

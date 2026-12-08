@@ -136,7 +136,8 @@ describe('DayChips today mark', () => {
       <DayChips selectedIso="2026-10-28" onSelect={() => {}} lessonDates={lessons} view="week" />
     );
     expect(screen.queryAllByTestId('day-chip-holiday')).toHaveLength(0);
-    expect(chip(28).querySelectorAll('span')).toHaveLength(3);
+    // The name-and-number line, its two spans, and the holiday-word slot.
+    expect(chip(28).querySelectorAll('span')).toHaveLength(4);
   });
 
   it('gives a lesson-free Saturday a chip when it is today', () => {

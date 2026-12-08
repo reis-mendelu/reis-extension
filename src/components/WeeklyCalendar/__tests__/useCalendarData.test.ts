@@ -16,6 +16,12 @@ vi.mock('../../../store/useAppStore', () => ({
   useAppStore: vi.fn(),
 }));
 
+// The days a visible society event starts on (RE-006); empty unless a test says.
+let eventDays: ReadonlySet<string> = new Set();
+vi.mock('../../../hooks/useEventStartDays', () => ({
+  useEventStartDays: () => eventDays,
+}));
+
 // The store's clock, when a test moves it by hand; otherwise the system time.
 let storeNow: Date | null = null;
 
@@ -25,6 +31,7 @@ describe('useCalendarData', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     storeNow = null;
+    eventDays = new Set();
 
     // Default mock implementations
     vi.mocked(useSchedule).mockReturnValue({
@@ -205,6 +212,25 @@ describe('useCalendarData', () => {
       withSchedule([lessonOn('20260215', 'Sunday Lesson')]);
       const { result } = renderHook(() => useCalendarData(mockInitialDate));
       expect(result.current.visibleDayCount).toBe(7);
+    });
+
+    // RE-006 (review of #846): the event's emoji goes under that day in the
+    // header, so a student never taught at weekends still gets the column.
+    it('grows for a society event that starts on the weekend', () => {
+      withSchedule([]);
+      eventDays = new Set(['2026-02-14']);
+      expect(
+        renderHook(() => useCalendarData(mockInitialDate)).result.current.visibleDayCount
+      ).toBe(6);
+      eventDays = new Set(['2026-02-15']);
+      expect(
+        renderHook(() => useCalendarData(mockInitialDate)).result.current.visibleDayCount
+      ).toBe(7);
+      // Another week's weekend event widens nothing here.
+      eventDays = new Set(['2026-02-21']);
+      expect(
+        renderHook(() => useCalendarData(mockInitialDate)).result.current.visibleDayCount
+      ).toBe(5);
     });
 
     it('counts a weekend custom event too, not just lessons', () => {
