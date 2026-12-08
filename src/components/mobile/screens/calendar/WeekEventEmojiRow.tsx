@@ -5,13 +5,44 @@ import { eventEmojiSrc } from '../../../../data/eventEmoji';
 import { toIso, weekDays } from '../../../../utils/mobile/weekDays';
 import { eventsOnDay, eventStartDays } from '../../../../utils/dayEvents';
 import { WEEK_ROW_VARS } from './weekLayout';
+import type { MapEvent } from '../../../../types/events';
+
+/** Two pictures and then a count: a third emoji no longer fits a 42px column. */
+const MAX_EMOJI = 2;
 
 /**
- * Two pictures and then a count: a third emoji no longer fits a 42px column.
- * In a week of six or seven columns, one: two 14px emoji with their padding are
- * 38px and a seventh of a 320pt phone is about 31 (review of #846).
+ * Two emoji and a "+N" badge on them. 18px from a 46px column up (2 × 18 + the
+ * padding), 14px between 38 and 46: two 14px emoji with their padding are 38px.
+ * Below 38 (a week of six or seven on a 320pt phone) the row shows one picture
+ * instead, see below. The badge hugs the pictures, not the cell: on an iPad a
+ * column is 145px wide and a corner badge drifted away.
  */
-const maxEmoji = (columns: number) => (columns > 5 ? 1 : 2);
+function EmojiPair({ events }: { events: MapEvent[] }) {
+  const more = events.length - MAX_EMOJI;
+  return (
+    <span className="relative flex items-center gap-0.5 px-1">
+      {events.slice(0, MAX_EMOJI).map((e) => (
+        <img
+          key={e.id}
+          src={eventEmojiSrc(e)}
+          alt=""
+          className="h-[14px] w-[14px] flex-shrink-0 @[46px]:h-[18px] @[46px]:w-[18px]"
+        />
+      ))}
+      {/* A badge on the pictures, not a third thing beside them: two 18px
+          emoji and "+3" are 52px, wider than a 42px column on a 320pt phone,
+          and the brief forbids anything cut off. */}
+      {more > 0 && (
+        <span
+          data-testid="week-event-more"
+          className="absolute -top-2 right-0 rounded-full bg-primary px-1 text-[10px] font-bold leading-[14px] text-primary-content @[46px]:-right-1.5"
+        >
+          +{more}
+        </span>
+      )}
+    </span>
+  );
+}
 
 export interface WeekEventEmojiRowProps {
   selectedIso: string;
@@ -60,8 +91,6 @@ export function WeekEventEmojiRow({
             return (
               <span key={iso} className="flex-1" style={minWidth ? { minWidth } : undefined} />
             );
-          const shown = maxEmoji(days.length);
-          const more = events.length - shown;
           return (
             <button
               key={iso}
@@ -71,33 +100,30 @@ export function WeekEventEmojiRow({
               onClick={() => pushSheet({ kind: 'dayEvents', dayIso: iso })}
               aria-label={t('mobile.calendar.eventsOnCount', { n: events.length })}
               style={minWidth ? { minWidth } : undefined}
-              className="flex h-full min-w-0 flex-1 items-center justify-center gap-0.5 rounded-lg active:bg-base-content/10"
+              className="@container flex h-full min-w-0 flex-1 items-center justify-center rounded-lg active:bg-base-content/10"
             >
-              {/* The badge hugs the pictures, not the cell: on an iPad a
-                  column is 145px wide and a corner badge drifted away. */}
-              <span className={`flex items-center gap-0.5 ${shown === 1 ? '' : 'relative px-1'}`}>
-                {events.slice(0, shown).map((e) => (
-                  <img
-                    key={e.id}
-                    src={eventEmojiSrc(e)}
-                    alt=""
-                    className="h-[18px] w-[18px] flex-shrink-0 max-[359px]:h-[14px] max-[359px]:w-[14px]"
-                  />
-                ))}
-                {/* A badge on the pictures, not a third thing beside them: two
-                    18px emoji and "+3" are 52px, wider than a 42px column on a
-                    320pt phone, and the brief forbids anything cut off. */}
-                {more > 0 && (
-                  <span
-                    data-testid="week-event-more"
-                    className={`rounded-full bg-primary px-1 text-[10px] font-bold leading-[14px] text-primary-content ${
-                      // One picture: the count beside it, a badge would cover
-                      // it (14px emoji, 18px badge). Two: a badge, there is no
-                      // room beside them in a 42px column.
-                      shown === 1 ? '' : 'absolute -right-1.5 -top-2 max-[359px]:right-0'
-                    }`}
-                  >
-                    +{more}
+              {/* Two pictures and a badge where the column is at least 38px
+                  wide, one picture with the count under it where it is not
+                  (Elijah 8. 12.: by the column's width, not the day count, so
+                  a wide iPad week of seven keeps two). Both are rendered; the
+                  cell's own width picks one (`@container`). */}
+              <span data-testid="week-event-two" className="hidden @[38px]:flex">
+                <EmojiPair events={events} />
+              </span>
+              <span
+                data-testid="week-event-one"
+                // The count UNDER the picture: a seventh of a 320pt phone is
+                // 31px, and emoji and count side by side are 34.
+                className="flex flex-col items-center gap-px @[38px]:hidden"
+              >
+                <img
+                  src={eventEmojiSrc(events[0]!)}
+                  alt=""
+                  className="h-[14px] w-[14px] flex-shrink-0"
+                />
+                {events.length > 1 && (
+                  <span className="rounded-full bg-primary px-1 text-[9px] font-bold leading-[12px] text-primary-content">
+                    +{events.length - 1}
                   </span>
                 )}
               </span>

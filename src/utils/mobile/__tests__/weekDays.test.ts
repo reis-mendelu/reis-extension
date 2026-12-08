@@ -209,3 +209,11 @@ describe('weekDays — alsoShow (society event days)', () => {
     expect(stepWeek('2026-10-03', -1, lessons, ELSEWHERE, party)).toBe(SATURDAY);
   });
 });
+
+// Elijah 8. 12.: a sixth column reads as Saturday, so an event's Sunday brings
+// its Saturday with it, as in the extension's contiguous grid.
+it('an event on Sunday shows Saturday too, for a student taught on neither', () => {
+  const days = weekDays(MONDAY, new Set(['20260921']), ELSEWHERE, new Set([SUNDAY])).map(toIso);
+  expect(days).toHaveLength(7);
+  expect(days.slice(5)).toEqual([SATURDAY, SUNDAY]);
+});

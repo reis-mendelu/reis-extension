@@ -103,7 +103,7 @@ describe('Týden emoji row', () => {
     render(<WeekEventEmojiRow {...props} />);
     const days = screen.getAllByTestId('week-event-day');
     const tue = days.find((d) => d.dataset.dayIso === '2026-12-08')!;
-    expect(tue.querySelectorAll('img')).toHaveLength(2);
+    expect(within(tue).getByTestId('week-event-two').querySelectorAll('img')).toHaveLength(2);
     expect(within(tue).getByTestId('week-event-more').textContent).toBe('+1');
     fireEvent.click(tue);
     expect(useAppStore.getState().mobileSheets.at(-1)).toEqual({
@@ -123,19 +123,33 @@ describe('Týden emoji row', () => {
   });
 
   // Review of #846: a Saturday party for a student never taught at weekends.
-  it('a weekend event gets its day, with one emoji in a six-day week', () => {
+  it('a weekend event gets its day', () => {
     const sat = ev({ id: 'sat', title: 'Sobotní párty', date: '2026-12-12', emoji: '1f389' });
-    const sat2 = ev({ id: 'sat2', title: 'Druhá', date: '2026-12-12', emoji: '1f37b' });
-    setEvents([sat, sat2, pdv, ice]);
+    setEvents([sat, pdv]);
     render(<WeekEventEmojiRow {...props} />);
-    const days = screen.getAllByTestId('week-event-day');
-    const saturday = days.find((d) => d.dataset.dayIso === '2026-12-12')!;
-    expect(saturday).toBeTruthy();
-    // Six columns: a 320pt phone has room for one picture per day, then +N.
-    expect(saturday.querySelectorAll('img')).toHaveLength(1);
-    expect(within(saturday).getByTestId('week-event-more').textContent).toBe('+1');
-    const tue = days.find((d) => d.dataset.dayIso === '2026-12-08')!;
-    expect(tue.querySelectorAll('img')).toHaveLength(1);
+    const days = screen.getAllByTestId('week-event-day').map((d) => d.dataset.dayIso);
+    expect(days).toContain('2026-12-12');
+  });
+
+  // Elijah 8. 12.: by the column's width, not the day count. Both layouts are
+  // rendered and the cell's container query picks one, so a wide iPad week of
+  // seven keeps two emoji and a narrow phone one shows one and the count.
+  it('renders both layouts: two emoji and a badge, or one and the count beside it', () => {
+    const quiz = ev({ id: 'quiz', title: 'Kvíz', time: '19:00', emoji: '2753' });
+    setEvents([pdv, ice, quiz]);
+    render(<WeekEventEmojiRow {...props} />);
+    const tue = screen
+      .getAllByTestId('week-event-day')
+      .find((d) => d.dataset.dayIso === '2026-12-08')!;
+    expect(tue.className).toContain('@container');
+    const two = within(tue).getByTestId('week-event-two');
+    const one = within(tue).getByTestId('week-event-one');
+    expect(two.className).toContain('@[38px]:flex');
+    expect(one.className).toContain('@[38px]:hidden');
+    expect(two.querySelectorAll('img')).toHaveLength(2);
+    expect(within(two).getByTestId('week-event-more').textContent).toBe('+1');
+    expect(one.querySelectorAll('img')).toHaveLength(1);
+    expect(one.textContent).toBe('+2');
   });
 
   it('no row at all when there are no events anywhere', () => {

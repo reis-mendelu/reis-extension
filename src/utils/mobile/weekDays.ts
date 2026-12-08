@@ -90,6 +90,13 @@ export function weekDays(
   const monday = mondayOf(selectedIso);
   const saturday = taughtOn(lessonDates, 6);
   const sunday = taughtOn(lessonDates, 0);
+  // An event's Sunday brings its Saturday: a sixth column is read as Saturday,
+  // so a skipped one would mislead. The extension's grid is contiguous too, so
+  // for events both trees show Monday through the last day with one (Elijah
+  // 8. 12.). The lesson rule above stays per weekday, as Dominik decided it.
+  const sundayIso = new Date(monday);
+  sundayIso.setDate(monday.getDate() + 6);
+  const eventSunday = alsoShow.has(toIso(sundayIso));
   return Array.from({ length: 7 }, (_, i) => {
     const date = new Date(monday);
     date.setDate(monday.getDate() + i);
@@ -97,7 +104,7 @@ export function weekDays(
   }).filter(
     (date, i) =>
       i < 5 ||
-      (i === 5 && saturday) ||
+      (i === 5 && (saturday || eventSunday)) ||
       (i === 6 && sunday) ||
       toIso(date) === todayIso ||
       alsoShow.has(toIso(date))
