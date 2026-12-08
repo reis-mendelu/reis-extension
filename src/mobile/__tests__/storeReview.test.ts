@@ -71,6 +71,7 @@ describe('noteAppUsedToday', () => {
       lastDay: '2026-11-15',
       daysUsed: 1,
       lastAskedDay: null,
+      recentDays: ['2026-11-15'],
     });
   });
 
@@ -192,6 +193,7 @@ describe('storeReviewAfterReaderClosed', () => {
   it('eduroam is no longer a moment', async () => {
     const { STORE_REVIEW_MOMENTS } = await load();
     expect(Object.keys(STORE_REVIEW_MOMENTS).sort()).toEqual([
+      'engaged_open',
       'exam_registered',
       'file_reader_closed',
     ]);

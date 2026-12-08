@@ -41,6 +41,7 @@ describe('noteDayUsed', () => {
       lastDay: '2026-11-15',
       daysUsed: 1,
       lastAskedDay: null,
+      recentDays: ['2026-11-15'],
     });
   });
 
@@ -55,6 +56,7 @@ describe('noteDayUsed', () => {
       ...s,
       lastDay: '2026-11-09',
       daysUsed: 6,
+      recentDays: ['2026-11-09'],
     });
   });
 
@@ -119,6 +121,7 @@ describe('noteFilesOpened', () => {
       lastDay: '2026-11-15',
       daysUsed: 1,
       lastAskedDay: null,
+      recentDays: ['2026-11-15'],
       filesOpened: 1,
     });
   });

@@ -109,6 +109,7 @@ export const FEATURE_SIGNALS = [
    */
   'store_review_asked_exam',
   'store_review_asked_file',
+  'store_review_asked_open',
   /*
    * reIS at every UIS school (spec 2026-12-01, "Counting"). Whitelisted with the
    * migration that opens the count to the twelve schools; the calls come with

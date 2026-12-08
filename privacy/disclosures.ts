@@ -257,8 +257,8 @@ export const FLOWS: Flow[] = [
       ],
       [
         'Store rating asked',
-        "the mobile app asks your phone for its own app-store rating dialog, which it does only after you register for an exam on your first attempt at it, or after you have read files in reIS's reader several times, and only once you have used the app on several different days over more than a week (at most once in 120 days), stored as one row per install per day",
-        'the random install identifier, the school and one fixed label (`store_review_asked_exam`, `store_review_asked_file`). We count that reIS asked, never whether your phone showed the dialog or whether you rated',
+        "the mobile app asks your phone for its own app-store rating dialog, which it does only after you register for an exam on your first attempt at it, or after you have read files in reIS's reader several times (both once you have used the app on several different days over more than a week), or when you open the app after using it on three different days within a week, and in any case at most once in 120 days, stored as one row per install per day",
+        'the random install identifier, the school and one fixed label (`store_review_asked_exam`, `store_review_asked_file`, `store_review_asked_open`). We count that reIS asked, never whether your phone showed the dialog or whether you rated',
       ],
       [
         'Toolbar popup used',

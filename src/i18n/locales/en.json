@@ -1361,6 +1361,7 @@
       "signalProjectDataOpened": "Click on “Data for your project” on a submission box",
       "signalStoreReviewAskedExam": "Store rating asked after an exam registration (mobile app only)",
       "signalStoreReviewAskedFile": "Store rating asked after reading files (mobile app only)",
+      "signalStoreReviewAskedOpen": "Store rating asked on opening the app after three days of use in a week (mobile app only)",
       "signalScreenPopup": "Toolbar popup opened (extension only)",
       "signalScreenSupport": "Support reIS sheet opened (mobile app only)",
       "signalPopupOpenIs": "\"Open reIS in IS\" tapped in the extension popup",
