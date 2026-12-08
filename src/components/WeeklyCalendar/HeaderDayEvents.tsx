@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, X } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { eventEmojiSrc } from '../../data/eventEmoji';
-import { DayEventsBody, dayEventsTitle } from '../CampusMap/DayEventsBody';
+import { DayEventsBody } from '../CampusMap/DayEventsBody';
+import { dayEventsTitle } from '../../utils/mobile/dayEvents';
 import type { MapEvent } from '../../types/events';
 
 /** Two pictures and then a count, as on the phone's Týden. */
@@ -75,14 +76,16 @@ export function HeaderDayEvents({
           isOpen ? 'bg-primary/10' : 'hover:bg-base-content/10'
         }`}
       >
-        <span className="relative flex items-center gap-0.5">
+        {/* "+N" beside the pictures, not a badge on them as on the phone: a
+            desktop column is wide enough, and a badge reached into the name. */}
+        <span className="flex items-center gap-0.5">
           {events.slice(0, MAX_EMOJI).map((e) => (
             <img key={e.id} src={eventEmojiSrc(e)} alt="" className="h-[18px] w-[18px]" />
           ))}
           {more > 0 && (
             <span
               data-testid="header-event-more"
-              className="absolute -right-3 -top-1.5 rounded-full bg-primary px-1 text-[10px] font-bold leading-[14px] text-primary-content"
+              className="ml-0.5 rounded-full bg-primary px-1 text-[10px] font-bold leading-[14px] text-primary-content"
             >
               +{more}
             </span>

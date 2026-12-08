@@ -3,8 +3,8 @@ import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useVisibleMapEvents } from '../../../hooks/useVisibleMapEvents';
-import { DayEventsBody, dayEventsTitle } from '../../CampusMap/DayEventsBody';
-import { eventsOnDay } from '../../../utils/mobile/dayEvents';
+import { DayEventsBody } from '../../CampusMap/DayEventsBody';
+import { eventsOnDay, dayEventsTitle } from '../../../utils/mobile/dayEvents';
 
 /**
  * One calendar day's society events (RE-006), opened from the Den strip or a

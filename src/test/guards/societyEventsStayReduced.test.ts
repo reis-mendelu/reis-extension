@@ -65,6 +65,7 @@ describe('society events stay reduced', () => {
   it('the calendar shows events only in the Den strip and the week emoji rows', () => {
     const readers = grep('useVisibleMapEvents|mapEvents|dayEvents', [
       'src/components/mobile/screens/calendar/__tests__',
+      'src/components/WeeklyCalendar/__tests__',
     ])
       .split('\n')
       .filter((l) =>
@@ -74,6 +75,7 @@ describe('society events stay reduced', () => {
       .filter((f, i, all) => all.indexOf(f) === i)
       .sort();
     expect(readers).toEqual([
+      'src/components/WeeklyCalendar/HeaderDayEvents.tsx',
       'src/components/WeeklyCalendar/WeeklyCalendarHeader.tsx',
       'src/components/mobile/screens/calendar/DayEventStrip.tsx',
       'src/components/mobile/screens/calendar/WeekEventEmojiRow.tsx',

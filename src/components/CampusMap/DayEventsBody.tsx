@@ -61,18 +61,3 @@ export function DayEventsBody({
     </ul>
   );
 }
-
-/** "Akce · Pondělí 8. 12." — the sheet's and the popover's title. */
-export function dayEventsTitle(
-  dayIso: string,
-  language: string,
-  t: (key: string, params?: Record<string, string | number>) => string
-): string {
-  const locale = language === 'en' ? 'en-US' : 'cs-CZ';
-  const day = new Date(`${dayIso}T00:00:00`).toLocaleDateString(locale, {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'numeric',
-  });
-  return t('mobile.calendar.eventsOn', { day: day.charAt(0).toUpperCase() + day.slice(1) });
-}
