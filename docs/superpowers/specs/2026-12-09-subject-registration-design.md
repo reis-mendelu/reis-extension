@@ -51,7 +51,7 @@ second the faculty opens, while reIS is open.
 | # | Decision | Source |
 | --- | --- | --- |
 | 1 | A new standalone feature, reached from a row on Předměty that exists only while a registration window is open or announced. Not part of StudyPlanPage. | Dominik 2026-12-08 |
-| 2 | **One Registrace screen** in every state: a status banner on top, then **"Na N. semestr potřebuješ"** (one line per requirement group from IS, with "chybí N" counting the waiting picks; each line opens Přidat at that group), then "Čeká na odeslání", then "V archu", then one bottom bar with what is still missing and **Přidat**. Results are row states on this screen, not screens of their own. | Dominik 2026-12-09 ("make it dead simple"; "requirements are the input I care about the most") |
+| 2 | **One Registrace screen** in every state: a status banner on top, then **"Na N. semestr potřebuješ"** (one line per requirement group from IS, with "chybí N" counting the waiting picks; each line opens Přidat at that group), then "Čeká na odeslání", then "Zaregistrované" (IS's arch; students do not say "arch", and "zapsané" would collide with the January zápis), then one bottom bar with what is still missing and **Přidat**. Results are row states on this screen, not screens of their own. | Dominik 2026-12-09 ("make it dead simple"; "requirements are the input I care about the most") |
 | 3 | **One Přidat screen, ordered by requirement:** search on top, then the groups IS sets for the semester being registered (Povinné, Povinně volitelné, Pro celé studium), each with "chybí N". Later semesters are folded below. Done returns to Registrace. | Dominik 2026-12-09 |
 | 4 | **No Naplánovat button.** Anything in "Čeká na odeslání" is scheduled. | Dominik 2026-12-09 ("I love this") |
 | 5 | Sends only while reIS is open. If reIS was closed at the opening, it sends as soon as Registrace is opened, without asking. | Dominik 2026-12-08; simplification 2026-12-09 |
@@ -66,6 +66,10 @@ second the faculty opens, while reIS is open.
 | 14 | All MENDELU faculties, since everything comes from the student's own page. Tested on PEF and CSA only. | Dominik 2026-12-09 |
 | 15 | Talk to IS in Czech only (`lang=cz`): `lang=en` changes both the messages and the arch headers. Known IS messages get reIS's own Czech and English text; an unknown refusal is shown word for word in Czech, marked "IS:". | Dominik 2026-12-09 |
 | 16 | One install-level feature counter when a send goes out, with its disclosure. | Dominik 2026-12-09 |
+| 17 | **Words on screen:** the arch is "Zaregistrované" ("Registered" in English); a rank shows as "22. v pořadí", plus "· limit 40" where IS sets one, never "22/40" or "z 52"; every "chybí" names its unit ("chybí 2 předměty", "chybí 3 kr."); the bottom bar shows the semester's credits so far. Hotovo is an outline button while a requirement is still missing. | Claude's call 2026-12-09, from three persona walks (all three misread "v archu" and "X. z Y") |
+| 18 | **Pro celé studium** ("Skupiny předmětů pro celý plán") counts what the student has already passed and is enrolled in (`SubjectStatus.isFulfilled` / `isEnrolled` in the student's own plan) against the group's minimum. Normally it reads "do konce studia, ne nutně teď" in grey. **In the plan's last semester it is due now:** "To je tento semestr, takže teď", red when something is missing. A current subject that will fill it shows "nic nepřidávej". | Claude's call 2026-12-09, from the live catalogue (B-APS, B-RER, B-FLT, N-OI, N-DESG) |
+| 19 | Recognised exchange subjects (`EXA-UP*`, `Uznaný předmět …`) are shown as one row "po výjezdu", without IS's 999 kr. placeholder: Zahraniční mobilita is a real choice. | Dominik 2026-12-09 |
+| 20 | A **specializace** comes from IS (shown "podle IS", no Změnit) and its groups join the semester's; a **zaměření** is the reIS pick (decision 9). A rule IS states only in the plan's comment (N-DESG: "aspoň 1 předmět v AJ") is shown as IS's own text, marked "IS:"; reIS does not check it. | Claude's call 2026-12-09 |
 
 ## How it talks to IS
 
@@ -105,7 +109,7 @@ HTML with every person replaced by a made-up one.
 See the mockup, rows 1–5. In short:
 
 - **Registrace** (`1b`–`1d`, `3a`–`3d`): banner (opening time / countdown / sending /
-  result), "Čeká na odeslání" (or "Nepřidáno" after a refusal), "V archu" with rank and
+  result), "Čeká na odeslání" (or "Nepřidáno" after a refusal), "Zaregistrované" with rank and
   limit, with the requirements card above them and a bottom bar (what is missing + Přidat).
 - **Přidat** (`2a`–`2c`, `5b`): search on top; then one card per requirement group
   with "chybí N"; the zaměření chooser inside Povinně volitelné until enough are picked
@@ -114,23 +118,32 @@ See the mockup, rows 1–5. In short:
 
 ### Requirement shapes (mockup rows 5–6)
 
-Přidat draws one card per group IS sets for the semester, whatever the programme. From the
-reis-scraper export (ZS 2026/27, 90 plans, 224 spring semesters): 138 have compulsory
-subjects only, 36 one group with a minimum in subjects, 35 one group with a minimum in
-credits, and the rest combine two groups (two credit groups, credits plus subjects, two
-subject groups, or an optional group with no minimum). The cards follow from that:
+Přidat draws one card per group IS sets for the semester, plus one per whole-plan group,
+whatever the programme. Sources: the reis-scraper export (ZS 2026/27, 90 plans) and the live
+public catalogue for the cohorts registering now (ZS 2024/25 and 2025/26, 73 plans across PEF,
+AF, ZF, LDF, FRRMS, ICV; raw HTML kept with the session's research). **The export is wrong
+about whole-plan groups:** `parsePlan` in `reis-scraper/scripts/scrape-study-plans.ts` never
+leaves the last semester when IS's "Skupiny předmětů pro celý plán" block starts, so every
+whole-plan group is filed under the last semester (B-APS "min. 22 kr. in semester 6" is
+15 kr. for the whole study in the live plan). Never read "this semester" from the export.
+
+Requirement groups come from the student's **own plan page**, including a zaměření sub-plan:
+on B-OI the semester-4 group is "min. 4 př." only on the ZBOI sub-plan (the main plan shows
+"Zaměření: …" rows of 0 kr.); with two zaměření that is all four of their subjects, so Přidat
+offers "Přidat zbývající N". The cards:
 
 - **Compulsory only:** one line "v archu" and "Na N. semestr ti nic nechybí"; search for extras.
 - **Minimum in subjects:** "chybí N"; **minimum in credits:** "chybí N kr." with a bar.
-- **A large group** (B-AII 19 subjects, B-METS 51): a search inside the group and the first six.
+- **A large group** (B-AII 19 subjects, B-RER 40): a search inside the group and the first four.
   B-METS lists most subjects twice (Czech and "v AJ"): shown once, in the version that matches the student's reIS language.
-- **A language group** (B-METS "min. 1 př." of 18): chips per language.
+- **A language that continues** (FRRMS "Světový jazyk 1/2", whole-plan "min. 1 př." each): the level that follows the winter one is tagged "navazuje".
+- **Whole-plan groups** (decision 18): one card each, stacked (B-FLT 43 + 29 kr., N-PZE 10 + 10 + 6 kr.); a met one collapses to "nic nechybí".
 - **Optional with no minimum** (N-SNBD): "nepovinné", never counted as missing.
-- Recognised exchange placeholders (`EXA-UP*`, 999 kr.) are hidden.
+- Recognised exchange subjects: one row "po výjezdu" (decision 19).
 - An English programme (N-OIA) gets the whole screen in English (reIS's text).
 
-The export holds no whole-plan groups and no zaměření; those come only from the live
-`_zobraz_plan` answer, as on B-OI.
+Zaměření (PEF only in the catalogue) and specializace (B-EM, N-MAR) come only from the live
+plan, never from the export. Mockup rows 5–7 show each shape.
 
 
 ## Notifications (phone and iPad)
@@ -140,7 +153,7 @@ device from the student's data, each also a Novinky row, grouped, never repeated
 
 | | When | Who | Text (cs) |
 | --- | --- | --- | --- |
-| a | 18:00 the day before the faculty opens | missing a required group and nothing picked | Registrace předmětů otevírá zítra · PEF otevírá ve 2:45. Vyber si předměty, odešleme je sami. |
+| a | 18:00 the day before the faculty opens | missing a required group and nothing picked | Registrace předmětů otevírá zítra · PEF ve 2:45. Vyber si předměty a nech reIS ve 2:45 otevřený, odešleme je sami. |
 | b | 15 min before the opening | something in "Čeká na odeslání" | Registrace otevírá za 15 min · Otevři reIS, výběr odešleme sami. |
 | c | the day before the window closes | a required group still unmet | Registrace předmětů končí zítra · Povinně volitelné: chybí ti N. |
 
