@@ -690,6 +690,11 @@ export interface MapSlice {
   focusCampus: () => void;
   /** Fly to an arbitrary named coordinate without a real landmark/poi (e.g. the JAK dorm cluster centre). */
   focusPoint: (name: string, coord: [number, number]) => void;
+  /**
+   * Show a whole campus building on the overview, its outline highlighted: an
+   * event held in "Budova Q" with no hall named. `code` is its letter ('Q').
+   */
+  focusBuildingByCode: (code: string) => void;
   loadMapBuilding: (id: number) => Promise<void>;
   /** Geometry for whatever room a room STRING names — resolves, then loads. */
   loadRoomGeometry: (roomName: string) => Promise<void>;

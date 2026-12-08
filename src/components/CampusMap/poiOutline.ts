@@ -2,6 +2,7 @@ import L from 'leaflet';
 import poiOutlinesJson from '../../data/map/poiOutlines.json';
 import type { MapSelection } from '../../types/campusMap';
 import { SELECTED_STYLE, ringToLatLng } from './mapHelpers';
+import { CAMPUS_BUILDINGS } from './eventBuilding';
 
 /**
  * Footprints of the campus buildings the map has only a point for — D, J, L,
@@ -30,6 +31,10 @@ export function outlineForSelection(
   activeBuildingId: number | null
 ): number[][] | null {
   if (activeBuildingId !== null || sel?.kind !== 'poi') return null;
+  // A whole building an event is held in: its floor-plan footprint.
+  if (sel.buildingId !== undefined) {
+    return CAMPUS_BUILDINGS.find((b) => b.id === sel.buildingId)?.ring ?? null;
+  }
   return POI_OUTLINES.get(sel.poi.id) ?? null;
 }
 

@@ -29,6 +29,7 @@ import isRoomPlacesJson from '../../data/map/isRoomPlaces.json';
 import { focusRoomPlace } from './focusRoomPlace';
 import { buildingSharingOutline } from '../../components/CampusMap/landmarkBuilding';
 import { weekSections } from '../../components/CampusMap/eventHelpers';
+import { campusBuilding, eventBuilding } from '../../components/CampusMap/eventBuilding';
 
 const META = buildingsJson as BuildingsMeta;
 const INDEX = roomsIndexJson as RoomIndexEntry[];
@@ -44,11 +45,13 @@ const PLACED = placedRooms(isRoomPlacesJson as RoomPlaceEntry[], INDEX, [
 const buildingById = (id: number) => META.buildings.find((b) => b.id === id) ?? null;
 
 // Campus events carry a room code but no coordinate; resolve it to the building
-// centre so they can be pinned. Off-campus/online events keep their own coord (or none).
+// centre so they can be pinned. A whole-building event pins on its building.
+// Off-campus/online events keep their own coord (or none).
 function locateEvent(e: MapEvent): MapEvent {
-  return e.coord || e.venueKind !== 'campus' || !e.roomCode
-    ? e
-    : { ...e, coord: roomCodeToCoord(e.roomCode, INDEX, META) };
+  if (e.coord || e.venueKind !== 'campus') return e;
+  if (e.roomCode) return { ...e, coord: roomCodeToCoord(e.roomCode, INDEX, META) };
+  const building = eventBuilding(e);
+  return building ? { ...e, coord: building.coord } : e;
 }
 
 // Which reloadMapEvents call is the latest. Boot, resume and a post-publish
@@ -246,6 +249,26 @@ export const createMapSlice: AppSlice<MapSlice> = (set, get, api) => ({
       mapFocusRequest: get().mapFocusRequest + 1,
       mapFocusTarget: 'campus' as const,
     }),
+
+  focusBuildingByCode: (code) => {
+    const b = campusBuilding(code);
+    if (!b) {
+      logError('MapSlice.focusBuildingByCode', new Error(`unknown building ${code}`));
+      return;
+    }
+    set({
+      activeBuildingId: null,
+      activeFloorId: null,
+      mapSelection: {
+        kind: 'poi',
+        poi: { id: -1, name: b.label, type: '', url: null, phone: null, email: null },
+        coord: b.coord,
+        buildingId: b.id,
+      },
+      mapFocusRequest: get().mapFocusRequest + 1,
+      mapFocusTarget: 'campus' as const,
+    });
+  },
 
   focusPoint: (name, coord) =>
     set({

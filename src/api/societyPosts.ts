@@ -16,6 +16,8 @@ export interface PostInput {
   time?: string | null;
   venueKind: VenueKind;
   roomCode?: string | null;
+  /** A whole campus building, no hall ('Q'); with venueKind 'campus' and no room. */
+  buildingCode?: string | null;
   coordLng?: number | null;
   coordLat?: number | null;
   location?: string | null;
@@ -41,6 +43,8 @@ export interface SpolkyEventRow {
   time: string | null;
   venue_kind: string;
   room_code: string | null;
+  /** Absent until the 20261206130000 migration is applied. */
+  building_code?: string | null;
   coord_lng: number | null;
   coord_lat: number | null;
   location: string | null;
@@ -70,6 +74,10 @@ export function toRow(input: PostInput, associationId: string, createdBy: string
     time: input.time ?? null,
     venue_kind: input.venueKind,
     room_code: input.roomCode ?? null,
+    // Only a whole-building event names its building, so every other event
+    // still publishes against a database the 20261206130000 migration has not
+    // reached (the same pattern as `kind` below).
+    ...(input.buildingCode ? { building_code: input.buildingCode } : {}),
     coord_lng: input.coordLng ?? null,
     coord_lat: input.coordLat ?? null,
     location: input.location ?? null,
@@ -105,8 +113,12 @@ export async function updatePost(
   id: string,
   // `kind` widened: an edit can turn a notice back into an event, which a new
   // row never needs to say.
-  patch: Partial<Omit<ReturnType<typeof toRow>, 'association_id' | 'created_by' | 'kind'>> & {
+  // `building_code` widened too: an edit clears it when the event moves to a room.
+  patch: Partial<
+    Omit<ReturnType<typeof toRow>, 'association_id' | 'created_by' | 'kind' | 'building_code'>
+  > & {
     kind?: PostKind;
+    building_code?: string | null;
   }
 ): Promise<{ error?: string }> {
   if (DEV_SOCIETY) return devSocietyStore.update(id, patch as Partial<SpolkyEventRow>);
