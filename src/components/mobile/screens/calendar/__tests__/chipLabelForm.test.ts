@@ -22,9 +22,12 @@ describe('chip label form', () => {
   });
 
   it('picks the widest form that fits, and the smallest when none does', () => {
-    // Measured: "Mon 21" 45, "Mo 21" 38, smaller 33px, in a 38px chip at 390pt.
+    // A day whose label is 45 / 38 / 33px in its three forms, beside a day
+    // whose every form fits ("Fri 11"): the strip takes the form that fits
+    // EVERY chip, so the first day decides (cubic on #851).
     const at = (chip: number) => (form: 'full' | 'short' | 'small') => [
       { line: { full: 45, short: 38, small: 33 }[form], chip },
+      { line: { full: 30, short: 26, small: 22 }[form], chip },
     ];
     expect(fittingForm(at(57))).toBe('full');
     expect(fittingForm(at(40))).toBe('short');
