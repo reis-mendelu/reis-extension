@@ -147,7 +147,7 @@ export function DayChips({
         ref={elementRef}
         data-testid="day-strip"
         {...handlers}
-        className={`flex flex-1 touch-none gap-[var(--wk-gap)] transition-transform duration-200 ease-out ${WEEK_ROW_VARS}`}
+        className={`flex min-w-0 flex-1 touch-none gap-[var(--wk-gap)] transition-transform duration-200 ease-out ${WEEK_ROW_VARS}`}
       >
         {days.map((date) => {
           const iso = toIso(date);

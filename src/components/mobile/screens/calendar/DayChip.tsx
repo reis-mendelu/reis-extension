@@ -74,7 +74,7 @@ export function DayChip({
       // day even though it's not". Colour now belongs to the today mark
       // alone; the selected day — which the header names as well — is simply
       // the one chip at full strength.
-      className={`flex flex-1 flex-col items-center whitespace-nowrap rounded-full ${tight ? 'pb-0 pt-2' : 'py-2'} text-center text-sm transition-colors max-[359px]:text-[11px] ${
+      className={`@container flex min-w-0 flex-1 flex-col items-center whitespace-nowrap rounded-full ${tight ? 'pb-0 pt-2' : 'py-2'} text-center text-sm transition-colors max-[359px]:text-[11px] ${
         isSelected ? 'font-semibold text-base-content' : 'font-medium text-base-content/70'
       }`}
     >
@@ -109,7 +109,19 @@ export function DayChip({
               : undefined
           }
         >
-          {label}
+          {/* English in a chip under 46px: "Mo Tu We", the calendar short
+              form. A week of seven is 38px a day on a 390pt phone and 31 on a
+              320, and "Mon 21" is 45 and 37 there. By the chip's own width
+              (`@container`), not the screen's. Czech "Po" is two letters
+              already. */}
+          {label.length > 2 ? (
+            <>
+              <span className="hidden @[46px]:inline">{label}</span>
+              <span className="@[46px]:hidden">{label.slice(0, 2)}</span>
+            </>
+          ) : (
+            label
+          )}
         </span>{' '}
         <span
           data-testid={isToday ? 'day-chip-today' : undefined}
@@ -139,7 +151,9 @@ export function DayChip({
         // Týden: the slot is a line of text tall on every chip, so a week
         // with a holiday is not a different height from one without.
         // --tone-error, not error: raw red on the light page is under AA.
-        <span className="mx-auto block h-3 text-[10px] font-medium leading-3 text-[var(--tone-error)]">
+        // 9px and tight below 360pt, as in WeekEventEmojiRow: "holiday" at
+        // 10px is wider than a seventh of a 320pt phone.
+        <span className="mx-auto block h-3 text-[10px] font-medium leading-3 text-[var(--tone-error)] max-[359px]:text-[9px] max-[359px]:tracking-tight">
           {holiday ? holidayWord : null}
         </span>
       ) : showDot && holiday ? (
