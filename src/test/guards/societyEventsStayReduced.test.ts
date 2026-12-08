@@ -84,12 +84,13 @@ describe('society events stay reduced', () => {
 
   it('a society event never becomes a lesson or a custom event in the calendar', () => {
     const files = [
-      'src/utils/mobile/dayEvents.ts',
+      'src/utils/dayEvents.ts',
       'src/components/mobile/screens/calendar/DayEventStrip.tsx',
       'src/components/mobile/screens/calendar/WeekEventEmojiRow.tsx',
       'src/components/mobile/sheets/DayEventsSheet.tsx',
       'src/components/CampusMap/DayEventsBody.tsx',
       'src/components/WeeklyCalendar/HeaderDayEvents.tsx',
+      'src/hooks/useEventStartDays.ts',
     ].join(' ');
     expect(
       execSync(

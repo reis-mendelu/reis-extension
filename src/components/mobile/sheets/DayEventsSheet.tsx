@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { useAppStore } from '../../../store/useAppStore';
 import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useVisibleMapEvents } from '../../../hooks/useVisibleMapEvents';
 import { DayEventsBody } from '../../CampusMap/DayEventsBody';
-import { eventsOnDay, dayEventsTitle } from '../../../utils/mobile/dayEvents';
+import { eventsOnDay, dayEventsTitle } from '../../../utils/dayEvents';
 
 /**
  * One calendar day's society events (RE-006), opened from the Den strip or a
@@ -26,6 +27,13 @@ export function DayEventsSheet({
   const events = eventsOnDay(useVisibleMapEvents(), sheet.dayIso);
   const [openId, setOpenId] = useState<string | null>(sheet.eventId ?? null);
   const open = openId ? events.find((e) => e.id === openId) : undefined;
+  const setMobileTab = useAppStore((s) => s.setMobileTab);
+  // A campus venue on the card: leave the calendar for the map, as a lesson's
+  // pin does (useShowLessonOnMap).
+  const showMap = () => {
+    onClose();
+    setMobileTab('map');
+  };
 
   return (
     <Sheet size="content" onClose={onClose}>
@@ -35,7 +43,13 @@ export function DayEventsSheet({
         onBack={open && events.length > 1 ? () => setOpenId(null) : undefined}
       />
       <div data-testid="day-events-sheet" className="overflow-y-auto pb-4">
-        <DayEventsBody events={events} dayIso={sheet.dayIso} open={open} onOpen={setOpenId} />
+        <DayEventsBody
+          events={events}
+          dayIso={sheet.dayIso}
+          open={open}
+          onOpen={setOpenId}
+          onShowMap={showMap}
+        />
       </div>
     </Sheet>
   );

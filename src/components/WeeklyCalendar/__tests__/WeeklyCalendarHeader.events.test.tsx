@@ -110,6 +110,26 @@ describe('WeeklyCalendarHeader — society events', () => {
     expect(within(pop).getByText('Pro Dobro Vánoc')).toBeInTheDocument();
   });
 
+  // Review of #846: the card's campus venue went to a map nobody could see.
+  it('a campus venue on the card closes the popover and shows the map', () => {
+    setEvents([{ ...pdv, roomCode: 'BA39N6006', venueKind: 'campus' }]);
+    let shown = false;
+    render(
+      <WeeklyCalendarHeader
+        weekDates={WEEK}
+        todayIndex={0}
+        holidaysByDay={[null, null, null, null, null]}
+        dayCount={5}
+        onShowMap={() => (shown = true)}
+      />
+    );
+    fireEvent.click(day('2026-12-08')!);
+    fireEvent.click(screen.getByText('Pro Dobro Vánoc'));
+    fireEvent.click(screen.getByText('Q6.06'));
+    expect(shown).toBe(true);
+    expect(screen.queryByTestId('header-events-popover')).toBeNull();
+  });
+
   it('Escape and a click outside close it', () => {
     renderHeader();
     fireEvent.click(day('2026-12-08')!);

@@ -2,7 +2,8 @@ import { useAppStore } from '../../../../store/useAppStore';
 import { useTranslation } from '../../../../hooks/useTranslation';
 import { useVisibleMapEvents } from '../../../../hooks/useVisibleMapEvents';
 import { eventEmojiSrc } from '../../../../data/eventEmoji';
-import { eventsOnDay, timeOnDay, clockLabel } from '../../../../utils/mobile/dayEvents';
+import { eventsOnDay, timeOnDay } from '../../../../utils/dayEvents';
+import { clock } from '../../../CampusMap/eventWhen';
 
 /**
  * Den's society-event strip (RE-006, mockup m5): one line above the agenda on
@@ -38,7 +39,7 @@ export function DayEventStrip({ dayIso }: { dayIso: string }) {
           {time && (
             <span className="font-medium text-base-content/70">
               {' · '}
-              {t('map.fromTime', { time: clockLabel(time) })}
+              {t('map.fromTime', { time: clock(time) })}
             </span>
           )}
         </span>

@@ -189,3 +189,23 @@ describe('stepWeek', () => {
     });
   });
 });
+
+// RE-006, review of #846: a society event that starts on a weekend day the
+// student is never taught on still needs a chip, an emoji and a column there.
+describe('weekDays — alsoShow (society event days)', () => {
+  const lessons = new Set(['20260921']);
+
+  it('shows a weekend day an event starts on, in that week only', () => {
+    const party = new Set([SATURDAY]);
+    expect(weekDays(MONDAY, lessons, ELSEWHERE, party).map(toIso)).toContain(SATURDAY);
+    expect(weekDays(MONDAY, lessons, ELSEWHERE, party).map(toIso)).not.toContain(SUNDAY);
+    expect(weekDays('2026-09-28', lessons, ELSEWHERE, party)).toHaveLength(5);
+  });
+
+  it('lets the agenda swipe and the week arrow reach it', () => {
+    const party = new Set([SATURDAY]);
+    expect(stepDay('2026-09-25', 1, lessons, ELSEWHERE, party)).toBe(SATURDAY);
+    expect(stepDay('2026-09-25', 1, lessons, ELSEWHERE)).toBe('2026-09-28');
+    expect(stepWeek('2026-10-03', -1, lessons, ELSEWHERE, party)).toBe(SATURDAY);
+  });
+});

@@ -22,7 +22,12 @@ const INDEX = roomsIndexJson as RoomIndexEntry[];
  */
 const VENUE_LINK = 'flex items-center gap-1.5 text-sm font-bold text-[var(--tone-primary)]';
 
-export function EventVenueLine({ event }: { event: MapEvent }) {
+/**
+ * `onShowMap` brings the map on screen after a campus venue is focused on it.
+ * The map's own card needs none, the map is already there; a card shown over
+ * the calendar (RE-006) does, or the tap would move a map nobody sees.
+ */
+export function EventVenueLine({ event, onShowMap }: { event: MapEvent; onShowMap?: () => void }) {
   const focusRoom = useAppStore((s) => s.focusRoomByCode);
   const focusBuilding = useAppStore((s) => s.focusBuildingByCode);
   const { t } = useTranslation();
@@ -48,11 +53,23 @@ export function EventVenueLine({ event }: { event: MapEvent }) {
   const building = eventBuilding(event);
 
   return event.roomCode ? (
-    <button className={VENUE_LINK} onClick={() => focusRoom(event.roomCode!)}>
+    <button
+      className={VENUE_LINK}
+      onClick={() => {
+        onShowMap?.();
+        focusRoom(event.roomCode!);
+      }}
+    >
       <MapPin size={13} className="shrink-0" /> {roomCodeToName(event.roomCode, INDEX)}
     </button>
   ) : building ? (
-    <button className={VENUE_LINK} onClick={() => focusBuilding(building.code)}>
+    <button
+      className={VENUE_LINK}
+      onClick={() => {
+        onShowMap?.();
+        focusBuilding(building.code);
+      }}
+    >
       <MapPin size={13} className="shrink-0" /> {building.label}
     </button>
   ) : event.coord ? (

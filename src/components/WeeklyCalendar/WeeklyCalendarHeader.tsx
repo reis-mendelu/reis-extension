@@ -9,7 +9,7 @@ import { menuForDay } from '../../utils/menuForDay';
 import { MenuPopoverContent } from './MenuPopoverContent';
 import { HeaderDayEvents } from './HeaderDayEvents';
 import { useVisibleMapEvents } from '../../hooks/useVisibleMapEvents';
-import { eventsOnDay } from '../../utils/mobile/dayEvents';
+import { eventsOnDay } from '../../utils/dayEvents';
 
 // ─── WeeklyCalendarHeader ────────────────────────────────────────────────────
 
@@ -19,6 +19,8 @@ interface WeeklyCalendarHeaderProps {
   holidaysByDay: (string | null)[];
   /** Columns to label — five, or six/seven when the weekend is taught. */
   dayCount: number;
+  /** Switches the extension to its map view (AppMain). */
+  onShowMap?: () => void;
 }
 
 export function WeeklyCalendarHeader({
@@ -26,6 +28,7 @@ export function WeeklyCalendarHeader({
   todayIndex,
   holidaysByDay,
   dayCount,
+  onShowMap,
 }: WeeklyCalendarHeaderProps) {
   const { t, language } = useTranslation();
   const dayKeys = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
@@ -99,6 +102,7 @@ export function WeeklyCalendarHeader({
                   dayIso={colDateKey}
                   events={eventsOnDay(visibleEvents, colDateKey)}
                   alignLeft={index <= 1}
+                  onShowMap={onShowMap}
                 />
               )}
             </div>

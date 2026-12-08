@@ -1,7 +1,7 @@
 import { EventRow } from './EventRow';
 import { EventDetailCard } from './EventDetailCard';
-import { formatEventWhen } from './eventWhen';
-import { timeOnDay, clockLabel } from '../../utils/mobile/dayEvents';
+import { formatEventWhen, clock } from './eventWhen';
+import { timeOnDay } from '../../utils/dayEvents';
 import { useTranslation } from '../../hooks/useTranslation';
 import type { MapEvent } from '../../types/events';
 
@@ -18,18 +18,24 @@ export function DayEventsBody({
   dayIso,
   open,
   onOpen,
+  onShowMap,
 }: {
   events: MapEvent[];
   dayIso: string;
   open: MapEvent | undefined;
   onOpen: (id: string) => void;
+  /**
+   * Closes the sheet or popover and shows the map: a campus venue on the card
+   * focuses the map, which is hidden behind the calendar (review of #846).
+   */
+  onShowMap: () => void;
 }) {
   const { t, language } = useTranslation();
   const locale = language === 'en' ? 'en-US' : 'cs-CZ';
   if (open)
     return (
       <div className="px-4">
-        <EventDetailCard event={open} />
+        <EventDetailCard event={open} onShowMap={onShowMap} />
       </div>
     );
   return (
@@ -42,7 +48,7 @@ export function DayEventsBody({
             t={t}
             selected={false}
             onClick={() => onOpen(e.id)}
-            lead={clockLabel(timeOnDay(e, dayIso) ?? '') || ''}
+            lead={clock(timeOnDay(e, dayIso) ?? '')}
             // A trip names its span, as in the map list; a one-day event
             // needs no day line, the title above is the day.
             subline={

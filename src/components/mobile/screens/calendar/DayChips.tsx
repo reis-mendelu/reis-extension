@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from '../../../../hooks/useTranslation';
 import { useAppStore } from '../../../../store/useAppStore';
+import { useEventStartDays } from '../../../../hooks/useEventStartDays';
 import { toIso, toCompact, stepWeek, weekDays } from '../../../../utils/mobile/weekDays';
 import { useSwipeSteps } from '../../primitives/useSwipeSteps';
 import { DayChip } from './DayChip';
@@ -67,7 +68,8 @@ export function DayChips({
   // The store's clock, as the week grid's now-line reads it: the pulse moves it,
   // so the mark crosses midnight in an app left open.
   const todayIso = toIso(useAppStore((s) => s.now));
-  const days = weekDays(selectedIso, lessonDates, todayIso);
+  const eventDays = useEventStartDays();
+  const days = weekDays(selectedIso, lessonDates, todayIso, eventDays);
 
   const elementRef = useRef<HTMLDivElement>(null);
   /**
@@ -102,7 +104,7 @@ export function DayChips({
     onMove: setOffset,
     onEnd: (steps) => {
       setOffset(null);
-      if (steps !== 0) onSelect(stepWeek(selectedIso, steps, lessonDates, todayIso));
+      if (steps !== 0) onSelect(stepWeek(selectedIso, steps, lessonDates, todayIso, eventDays));
     },
     onCancel: () => setOffset(null),
   });
@@ -116,7 +118,7 @@ export function DayChips({
     <div className="flex flex-shrink-0 items-center gap-1 px-2 pb-2.5 pt-4">
       <button
         type="button"
-        onClick={() => onSelect(stepWeek(selectedIso, -1, lessonDates, todayIso))}
+        onClick={() => onSelect(stepWeek(selectedIso, -1, lessonDates, todayIso, eventDays))}
         aria-label={t('mobile.calendar.prevWeek')}
         className={arrowClass}
       >
@@ -166,7 +168,7 @@ export function DayChips({
       </div>
       <button
         type="button"
-        onClick={() => onSelect(stepWeek(selectedIso, 1, lessonDates, todayIso))}
+        onClick={() => onSelect(stepWeek(selectedIso, 1, lessonDates, todayIso, eventDays))}
         aria-label={t('mobile.calendar.nextWeek')}
         className={arrowClass}
       >

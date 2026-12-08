@@ -1,8 +1,9 @@
-import type { MapEvent } from '../../types/events';
+import type { MapEvent } from '../types/events';
 
 /**
- * The society events running on one calendar day (RE-006): what the Den strip
- * and the Týden emoji row show, and what the day's panel lists.
+ * The society events running on one calendar day (RE-006): what the phone's Den
+ * strip and Týden emoji row and the extension's week header show, and what the
+ * day's sheet or popover lists. Shared by both trees, hence not under mobile/.
  *
  * A multi-day event is on every day from its date to its end date, so a trip is
  * on Monday's strip AND Wednesday's. Earliest start first; an event without a
@@ -32,9 +33,6 @@ export function timeOnDay(e: Pick<MapEvent, 'date' | 'time'>, iso: string): stri
   return e.date === iso && e.time ? e.time : null;
 }
 
-/** "09:00" as stored, "9:00" as written in Czech (eventWhen's clock). */
-export const clockLabel = (time: string) => time.replace(/^0(\d):/, '$1:');
-
 /** "Akce · Pondělí 8. 12." — the sheet's and the popover's title. */
 export function dayEventsTitle(
   dayIso: string,
@@ -48,4 +46,15 @@ export function dayEventsTitle(
     month: 'numeric',
   });
   return t('mobile.calendar.eventsOn', { day: day.charAt(0).toUpperCase() + day.slice(1) });
+}
+
+/**
+ * The days on which a visible event STARTS: a Saturday or Sunday in this set
+ * is shown in its week even to a student never taught at weekends (review of
+ * #846). Only the first day, not every day an event runs: a collection drive
+ * open for three weeks would otherwise add two empty-looking weekend days to
+ * each of them, and a trip that leaves on Friday is already on Friday.
+ */
+export function eventStartDays(events: readonly Pick<MapEvent, 'date'>[]): Set<string> {
+  return new Set(events.map((e) => e.date));
 }

@@ -6,6 +6,7 @@ import { parseDate } from '../../utils/date';
 import { getWeekForDate } from '../../api/teachingWeek';
 import { isLessonHidden } from '../../utils/hiddenLessons';
 import { customEventToLesson } from '../../utils/customEventLesson';
+import { useEventStartDays } from '../../hooks/useEventStartDays';
 import type { BlockLesson, DateInfo } from '../../types/calendarTypes';
 
 /** Used only when IS Mendelu doesn't publish a length for the term. */
@@ -195,12 +196,21 @@ export function useCalendarData(initialDate: Date) {
    * TODAY widens it too, in its own week only: on a lesson-free Saturday the
    * grid stopped at Friday and nothing on screen said which day it was. The
    * phone's `weekDays()` makes the same exception.
+   *
+   * So does a society event the student may see that STARTS on a weekend day
+   * (RE-006): its emoji goes under that day in the header, so the day needs a
+   * column. The phone passes the same days to `weekDays()` as `alsoShow`.
    */
+  const eventDays = useEventStartDays();
   const visibleDayCount = useMemo(() => {
-    if (lessonsByDay[6].length > 0 || todayIndex === 6) return 7;
-    if (lessonsByDay[5].length > 0 || todayIndex === 5) return 6;
+    const iso = (i: number) => {
+      const d = weekDates[i];
+      return d ? `${d.year}-${d.month.padStart(2, '0')}-${d.day.padStart(2, '0')}` : '';
+    };
+    if (lessonsByDay[6].length > 0 || todayIndex === 6 || eventDays.has(iso(6))) return 7;
+    if (lessonsByDay[5].length > 0 || todayIndex === 5 || eventDays.has(iso(5))) return 6;
     return 5;
-  }, [lessonsByDay, todayIndex]);
+  }, [lessonsByDay, todayIndex, eventDays, weekDates]);
 
   // Everything inside the visible columns, which is what the empty-week overlay
   // has to judge. A weekend item can no longer fool that check by being counted

@@ -1,4 +1,5 @@
 import { useAppStore } from '../../../../store/useAppStore';
+import { useEventStartDays } from '../../../../hooks/useEventStartDays';
 import { formatHeaderDate } from '../../../../utils/mobile/formatHeaderDate';
 import { formatWeekRange } from '../../../../utils/mobile/formatWeekRange';
 import { toIso, weekDays } from '../../../../utils/mobile/weekDays';
@@ -25,7 +26,7 @@ export function useCalendarTitle({
   const language = useAppStore((s) => s.language);
   // The store's clock, as the strip's today mark reads it.
   const todayIso = toIso(useAppStore((s) => s.now));
-  const week = weekDays(selectedIso, lessonDates, todayIso);
+  const week = weekDays(selectedIso, lessonDates, todayIso, useEventStartDays());
   const weekIsos = week.map(toIso);
 
   if (view !== 'week') {

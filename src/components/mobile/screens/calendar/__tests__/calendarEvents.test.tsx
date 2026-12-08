@@ -122,6 +122,22 @@ describe('Týden emoji row', () => {
     expect(row.lastElementChild?.previousElementSibling?.children).toHaveLength(5);
   });
 
+  // Review of #846: a Saturday party for a student never taught at weekends.
+  it('a weekend event gets its day, with one emoji in a six-day week', () => {
+    const sat = ev({ id: 'sat', title: 'Sobotní párty', date: '2026-12-12', emoji: '1f389' });
+    const sat2 = ev({ id: 'sat2', title: 'Druhá', date: '2026-12-12', emoji: '1f37b' });
+    setEvents([sat, sat2, pdv, ice]);
+    render(<WeekEventEmojiRow {...props} />);
+    const days = screen.getAllByTestId('week-event-day');
+    const saturday = days.find((d) => d.dataset.dayIso === '2026-12-12')!;
+    expect(saturday).toBeTruthy();
+    // Six columns: a 320pt phone has room for one picture per day, then +N.
+    expect(saturday.querySelectorAll('img')).toHaveLength(1);
+    expect(within(saturday).getByTestId('week-event-more').textContent).toBe('+1');
+    const tue = days.find((d) => d.dataset.dayIso === '2026-12-08')!;
+    expect(tue.querySelectorAll('img')).toHaveLength(1);
+  });
+
   it('no row at all when there are no events anywhere', () => {
     setEvents([]);
     render(<WeekEventEmojiRow {...props} />);
@@ -144,6 +160,23 @@ describe('the day sheet', () => {
     fireEvent.click(screen.getByLabelText(/zpět|back/i));
     expect(screen.getByText('Pro Dobro Vánoc')).toBeTruthy();
     expect(useAppStore.getState().mobileTab).not.toBe('map');
+  });
+
+  // Review of #846: a campus venue focused a map hidden behind the calendar.
+  it('a campus venue on the card closes the sheet and shows the map', () => {
+    setEvents([{ ...pdv, roomCode: 'BA39N6006', venueKind: 'campus' }]);
+    useAppStore.setState({ mobileTab: 'calendar' } as never);
+    let closed = false;
+    render(
+      <DayEventsSheet
+        sheet={{ dayIso: '2026-12-08', eventId: 'pdv' }}
+        onClose={() => (closed = true)}
+      />
+    );
+    fireEvent.click(screen.getByText('Q6.06'));
+    expect(closed).toBe(true);
+    expect(useAppStore.getState().mobileTab).toBe('map');
+    expect(useAppStore.getState().mapSelection).toMatchObject({ kind: 'roomRef' });
   });
 
   it('opened on one event, shows its card at once', () => {

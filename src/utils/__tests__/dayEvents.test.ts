@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { eventsOnDay, timeOnDay, clockLabel } from '../dayEvents';
-import type { MapEvent } from '../../../types/events';
+import { eventsOnDay, timeOnDay, eventStartDays } from '../dayEvents';
+import { clock } from '../../components/CampusMap/eventWhen';
+import type { MapEvent } from '../../types/events';
 
 const ev = (over: Partial<MapEvent>): MapEvent =>
   ({
@@ -53,7 +54,15 @@ describe('timeOnDay', () => {
     expect(timeOnDay({ date: '2026-12-08', time: null }, '2026-12-08')).toBeNull());
 });
 
-it('clockLabel drops the leading zero', () => {
-  expect(clockLabel('09:00')).toBe('9:00');
-  expect(clockLabel('17:30')).toBe('17:30');
+it('the clock drops the leading zero', () => {
+  expect(clock('09:00')).toBe('9:00');
+  expect(clock('17:30')).toBe('17:30');
+});
+
+it('eventStartDays is each event’s first day only', () => {
+  const days = eventStartDays([
+    ev({ id: 'a', date: '2026-12-12' }),
+    ev({ id: 'b', date: '2026-11-25', endDate: '2026-12-18' }),
+  ]);
+  expect([...days].sort()).toEqual(['2026-11-25', '2026-12-12']);
 });

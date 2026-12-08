@@ -3,11 +3,15 @@ import { useTranslation } from '../../../../hooks/useTranslation';
 import { useVisibleMapEvents } from '../../../../hooks/useVisibleMapEvents';
 import { eventEmojiSrc } from '../../../../data/eventEmoji';
 import { toIso, weekDays } from '../../../../utils/mobile/weekDays';
-import { eventsOnDay } from '../../../../utils/mobile/dayEvents';
+import { eventsOnDay, eventStartDays } from '../../../../utils/dayEvents';
 import { WEEK_ROW_VARS } from './weekLayout';
 
-/** Two pictures and then a count: a third emoji no longer fits a 42px column. */
-const MAX_EMOJI = 2;
+/**
+ * Two pictures and then a count: a third emoji no longer fits a 42px column.
+ * In a week of six or seven columns, one: two 14px emoji with their padding are
+ * 38px and a seventh of a 320pt phone is about 31 (review of #846).
+ */
+const maxEmoji = (columns: number) => (columns > 5 ? 1 : 2);
 
 export interface WeekEventEmojiRowProps {
   selectedIso: string;
@@ -42,7 +46,7 @@ export function WeekEventEmojiRow({
   const todayIso = toIso(useAppStore((s) => s.now));
   const visible = useVisibleMapEvents();
   if (visible.length === 0) return null;
-  const days = weekDays(selectedIso, lessonDates, todayIso).map(toIso);
+  const days = weekDays(selectedIso, lessonDates, todayIso, eventStartDays(visible)).map(toIso);
   return (
     // DayChips' box model exactly — px-2, a w-8 slot for each arrow, gap-1 —
     // so each cell sits under its chip and over its column.
@@ -56,7 +60,8 @@ export function WeekEventEmojiRow({
             return (
               <span key={iso} className="flex-1" style={minWidth ? { minWidth } : undefined} />
             );
-          const more = events.length - MAX_EMOJI;
+          const shown = maxEmoji(days.length);
+          const more = events.length - shown;
           return (
             <button
               key={iso}
@@ -70,8 +75,8 @@ export function WeekEventEmojiRow({
             >
               {/* The badge hugs the pictures, not the cell: on an iPad a
                   column is 145px wide and a corner badge drifted away. */}
-              <span className="relative flex items-center gap-0.5 px-1">
-                {events.slice(0, MAX_EMOJI).map((e) => (
+              <span className={`flex items-center gap-0.5 ${shown === 1 ? '' : 'relative px-1'}`}>
+                {events.slice(0, shown).map((e) => (
                   <img
                     key={e.id}
                     src={eventEmojiSrc(e)}
@@ -85,7 +90,12 @@ export function WeekEventEmojiRow({
                 {more > 0 && (
                   <span
                     data-testid="week-event-more"
-                    className="absolute -right-1.5 -top-2 rounded-full max-[359px]:right-0 bg-primary px-1 text-[10px] font-bold leading-[14px] text-primary-content"
+                    className={`rounded-full bg-primary px-1 text-[10px] font-bold leading-[14px] text-primary-content ${
+                      // One picture: the count beside it, a badge would cover
+                      // it (14px emoji, 18px badge). Two: a badge, there is no
+                      // room beside them in a 42px column.
+                      shown === 1 ? '' : 'absolute -right-1.5 -top-2 max-[359px]:right-0'
+                    }`}
                   >
                     +{more}
                   </span>

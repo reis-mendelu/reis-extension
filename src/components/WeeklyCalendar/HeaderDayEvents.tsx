@@ -3,7 +3,7 @@ import { ChevronLeft, X } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { eventEmojiSrc } from '../../data/eventEmoji';
 import { DayEventsBody } from '../CampusMap/DayEventsBody';
-import { dayEventsTitle } from '../../utils/mobile/dayEvents';
+import { dayEventsTitle } from '../../utils/dayEvents';
 import type { MapEvent } from '../../types/events';
 
 /** Two pictures and then a count, as on the phone's Týden. */
@@ -24,11 +24,14 @@ export function HeaderDayEvents({
   dayIso,
   events,
   alignLeft,
+  onShowMap,
 }: {
   dayIso: string;
   events: MapEvent[];
   /** The first two columns open their popover rightwards, like the menu's. */
   alignLeft: boolean;
+  /** The extension's map view; a campus venue on the card goes there. */
+  onShowMap?: () => void;
 }) {
   const { t, language } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
@@ -122,7 +125,16 @@ export function HeaderDayEvents({
             </button>
           </div>
           <div className="max-h-[70vh] overflow-y-auto pb-3">
-            <DayEventsBody events={events} dayIso={dayIso} open={open} onOpen={setOpenId} />
+            <DayEventsBody
+              events={events}
+              dayIso={dayIso}
+              open={open}
+              onOpen={setOpenId}
+              onShowMap={() => {
+                close();
+                onShowMap?.();
+              }}
+            />
           </div>
         </div>
       )}

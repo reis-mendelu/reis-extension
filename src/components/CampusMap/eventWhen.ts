@@ -49,7 +49,8 @@ export function isRunning(e: EventWhenInput, now: Date = new Date()): boolean {
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** "09:00" as stored, "9:00" as written in Czech (and in the mockups). */
-const clock = (time: string) => time.replace(/^0(\d):/, '$1:');
+/** "09:00" as stored, "9:00" as written in Czech. */
+export const clock = (time: string) => time.replace(/^0(\d):/, '$1:');
 
 /**
  * "St 9. 12." / "Wed, 12/9": the locale orders weekday and date itself.

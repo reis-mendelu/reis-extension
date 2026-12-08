@@ -29,6 +29,17 @@ describe('calendar events placement', () => {
     expect(read(file)).toContain(name);
   });
 
+  // A weekend day a visible event starts on gets its column on both trees, so
+  // its emoji has somewhere to be (review of #846). Which days, never a block.
+  it.each([
+    'components/WeeklyCalendar/useCalendarData.ts',
+    'components/mobile/screens/calendar/DayChips.tsx',
+    'components/mobile/screens/calendar/WeekGrid.tsx',
+    'components/mobile/screens/calendar/WeekBody.tsx',
+  ])('%s shows a weekend day an event starts on', (file) => {
+    expect(read(file)).toContain('useEventStartDays');
+  });
+
   // Among the hours a block would sit on a lesson: the week's grid, its days
   // and the extension's day view stay without events.
   it.each([
