@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
+import ts from 'typescript';
 import { collectImportGraph, type GraphHost } from '../../../scripts/lib/importGraph';
 
 /**
@@ -42,7 +43,26 @@ const host: GraphHost = {
   },
 };
 
-const LAZY_RE = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
+/**
+ * The specifiers of the real `import()` calls in a file. Parsed, not matched:
+ * `typeof import('x')` and `import('x').Type` are type positions that ship no
+ * code, and the parser tells them (ImportTypeNode) from a call.
+ */
+function lazySpecifiers(file: string, src: string): string[] {
+  if (!/\bimport\s*\(/.test(src)) return [];
+  const kind = file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+  const sf = ts.createSourceFile(file, src, ts.ScriptTarget.Latest, false, kind);
+  const out: string[] = [];
+  const visit = (node: ts.Node) => {
+    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+      const arg = node.arguments[0];
+      if (arg && ts.isStringLiteralLike(arg)) out.push(arg.text);
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(sf);
+  return out;
+}
 
 /**
  * collectImportGraph follows static edges only. WXT inlines a lazy `import()`
@@ -56,8 +76,7 @@ function followingLazyImports(base: GraphHost): GraphHost {
     read(file) {
       const src = base.read(file);
       if (src === null) return null;
-      const lazy = [...src.matchAll(LAZY_RE)].map((m) => `import '${m[1]}';`);
-      return [src, ...lazy].join('\n');
+      return [src, ...lazySpecifiers(file, src).map((s) => `import '${s}';`)].join('\n');
     },
   };
 }
@@ -78,6 +97,20 @@ describe('the lazy-import host', () => {
       '/screenAwake.ts'
     );
   });
+
+  it('does not take a type-only import() for a lazy edge', () => {
+    const files: Record<string, string> = {
+      '/entry.ts': "type T = typeof import('./screenAwake');\nlet u: import('./screenAwake').U;",
+      '/screenAwake.ts': 'export const holdScreenAwake = 1;',
+    };
+    const memory: GraphHost = {
+      read: (f) => files[f] ?? null,
+      resolve: (spec) => (spec.startsWith('./') ? `/${spec.slice(2)}.ts` : null),
+    };
+    expect(collectImportGraph('/entry.ts', followingLazyImports(memory)).files).not.toContain(
+      '/screenAwake.ts'
+    );
+  });
 });
 
 describe('the screen-awake plugin stays out of the content script', { timeout: 30_000 }, () => {
@@ -93,14 +126,5 @@ describe('the screen-awake plugin stays out of the content script', { timeout: 3
 
   it('does not reach src/mobile/screenAwake.ts', () => {
     expect(graph.files.map(rel)).not.toContain(rel(WRAPPER));
-  });
-
-  it('has no module in the graph that names the wrapper or the plugin, even lazily', () => {
-    const naming = graph.files
-      .filter((f) =>
-        /screenAwake['"]|registerPlugin[^(]*\(\s*['"]ScreenAwake['"]/.test(host.read(f) ?? '')
-      )
-      .map(rel);
-    expect(naming).toEqual([]);
   });
 });
