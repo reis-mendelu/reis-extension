@@ -8,6 +8,7 @@ import { lessonPlace } from '../../../../utils/lessonPlace';
 import { eventStyles } from './eventStyles';
 import { blockBox, nameLines, type PlacedBlock } from './weekLayout';
 import { useHoldToHide } from './useHoldToHide';
+import { lessonHintKey } from '../../../hints/hintLesson';
 
 export interface WeekBlockProps {
   block: PlacedBlock;
@@ -78,6 +79,8 @@ export function WeekBlock({ block, wide, gridPx, onOpen }: WeekBlockProps) {
       type="button"
       aria-label={[name, day, time, place].filter(Boolean).join(', ')}
       onClick={() => onOpen(lesson)}
+      // What the one-time lesson bubble points at and keeps clear of.
+      data-lesson-block={lessonHintKey(lesson)}
       // A hold opens the hide menu (#43); see useHoldToHide.
       {...hold}
       style={{

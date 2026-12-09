@@ -9,6 +9,9 @@ import type { RegWindow, RegistrationPage } from '../src/api/registration/types'
 import type { RegPick, RegistrationIo } from '../src/store/slices/registration/registrationTypes';
 import { useAppStore } from '../src/store/useAppStore';
 import { isHarnessEnabled } from '../src/utils/harnessEnabled';
+import { exemptionIo, exemptionPageNow, seedExemption } from './registrationExemptionSeed';
+import { SHAPES, shapeStudyPlan } from './registrationShapes';
+import { seedPrereq } from './registrationPrereqSeed';
 
 /**
  * Registrace předmětů on the dev webapp, with no IS at all. The harness always
@@ -17,7 +20,15 @@ import { isHarnessEnabled } from '../src/utils/harnessEnabled';
  * - `before`: PEF opens in two hours, nothing picked;
  * - `waiting`: PEF opens in ten minutes, two subjects waiting;
  * - `result`: open, the send done, one subject refused;
- * - `unsent`: open, the send ran out of time.
+ * - `unsent`: open, the send ran out of time;
+ * - `signedout`: as `waiting`, but the IS login has expired;
+ * - `phoneclock`: as `waiting`, but IS sent no Date header (the phone's clock);
+ * - `zadost`, `zadost-sheet`, `zadost-states`: the žádost o výjimku
+ *   (registrationExemptionSeed.ts);
+ * - `prereq`: a row waiting on a prerequisite taken now, and one red
+ *   (registrationPrereqSeed.ts).
+ * - `credits`, `stacked`, `specializace`, `rule`: Přidat open on one requirement
+ *   shape of mockup rows 5–7 (dev/registrationShapes.ts).
  */
 const MIN = 60_000;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -27,7 +38,7 @@ const isTime = (ms: number) => {
 };
 
 const base = parseRegistrationPage(pageHtml);
-const plan = parsePlanGroups(planHtml);
+let plan = parsePlanGroups(planHtml);
 
 function withWindows(page: RegistrationPage, startMs: number): RegistrationPage {
   const open = startMs <= Date.now();
@@ -43,21 +54,35 @@ function withWindows(page: RegistrationPage, startMs: number): RegistrationPage 
 let opensAt = Date.now() + 120 * MIN;
 /** `unsent` holds the send open, so the seeded state is the one on screen. */
 let hangAdds = false;
-const timed = <T>(value: T) => ({ value, serverDate: null, midpoint: Date.now() });
+/** `phoneclock`: answer without a Date header, as a transport that drops it would. */
+let noDate = false;
+let signedOut = false;
+/** The žádost states read the arch with PLA over its limit. */
+let archPage: () => RegistrationPage = () => base;
+const timed = <T>(value: T) => ({
+  value,
+  serverDate: noDate ? null : Date.now(),
+  midpoint: Date.now(),
+});
 
 const fixtureIo: RegistrationIo = {
   studium: async () => '000000',
-  loadPage: async () => timed(withWindows(base, opensAt)),
-  loadPlan: async () => ({ plan, page: withWindows(base, opensAt) }),
+  loadPage: async () => {
+    // As the transport does for a page without logout.pl.
+    if (signedOut) throw Object.assign(new Error('signed out'), { sessionExpired: true });
+    return timed(withWindows(archPage(), opensAt));
+  },
+  loadPlan: async () => ({ plan, page: withWindows(archPage(), opensAt) }),
   search: async () => ({
     results: parseSearchResults(searchHtml),
-    page: withWindows(base, opensAt),
+    page: withWindows(archPage(), opensAt),
   }),
   add: async () => {
     if (hangAdds) await new Promise(() => {});
     return withWindows(parseRegistrationPage(addHtml), opensAt);
   },
   remove: async () => withWindows(base, opensAt),
+  ...exemptionIo,
 };
 
 function pick(code: string): RegPick | null {
@@ -68,7 +93,31 @@ function pick(code: string): RegPick | null {
   return null;
 }
 
+async function seedShape(mode: string): Promise<void> {
+  const s = useAppStore.getState();
+  plan = SHAPES[mode]!;
+  // The shape needs the study plan to replace: wait for the boot to load it.
+  for (let i = 0; i < 100 && !useAppStore.getState().studyPlanDual; i++) {
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  const dual = useAppStore.getState().studyPlanDual;
+  if (dual) {
+    useAppStore.setState({
+      studyPlanDual: { cz: shapeStudyPlan(mode, dual.cz), en: shapeStudyPlan(mode, dual.en) },
+    });
+  }
+  const first = plan.groups.find((g) => g.kind !== 'required')?.subjects[0];
+  s.patchRegistration({
+    picks: mode === 'credits' && first ? [{ ...first, openAt: null }] : [],
+    picksLoaded: true,
+  });
+  s.openRegistration();
+  await new Promise((r) => setTimeout(r, 800));
+  s.openRegistrationAdd();
+}
+
 async function seed(mode: string): Promise<void> {
+  if (SHAPES[mode]) return seedShape(mode);
   const s = useAppStore.getState();
   const electives = (plan?.groups ?? []).flatMap((g) => (g.kind === 'required' ? [] : g.subjects));
   const two = electives
@@ -76,15 +125,27 @@ async function seed(mode: string): Promise<void> {
     .map((x) => pick(x.code))
     .filter((x): x is RegPick => !!x);
   if (mode === 'before') opensAt = Date.now() + 120 * MIN;
-  if (mode === 'waiting') opensAt = Date.now() + 10 * MIN;
+  const waits = mode === 'waiting' || mode === 'signedout' || mode === 'phoneclock';
+  if (waits) opensAt = Date.now() + 10 * MIN;
+  noDate = mode === 'phoneclock';
   if (mode === 'result' || mode === 'unsent') opensAt = Date.now() - 3 * MIN;
   hangAdds = mode === 'unsent';
+  const exemption = mode.startsWith('zadost');
+  archPage = exemption ? () => exemptionPageNow(mode) : () => base;
+  if (exemption) opensAt = Date.now() - 3 * MIN;
   s.patchRegistration({
-    picks: mode === 'waiting' || mode === 'unsent' ? two : [],
+    picks: waits || mode === 'unsent' ? two : [],
     picksLoaded: true,
   });
   s.openRegistration();
   await new Promise((r) => setTimeout(r, 800));
+  // Expire the login after the first read, so the windows are on screen.
+  if (mode === 'signedout') {
+    signedOut = true;
+    await s.loadRegistration({ force: true });
+  }
+  if (exemption) await seedExemption(mode);
+  if (mode === 'prereq') seedPrereq();
   if (mode === 'result') {
     const page = withWindows(parseRegistrationPage(addHtml), opensAt);
     s.patchRegistration({

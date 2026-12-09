@@ -9,6 +9,10 @@ const fixture = (name: string) => readFileSync(resolve(__dirname, '../__fixtures
 describe('parsePlanGroups (_zobraz_plan)', () => {
   const plan = parsePlanGroups(fixture('plan.html'));
 
+  it('names each sub-plan as IS titles it, without the study form', () => {
+    expect(plan.subPlans).toEqual(['ZBOI Zaměření pro Otevřenou informatiku']);
+  });
+
   it('reads the semester being registered from the group codes', () => {
     expect(plan.semester).toBe(4);
   });

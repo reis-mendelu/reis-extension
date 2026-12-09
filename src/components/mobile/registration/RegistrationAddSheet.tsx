@@ -4,11 +4,13 @@ import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
-import { pluralSuffix } from '../../../utils/plural';
+import { barMissing } from './needText';
 import { useRegistrationView } from './useRegistrationView';
 import { useZameraniFilter } from './useZameraniFilter';
 import { RegistrationGroupCard } from './RegistrationGroupCard';
 import { RegistrationSubjectRow } from './RegistrationSubjectRow';
+import { PlanNotes } from './PlanNotes';
+import { SportCard } from './sport/SportCard';
 
 /**
  * Přidat: search on top, then one card per requirement group IS sets for the
@@ -23,6 +25,9 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState('');
   const { r } = view;
   const missing = view.missing.length;
+  // The comment's rule goes in the semester's elective card (mockup 7d), else above them all.
+  const rules = view.studyPlan?.comment?.elective ?? [];
+  const ruleCard = view.needs?.find((n) => n.group.kind === 'elective' && !n.group.wholePlan);
 
   return (
     <Sheet size="full" variant="screen" onClose={onClose}>
@@ -79,21 +84,31 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
                 {r.planLoading ? t('registration.needsLoading') : t('registration.needsFailed')}
               </div>
             )}
+            {view.needs && (
+              <PlanNotes specializace={view.specializace} rules={ruleCard ? [] : rules} />
+            )}
             {view.needs?.map((need) => (
-              <RegistrationGroupCard key={need.index} need={need} zam={zam} />
+              <RegistrationGroupCard
+                key={need.index}
+                need={need}
+                zam={zam}
+                specializace={view.specializace}
+                rules={need === ruleCard ? rules : []}
+              />
             ))}
+            <SportCard />
           </div>
         </div>
         <div className="border-t border-base-content/10 bg-base-100 px-4 pb-[calc(0.75rem_+_var(--safe-bottom,0px))] pt-3">
           <div className="mx-auto flex max-w-2xl items-center gap-3">
             <div className="min-w-0 flex-1 text-sm font-semibold text-base-content">
-              {!view.needs
-                ? t(r.planLoading ? 'registration.needsLoading' : 'registration.needsFailed')
-                : missing > 0
-                  ? t(`registration.barMissing${pluralSuffix(language, missing)}`, {
-                      count: missing,
-                    })
-                  : t('registration.barAllSet')}
+              <div className="line-clamp-2">
+                {!view.needs
+                  ? t(r.planLoading ? 'registration.needsLoading' : 'registration.needsFailed')
+                  : missing > 0
+                    ? barMissing(view.missing, t, language)
+                    : t('registration.barAllSet')}
+              </div>
               <div className="text-xs font-normal text-base-content/70">
                 {t('registration.barCredits', { count: view.semesterCredits })}
               </div>

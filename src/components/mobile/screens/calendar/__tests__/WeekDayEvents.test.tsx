@@ -50,7 +50,11 @@ const setEvents = (mapEvents: MapEvent[], hintSeen: boolean | null = true) =>
     mapEvents,
     mobileSheets: [],
     mobileCalendarView: 'week',
-    eventTapHintSeen: hintSeen,
+    // The lesson bubble is done with here: these tests are about the event one.
+    hintSeen:
+      hintSeen === null
+        ? { calendar_event_click: true }
+        : { event_tap: hintSeen, calendar_event_click: true },
     now: new Date('2026-12-07T09:00:00'),
   } as never);
 
@@ -185,8 +189,8 @@ describe('Týden: the one-time hint', () => {
     renderWeek();
     fireEvent.click(screen.getByTestId('event-tap-hint'));
     expect(screen.queryByTestId('event-tap-hint')).toBeNull();
-    expect(useAppStore.getState().eventTapHintSeen).toBe(true);
-    expect(set).toHaveBeenCalledWith('meta', 'event_tap_hint_seen', true);
+    expect(useAppStore.getState().hintSeen.event_tap).toBe(true);
+    expect(set).toHaveBeenCalledWith('meta', 'hint_seen_event_tap', true);
     // Not a tap on the day under it.
     expect(useAppStore.getState().mobileSheets).toEqual([]);
     set.mockRestore();
@@ -196,7 +200,7 @@ describe('Týden: the one-time hint', () => {
     setEvents([pdv], false);
     renderWeek();
     fireEvent.click(chip('2026-12-08'));
-    expect(useAppStore.getState().eventTapHintSeen).toBe(true);
+    expect(useAppStore.getState().hintSeen.event_tap).toBe(true);
     expect(screen.queryByTestId('event-tap-hint')).toBeNull();
   });
 

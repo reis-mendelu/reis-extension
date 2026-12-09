@@ -1,5 +1,8 @@
 import type { PlanGroups, RegSubject, RegistrationPage } from '../../../api/registration/types';
 import type { RegistrationContext, Timed } from '../../../api/registration/registration';
+import type { ArchRow } from '../../../api/registration/types';
+import type { ExemptionForm } from '../../../api/registration/exemption';
+import type { ExemptionAnswer } from '../../../api/registration/exemptionWrite';
 
 /** A subject waiting in "Čeká na odeslání". Lives on the device (Claude's call 6). */
 export interface RegPick extends RegSubject {
@@ -7,6 +10,8 @@ export interface RegPick extends RegSubject {
   openAt: string | null;
   /** The study it was picked in; picks never cross to another study. */
   studium?: string;
+  /** A companion (the sport's credit, decision 22): sent right after this code got in, never alone. */
+  after?: string;
 }
 
 /** A pick IS refused: shown as "Nepřidáno" with IS's reason until dismissed. */
@@ -41,6 +46,39 @@ export interface RegistrationIo {
   ) => Promise<{ results: RegSubject[]; page: RegistrationPage }>;
   add: (ctx: RegistrationContext, addValues: string[]) => Promise<RegistrationPage>;
   remove: (ctx: RegistrationContext, rowIds: string[]) => Promise<RegistrationPage>;
+  /** The žádost o výjimku form behind an arch row's link (GET). */
+  exemptionForm: (href: string) => Promise<ExemptionForm | null>;
+  exemptionSend: (form: ExemptionForm, reason: string) => Promise<ExemptionAnswer>;
+  /** The subject's garant from its syllabus, for the sheet's one line. */
+  garant: (subjectId: string) => Promise<string | null>;
+}
+
+/** The žádost o výjimku sheet (mockup 10b). Its state after sending is IS's (decision 4). */
+export interface ExemptionDraft {
+  /** One per opening: an answer for an earlier opening never lands on this one. */
+  id: number;
+  code: string;
+  name: string;
+  /** unknown: the read after the POST failed, so it stays locked (no second e-mail). */
+  phase: 'loading' | 'ready' | 'unavailable' | 'sending' | 'notConfirmed' | 'failed' | 'unknown';
+  form: ExemptionForm | null;
+  garant: string | null;
+  /** IS's red message when it handed the form back. */
+  message: string;
+  /** What the student wrote; null is the prefilled request. Here so Back keeps it. */
+  text: string | null;
+}
+
+/**
+ * A žádost sent in this run: memory only, never stored (decision 4). `at` is
+ * the last read begun when IS answered the POST (Infinity while it is out, and
+ * once IS listed it); only a read begun after that settles it (`settleLocks`).
+ */
+export interface ExemptionLock {
+  code: string;
+  at: number;
+  /** IS listed the žádost on a read after the POST. */
+  confirmed?: boolean;
 }
 
 export interface RegistrationState {
@@ -62,8 +100,16 @@ export interface RegistrationState {
   send: RegistrationSendState;
   /** IS clock minus the phone's, in ms; 0 unless the phone is clearly off. */
   clockOffset: number;
+  /** IS sent no Date header: the send fires on the phone's own clock. */
+  clockFromPhone: boolean;
+  /** The last read found the IS session expired: nothing can be sent until sign-in. */
+  sessionLost: boolean;
   /** An arch row being removed, for the button's busy state. */
   removing: string | null;
+  exemption: ExemptionDraft | null;
+  exemptionSent: ExemptionLock[];
+  /** The order number of the read behind `page` (`exemptionLocks.ts`). */
+  readSeq: number | null;
 }
 
 export interface RegistrationSlice {
@@ -75,12 +121,22 @@ export interface RegistrationSlice {
   openRegistrationAdd: () => void;
   loadRegistrationPlan: () => Promise<void>;
   searchRegistrationSubjects: (text: string) => Promise<void>;
-  addRegistrationPick: (subject: RegSubject) => void;
+  /**
+   * Waits a subject in "Čeká na odeslání". A `companion` (the sport's credit,
+   * decision 22) waits with it and is sent right after it got in; removing the
+   * subject removes its companion.
+   */
+  addRegistrationPick: (subject: RegSubject, opts?: { companion?: RegSubject }) => void;
   removeRegistrationPick: (code: string) => void;
   dismissRegistrationRefused: (code: string) => void;
   removeFromRegistrationArch: (rowId: string) => Promise<boolean>;
   retryRegistrationSend: () => void;
   patchRegistration: (patch: Partial<RegistrationState>) => void;
+  openExemption: (row: ArchRow) => Promise<void>;
+  /** true once IS took it; the row's state is then read from IS again. */
+  sendExemptionRequest: (reason: string) => Promise<boolean>;
+  closeExemption: () => void;
+  setExemptionText: (text: string) => void;
 }
 
 export const initialRegistrationState: RegistrationState = {
@@ -100,5 +156,10 @@ export const initialRegistrationState: RegistrationState = {
   added: [],
   send: { phase: 'idle', attempt: 0, startedAt: null, codes: [], unsent: [] },
   clockOffset: 0,
+  clockFromPhone: false,
+  sessionLost: false,
   removing: null,
+  exemption: null,
+  exemptionSent: [],
+  readSeq: null,
 };

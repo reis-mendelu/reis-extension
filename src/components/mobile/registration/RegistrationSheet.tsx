@@ -3,15 +3,17 @@ import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
-import { pluralSuffix } from '../../../utils/plural';
+import { barMissing } from './needText';
 import type { ArchRow } from '../../../api/registration/types';
 import { useRegistrationView } from './useRegistrationView';
 import { RegistrationBanner } from './RegistrationBanner';
 import { RegistrationNeedsCard } from './RegistrationNeedsCard';
 import { RefusedList, RegisteredList, WaitingList } from './RegistrationRows';
 import { RemoveArchSheet } from './RemoveArchSheet';
-import { useScreenWakeLock } from './useScreenWakeLock';
-import { LAST_MINUTES_MS, splitIsTime } from './format';
+import { ExemptionSheet } from './ExemptionSheet';
+import { SportCreditWarning } from './sport/SportCreditWarning';
+import { useScreenHold } from './useScreenHold';
+import { splitIsTime } from './format';
 
 /**
  * Registrace: one screen in every state (decision 2, mockup rows 1 and 3).
@@ -25,13 +27,14 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
   const [removing, setRemoving] = useState<ArchRow | null>(null);
   const { r, banner, now } = view;
 
-  // Decision 13: the screen stays on in the last 15 minutes and while sending.
+  // Decision 13: on from the last 15 minutes until every waiting pick is sent.
   // Decided from the picks, not the banner: an earlier refusal on screen must
   // not let the phone lock before the next send.
-  const keepOn =
-    r.send.phase === 'sending' ||
-    (view.nextPickAt !== null && view.nextPickAt - now <= LAST_MINUTES_MS);
-  const screenHeld = useScreenWakeLock(keepOn);
+  const screenHeld = useScreenHold({
+    sending: r.send.phase === 'sending',
+    nextPickAt: view.nextPickAt,
+    now,
+  });
 
   const period = r.page?.windows[0]?.period ?? '';
   const end = view.lastEnd ? splitIsTime(view.lastEnd).date : '';
@@ -57,23 +60,23 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
               needs={view.needs}
               semester={r.plan?.semester ?? null}
               loading={r.planLoading || (!r.plan && r.loading)}
+              specializace={view.specializace}
               onOpenGroup={() => openAdd()}
             />
             <RefusedList />
             <WaitingList />
+            <SportCreditWarning />
             <RegisteredList onRemove={setRemoving} />
           </div>
         </div>
         <div className="border-t border-base-content/10 bg-base-100 px-4 pb-[calc(0.75rem_+_var(--safe-bottom,0px))] pt-3">
           <div className="mx-auto flex max-w-2xl items-center gap-3">
             <div className="min-w-0 flex-1">
-              <div className="text-sm font-semibold text-base-content">
+              <div className="line-clamp-2 text-sm font-semibold text-base-content">
                 {!view.needs
                   ? t(r.planLoading ? 'registration.needsLoading' : 'registration.needsFailed')
                   : missing > 0
-                    ? t(`registration.barMissing${pluralSuffix(language, missing)}`, {
-                        count: missing,
-                      })
+                    ? barMissing(view.missing, t, language)
                     : t('registration.barAllSet')}
               </div>
               <div className="text-xs text-base-content/70">
@@ -92,6 +95,7 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
         </div>
       </div>
       {removing && <RemoveArchSheet row={removing} onClose={() => setRemoving(null)} />}
+      <ExemptionSheet />
     </Sheet>
   );
 }

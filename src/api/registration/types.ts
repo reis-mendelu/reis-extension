@@ -1,3 +1,5 @@
+import type { ExemptionState } from './exemption';
+
 /** One faculty's registration window, from registrace.pl's two window tables. */
 export interface RegWindow {
   /** IS's own name of the workplace ("Provozně ekonomická fakulta"). */
@@ -28,6 +30,12 @@ export interface ArchRow {
   rank: number | null;
   /** The `_mazane_predmety` value; null where IS offers no removal. */
   rowId: string | null;
+  /** The Stav icon: true Splněn, false Nesplněn (red), null anything else. */
+  met: boolean | null;
+  /** IS's reasons for a red row ("Překročen limit přihlášených."). */
+  reasons: string[];
+  /** The Žádost cell: a žádost o výjimku IS offers, or one already sent. */
+  exemption: ExemptionState | null;
 }
 
 export interface RegistrationPage {
@@ -70,6 +78,8 @@ export interface PlanGroups {
   /** The semester being registered, from the group codes (…-PEF-PV4). */
   semester: number | null;
   groups: PlanGroup[];
+  /** Sub-plans as IS titles them ("ZBOI Zaměření pro Otevřenou informatiku"), form left out. */
+  subPlans: string[];
 }
 
 export type AddOutcome =

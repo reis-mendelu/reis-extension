@@ -24,6 +24,8 @@ import { DayEventsSheet } from './DayEventsSheet';
 import { useEscapeClosesSheet } from './useEscapeClosesSheet';
 import { RegistrationSheet } from '../registration/RegistrationSheet';
 import { RegistrationAddSheet } from '../registration/RegistrationAddSheet';
+import { SportSheet } from '../registration/sport/SportSheet';
+import { SportDetailSheet } from '../registration/sport/SportDetailSheet';
 
 /**
  * Renders the phone UI's sheet stack, in order, each in its own `Sheet`.
@@ -51,6 +53,10 @@ export function SheetHost() {
             return <RegistrationSheet key={index} onClose={popSheet} />;
           case 'registrationAdd':
             return <RegistrationAddSheet key={index} onClose={popSheet} />;
+          case 'registrationSport':
+            return <SportSheet key={index} onClose={popSheet} />;
+          case 'registrationSportDetail':
+            return <SportDetailSheet key={index} code={sheet.code} onClose={popSheet} />;
           case 'notifications':
             return <NotificationsSheet key={index} onClose={popSheet} />;
           case 'person':

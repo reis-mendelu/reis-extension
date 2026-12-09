@@ -61,7 +61,7 @@ const setEvents = (mapEvents: MapEvent[]) =>
   useAppStore.setState({
     language: 'cz',
     menu: [],
-    eventTapHintSeen: true,
+    hintSeen: { event_tap: true },
     mapEvents,
     now: new Date('2026-12-07T09:00:00'),
   } as never);
@@ -181,17 +181,17 @@ describe('WeeklyCalendarHeader — RE-009', () => {
   });
 
   it('the one-time bubble: shown while unseen, gone on a click or an opened day', () => {
-    useAppStore.setState({ eventTapHintSeen: false } as never);
+    useAppStore.setState({ hintSeen: { event_tap: false } } as never);
     const { unmount } = renderHeader();
     expect(screen.getByTestId('event-tap-hint').textContent).toContain('Klikni a uvidíš akci');
     fireEvent.click(screen.getByTestId('event-tap-hint'));
     expect(screen.queryByTestId('event-tap-hint')).toBeNull();
-    expect(useAppStore.getState().eventTapHintSeen).toBe(true);
+    expect(useAppStore.getState().hintSeen.event_tap).toBe(true);
     unmount();
-    useAppStore.setState({ eventTapHintSeen: false } as never);
+    useAppStore.setState({ hintSeen: { event_tap: false } } as never);
     renderHeader();
     fireEvent.click(day('2026-12-08')!);
     expect(screen.queryByTestId('event-tap-hint')).toBeNull();
-    expect(useAppStore.getState().eventTapHintSeen).toBe(true);
+    expect(useAppStore.getState().hintSeen.event_tap).toBe(true);
   });
 });

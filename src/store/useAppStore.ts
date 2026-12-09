@@ -37,6 +37,7 @@ import { createSystemNotificationsSlice } from './slices/createSystemNotificatio
 import { createQuestionsSlice } from './slices/createQuestionsSlice';
 import { createStudyAidsSlice } from './slices/createStudyAidsSlice';
 import { createRegistrationSlice } from './slices/createRegistrationSlice';
+import { createRegistrationSportSlice } from './slices/createRegistrationSportSlice';
 import { createAdminStudyAidsSlice } from './slices/createAdminStudyAidsSlice';
 import { createSocietyPinsSlice } from './slices/createSocietyPinsSlice';
 import { createSportPlacesSlice } from './slices/createSportPlacesSlice';
@@ -49,7 +50,7 @@ import { createBulletinSlice } from './slices/createBulletinSlice';
 import { createIsNoticesSlice } from './slices/createIsNoticesSlice';
 import { createViewportSlice } from './slices/createViewportSlice';
 import { createMobileUiSlice } from './slices/createMobileUiSlice';
-import { createEventTapHintSlice } from './slices/createEventTapHintSlice';
+import { createHintsSlice } from './slices/createHintsSlice';
 import { createMapSlice } from './slices/createMapSlice';
 import { createSocietiesSlice } from './slices/createSocietiesSlice';
 import { createAdminSlice } from './slices/createAdminSlice';
@@ -125,6 +126,7 @@ export const useAppStore = create<AppState>()(
     ...createQuestionsSlice(...a),
     ...createStudyAidsSlice(...a),
     ...createRegistrationSlice(...a),
+    ...createRegistrationSportSlice(...a),
     ...createAdminStudyAidsSlice(...a),
     ...createSocietyPinsSlice(...a),
     ...createSportPlacesSlice(...a),
@@ -137,7 +139,7 @@ export const useAppStore = create<AppState>()(
     ...createIsNoticesSlice(...a),
     ...createViewportSlice(...a),
     ...createMobileUiSlice(...a),
-    ...createEventTapHintSlice(...a),
+    ...createHintsSlice(...a),
     ...createMapSlice(...a),
     ...createSocietiesSlice(...a),
     ...createAdminSlice(...a),

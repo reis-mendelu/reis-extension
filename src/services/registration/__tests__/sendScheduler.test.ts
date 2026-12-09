@@ -1,41 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runSend, SEND, type SendPick } from '../sendScheduler';
-import type { AddAnswer, AddOutcome } from '../../../api/registration/types';
-
-const PLA: SendPick = { code: 'PLA', addValue: '169301' };
-const WGD: SendPick = { code: 'EBC-WGD', addValue: '167349:5' };
-
-/** IS runs 100 ms behind the phone (measured 8 Dec). */
-const OFFSET = -100;
-const isNow = () => Date.now() + OFFSET;
-
-function answer(outcomes: Record<string, AddOutcome>): AddAnswer {
-  return { kind: 'answer', outcomes };
-}
-
-/** A post that answers after `latency` ms with what `reply(n, picks)` says. */
-function fakePost(latency: number, reply: (n: number, picks: SendPick[]) => AddAnswer | 'network') {
-  const calls: Array<{ at: number; codes: string[] }> = [];
-  const post = vi.fn(
-    (picks: SendPick[]) =>
-      new Promise<AddAnswer>((resolve, reject) => {
-        const n = calls.length;
-        calls.push({ at: isNow(), codes: picks.map((p) => p.code) });
-        setTimeout(() => {
-          const r = reply(n, picks);
-          if (r === 'network') reject(new TypeError('Failed to fetch'));
-          else resolve(r);
-        }, latency);
-      })
-  );
-  return { post, calls };
-}
-
-const notYetAll = (_n: number, picks: SendPick[]) =>
-  answer(
-    Object.fromEntries(picks.map((p) => [p.code, { kind: 'notYet', at: '09.12.2026 02:45' }]))
-  );
-
+import type { AddAnswer } from '../../../api/registration/types';
+import { PLA, WGD, isNow, answer, fakePost, notYetAll } from './sendSchedulerFakes';
 describe('runSend', () => {
   let opening: number;
   beforeEach(() => {
@@ -117,17 +83,53 @@ describe('runSend', () => {
     expect(await run.done).toEqual({ kind: 'finished', results: { PLA: { kind: 'done' } } });
   });
 
-  it('finishes at 5 s plus the grace even when a request never comes back', async () => {
+  it('waits for a try still in flight: an answer at 7 s that got in counts, never "unsent" first', async () => {
+    // IS is slow at the opening: the first POST answers only after 7 s, and it got in.
+    const post = vi.fn((_picks: SendPick[]) =>
+      post.mock.calls.length === 1
+        ? new Promise<AddAnswer>((r) =>
+            setTimeout(() => r(answer({ PLA: { kind: 'done' } })), 7_000)
+          )
+        : new Promise<AddAnswer>(() => {})
+    );
+    const run = runSend([PLA], opening, { now: isNow, post });
+    let result: unknown = null;
+    void run.done.then((r) => (result = r));
+    await vi.advanceTimersByTimeAsync(10_000 + 6_000);
+    expect(result).toBeNull();
+    await vi.advanceTimersByTimeAsync(1_100);
+    expect(result).toEqual({ kind: 'finished', results: { PLA: { kind: 'done' } } });
+  });
+
+  it('gives up on a request that never comes back only after SEND.settleMs past the 5 s', async () => {
     const post = vi.fn(() => new Promise<AddAnswer>(() => {}));
     const run = runSend([PLA], opening, { now: isNow, post });
     let result: unknown = null;
     void run.done.then((r) => (result = r));
-    await vi.advanceTimersByTimeAsync(10_000 + SEND.budgetMs + SEND.graceMs + 400);
+    await vi.advanceTimersByTimeAsync(10_000 + SEND.budgetMs + SEND.settleMs - 500);
+    expect(result).toBeNull();
+    await vi.advanceTimersByTimeAsync(1_000);
     expect(result).toEqual({
       kind: 'finished',
       results: { PLA: { kind: 'unsent', notYetAt: null } },
     });
     expect(post.mock.calls.length).toBe(SEND.maxInFlight);
+  });
+
+  it('a stale "not yet" that lands after a "done" never undoes it', async () => {
+    const latencies = [2_000, 100];
+    const post = vi.fn((picks: SendPick[]) => {
+      const n = post.mock.calls.length - 1;
+      return new Promise<AddAnswer>((r) =>
+        setTimeout(
+          () => r(n === 0 ? notYetAll(0, picks) : answer({ PLA: { kind: 'done' } })),
+          latencies[n] ?? 100
+        )
+      );
+    });
+    const run = runSend([PLA], opening, { now: isNow, post });
+    await vi.advanceTimersByTimeAsync(10_000 + 3_000);
+    expect(await run.done).toEqual({ kind: 'finished', results: { PLA: { kind: 'done' } } });
   });
 
   it('stops at once when IS answers signed out', async () => {

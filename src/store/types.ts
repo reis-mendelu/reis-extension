@@ -535,6 +535,9 @@ export type MobileSheet =
   /** Registrace předmětů and its Přidat screen (phone and iPad, v1). */
   | { kind: 'registration' }
   | { kind: 'registrationAdd' }
+  /** Přidat's Sport card and one sport's detail (decisions 21–23). */
+  | { kind: 'registrationSport' }
+  | { kind: 'registrationSportDetail'; code: string }
   | { kind: 'person'; personId: string; personName?: string }
   // Pushed ON TOP of a person sheet, so back closes the photo and leaves the
   // person open. `name` rides along for the alt text — the photo sheet has no
@@ -827,6 +830,7 @@ export type AppState = ScheduleSlice &
   import('./slices/createQuestionsSlice').QuestionsSlice &
   import('./slices/createStudyAidsSlice').StudyAidsSlice &
   import('./slices/createRegistrationSlice').RegistrationSlice &
+  import('./slices/createRegistrationSportSlice').RegistrationSportSlice &
   import('./slices/createAdminStudyAidsSlice').AdminStudyAidsSlice &
   import('./slices/createSocietyPinsSlice').SocietyPinsSlice &
   import('./slices/createSportPlacesSlice').SportPlacesSlice &
@@ -835,7 +839,7 @@ export type AppState = ScheduleSlice &
   import('./slices/createIsNoticesSlice').IsNoticesSlice &
   ViewportSlice &
   MobileUiSlice &
-  import('./slices/createEventTapHintSlice').EventTapHintSlice &
+  import('./slices/createHintsSlice').HintsSlice &
   import('./slices/createSearchSlice').SearchSlice &
   import('./slices/createRecentPdfsSlice').RecentPdfsSlice &
   import('./slices/createPdfPositionsSlice').PdfPositionsSlice &

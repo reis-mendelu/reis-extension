@@ -1,0 +1,74 @@
+{
+  "result": {
+    "windows": [],
+    "arch": [
+      {
+        "code": "EBC-FJP",
+        "name": "Formální jazyky a překladače",
+        "subjectId": "167307",
+        "faculty": "PEF",
+        "required": true,
+        "credits": 5,
+        "insertedAt": "05.12.2026 20:54:50",
+        "limit": null,
+        "rank": 82,
+        "rowId": null,
+        "met": true,
+        "reasons": [],
+        "exemption": null
+      },
+      {
+        "code": "PLA",
+        "name": "Plavání",
+        "subjectId": "169301",
+        "faculty": "CSA",
+        "required": false,
+        "credits": 0,
+        "insertedAt": "09.12.2026 01:58:58",
+        "limit": 20,
+        "rank": 25,
+        "rowId": "900973",
+        "met": false,
+        "reasons": [
+          "Překročen limit přihlášených."
+        ],
+        "exemption": {
+          "kind": "available",
+          "href": "/auth/student/zadani_zadosti.pl?id=900973;studium=100001;omez=;lang=cz"
+        }
+      },
+      {
+        "code": "LEZ",
+        "name": "Sportovní lezení",
+        "subjectId": "169307",
+        "faculty": "CSA",
+        "required": false,
+        "credits": 0,
+        "insertedAt": "07.12.2026 00:00:23",
+        "limit": 66,
+        "rank": 1,
+        "rowId": "900972",
+        "met": true,
+        "reasons": [],
+        "exemption": null
+      },
+      {
+        "code": "EBC-ST",
+        "name": "Statistika",
+        "subjectId": "166916",
+        "faculty": "PEF",
+        "required": true,
+        "credits": 6,
+        "insertedAt": "05.12.2026 20:54:50",
+        "limit": null,
+        "rank": 234,
+        "rowId": null,
+        "met": true,
+        "reasons": [],
+        "exemption": null
+      }
+    ],
+    "messages": [],
+    "predaneObdobi": ""
+  }
+}

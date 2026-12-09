@@ -19,6 +19,8 @@ import { describe, expect, it } from 'vitest';
 const SRC = resolve(process.cwd(), 'src');
 
 const PHONE_ONLY = [
+  'components/mobile/registration/ArchExemptionNote.tsx',
+  'components/mobile/registration/ExemptionSheet.tsx',
   'components/mobile/registration/RegistrationAddSheet.tsx',
   'components/mobile/registration/RegistrationBanner.tsx',
   'components/mobile/registration/RegistrationGroupCard.tsx',
@@ -29,11 +31,32 @@ const PHONE_ONLY = [
   'components/mobile/registration/RegistrationSubjectRow.tsx',
   'components/mobile/registration/RemoveArchSheet.tsx',
   'components/mobile/registration/ZameraniChooser.tsx',
+  'components/mobile/registration/exemptionChip.ts',
   'components/mobile/registration/format.ts',
   'components/mobile/registration/needText.ts',
+  'components/mobile/registration/chooseBanner.ts',
+  'components/mobile/registration/screenHold.ts',
   'components/mobile/registration/useRegistrationView.ts',
-  'components/mobile/registration/useScreenWakeLock.ts',
+  'components/mobile/registration/useScreenHold.ts',
   'components/mobile/registration/useZameraniFilter.ts',
+  'components/mobile/registration/ExchangeRow.tsx',
+  'components/mobile/registration/GroupProgress.tsx',
+  'components/mobile/registration/PlanNotes.tsx',
+  'components/mobile/registration/usePrereqInProgress.ts',
+];
+
+/**
+ * Touched by registration work but not phone-only, named so the tree-parity
+ * hook sees the decision: SheetHost is the phone's screen host (it renders the
+ * two Registrace screens), and requirements.ts, poolGroups.ts, subPlan.ts and prereqInProgress.ts
+ * are shared logic the extension will reuse when its Registrace lands.
+ */
+const ALSO_PHONE_REGISTRATION = [
+  'components/mobile/sheets/SheetHost.tsx',
+  'services/registration/requirements.ts',
+  'services/registration/poolGroups.ts',
+  'services/registration/subPlan.ts',
+  'services/registration/prereqInProgress.ts',
 ];
 
 function walk(dir: string, out: string[] = []): string[] {
@@ -46,6 +69,10 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 describe('registration placement', () => {
+  it('the files it names exist', () => {
+    for (const f of ALSO_PHONE_REGISTRATION) expect(statSync(join(SRC, f)).isFile()).toBe(true);
+  });
+
   it('lists every file of the phone folder', () => {
     const onDisk = readdirSync(join(SRC, 'components/mobile/registration'))
       .filter((n) => /\.(ts|tsx)$/.test(n))
