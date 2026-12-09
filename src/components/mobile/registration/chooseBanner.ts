@@ -1,6 +1,7 @@
 import type { RegistrationState } from '../../../store/slices/registration/registrationTypes';
 import { isTime, nextOpening } from '../../../services/registration/opensAt';
 import type { RegWindow } from '../../../api/registration/types';
+import { homeFaculty } from '../../../services/registration/homeFaculty';
 import { LAST_MINUTES_MS } from './format';
 
 export type BannerState =
@@ -28,9 +29,7 @@ export function chooseBanner(
   nextPickAt: number | null
 ): BannerState {
   const windows = r.page?.windows ?? [];
-  const arch = r.page?.arch ?? [];
-  // The student's own faculty: where IS's compulsory subjects come from.
-  const home = arch.find((a) => a.required)?.faculty ?? r.plan?.groups[0]?.subjects[0]?.faculty;
+  const home = homeFaculty(r);
   const homeWindow = windows.find((w) => w.faculty === home);
   const upcoming =
     homeWindow && !homeWindow.open && (isTime(homeWindow.start) ?? 0) > now
