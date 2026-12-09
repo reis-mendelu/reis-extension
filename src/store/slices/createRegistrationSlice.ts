@@ -85,6 +85,8 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     openRegistration: () => {
       get().pushSheet({ kind: 'registration' });
       if (isUntouched(get().registration.exemption)) patch({ exemption: null });
+      // Sport's "Bez kreditu" decides whether the 8d warning shows.
+      void get().loadSportCreditOptOut();
       // Decision 5: a send that did not get in, or one missed while reIS was
       // closed, goes out as soon as Registrace is opened.
       const send = get().registration.send;
@@ -100,6 +102,7 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
     openRegistrationAdd: () => {
       get().pushSheet({ kind: 'registrationAdd' });
+      void get().loadSportCreditOptOut();
       if (!get().registration.plan) void get().loadRegistrationPlan();
     },
 
@@ -145,15 +148,19 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
     addRegistrationPick: (subject, opts) => {
       const r = get().registration;
-      if (r.picks.some((p) => p.code === subject.code)) return;
       const own = r.studium ? { studium: r.studium } : {};
       const companion = opts?.companion;
       const withCompanion =
         companion && !r.picks.some((p) => p.code === companion.code)
           ? [{ ...companion, openAt: null, after: subject.code, ...own }]
           : [];
-      const picks = [...r.picks, { ...subject, openAt: null, ...own }, ...withCompanion];
-      const codes = [subject.code, ...withCompanion.map((c) => c.code)];
+      // A lead already waiting keeps its place and time; its companion goes behind it.
+      const at = r.picks.findIndex((p) => p.code === subject.code);
+      if (at >= 0 && !withCompanion.length) return;
+      const lead = at >= 0 ? [] : [{ ...subject, openAt: null, ...own }];
+      const cut = at >= 0 ? at + 1 : r.picks.length;
+      const picks = [...r.picks.slice(0, cut), ...lead, ...withCompanion, ...r.picks.slice(cut)];
+      const codes = [...lead, ...withCompanion].map((c) => c.code);
       patch({
         picks,
         refused: r.refused.filter((x) => !codes.includes(x.code)),
@@ -166,10 +173,13 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     removeRegistrationPick: (code) => {
       const r = get().registration;
       // A companion never stays without its lead.
-      const gone = [code, ...r.picks.filter((p) => p.after === code).map((p) => p.code)];
+      const companions = r.picks.filter((p) => p.after === code);
+      const gone = [code, ...companions.map((p) => p.code)];
       const picks = r.picks.filter((p) => !gone.includes(p.code));
       patch({ picks, send: gone.reduce(dropUnsent, r.send) });
       persistPicks(picks);
+      // A sport's credit left with it: the next picked sport takes it over before any send.
+      if (companions.length) get().reattachSportCredit(companions);
       arm();
     },
 

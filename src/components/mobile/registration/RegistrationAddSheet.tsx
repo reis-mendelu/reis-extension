@@ -10,6 +10,7 @@ import { useZameraniFilter } from './useZameraniFilter';
 import { RegistrationGroupCard } from './RegistrationGroupCard';
 import { RegistrationSubjectRow } from './RegistrationSubjectRow';
 import { PlanNotes } from './PlanNotes';
+import { SportCard } from './sport/SportCard';
 
 /**
  * Přidat: search on top, then one card per requirement group IS sets for the
@@ -95,6 +96,7 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
                 rules={need === ruleCard ? rules : []}
               />
             ))}
+            <SportCard />
           </div>
         </div>
         <div className="border-t border-base-content/10 bg-base-100 px-4 pb-[calc(0.75rem_+_var(--safe-bottom,0px))] pt-3">

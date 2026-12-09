@@ -11,6 +11,7 @@ import { RegistrationNeedsCard } from './RegistrationNeedsCard';
 import { RefusedList, RegisteredList, WaitingList } from './RegistrationRows';
 import { RemoveArchSheet } from './RemoveArchSheet';
 import { ExemptionSheet } from './ExemptionSheet';
+import { SportCreditWarning } from './sport/SportCreditWarning';
 import { useScreenHold } from './useScreenHold';
 import { splitIsTime } from './format';
 
@@ -64,6 +65,7 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
             />
             <RefusedList />
             <WaitingList />
+            <SportCreditWarning />
             <RegisteredList onRemove={setRemoving} />
           </div>
         </div>

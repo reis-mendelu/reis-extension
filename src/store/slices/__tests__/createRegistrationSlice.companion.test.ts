@@ -44,4 +44,23 @@ describe('addRegistrationPick with a companion (decision 22)', () => {
       1
     );
   });
+
+  it('a companion for a lead already waiting goes behind it; the lead keeps its place and time', () => {
+    const s = useAppStore.getState();
+    s.addRegistrationPick(subject('TVS-VOL'));
+    s.addRegistrationPick(subject('TVS-BAD'));
+    const r = useAppStore.getState().registration;
+    useAppStore.setState({
+      registration: { ...r, picks: r.picks.map((p) => ({ ...p, openAt: '2026-12-10T08:00' })) },
+    });
+    const vol = useAppStore.getState().registration.picks[0]!;
+    useAppStore.getState().addRegistrationPick(vol, { companion: subject('KRED') });
+    expect(
+      useAppStore.getState().registration.picks.map((p) => [p.code, p.after, p.openAt])
+    ).toEqual([
+      ['TVS-VOL', undefined, '2026-12-10T08:00'],
+      ['KRED', 'TVS-VOL', null],
+      ['TVS-BAD', undefined, '2026-12-10T08:00'],
+    ]);
+  });
 });
