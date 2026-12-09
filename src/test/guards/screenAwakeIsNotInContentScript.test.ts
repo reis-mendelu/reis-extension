@@ -1,0 +1,69 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve, dirname, join } from 'node:path';
+import { collectImportGraph, type GraphHost } from '../../../scripts/lib/importGraph';
+
+/**
+ * The screen-awake wrapper (src/mobile/screenAwake.ts, native half in
+ * native/capacitor-screen-awake and android/.../ScreenAwakePlugin.java) is for
+ * the app the student is looking at: the phone tree, and the extension's iframe
+ * app through its web fallback. The content script runs on IS Mendelu's own
+ * page at `document_start` and has no screen to keep on, so the wrapper and the
+ * Capacitor plugin it registers must never be bundled into it. CLAUDE.md, "Two
+ * traps", 2: a mobile-only feature reaching shared code drags its dependencies
+ * into the content script (the sonner crash in PR #266).
+ *
+ * Same walker as scripts/lib/__tests__/contentScriptGraph.test.ts, kept here so
+ * `npm run check` runs it on every branch. A dynamic `import()` is inlined by
+ * WXT too, so any mention of the module in the graph counts, not only static
+ * edges.
+ */
+const ROOT = process.cwd();
+const SRC = join(ROOT, 'src');
+const CONTENT_ENTRY = join(SRC, 'entrypoints/content.ts');
+const WRAPPER = join(SRC, 'mobile/screenAwake.ts');
+const EXTS = ['.ts', '.tsx', '.js', '.jsx'];
+
+const host: GraphHost = {
+  read(file) {
+    try {
+      return readFileSync(file, 'utf8');
+    } catch {
+      return null;
+    }
+  },
+  resolve(spec, from) {
+    let base: string;
+    if (spec.startsWith('@/')) base = join(SRC, spec.slice(2));
+    else if (spec.startsWith('.')) base = resolve(dirname(from), spec);
+    else return null;
+    for (const e of EXTS) if (existsSync(base + e)) return base + e;
+    for (const e of EXTS) if (existsSync(join(base, `index${e}`))) return join(base, `index${e}`);
+    return null;
+  },
+};
+
+describe('the screen-awake plugin stays out of the content script', { timeout: 30_000 }, () => {
+  const graph = collectImportGraph(CONTENT_ENTRY, host);
+  const rel = (f: string) => f.replace(`${ROOT}/`, '');
+
+  it('walks a real graph and guards a file that exists', () => {
+    // Canaries: an empty walk or a renamed wrapper would pass the rest vacuously.
+    expect(graph.files.map(rel)).toContain('src/injector/iframeManager.ts');
+    expect(graph.files.length).toBeGreaterThan(50);
+    expect(existsSync(WRAPPER)).toBe(true);
+  });
+
+  it('does not reach src/mobile/screenAwake.ts', () => {
+    expect(graph.files.map(rel)).not.toContain(rel(WRAPPER));
+  });
+
+  it('has no module in the graph that names the wrapper or the plugin, even lazily', () => {
+    const naming = graph.files
+      .filter((f) =>
+        /screenAwake['"]|registerPlugin[^(]*\(\s*['"]ScreenAwake['"]/.test(host.read(f) ?? '')
+      )
+      .map(rel);
+    expect(naming).toEqual([]);
+  });
+});

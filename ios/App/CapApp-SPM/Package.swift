@@ -28,6 +28,7 @@ let package = Package(
         .package(name: "ReisCapacitorEduroam", path: "../../../native/capacitor-eduroam"),
         .package(name: "ReisCapacitorMacSave", path: "../../../native/capacitor-mac-save"),
         .package(name: "ReisCapacitorPdfInk", path: "../../../native/capacitor-pdf-ink"),
+        .package(name: "ReisCapacitorScreenAwake", path: "../../../native/capacitor-screen-awake"),
         .package(name: "ReisCapacitorSecureStore", path: "../../../native/capacitor-secure-store")
     ],
     targets: [
@@ -52,6 +53,7 @@ let package = Package(
                 .product(name: "ReisCapacitorEduroam", package: "ReisCapacitorEduroam"),
                 .product(name: "ReisCapacitorMacSave", package: "ReisCapacitorMacSave"),
                 .product(name: "ReisCapacitorPdfInk", package: "ReisCapacitorPdfInk"),
+                .product(name: "ReisCapacitorScreenAwake", package: "ReisCapacitorScreenAwake"),
                 .product(name: "ReisCapacitorSecureStore", package: "ReisCapacitorSecureStore")
             ]
         )
