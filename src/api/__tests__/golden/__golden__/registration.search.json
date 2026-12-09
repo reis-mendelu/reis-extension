@@ -1,0 +1,20 @@
+{
+  "result": [
+    {
+      "subjectId": "169295",
+      "addValue": "169295",
+      "code": "KOP",
+      "name": "Kondiční plavání",
+      "faculty": "CSA",
+      "credits": 0
+    },
+    {
+      "subjectId": "169301",
+      "addValue": "169301",
+      "code": "PLA",
+      "name": "Plavání",
+      "faculty": "CSA",
+      "credits": 0
+    }
+  ]
+}

@@ -54,6 +54,14 @@ export const CAPABILITIES = {
   hideLesson: { desktop: 'present', mobile: 'present' },
   /** reIS admins only. Desktop: ImpersonationDrawer. */
   impersonation: { desktop: 'present', mobile: 'present' },
+  /** Registrace předmětů: the Registrace and Přidat screens and the Předměty row. */
+  subjectRegistration: {
+    desktop: {
+      omitted:
+        'v1 is phone first (decision 11 of docs/superpowers/specs/2026-12-09-subject-registration-design.md); the extension is the next step. Pinned in src/test/guards/desktopHasNoRegistration.test.ts.',
+    },
+    mobile: 'present',
+  },
   isic: {
     desktop: {
       omitted:

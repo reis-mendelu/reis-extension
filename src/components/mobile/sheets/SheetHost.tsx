@@ -22,6 +22,8 @@ import { LibraryBookingSheet } from './LibraryBookingSheet';
 import { SupportSheet } from './SupportSheet';
 import { DayEventsSheet } from './DayEventsSheet';
 import { useEscapeClosesSheet } from './useEscapeClosesSheet';
+import { RegistrationSheet } from '../registration/RegistrationSheet';
+import { RegistrationAddSheet } from '../registration/RegistrationAddSheet';
 
 /**
  * Renders the phone UI's sheet stack, in order, each in its own `Sheet`.
@@ -45,6 +47,10 @@ export function SheetHost() {
             return <SubjectDrawerSheet key={index} sheet={sheet} onClose={popSheet} />;
           case 'studyPlan':
             return <StudyPlanSheet key={index} onClose={popSheet} />;
+          case 'registration':
+            return <RegistrationSheet key={index} onClose={popSheet} />;
+          case 'registrationAdd':
+            return <RegistrationAddSheet key={index} onClose={popSheet} />;
           case 'notifications':
             return <NotificationsSheet key={index} onClose={popSheet} />;
           case 'person':

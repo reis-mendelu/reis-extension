@@ -1,0 +1,59 @@
+{
+  "result": {
+    "windows": [],
+    "arch": [
+      {
+        "code": "EBC-FJP",
+        "name": "Formální jazyky a překladače",
+        "subjectId": "167307",
+        "faculty": "PEF",
+        "required": true,
+        "credits": 5,
+        "insertedAt": "05.12.2026 20:54:50",
+        "limit": null,
+        "rank": 82,
+        "rowId": null
+      },
+      {
+        "code": "PLA",
+        "name": "Plavání",
+        "subjectId": "169301",
+        "faculty": "CSA",
+        "required": false,
+        "credits": 0,
+        "insertedAt": "08.12.2026 23:17:14",
+        "limit": 20,
+        "rank": 25,
+        "rowId": "3262272"
+      },
+      {
+        "code": "LEZ",
+        "name": "Sportovní lezení",
+        "subjectId": "169307",
+        "faculty": "CSA",
+        "required": false,
+        "credits": 0,
+        "insertedAt": "07.12.2026 00:00:23",
+        "limit": 66,
+        "rank": 1,
+        "rowId": "3255972"
+      },
+      {
+        "code": "EBC-ST",
+        "name": "Statistika",
+        "subjectId": "166916",
+        "faculty": "PEF",
+        "required": true,
+        "credits": 6,
+        "insertedAt": "05.12.2026 20:54:50",
+        "limit": null,
+        "rank": 234,
+        "rowId": null
+      }
+    ],
+    "messages": [
+      "PLA Plavání: Předmět je již přidaný."
+    ],
+    "predaneObdobi": "829"
+  }
+}

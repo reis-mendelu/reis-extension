@@ -26,6 +26,8 @@ export interface Unrendered {
 export const PHONE_SHEET_CAPABILITY = {
   subjectDrawer: 'subjectDetail',
   studyPlan: 'studyPlan',
+  registration: 'subjectRegistration',
+  registrationAdd: 'subjectRegistration',
   person: 'person',
   personPhoto: 'personPhoto',
   eduroam: 'eduroam',

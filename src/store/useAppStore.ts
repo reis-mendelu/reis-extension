@@ -1,3 +1,4 @@
+import { getPlatform } from '../platform';
 import { create } from 'zustand';
 import type { AppState } from './types';
 import { watchSignedInStudent } from '../services/identity/watchSignedInStudent';
@@ -35,6 +36,7 @@ import { createNotificationSlice } from './slices/createNotificationSlice';
 import { createSystemNotificationsSlice } from './slices/createSystemNotificationsSlice';
 import { createQuestionsSlice } from './slices/createQuestionsSlice';
 import { createStudyAidsSlice } from './slices/createStudyAidsSlice';
+import { createRegistrationSlice } from './slices/createRegistrationSlice';
 import { createAdminStudyAidsSlice } from './slices/createAdminStudyAidsSlice';
 import { createSocietyPinsSlice } from './slices/createSocietyPinsSlice';
 import { createSportPlacesSlice } from './slices/createSportPlacesSlice';
@@ -72,6 +74,15 @@ import { FILES_SYNC_CHANNEL, type FilesSyncMessage } from './slices/files/broadc
 import { setDemoModeFlag, isDemoMode } from '../errors/demoMode';
 import { currentSchool } from '../utils/school';
 import { watchPendingPastZaznamnik } from './pastZaznamnikWatch';
+
+/** Whether this is the browser extension; getPlatform() can throw this early in boot. */
+function runsInExtension(): boolean {
+  try {
+    return getPlatform().kind === 'extension';
+  } catch {
+    return false;
+  }
+}
 
 /** Society events, pins and venues are Supabase rows shown in Novinky and on the map. */
 const societyContent = () => currentSchool.has('novinky') || currentSchool.has('campusMap');
@@ -112,6 +123,7 @@ export const useAppStore = create<AppState>()(
     ...createSystemNotificationsSlice(...a),
     ...createQuestionsSlice(...a),
     ...createStudyAidsSlice(...a),
+    ...createRegistrationSlice(...a),
     ...createAdminStudyAidsSlice(...a),
     ...createSocietyPinsSlice(...a),
     ...createSportPlacesSlice(...a),
@@ -190,6 +202,10 @@ export const initializeStore = async () => {
   s.fetchSchedule();
   s.fetchExams();
   s.fetchSubjects();
+  // Subject registration's windows: one read of registrace.pl a day (Claude's
+  // call 4 in the design doc), which also arms the sender for waiting picks.
+  // Phone tree only (desktopHasNoRegistration): the extension has no Registrace.
+  if (!demo && currentSchool.has('registration') && !runsInExtension()) void s.loadRegistration();
   s.loadTheme();
   // The promise is kept, not discarded: the jídelníček below is scraped per
   // language from two different SKM pages, so a request that beats the stored
