@@ -31,9 +31,14 @@ function isOwnSociety(society: Society | undefined, viewer: Viewer): boolean {
   return viewer.facultyKey === null || viewer.facultyKey === audience;
 }
 
-/** Whether this society takes a choice at all: not a partner, not reIS itself. */
+/**
+ * Whether this society takes a choice at all: not a partner, not reIS itself,
+ * and not the university (`mendelu`, the school's own events, "Od spolků a
+ * MENDELU"), which every student keeps.
+ */
 function choosable(societyId: string, societies: Record<string, Society>): boolean {
-  return !isReisOwn(societyId) && !!societies[societyId] && !isPartner(societies[societyId]);
+  const society = societies[societyId];
+  return !!society && !isReisOwn(societyId) && societyId !== 'mendelu' && !isPartner(society);
 }
 
 /** A society's state for this student; null when it takes no choice. */
@@ -101,6 +106,7 @@ export function settingsSocieties(
   prefs: SocietyPrefs
 ): { society: Society; state: SocietyPref }[] {
   return Object.values(societies)
+    .filter((society) => society.isActive)
     .map((society) => ({ society, state: societyStateOf(society.id, societies, viewer, prefs) }))
     .filter(
       (r): r is { society: Society; state: SocietyPref } =>

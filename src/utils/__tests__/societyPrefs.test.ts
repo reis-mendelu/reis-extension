@@ -55,6 +55,9 @@ describe('societyPrefFor', () => {
     expect(societyPrefFor(ev('reis'), cat, af, { reis: 'hidden' })).toBe('all');
     expect(societyStateOf('ey', cat, af, {})).toBeNull();
     expect(societyStateOf('reis', cat, af, {})).toBeNull();
+    const withSchool = { ...cat, mendelu: { ...cat.reis!, id: 'mendelu', name: 'MENDELU' } };
+    expect(societyStateOf('mendelu', withSchool, af, {})).toBeNull();
+    expect(settingsSocieties(withSchool, af, {}).map((r) => r.society.id)).not.toContain('mendelu');
   });
 
   it('an exchange student keeps ESN and reIS only unless they add a society', () => {
@@ -84,6 +87,8 @@ describe('settingsSocieties', () => {
       ['au_frrms', 'calendar'],
       ['usaf', 'all'],
     ]);
+    const asleep = { ...cat, usaf: { ...cat.usaf!, isActive: false } };
+    expect(settingsSocieties(asleep, af, {})).toEqual([]);
     const hid = settingsSocieties(cat, af, { usaf: 'hidden' });
     expect(hid.map((r) => [r.society.id, r.state])).toEqual([['usaf', 'hidden']]);
   });

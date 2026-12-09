@@ -19,7 +19,9 @@ const menu = (id: string) => render(<SocietyEventMenu society={BUNDLED_SOCIETIES
 const open = () => fireEvent.click(screen.getByTestId('society-event-menu'));
 const items = () => screen.getAllByRole('menuitem').map((b) => b.textContent);
 const undo = () => {
-  const opts = vi.mocked(toast).mock.lastCall?.[1] as { action: { onClick: () => void } };
+  const opts = vi.mocked(toast).mock.lastCall?.[1] as unknown as {
+    action: { onClick: () => void };
+  };
   opts.action.onClick();
 };
 
