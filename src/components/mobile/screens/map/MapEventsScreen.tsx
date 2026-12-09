@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { CalendarDays, ChevronLeft, X } from 'lucide-react';
 import { useAppStore } from '../../../../store/useAppStore';
 import { useTranslation } from '../../../../hooks/useTranslation';
-import { useVisibleMapEvents } from '../../../../hooks/useVisibleMapEvents';
+import { useMapEvents } from '../../../../hooks/useMapEvents';
 import { weekSections } from '../../../CampusMap/eventHelpers';
 import { MapEventsSection } from '../../../CampusMap/MapEventsSection';
 import { EventDetailCard } from '../../../CampusMap/EventDetailCard';
@@ -26,7 +26,7 @@ import { EventDetailCard } from '../../../CampusMap/EventDetailCard';
 /** "Akce" with how many are on in the next 7 days, where the iPad's pill sits. */
 export function MapEventsButton() {
   const { t } = useTranslation();
-  const events = useVisibleMapEvents();
+  const events = useMapEvents();
   const open = useAppStore((s) => s.setMapEventsOpen);
   const count = weekSections(events).find((s) => s.key === 'thisWeek')?.events.length ?? 0;
   return (

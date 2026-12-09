@@ -5,10 +5,13 @@ import { visibleToStudent } from '../utils/eventAudience';
 import type { MapEvent } from '../types/events';
 
 /**
- * The map events this student should be shown — the single seam every surface
- * that displays events goes through (pins, the Akce list, the peek band), so
- * they cannot disagree. Filtered at READ time against who the student is
- * (`useViewer`), because the fetch is anonymous and the server never sees it.
+ * The society events this student's CALENDAR shows (Den's strip, Týden's
+ * emoji, the extension's week header and their day sheet), so they cannot
+ * disagree. Filtered at READ time against who the student is (`useViewer`),
+ * because the fetch is anonymous and the server never sees it.
+ *
+ * Not the map: since RE-008 the map shows every society's events
+ * (`useMapEvents`).
  */
 export function useVisibleMapEvents(): MapEvent[] {
   const events = useAppStore((s) => s.mapEvents);

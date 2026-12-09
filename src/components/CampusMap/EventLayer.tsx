@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { useVisibleMapEvents } from '../../hooks/useVisibleMapEvents';
+import { useMapEvents } from '../../hooks/useMapEvents';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
 import { groupEventsByVenue, parseEventDate } from './eventHelpers';
@@ -36,9 +36,9 @@ export function EventLayer() {
   // console's map draws the active society's own events (all of them, whatever
   // their date — the student pins keep to the soon horizon).
   const authoring = useAppStore((s) => s.adminConsoleOpen);
-  // The student's own view of the public feed: a society can mark an event for
-  // its followers only, and this is where that is honoured.
-  const publicEvents = useVisibleMapEvents();
+  // Every society's events (RE-008: the map is for discovering them);
+  // useMapEvents says what still hides one.
+  const publicEvents = useMapEvents();
   const societyEvents = useAppStore((s) => s.societyMapEvents);
   const selection = useAppStore((s) => s.mapSelection);
   const selectedId = selection?.kind === 'event' ? selection.event.id : null;
