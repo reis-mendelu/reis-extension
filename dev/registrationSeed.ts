@@ -64,8 +64,11 @@ const timed = <T>(value: T) => ({
 
 const fixtureIo: RegistrationIo = {
   studium: async () => '000000',
-  loadPage: async () =>
-    timed({ ...withWindows(archPage(), opensAt), ...(signedOut ? { arch: null } : {}) }),
+  loadPage: async () => {
+    // As the transport does for a page without logout.pl.
+    if (signedOut) throw Object.assign(new Error('signed out'), { sessionExpired: true });
+    return timed(withWindows(archPage(), opensAt));
+  },
   loadPlan: async () => ({ plan, page: withWindows(archPage(), opensAt) }),
   search: async () => ({
     results: parseSearchResults(searchHtml),

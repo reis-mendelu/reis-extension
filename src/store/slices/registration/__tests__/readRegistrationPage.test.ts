@@ -36,14 +36,29 @@ describe('readRegistrationPage', () => {
     expect(h.state().clockOffset).toBe(4_500);
   });
 
-  it('marks the session lost when the page comes back without the arch', async () => {
+  // The transport throws sessionExpired for a page without logout.pl, so a
+  // signed-in page with no arch is an IS error page under load (greptile, #862).
+  it('a page without the arch is unreadable, not a sign-out: the last page stays', async () => {
+    const before = { ...PAGE, predaneObdobi: '830' };
+    const h = harness(
+      async () => ({ value: { ...PAGE, arch: null }, serverDate: null, midpoint: 0 }),
+      { page: before }
+    );
+    await h.read();
+    expect(h.state().sessionLost).toBe(false);
+    expect(h.state().page).toBe(before);
+    expect(h.state().error).toBe(false);
+  });
+
+  it('with nothing read before, a page without the arch is an error', async () => {
     const h = harness(async () => ({
       value: { ...PAGE, arch: null },
       serverDate: null,
       midpoint: 0,
     }));
     await h.read();
-    expect(h.state().sessionLost).toBe(true);
+    expect(h.state().sessionLost).toBe(false);
+    expect(h.state().error).toBe(true);
   });
 
   it('marks the session lost when the transport says it expired', async () => {
