@@ -373,10 +373,14 @@ relies on the student remembering, which is the thing reIS replaces.
 
 The model is settled (decided 2026-11-17; don't reopen it without new facts):
 
-- **1:1 with Novinky.** Every Novinky row is also a system notification with the
-  same words, and a tap on either opens the same screen
-  (`src/mobile/novinkyNotifications.ts`). Rows found while reIS is open go
-  quietly into Notification Center. Same-type items are grouped, never repeated.
+- **1:1 with Novinky.** A new news row of Novinky is also a system notification
+  with the same words, and a tap on either opens the same screen
+  (`src/mobile/novinkyNotifications.ts`, `src/utils/novinky/pushPlan.ts`). Only
+  rows not yet read or seen are posted; society rows only with their switch on.
+  Rows found while reIS is open go quietly into Notification Center. Several rows
+  of one kind in one sync become one summary notification, whose tap opens
+  Novinky. Exception: Podpořit reIS rows never become notifications
+  (`src/test/guards/podporitRowsStayInNovinky.test.ts`).
 - **Scheduled ahead, on the device, no server.** Reminders are computed from the
   student's own data and scheduled locally, so they fire with reIS closed:
   `src/utils/deadlineReminders.ts` + `src/mobile/deadlineReminders.ts` (exam
@@ -390,8 +394,10 @@ The model is settled (decided 2026-11-17; don't reopen it without new facts):
   late). Pick the lead time so a late one is still useful.
 
 Write it as one line in the student's words, Czech and English, saying what
-happens, when, and the one thing to do ("Registrace předmětů otevírá za 10 min.
-Otevři reIS, výběr odešleme sami."). It fires only while acting is still
+happens, when, and the one thing to do (cs: "Registrace PEF otevírá za 15 min. Otevři reIS
+a nech ho otevřený, výběr pak odešle sám." en: "PEF registration opens in 15 min.
+Open reIS and keep it open; it sends your picks itself." Registration really
+does send the picks itself while reIS is open, and 15 min is its lead time). It fires only while acting is still
 possible, and only for students it concerns. If a new feature needs no
 notification, say so in the PR in one line.
 
