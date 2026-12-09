@@ -353,7 +353,6 @@
       "back": "Zpět na soubory"
     },
     "dragHint": "Tažením vyber více souborů",
-    "clickHint": "Klikni pro zobrazení materiálů",
     "badge": {
       "lecture": "Přednáška",
       "seminar": "Cvičení",
@@ -1563,7 +1562,9 @@
       "moreEvents": "Další akce: {n}",
       "noEventsOnDay": "Tento den žádná akce není",
       "eventTapHint": "Klepni a uvidíš akci",
-      "eventTapHintClick": "Klikni a uvidíš akci"
+      "eventTapHintClick": "Klikni a uvidíš akci",
+      "lessonTapHint": "Klepni na hodinu a uvidíš detail předmětu",
+      "lessonTapHintClick": "Klikni na hodinu a uvidíš detail předmětu"
     },
     "exams": {
       "title": "Zkoušky",

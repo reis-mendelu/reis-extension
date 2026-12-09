@@ -15,6 +15,7 @@ import { useIsHalloween } from '../../../../hooks/ui/useHalloween';
 import { SprawlingWeb } from '../../../halloween/HalloweenArt';
 import { weekHourRange, nowOffset, WEEK_ROW_VARS } from './weekLayout';
 import { CALENDAR_BOTTOM_PAD } from './calendarBottomPad';
+import { LessonTapHint } from '../../../hints/LessonTapHint';
 
 export interface WeekGridProps {
   /** Visible lessons and the student's own events, the same set the agenda reads. */
@@ -27,6 +28,8 @@ export interface WeekGridProps {
    * lessons stay readable side by side. The day chips above get the same.
    */
   columnMinWidths: Record<string, string>;
+  /** The one-time lesson bubble's block, when it shows (useLessonTapHint). */
+  lessonHint?: { anchorKeys: readonly string[]; dismiss: () => void };
 }
 
 /**
@@ -53,6 +56,7 @@ export function WeekGrid({
   lessonDates,
   onSelectDay,
   columnMinWidths,
+  lessonHint,
 }: WeekGridProps) {
   const { language } = useTranslation();
   const now = useAppStore((s) => s.now);
@@ -162,6 +166,13 @@ export function WeekGrid({
             halloween={halloween ? { spots, spiderThread } : null}
           />
         ))}
+        {lessonHint && lessonHint.anchorKeys.length > 0 && (
+          <LessonTapHint
+            anchorKeys={lessonHint.anchorKeys}
+            pointer="tap"
+            onDismiss={lessonHint.dismiss}
+          />
+        )}
       </div>
       <div className="w-8 flex-shrink-0" />
     </div>

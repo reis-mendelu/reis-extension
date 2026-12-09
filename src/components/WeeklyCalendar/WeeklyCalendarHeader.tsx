@@ -10,6 +10,7 @@ import { MenuPopoverContent } from './MenuPopoverContent';
 import { HeaderDayEvents } from './HeaderDayEvents';
 import { useVisibleMapEvents } from '../../hooks/useVisibleMapEvents';
 import { eventsOnDay } from '../../utils/dayEvents';
+import { dateInfoIso, useFirstEventDay } from '../../hooks/useFirstEventDay';
 import { EventTapHint } from '../CampusMap/EventTapHint';
 import { useEventTapHint } from '../CampusMap/useEventTapHint';
 
@@ -41,14 +42,9 @@ export function WeeklyCalendarHeader({
   // hours below never jump when the student pages to a week with none.
   const visibleEvents = useVisibleMapEvents();
   const showEvents = visibleEvents.length > 0;
-  const colIso = (d: DateInfo | undefined) =>
-    d ? `${d.year}-${d.month.padStart(2, '0')}-${d.day.padStart(2, '0')}` : '';
+  const colIso = (d: DateInfo | undefined) => (d ? dateInfoIso(d) : '');
   // The one-time bubble (RE-009) points at the week's first day with events.
-  const firstEventIso =
-    weekDates
-      .slice(0, dayCount)
-      .map(colIso)
-      .find((iso) => iso && eventsOnDay(visibleEvents, iso).length > 0) ?? null;
+  const firstEventIso = useFirstEventDay(weekDates.slice(0, dayCount).map(dateInfoIso));
   const hint = useEventTapHint(firstEventIso);
 
   const locale = language === 'en' ? 'en-GB' : 'cs-CZ';

@@ -353,7 +353,6 @@
       "back": "Back to files"
     },
     "dragHint": "Drag to select multiple files",
-    "clickHint": "Click to view materials",
     "badge": {
       "lecture": "Lecture",
       "seminar": "Seminar",
@@ -1563,7 +1562,9 @@
       "moreEvents": "More events: {n}",
       "noEventsOnDay": "No events on this day",
       "eventTapHint": "Tap to see the event",
-      "eventTapHintClick": "Click to see the event"
+      "eventTapHintClick": "Click to see the event",
+      "lessonTapHint": "Tap a class to see its details",
+      "lessonTapHintClick": "Click a class to see its details"
     },
     "exams": {
       "title": "Exams",
