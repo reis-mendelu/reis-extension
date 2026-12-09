@@ -32,7 +32,9 @@ function fakePost(latency: number, reply: (n: number, picks: SendPick[]) => AddA
 }
 
 const notYetAll = (_n: number, picks: SendPick[]) =>
-  answer(Object.fromEntries(picks.map((p) => [p.code, { kind: 'notYet', at: '09.12.2026 02:45' }])));
+  answer(
+    Object.fromEntries(picks.map((p) => [p.code, { kind: 'notYet', at: '09.12.2026 02:45' }]))
+  );
 
 describe('runSend', () => {
   let opening: number;
@@ -78,7 +80,10 @@ describe('runSend', () => {
   it('a refusal is never retried; only the rest is resent', async () => {
     const { calls, post } = fakePost(100, (n, picks) =>
       n === 0
-        ? answer({ PLA: { kind: 'refused', reason: 'Plno.' }, 'EBC-WGD': { kind: 'notYet', at: null } })
+        ? answer({
+            PLA: { kind: 'refused', reason: 'Plno.' },
+            'EBC-WGD': { kind: 'notYet', at: null },
+          })
         : answer(Object.fromEntries(picks.map((p) => [p.code, { kind: 'done' }])))
     );
     const run = runSend([PLA, WGD], opening, { now: isNow, post });
@@ -92,7 +97,9 @@ describe('runSend', () => {
   });
 
   it('retries a network error', async () => {
-    const { calls, post } = fakePost(100, (n) => (n === 0 ? 'network' : answer({ PLA: { kind: 'done' } })));
+    const { calls, post } = fakePost(100, (n) =>
+      n === 0 ? 'network' : answer({ PLA: { kind: 'done' } })
+    );
     const run = runSend([PLA], opening, { now: isNow, post });
     await vi.advanceTimersByTimeAsync(10_000 + 1_000);
     expect(calls.length).toBe(2);

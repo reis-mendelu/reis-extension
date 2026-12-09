@@ -28,7 +28,9 @@ export function RemoveArchSheet({ row, onClose }: { row: ArchRow; onClose: () =>
             ? t('registration.removeBody', { rank: row.rank })
             : t('registration.removeBodyNoRank')}
         </p>
-        {failed && <p className="text-sm font-medium text-base-content">{t('registration.removeFailed')}</p>}
+        {failed && (
+          <p className="text-sm font-medium text-base-content">{t('registration.removeFailed')}</p>
+        )}
         <div className="flex gap-2">
           <button
             type="button"

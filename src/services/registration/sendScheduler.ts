@@ -68,7 +68,8 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
     finished = true;
     clearTimeout(timer);
     const results: Record<string, PickResult> = { ...settled };
-    for (const p of pending()) results[p.code] = { kind: 'unsent', notYetAt: notYetAt[p.code] ?? null };
+    for (const p of pending())
+      results[p.code] = { kind: 'unsent', notYetAt: notYetAt[p.code] ?? null };
     resolveDone({ kind: signedOut ? 'signedOut' : 'finished', results });
   };
 
@@ -87,7 +88,8 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
       // Monotonic: the first final answer stands; a stale "not yet" never undoes it.
       if (settled[code]) continue;
       if (outcome.kind === 'done') settled[code] = { kind: 'done' };
-      else if (outcome.kind === 'refused') settled[code] = { kind: 'refused', reason: outcome.reason };
+      else if (outcome.kind === 'refused')
+        settled[code] = { kind: 'refused', reason: outcome.reason };
       else if (outcome.at) notYetAt[code] = outcome.at;
     }
   };

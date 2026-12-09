@@ -29,7 +29,11 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
       <div data-testid="registration-add-screen" className="flex flex-1 flex-col overflow-hidden">
         <SheetHeader
           title={t('registration.addTitle')}
-          subtitle={r.plan?.semester ? t('registration.addSubtitle', { semester: r.plan.semester }) : undefined}
+          subtitle={
+            r.plan?.semester
+              ? t('registration.addSubtitle', { semester: r.plan.semester })
+              : undefined
+          }
           onBack={onClose}
         />
         <div className="flex-1 overflow-y-auto">
@@ -54,20 +58,32 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
             </form>
             {r.searchQuery && (
               <section className="flex-shrink-0 overflow-hidden rounded-2xl border border-base-300 bg-base-100">
-                {r.searchLoading && <div className="px-4 py-3 text-sm text-base-content/70">{t('registration.searching')}</div>}
+                {r.searchLoading && (
+                  <div className="px-4 py-3 text-sm text-base-content/70">
+                    {t('registration.searching')}
+                  </div>
+                )}
                 {!r.searchLoading && r.searchResults?.length === 0 && (
-                  <div className="px-4 py-3 text-sm text-base-content/70">{t('registration.searchEmpty')}</div>
+                  <div className="px-4 py-3 text-sm text-base-content/70">
+                    {t('registration.searchEmpty')}
+                  </div>
                 )}
                 {!r.searchLoading &&
-                  r.searchResults?.map((s, i) => <RegistrationSubjectRow key={s.addValue} subject={s} first={i === 0} />)}
+                  r.searchResults?.map((s, i) => (
+                    <RegistrationSubjectRow key={s.addValue} subject={s} first={i === 0} />
+                  ))}
               </section>
             )}
             {!view.needs && (
               <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-3 text-sm text-base-content/70">
-                {r.planLoading || !r.plan ? t('registration.needsLoading') : t('registration.needsFailed')}
+                {r.planLoading || !r.plan
+                  ? t('registration.needsLoading')
+                  : t('registration.needsFailed')}
               </div>
             )}
-            {view.needs?.map((need) => <RegistrationGroupCard key={need.index} need={need} zam={zam} />)}
+            {view.needs?.map((need) => (
+              <RegistrationGroupCard key={need.index} need={need} zam={zam} />
+            ))}
           </div>
         </div>
         <div className="border-t border-base-content/10 bg-base-100 px-4 pb-[calc(0.75rem_+_var(--safe-bottom,0px))] pt-3">

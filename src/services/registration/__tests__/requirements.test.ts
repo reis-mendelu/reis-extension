@@ -33,8 +33,28 @@ function studyPlan(semesters: number, current: { code: string; name: string }): 
             statusDescription: '',
             minCount: 1,
             subjects: [
-              { id: '1', code: current.code, name: current.name, credits: 5, type: '', isEnrolled: true, isFulfilled: false, enrollmentCount: 1, rawStatusText: '' },
-              { id: '2', code: 'EBC-EKM', name: 'Ekonometrie 1', credits: 6, type: '', isEnrolled: false, isFulfilled: false, enrollmentCount: 0, rawStatusText: '' },
+              {
+                id: '1',
+                code: current.code,
+                name: current.name,
+                credits: 5,
+                type: '',
+                isEnrolled: true,
+                isFulfilled: false,
+                enrollmentCount: 1,
+                rawStatusText: '',
+              },
+              {
+                id: '2',
+                code: 'EBC-EKM',
+                name: 'Ekonometrie 1',
+                credits: 6,
+                type: '',
+                isEnrolled: false,
+                isFulfilled: false,
+                enrollmentCount: 0,
+                rawStatusText: '',
+              },
             ],
           },
         ],
@@ -59,7 +79,12 @@ describe('computeNeeds', () => {
   });
 
   it('whole-plan: covered by a subject the student is enrolled in now, and not due before the last semester', () => {
-    const needs = computeNeeds(plan, arch, [], studyPlan(6, { code: 'EBC-MAN', name: 'Management' }));
+    const needs = computeNeeds(
+      plan,
+      arch,
+      [],
+      studyPlan(6, { code: 'EBC-MAN', name: 'Management' })
+    );
     const whole = needs.find((n) => n.group.wholePlan)!;
     expect(whole.coveredByCurrent).toBe('Management');
     expect(whole.dueNow).toBe(false);
@@ -67,7 +92,12 @@ describe('computeNeeds', () => {
   });
 
   it('whole-plan is due now in the plan last semester', () => {
-    const needs = computeNeeds(plan, arch, [], studyPlan(4, { code: 'EBC-MAN', name: 'Management' }));
+    const needs = computeNeeds(
+      plan,
+      arch,
+      [],
+      studyPlan(4, { code: 'EBC-MAN', name: 'Management' })
+    );
     expect(needs.find((n) => n.group.wholePlan)?.dueNow).toBe(true);
   });
 });

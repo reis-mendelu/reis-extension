@@ -1,7 +1,10 @@
 import type { AppSlice } from '../types';
 import { IndexedDBService } from '../../services/storage';
 import { logError } from '../../utils/reportError';
-import { armRegistrationSender, type SenderHost } from '../../services/registration/registrationSender';
+import {
+  armRegistrationSender,
+  type SenderHost,
+} from '../../services/registration/registrationSender';
 import { defaultRegistrationIo } from './registration/defaultRegistrationIo';
 import {
   initialRegistrationState,
@@ -88,7 +91,8 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
       get().pushSheet({ kind: 'registration' });
       // Decision 5: a send that did not get in, or one missed while reIS was
       // closed, goes out as soon as Registrace is opened.
-      if (get().registration.send.phase === 'unsent') patch({ send: { ...get().registration.send, phase: 'idle' } });
+      if (get().registration.send.phase === 'unsent')
+        patch({ send: { ...get().registration.send, phase: 'idle' } });
       // The plan POST only while Registrace or Přidat is open (Claude's call 4),
       // after the fresh read so it carries IS's predane_obdobi.
       void get()
@@ -112,7 +116,14 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
         patch({
           plan,
           planLoading: false,
-          ...(page.arch ? { page: { ...page, windows: page.windows.length ? page.windows : (prev?.windows ?? []) } } : {}),
+          ...(page.arch
+            ? {
+                page: {
+                  ...page,
+                  windows: page.windows.length ? page.windows : (prev?.windows ?? []),
+                },
+              }
+            : {}),
         });
       } catch (e) {
         logError('Registration.loadPlan', e);
@@ -127,7 +138,8 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
       patch({ searchLoading: true });
       try {
         const { results } = await get().registrationIo.search(ctx(), query);
-        if (get().registration.searchQuery === query) patch({ searchResults: results, searchLoading: false });
+        if (get().registration.searchQuery === query)
+          patch({ searchResults: results, searchLoading: false });
       } catch (e) {
         logError('Registration.search', e);
         patch({ searchLoading: false, searchResults: [] });
@@ -161,7 +173,14 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
         const prev = get().registration.page;
         patch({
           removing: null,
-          ...(page.arch ? { page: { ...page, windows: page.windows.length ? page.windows : (prev?.windows ?? []) } } : {}),
+          ...(page.arch
+            ? {
+                page: {
+                  ...page,
+                  windows: page.windows.length ? page.windows : (prev?.windows ?? []),
+                },
+              }
+            : {}),
         });
         return removed;
       } catch (e) {

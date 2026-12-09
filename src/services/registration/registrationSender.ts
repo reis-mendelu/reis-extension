@@ -53,7 +53,10 @@ export function armRegistrationSender(host: SenderHost): void {
   const next = Math.min(...due.map((d) => d.at));
   const wait = next - now;
   if (wait > PRE_READ_MS) {
-    armTimer = setTimeout(() => armRegistrationSender(host), Math.min(wait - PRE_READ_MS, MAX_WAIT_MS));
+    armTimer = setTimeout(
+      () => armRegistrationSender(host),
+      Math.min(wait - PRE_READ_MS, MAX_WAIT_MS)
+    );
     return;
   }
   if (preReadAt === null || Date.now() - preReadAt > PRE_READ_MS + SEND.budgetMs) {
@@ -82,7 +85,10 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
           picks.map((p) => p.addValue)
         );
         if (page.arch) lastPage = page;
-        return classifyAdd(page, picks.map((p) => p.code));
+        return classifyAdd(
+          page,
+          picks.map((p) => p.code)
+        );
       },
       onProgress: (p) => {
         const send = host.state().send;
@@ -106,11 +112,13 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
       for (const p of s.picks) {
         const r = result.results[p.code];
         if (!r) picks.push(p);
-        else if (r.kind === 'refused') refused.push({ code: p.code, name: p.name, reason: r.reason });
+        else if (r.kind === 'refused')
+          refused.push({ code: p.code, name: p.name, reason: r.reason });
         else if (r.kind === 'unsent') {
           const later = r.notYetAt ? isTime(r.notYetAt) : null;
           // IS named a later opening than we fired at: wait for it instead.
-          if (later !== null && later > now + SEND.budgetMs) picks.push({ ...p, openAt: r.notYetAt });
+          if (later !== null && later > now + SEND.budgetMs)
+            picks.push({ ...p, openAt: r.notYetAt });
           else {
             picks.push(p);
             unsent = true;
@@ -120,7 +128,12 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
       host.patch({
         picks,
         refused: [...s.refused.filter((x) => !refused.some((r) => r.code === x.code)), ...refused],
-        send: { phase: unsent ? 'unsent' : 'idle', attempt: s.send.attempt, startedAt: null, codes: [] },
+        send: {
+          phase: unsent ? 'unsent' : 'idle',
+          attempt: s.send.attempt,
+          startedAt: null,
+          codes: [],
+        },
         ...(lastPage ? { page: lastPage } : {}),
       });
       host.persistPicks(picks);

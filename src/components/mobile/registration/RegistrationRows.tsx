@@ -26,12 +26,20 @@ export function WaitingList() {
   const credits = picks.reduce((n, p) => n + p.credits, 0);
   return (
     <section data-testid="registration-waiting" className="flex-shrink-0">
-      <Title extra={picks.length ? t('registration.countCredits', { count: picks.length, credits }) : undefined}>
+      <Title
+        extra={
+          picks.length
+            ? t('registration.countCredits', { count: picks.length, credits })
+            : undefined
+        }
+      >
         {t('registration.waitingTitle')}
       </Title>
       <div className={card}>
         {picks.length === 0 && (
-          <div className="px-4 py-3 text-sm text-base-content/70">{t('registration.waitingEmpty')}</div>
+          <div className="px-4 py-3 text-sm text-base-content/70">
+            {t('registration.waitingEmpty')}
+          </div>
         )}
         {picks.map((p, i) => {
           const sending = send.phase === 'sending' && send.codes.includes(p.code);
@@ -45,7 +53,9 @@ export function WaitingList() {
                 </div>
               </div>
               {sending ? (
-                <span className="text-xs font-medium text-base-content/80">{t('registration.sendingTag')}</span>
+                <span className="text-xs font-medium text-base-content/80">
+                  {t('registration.sendingTag')}
+                </span>
               ) : (
                 <button type="button" className={removeBtn} onClick={() => remove(p.code)}>
                   {t('registration.remove')}
@@ -78,9 +88,16 @@ export function RefusedList() {
             <button type="button" className={removeBtn} onClick={() => dismiss(r.code)}>
               {t('registration.dismiss')}
             </button>
-            <div className="w-full text-sm text-base-content/80">{t('registration.isReason', { reason: r.reason })}</div>
+            <div className="w-full text-sm text-base-content/80">
+              {t('registration.isReason', { reason: r.reason })}
+            </div>
             {studium && (
-              <a href={registrationUrl(studium)} target="_blank" rel="noreferrer" className="link text-sm font-medium text-base-content">
+              <a
+                href={registrationUrl(studium)}
+                target="_blank"
+                rel="noreferrer"
+                className="link text-sm font-medium text-base-content"
+              >
                 {t('registration.finishInIs')}
               </a>
             )}
@@ -98,12 +115,18 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
   const credits = arch.reduce((n, a) => n + a.credits, 0);
   return (
     <section data-testid="registration-registered" className="flex-shrink-0">
-      <Title extra={arch.length ? t('registration.countCredits', { count: arch.length, credits }) : undefined}>
+      <Title
+        extra={
+          arch.length ? t('registration.countCredits', { count: arch.length, credits }) : undefined
+        }
+      >
         {t('registration.registeredTitle')}
       </Title>
       <div className={card}>
         {arch.length === 0 && (
-          <div className="px-4 py-3 text-sm text-base-content/70">{t('registration.registeredEmpty')}</div>
+          <div className="px-4 py-3 text-sm text-base-content/70">
+            {t('registration.registeredEmpty')}
+          </div>
         )}
         {arch.map((a, i) => {
           const over = a.limit !== null && a.rank !== null && a.rank > a.limit;
@@ -117,9 +140,13 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
                 {(a.rank !== null || a.required) && (
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-base-content/70">
                     {a.rank !== null && (
-                      <span className="font-semibold text-base-content">{t('registration.rank', { rank: a.rank })}</span>
+                      <span className="font-semibold text-base-content">
+                        {t('registration.rank', { rank: a.rank })}
+                      </span>
                     )}
-                    {a.rank !== null && a.limit !== null && <span>· {t('registration.limit', { limit: a.limit })}</span>}
+                    {a.rank !== null && a.limit !== null && (
+                      <span>· {t('registration.limit', { limit: a.limit })}</span>
+                    )}
                     {a.required && (
                       <span className="inline-flex items-center gap-1">
                         {a.rank !== null && '· '}

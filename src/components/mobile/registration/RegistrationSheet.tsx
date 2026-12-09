@@ -62,7 +62,9 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
             <div className="min-w-0 flex-1">
               <div className="text-sm font-semibold text-base-content">
                 {missing > 0
-                  ? t(`registration.barMissing${pluralSuffix(language, missing)}`, { count: missing })
+                  ? t(`registration.barMissing${pluralSuffix(language, missing)}`, {
+                      count: missing,
+                    })
                   : t('registration.barAllSet')}
               </div>
               <div className="text-xs text-base-content/70">

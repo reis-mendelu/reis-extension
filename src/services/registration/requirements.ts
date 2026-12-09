@@ -62,22 +62,37 @@ export function computeNeeds(
     .filter(({ group }) => !isPlaceholderGroup(group))
     .map(({ group, index }) => {
       const counted = group.subjects.filter((s) => archCodes.has(s.code) || pickCodes.has(s.code));
-      let have = group.minCredits !== undefined ? counted.reduce((n, s) => n + s.credits, 0) : counted.length;
+      let have =
+        group.minCredits !== undefined
+          ? counted.reduce((n, s) => n + s.credits, 0)
+          : counted.length;
       let coveredByCurrent: string | null = null;
       if (group.wholePlan) {
         const own = studyPlanGroupFor(group, studyPlan);
-        const done = own.filter((s) => s.isFulfilled && !archCodes.has(s.code) && !pickCodes.has(s.code));
-        have += group.minCredits !== undefined ? done.reduce((n, s) => n + s.credits, 0) : done.length;
+        const done = own.filter(
+          (s) => s.isFulfilled && !archCodes.has(s.code) && !pickCodes.has(s.code)
+        );
+        have +=
+          group.minCredits !== undefined ? done.reduce((n, s) => n + s.credits, 0) : done.length;
         coveredByCurrent = own.find((s) => s.isEnrolled && !s.isFulfilled)?.name ?? null;
       }
       const min = group.minCount ?? group.minCredits ?? null;
-      const unit = group.minCount !== undefined ? 'subjects' : group.minCredits !== undefined ? 'credits' : null;
+      const unit =
+        group.minCount !== undefined
+          ? 'subjects'
+          : group.minCredits !== undefined
+            ? 'credits'
+            : null;
       const compulsoryMissing =
         group.kind === 'required'
           ? group.subjects.filter((s) => !archCodes.has(s.code) && !pickCodes.has(s.code))
           : [];
       const missing =
-        group.kind === 'required' ? compulsoryMissing.length : min !== null ? Math.max(0, min - have) : 0;
+        group.kind === 'required'
+          ? compulsoryMissing.length
+          : min !== null
+            ? Math.max(0, min - have)
+            : 0;
       return {
         group,
         index,

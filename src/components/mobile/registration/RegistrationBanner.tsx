@@ -44,7 +44,12 @@ export function RegistrationBanner({ banner, now, studium }: Props) {
             {t('registration.retry')}
           </button>
           {studium && (
-            <a href={registrationUrl(studium)} target="_blank" rel="noreferrer" className="btn btn-outline btn-sm min-h-11 flex-1">
+            <a
+              href={registrationUrl(studium)}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-outline btn-sm min-h-11 flex-1"
+            >
               {t('registration.finishInIs')}
             </a>
           )}
@@ -93,9 +98,15 @@ export function RegistrationBanner({ banner, now, studium }: Props) {
       ) : (
         <>
           <div className="font-semibold text-base-content">
-            {t('registration.opensAt', { faculty: banner.window.faculty ?? banner.window.workplace, date, time })}
+            {t('registration.opensAt', {
+              faculty: banner.window.faculty ?? banner.window.workplace,
+              date,
+              time,
+            })}
           </div>
-          <div className="mt-0.5 text-sm text-base-content/70">{t('registration.opensHint', { time })}</div>
+          <div className="mt-0.5 text-sm text-base-content/70">
+            {t('registration.opensHint', { time })}
+          </div>
         </>
       )}
     </div>

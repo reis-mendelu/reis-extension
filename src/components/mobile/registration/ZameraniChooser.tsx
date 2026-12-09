@@ -16,8 +16,12 @@ export function ZameraniChooser({ zameranis, picks, minimum, onToggle }: Props) 
   const picked = zameranis.filter((z) => picks.has(normalizeZameraniName(z.name))).length;
   return (
     <div data-testid="registration-zamerani-chooser" className="flex flex-col gap-2 px-4 pb-3">
-      <p className="text-sm text-base-content/80">{t('registration.zameraniPrompt', { count: minimum })}</p>
-      <p className="text-xs text-base-content/70">{t('registration.zameraniPicked', { picked, min: minimum })}</p>
+      <p className="text-sm text-base-content/80">
+        {t('registration.zameraniPrompt', { count: minimum })}
+      </p>
+      <p className="text-xs text-base-content/70">
+        {t('registration.zameraniPicked', { picked, min: minimum })}
+      </p>
       {zameranis.map((z) => {
         const key = normalizeZameraniName(z.name);
         const on = picks.has(key);
@@ -40,7 +44,9 @@ export function ZameraniChooser({ zameranis, picks, minimum, onToggle }: Props) 
               {on && <Check size={14} />}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-medium text-base-content">{z.name.replace(/^Zaměření:\s*/i, '')}</span>
+              <span className="block font-medium text-base-content">
+                {z.name.replace(/^Zaměření:\s*/i, '')}
+              </span>
               {z.description && (
                 <span className="mt-0.5 block text-xs text-base-content/70">{z.description}</span>
               )}

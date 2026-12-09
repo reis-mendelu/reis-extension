@@ -30,6 +30,7 @@ const PHONE_ONLY = [
   'components/mobile/registration/RemoveArchSheet.tsx',
   'components/mobile/registration/ZameraniChooser.tsx',
   'components/mobile/registration/format.ts',
+  'components/mobile/registration/needText.ts',
   'components/mobile/registration/useRegistrationView.ts',
   'components/mobile/registration/useScreenWakeLock.ts',
   'components/mobile/registration/useZameraniFilter.ts',
@@ -62,7 +63,10 @@ describe('registration placement', () => {
   });
 
   it('the phone reaches it from Předměty', () => {
-    const subjects = readFileSync(join(SRC, 'components/mobile/screens/SubjectsScreen.tsx'), 'utf8');
+    const subjects = readFileSync(
+      join(SRC, 'components/mobile/screens/SubjectsScreen.tsx'),
+      'utf8'
+    );
     expect(subjects).toContain('RegistrationRow');
   });
 

@@ -13,7 +13,9 @@ interface Props {
 export function RegistrationSubjectRow({ subject, tag, first }: Props) {
   const { t } = useTranslation();
   const picked = useAppStore((s) => s.registration.picks.some((p) => p.code === subject.code));
-  const inArch = useAppStore((s) => s.registration.page?.arch?.some((a) => a.code === subject.code) ?? false);
+  const inArch = useAppStore(
+    (s) => s.registration.page?.arch?.some((a) => a.code === subject.code) ?? false
+  );
   const add = useAppStore((s) => s.addRegistrationPick);
   const remove = useAppStore((s) => s.removeRegistrationPick);
   return (
@@ -27,7 +29,8 @@ export function RegistrationSubjectRow({ subject, tag, first }: Props) {
         <div className="line-clamp-2 font-medium text-base-content">{subject.name}</div>
         <div className="text-xs text-base-content/70">
           {subject.code}
-          {subject.faculty ? ` · ${subject.faculty}` : ''} · {t('registration.credits', { count: subject.credits })}
+          {subject.faculty ? ` · ${subject.faculty}` : ''} ·{' '}
+          {t('registration.credits', { count: subject.credits })}
           {tag ? ` · ${tag}` : ''}
         </div>
       </div>

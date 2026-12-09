@@ -79,5 +79,4 @@ export type AddOutcome =
   | { kind: 'refused'; reason: string };
 
 export type AddAnswer =
-  | { kind: 'answer'; outcomes: Record<string, AddOutcome> }
-  | { kind: 'signedOut' };
+  { kind: 'answer'; outcomes: Record<string, AddOutcome> } | { kind: 'signedOut' };

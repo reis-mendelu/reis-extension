@@ -1,8 +1,4 @@
-import type {
-  PlanGroups,
-  RegSubject,
-  RegistrationPage,
-} from '../../../api/registration/types';
+import type { PlanGroups, RegSubject, RegistrationPage } from '../../../api/registration/types';
 import type { RegistrationContext, Timed } from '../../../api/registration/registration';
 
 /** A subject waiting in "Čeká na odeslání". Lives on the device (Claude's call 6). */

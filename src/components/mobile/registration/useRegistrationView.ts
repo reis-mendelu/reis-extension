@@ -1,7 +1,11 @@
 import { useMemo } from 'react';
 import { useAppStore } from '../../../store/useAppStore';
 import { useStudyPlan } from '../../../hooks/useStudyPlan';
-import { computeNeeds, stillMissing, type GroupNeed } from '../../../services/registration/requirements';
+import {
+  computeNeeds,
+  stillMissing,
+  type GroupNeed,
+} from '../../../services/registration/requirements';
 import { isTime, nextOpening, pickOpensAt } from '../../../services/registration/opensAt';
 import { isClock } from '../../../services/registration/registrationSender';
 import type { RegWindow } from '../../../api/registration/types';
@@ -21,8 +25,8 @@ export function useRegistrationView() {
   useAppStore((s) => s.now);
   const studyPlan = useStudyPlan();
   const now = isClock(r.clockOffset);
-  const windows = r.page?.windows ?? [];
-  const arch = r.page?.arch ?? [];
+  const windows = useMemo(() => r.page?.windows ?? [], [r.page]);
+  const arch = useMemo(() => r.page?.arch ?? [], [r.page]);
 
   const needs: GroupNeed[] | null = useMemo(
     () => (r.plan ? computeNeeds(r.plan, arch, r.picks, studyPlan) : null),
@@ -58,9 +62,16 @@ export function useRegistrationView() {
   else if (r.refused.length > 0) banner = { kind: 'refused', names: r.refused.map((x) => x.name) };
   else if (nextPickAt !== null) {
     const w = windows.find((x) => isTime(x.start) === nextPickAt) ?? upcoming;
-    banner = w ? { kind: 'before', window: w, at: nextPickAt, hasPicks: true } : { kind: 'open', end: null };
+    banner = w
+      ? { kind: 'before', window: w, at: nextPickAt, hasPicks: true }
+      : { kind: 'open', end: null };
   } else if (upcoming && r.picks.length === 0)
-    banner = { kind: 'before', window: upcoming, at: isTime(upcoming.start) ?? now, hasPicks: false };
+    banner = {
+      kind: 'before',
+      window: upcoming,
+      at: isTime(upcoming.start) ?? now,
+      hasPicks: false,
+    };
   else banner = { kind: 'open', end: ownOpen?.end ?? null };
 
   const missing = needs ? stillMissing(needs) : [];

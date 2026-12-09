@@ -4,8 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { parseRegistrationPage } from '../parsePage';
 
 // Real registrace.pl pages (8–9 Dec 2026), cut to IS's form, every person made up.
-const fixture = (name: string) =>
-  readFileSync(resolve(__dirname, '../__fixtures__', name), 'utf8');
+const fixture = (name: string) => readFileSync(resolve(__dirname, '../__fixtures__', name), 'utf8');
 
 describe('parseRegistrationPage', () => {
   const page = parseRegistrationPage(fixture('page.html'));

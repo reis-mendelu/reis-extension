@@ -62,7 +62,7 @@ function parseArch(doc: Document): ArchRow[] | null {
       name: cellText(at('Předmět')),
       subjectId: syllabusId(at('Předmět')),
       faculty: cellText(at('Fak.')),
-      required: kind.replace(/ /g, ' ').trim() === 'povinný',
+      required: kind.replace(/\u00a0/g, ' ').trim() === 'povinný',
       credits: toInt(cellText(at('Kr.'))),
       insertedAt: cellText(at('Vloženo')),
       limit: /^\d+$/.test(limitText) ? toInt(limitText) : null,

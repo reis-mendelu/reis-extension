@@ -1,6 +1,9 @@
 /** Text of a node with IS's &nbsp; turned into spaces and whitespace collapsed. */
 export function cellText(node: Element | null | undefined): string {
-  return (node?.textContent ?? '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+  return (node?.textContent ?? '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /** The subject id from a syllabus link (`syllabus.pl?predmet=167307`). */

@@ -43,13 +43,16 @@ function withWindows(page: RegistrationPage, startMs: number): RegistrationPage 
 let opensAt = Date.now() + 120 * MIN;
 /** `unsent` holds the send open, so the seeded state is the one on screen. */
 let hangAdds = false;
-const timed = <T,>(value: T) => ({ value, serverDate: null, midpoint: Date.now() });
+const timed = <T>(value: T) => ({ value, serverDate: null, midpoint: Date.now() });
 
 const fixtureIo: RegistrationIo = {
   studium: async () => '000000',
   loadPage: async () => timed(withWindows(base, opensAt)),
   loadPlan: async () => ({ plan, page: withWindows(base, opensAt) }),
-  search: async () => ({ results: parseSearchResults(searchHtml), page: withWindows(base, opensAt) }),
+  search: async () => ({
+    results: parseSearchResults(searchHtml),
+    page: withWindows(base, opensAt),
+  }),
   add: async () => {
     if (hangAdds) await new Promise(() => {});
     return withWindows(parseRegistrationPage(addHtml), opensAt);
@@ -68,12 +71,18 @@ function pick(code: string): RegPick | null {
 async function seed(mode: string): Promise<void> {
   const s = useAppStore.getState();
   const electives = (plan?.groups ?? []).flatMap((g) => (g.kind === 'required' ? [] : g.subjects));
-  const two = electives.slice(0, 2).map((x) => pick(x.code)).filter((x): x is RegPick => !!x);
+  const two = electives
+    .slice(0, 2)
+    .map((x) => pick(x.code))
+    .filter((x): x is RegPick => !!x);
   if (mode === 'before') opensAt = Date.now() + 120 * MIN;
   if (mode === 'waiting') opensAt = Date.now() + 10 * MIN;
   if (mode === 'result' || mode === 'unsent') opensAt = Date.now() - 3 * MIN;
   hangAdds = mode === 'unsent';
-  s.patchRegistration({ picks: mode === 'waiting' || mode === 'unsent' ? two : [], picksLoaded: true });
+  s.patchRegistration({
+    picks: mode === 'waiting' || mode === 'unsent' ? two : [],
+    picksLoaded: true,
+  });
   s.openRegistration();
   await new Promise((r) => setTimeout(r, 800));
   if (mode === 'result') {

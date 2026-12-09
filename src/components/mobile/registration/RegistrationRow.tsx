@@ -16,7 +16,8 @@ export function RegistrationRow() {
   const windows = page?.windows ?? [];
   if (!hasLiveWindow(windows, now)) return null;
   const upcoming = nextOpening(windows, now);
-  const ends = windows.map((w) => w.end).sort((a, b) => (isTime(b) ?? 0) - (isTime(a) ?? 0))[0] ?? '';
+  const ends =
+    windows.map((w) => w.end).sort((a, b) => (isTime(b) ?? 0) - (isTime(a) ?? 0))[0] ?? '';
   const sub = upcoming
     ? t('registration.rowSoon', {
         faculty: upcoming.faculty ?? upcoming.workplace,
@@ -24,7 +25,10 @@ export function RegistrationRow() {
       })
     : t('registration.rowOpen', { end: splitIsTime(ends).date });
   return (
-    <div data-testid="registration-row" className="flex-shrink-0 overflow-hidden rounded-2xl border border-primary/30 bg-base-100">
+    <div
+      data-testid="registration-row"
+      className="flex-shrink-0 overflow-hidden rounded-2xl border border-primary/30 bg-base-100"
+    >
       <NavRow label={t('registration.row')} sublabel={sub} onClick={open} />
     </div>
   );

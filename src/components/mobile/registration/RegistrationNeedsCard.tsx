@@ -2,19 +2,17 @@ import { Check, ChevronRight } from 'lucide-react';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { pluralSuffix } from '../../../utils/plural';
 import type { GroupNeed } from '../../../services/registration/requirements';
-
-export function groupLabel(need: GroupNeed, t: (k: string) => string): string {
-  if (need.group.wholePlan) return t('registration.groupWhole');
-  if (need.group.kind === 'required') return t('registration.groupRequired');
-  if (need.group.kind === 'elective') return t('registration.groupElective');
-  return t('registration.groupOptional');
-}
+import { groupLabel, needSubline } from './needText';
 
 /** "chybí 2 předměty" / "chybí 3 kr." / "nic nechybí" (decision 17: always with its unit). */
 export function NeedChip({ need }: { need: GroupNeed }) {
   const { t, language } = useTranslation();
   if (need.coveredByCurrent) {
-    return <span className="text-sm font-medium text-base-content/70">{t('registration.nothingToAdd')}</span>;
+    return (
+      <span className="text-sm font-medium text-base-content/70">
+        {t('registration.nothingToAdd')}
+      </span>
+    );
   }
   if (need.missing === 0) {
     if (need.unit === null && need.group.kind === 'optional') {
@@ -31,25 +29,19 @@ export function NeedChip({ need }: { need: GroupNeed }) {
   const text =
     need.unit === 'credits'
       ? t('registration.missingCredits', { count: need.missing })
-      : t(`registration.missingSubjects${pluralSuffix(language, need.missing)}`, { count: need.missing });
+      : t(`registration.missingSubjects${pluralSuffix(language, need.missing)}`, {
+          count: need.missing,
+        });
   const urgent = need.dueNow;
   return (
     // The red is on the dot, not the words: text-error on base-100 fails AA (verify-ui).
-    <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${urgent ? 'text-base-content' : 'text-base-content/70'}`}>
+    <span
+      className={`inline-flex items-center gap-1.5 text-sm font-semibold ${urgent ? 'text-base-content' : 'text-base-content/70'}`}
+    >
       {urgent && <span className="size-2 flex-shrink-0 rounded-full bg-error" aria-hidden />}
       {text}
     </span>
   );
-}
-
-export function needSubline(need: GroupNeed, t: (k: string, p?: Record<string, string | number>) => string) {
-  if (need.group.kind === 'required') return t('registration.requiredAuto');
-  if (need.group.wholePlan) {
-    if (need.coveredByCurrent) return t('registration.coveredBy', { name: need.coveredByCurrent });
-    return need.dueNow ? t('registration.wholeNow') : t('registration.wholeLater');
-  }
-  if (need.group.subPlan) return t('registration.fromZamerani');
-  return null;
 }
 
 interface Props {
@@ -65,7 +57,9 @@ export function RegistrationNeedsCard({ needs, semester, loading, onOpenGroup }:
   return (
     <section data-testid="registration-needs" className="flex-shrink-0">
       <h2 className="mb-1.5 px-1 text-sm font-semibold text-base-content/70">
-        {semester ? t('registration.needsTitle', { semester }) : t('registration.needsTitleNoSemester')}
+        {semester
+          ? t('registration.needsTitle', { semester })
+          : t('registration.needsTitleNoSemester')}
       </h2>
       <div className="overflow-hidden rounded-2xl border border-base-300 bg-base-100">
         {!needs && (

@@ -4,8 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { parsePlanGroups } from '../parsePlan';
 import { parseSearchResults } from '../parseSearch';
 
-const fixture = (name: string) =>
-  readFileSync(resolve(__dirname, '../__fixtures__', name), 'utf8');
+const fixture = (name: string) => readFileSync(resolve(__dirname, '../__fixtures__', name), 'utf8');
 
 describe('parsePlanGroups (_zobraz_plan)', () => {
   const plan = parsePlanGroups(fixture('plan.html'));

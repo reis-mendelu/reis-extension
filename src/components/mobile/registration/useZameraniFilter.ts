@@ -32,7 +32,8 @@ export function useZameraniFilter() {
     const of = zameraniOf(s.code);
     return of.length === 0 || of.some((n) => effectivePicks.has(n));
   };
-  const groupHasZamerani = (subjects: RegSubject[]) => subjects.some((s) => zameraniOf(s.code).length > 0);
+  const groupHasZamerani = (subjects: RegSubject[]) =>
+    subjects.some((s) => zameraniOf(s.code).length > 0);
   const needsChoice = zameranis.length > 0 && pickedNames.length < minimum;
 
   return {

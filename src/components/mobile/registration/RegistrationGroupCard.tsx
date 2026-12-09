@@ -1,7 +1,8 @@
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import type { GroupNeed } from '../../../services/registration/requirements';
-import { groupLabel, NeedChip, needSubline } from './RegistrationNeedsCard';
+import { NeedChip } from './RegistrationNeedsCard';
+import { groupLabel, needSubline } from './needText';
 import { RegistrationSubjectRow } from './RegistrationSubjectRow';
 import { ZameraniChooser } from './ZameraniChooser';
 import type { useZameraniFilter } from './useZameraniFilter';
@@ -21,14 +22,19 @@ export function RegistrationGroupCard({ need, zam }: Props) {
   const hasZam = zam.groupHasZamerani(group.subjects);
   const choose = hasZam && zam.needsChoice;
   const shown = hasZam ? group.subjects.filter(zam.visible) : group.subjects;
-  const taken = (code: string) => picks.some((p) => p.code === code) || arch.some((a) => a.code === code);
+  const taken = (code: string) =>
+    picks.some((p) => p.code === code) || arch.some((a) => a.code === code);
   const remaining = shown.filter((s) => !taken(s.code));
   const sub = needSubline(need, t);
   // "Přidat zbývající N": when what is left is exactly what is still missing.
-  const fillAll = !choose && need.unit === 'subjects' && need.missing > 0 && remaining.length === need.missing;
+  const fillAll =
+    !choose && need.unit === 'subjects' && need.missing > 0 && remaining.length === need.missing;
 
   return (
-    <section data-testid="registration-group" className="flex-shrink-0 overflow-hidden rounded-2xl border border-base-300 bg-base-100">
+    <section
+      data-testid="registration-group"
+      className="flex-shrink-0 overflow-hidden rounded-2xl border border-base-300 bg-base-100"
+    >
       <div className="flex items-start gap-3 px-4 pb-2 pt-3">
         <div className="min-w-0 flex-1">
           <h2 className="font-semibold text-base-content">{groupLabel(need, t)}</h2>
@@ -40,17 +46,29 @@ export function RegistrationGroupCard({ need, zam }: Props) {
           )}
         </div>
         {choose ? (
-          <span className="text-sm font-semibold text-base-content/80">{t('registration.zameraniFirst')}</span>
+          <span className="text-sm font-semibold text-base-content/80">
+            {t('registration.zameraniFirst')}
+          </span>
         ) : (
           <NeedChip need={need} />
         )}
       </div>
       {choose ? (
-        <ZameraniChooser zameranis={zam.zameranis} picks={zam.picks} minimum={zam.minimum} onToggle={zam.togglePick} />
+        <ZameraniChooser
+          zameranis={zam.zameranis}
+          picks={zam.picks}
+          minimum={zam.minimum}
+          onToggle={zam.togglePick}
+        />
       ) : (
         <>
           {shown.map((s, i) => (
-            <RegistrationSubjectRow key={s.code} subject={s} tag={hasZam ? zam.labelOf(s.code) : null} first={i === 0} />
+            <RegistrationSubjectRow
+              key={s.code}
+              subject={s}
+              tag={hasZam ? zam.labelOf(s.code) : null}
+              first={i === 0}
+            />
           ))}
           {fillAll && (
             <div className="border-t border-base-content/10 px-4 py-2.5">
