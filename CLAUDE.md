@@ -363,6 +363,17 @@ counter, one label per partner programme; the steps, the migration and the
 disclosure are in `docs/feature-counters.md`. If a new feature needs no
 counter, say so in the PR in one line.
 
+## Ask whether it notifies
+
+**When you add something a student has to act on at a certain time (it opens,
+closes, changes, or a result arrives), ask whether a notification should bring
+them back into reIS, and build it with the feature, not later.** A time-bound
+feature without one relies on the student remembering, which is the thing reIS
+replaces. The settled model (1:1 with Novinky, scheduled on the device, phone and
+iPad only, inexact delivery), where each tap leads and how to word one:
+`docs/notifications.md`. If a new feature needs no notification, say so in the PR
+in one line.
+
 ## Who sees it is data
 
 **Showing something to some students only (a faculty, a programme) is a row in
