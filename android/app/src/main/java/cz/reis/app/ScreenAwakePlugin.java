@@ -32,8 +32,11 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "ScreenAwake")
 public class ScreenAwakePlugin extends Plugin {
 
-    /** What JS asked for. Read and written on the UI thread only. */
-    private boolean held = false;
+    /**
+     * What JS asked for. Written on the UI thread, except when a call lands
+     * with no activity; volatile so the UI thread sees that write.
+     */
+    private volatile boolean held = false;
     /** Whether the activity is started (visible). UI thread only. */
     private boolean started = true;
 
@@ -67,7 +70,10 @@ public class ScreenAwakePlugin extends Plugin {
     private void set(boolean on, PluginCall call) {
         Activity activity = getActivity();
         if (activity == null) {
-            call.reject("No activity");
+            // Best effort, never an error: keep the wish so handleOnStart
+            // applies it once there is a window again.
+            held = on;
+            call.resolve();
             return;
         }
         activity.runOnUiThread(() -> {

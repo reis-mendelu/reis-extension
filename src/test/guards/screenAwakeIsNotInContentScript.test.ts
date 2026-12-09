@@ -15,8 +15,7 @@ import { collectImportGraph, type GraphHost } from '../../../scripts/lib/importG
  *
  * Same walker as scripts/lib/__tests__/contentScriptGraph.test.ts, kept here so
  * `npm run check` runs it on every branch. A dynamic `import()` is inlined by
- * WXT too, so any mention of the module in the graph counts, not only static
- * edges.
+ * WXT too, so this walk follows lazy edges as well as static ones.
  */
 const ROOT = process.cwd();
 const SRC = join(ROOT, 'src');
@@ -43,8 +42,46 @@ const host: GraphHost = {
   },
 };
 
+const LAZY_RE = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
+
+/**
+ * collectImportGraph follows static edges only. WXT inlines a lazy `import()`
+ * into the content script all the same, so this host hands the walker every
+ * lazy edge as a static one too: a helper reached lazily that then imports the
+ * wrapper is caught as well.
+ */
+function followingLazyImports(base: GraphHost): GraphHost {
+  return {
+    resolve: base.resolve,
+    read(file) {
+      const src = base.read(file);
+      if (src === null) return null;
+      const lazy = [...src.matchAll(LAZY_RE)].map((m) => `import '${m[1]}';`);
+      return [src, ...lazy].join('\n');
+    },
+  };
+}
+
+describe('the lazy-import host', () => {
+  it('follows a lazy import into a helper that imports the wrapper statically', () => {
+    const files: Record<string, string> = {
+      '/entry.ts': "export const go = () => import('./helper');",
+      '/helper.ts': "import { holdScreenAwake } from './screenAwake';",
+      '/screenAwake.ts': 'export const holdScreenAwake = 1;',
+    };
+    const memory: GraphHost = {
+      read: (f) => files[f] ?? null,
+      resolve: (spec) => (spec.startsWith('./') ? `/${spec.slice(2)}.ts` : null),
+    };
+    expect(collectImportGraph('/entry.ts', memory).files).not.toContain('/screenAwake.ts');
+    expect(collectImportGraph('/entry.ts', followingLazyImports(memory)).files).toContain(
+      '/screenAwake.ts'
+    );
+  });
+});
+
 describe('the screen-awake plugin stays out of the content script', { timeout: 30_000 }, () => {
-  const graph = collectImportGraph(CONTENT_ENTRY, host);
+  const graph = collectImportGraph(CONTENT_ENTRY, followingLazyImports(host));
   const rel = (f: string) => f.replace(`${ROOT}/`, '');
 
   it('walks a real graph and guards a file that exists', () => {

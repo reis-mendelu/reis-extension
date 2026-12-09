@@ -94,17 +94,32 @@ describe('holdScreenAwake on the native app', () => {
  */
 describe('the native halves forget a hold when the page reloads', () => {
   const read = (p: string) => readFileSync(resolve(process.cwd(), p), 'utf8');
+  /**
+   * The body of the reload handler, up to the next method. Native code has no
+   * test runner in CI (no Gradle or Xcode step), so this pins what the handler
+   * does, not only that it exists: both the saved hold and the flag must go.
+   */
+  const handler = (src: string, start: string) => {
+    const at = src.indexOf(start);
+    expect(at, `${start} not found`).toBeGreaterThan(-1);
+    return src.slice(at, src.indexOf('\n    }\n', at));
+  };
 
-  it('iOS watches the web view loading', () => {
-    const swift = read(
-      'native/capacitor-screen-awake/ios/Sources/ScreenAwakePlugin/ScreenAwakePlugin.swift'
+  it('iOS clears the saved hold and the idle-timer flag when the web view starts loading', () => {
+    const body = handler(
+      read('native/capacitor-screen-awake/ios/Sources/ScreenAwakePlugin/ScreenAwakePlugin.swift'),
+      'observe(\\.isLoading'
     );
-    expect(swift).toContain('observe(\\.isLoading');
+    expect(body).toMatch(/self\?\.held = false/);
+    expect(body).toContain('isIdleTimerDisabled = false');
   });
 
-  it('Android listens for a page starting', () => {
-    expect(read('android/app/src/main/java/cz/reis/app/ScreenAwakePlugin.java')).toContain(
-      'onPageStarted'
+  it('Android clears the saved hold and the window flag when a page starts', () => {
+    const body = handler(
+      read('android/app/src/main/java/cz/reis/app/ScreenAwakePlugin.java'),
+      'public void onPageStarted('
     );
+    expect(body).toContain('held = false;');
+    expect(body).toContain('apply(false);');
   });
 });
