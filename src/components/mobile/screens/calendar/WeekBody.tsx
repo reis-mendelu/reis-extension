@@ -10,7 +10,7 @@ import { NowNextCard } from './NowNextCard';
 import { WeekNowStrip } from './WeekNowStrip';
 import { DayChips } from './DayChips';
 import { WeekGrid } from './WeekGrid';
-import { WeekEventEmojiRow } from './WeekEventEmojiRow';
+import { useWeekDayEvents } from './useWeekDayEvents';
 import { weekColumnMinWidths } from './weekLayout';
 import { toIso, weekDays } from '../../../../utils/mobile/weekDays';
 
@@ -21,7 +21,6 @@ export interface WeekBodyProps {
   nowNext: NowNext | null;
   onRoute: () => void;
   onSelectDay: (iso: string) => void;
-  onOpenDay: (iso: string) => void;
   /** The whole calendar screen: a pull may start anywhere on it, as in Den. */
   pullSurfaceRef: RefObject<HTMLElement | null>;
 }
@@ -46,7 +45,6 @@ export function WeekBody({
   nowNext,
   onRoute,
   onSelectDay,
-  onOpenDay,
   pullSurfaceRef,
 }: WeekBodyProps) {
   const wide = useWideViewport();
@@ -57,11 +55,11 @@ export function WeekBody({
   const eventDays = useEventStartDays();
   // One answer for the grid's columns and the chips above them, so a day that
   // widens for a clash keeps its chip over it (weekLayout's weekColumnMinWidths).
-  const columnMinWidths = weekColumnMinWidths(
-    lessons,
-    weekDays(selectedIso, lessonDates, todayIso, eventDays).map(toIso),
-    todayIso
-  );
+  const days = weekDays(selectedIso, lessonDates, todayIso, eventDays).map(toIso);
+  const columnMinWidths = weekColumnMinWidths(lessons, days, todayIso);
+  // Society events under each day's name (RE-006, m6), the day a control that
+  // opens them (RE-009).
+  const week = useWeekDayEvents(days);
   // How many installs use Týden at all — Tonda's "people pick a view once and
   // never switch", answered with a number (decision 15). A write, not a
   // fetch: the counter latches once per session, the database once a day.
@@ -81,15 +79,10 @@ export function WeekBody({
         onSelect={onSelectDay}
         lessonDates={lessonDates}
         // No selection and no dots — see DayChips' `view`. The arrows and the
-        // swipe move the week; a tapped day opens in Den.
+        // swipe move the week; a day with events opens them, and Den is the
+        // bottom switch's alone (RE-009).
         view="week"
-        onOpenDay={onOpenDay}
-        columnMinWidths={columnMinWidths}
-      />
-      {/* Society events, as emoji under each day (RE-006, m6). */}
-      <WeekEventEmojiRow
-        selectedIso={selectedIso}
-        lessonDates={lessonDates}
+        week={week}
         columnMinWidths={columnMinWidths}
       />
       {/* The indicator is the grid's SIBLING, as in DayBody: the refresh

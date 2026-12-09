@@ -11,6 +11,7 @@ import { ScreenHeader } from './calendar/ScreenHeader';
 import { CreditRing } from './subjects/CreditRing';
 import { SemesterCard } from './subjects/SemesterCard';
 import { StudyAidsRow } from './subjects/StudyAidsRow';
+import { RegistrationRow } from '../registration/RegistrationRow';
 import { AverageAccordion } from './subjects/AverageAccordion';
 import { NavRow } from '../primitives/NavRow';
 import { AlwaysScrollable } from '../primitives/AlwaysScrollable';
@@ -158,6 +159,8 @@ export function SubjectsScreen() {
           {/* The fallback has no credits to ring, and says nothing about the
               missing study plan: students only care that they see their subjects. */}
           {!isFallback && <CreditRing earned={plan.creditsAcquired} total={plan.creditsRequired} />}
+          {/* Only while a registration window is announced or open (decision 1). */}
+          <RegistrationRow />
           {enrolled.length > 0 ? (
             <SemesterCard
               enrolled={enrolled}

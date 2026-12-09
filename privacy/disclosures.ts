@@ -179,7 +179,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: "Thirty-five feature counters on the random install id and the school label, one whitelisted label each: twenty-one feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, an IS page sent from a screen reIS could not read, and a school's IS pages sent from Profil) and fourteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase).",
+    what: "Thirty-seven feature counters on the random install id and the school label, one whitelisted label each: twenty-three feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, an IS page sent from a screen reIS could not read, a school's IS pages sent from Profil, and reIS sending the subjects you picked to IS's subject registration) and fourteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase).",
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
@@ -264,6 +264,11 @@ export const FLOWS: Flow[] = [
         'Toolbar popup used',
         "you open reIS's toolbar popup in the browser extension, tap its \"Otevřít reIS v IS\", or switch reIS on at a school other than MENDELU by letting it use that school's IS, at most once while reIS's background stays awake; stored as one row per install per day for each label, with a count of how often",
         'the random install identifier, the school the popup is about and one fixed label (`screen_popup`, `popup_open_is`, `school_enabled`). We cannot see which page you were on',
+      ],
+      [
+        'Subjects sent to registration',
+        "reIS sends the subjects you picked to IS's subject registration when your faculty's registration in IS opens (or, if reIS was closed then, when you next open Registrace), once per app session; stored as one row per install per day",
+        'the random install identifier, the school and the fixed `registration_send` label. We never see which subjects, how many, or what IS answered',
       ],
     ],
     stores: {
