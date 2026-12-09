@@ -2122,7 +2122,7 @@
       "chipRejected": "rejected",
       "waiting": "Sent on {date}. The guarantor answers by e-mail; you will see the result here.",
       "waitingNoDate": "Sent. The guarantor answers by e-mail; you will see the result here.",
-      "rejected": "The guarantor rejected the request. You stay in the queue, but picking another is safer.",
+      "rejected": "The guarantor rejected the request. You stay in the queue, but it is safer to pick another and remove this one.",
       "otherSport": "Pick another sport",
       "otherSubject": "Pick another subject",
       "reasonPlaceholder": "Briefly, e.g. why another one does not fit your timetable."

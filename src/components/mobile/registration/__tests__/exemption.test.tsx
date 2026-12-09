@@ -114,7 +114,9 @@ describe('the žádost on a red arch row (10a, 10c)', () => {
     };
     render(<ArchExemptionNote row={row} />);
     expect(
-      screen.getByText('Garant žádost zamítl. Ve frontě zůstáváš, ale jistější je vybrat jiný.')
+      screen.getByText(
+        'Garant žádost zamítl. Ve frontě zůstáváš, ale jistější je vybrat jiný a tenhle odebrat.'
+      )
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Vybrat jiný sport' }));
     expect(openRegistrationAdd).toHaveBeenCalled();

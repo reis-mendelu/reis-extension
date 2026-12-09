@@ -136,6 +136,8 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
           // A sent žádost is waiting on the garant, not an error: no red tint then.
           const red = a.met === false && a.exemption?.kind !== 'waiting';
           const chip = exemptionChip(a) !== null;
+          // Approved: the chip says it is in, a place past the limit would contradict it.
+          const rank = a.exemption?.kind === 'approved' ? null : a.rank;
           return (
             <div
               key={a.code}
@@ -147,16 +149,16 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
                 <div className="text-xs text-base-content/70">
                   {a.code} · {a.faculty} · {t('registration.credits', { count: a.credits })}
                 </div>
-                {(a.rank !== null || a.required) && (
+                {(a.rank !== null || a.required || chip) && (
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-base-content/70">
                     {chip && <ExemptionChip row={a} />}
-                    {a.rank !== null && (
+                    {rank !== null && (
                       <span className="font-semibold text-base-content">
                         {chip && '· '}
-                        {t('registration.rank', { rank: a.rank })}
+                        {t('registration.rank', { rank })}
                       </span>
                     )}
-                    {a.rank !== null && a.limit !== null && (
+                    {(rank !== null || chip) && a.limit !== null && (
                       <span>· {t('registration.limit', { limit: a.limit })}</span>
                     )}
                     {a.required && (

@@ -2122,7 +2122,7 @@
       "chipRejected": "zamítnuto",
       "waiting": "Odesláno {date}. Garant odpoví e-mailem, výsledek uvidíš tady.",
       "waitingNoDate": "Odesláno. Garant odpoví e-mailem, výsledek uvidíš tady.",
-      "rejected": "Garant žádost zamítl. Ve frontě zůstáváš, ale jistější je vybrat jiný.",
+      "rejected": "Garant žádost zamítl. Ve frontě zůstáváš, ale jistější je vybrat jiný a tenhle odebrat.",
       "otherSport": "Vybrat jiný sport",
       "otherSubject": "Vybrat jiný předmět",
       "reasonPlaceholder": "Stručně, např. proč ti jiný nesedí do rozvrhu."
