@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAppStore } from '../../../useAppStore';
 import type { ExemptionAnswer } from '../../../../api/registration/exemptionWrite';
+import type { RegistrationIo } from '../registrationTypes';
 import * as featureUsage from '../../../../api/featureUsage';
 import { form, gone, io, locked, page, pla, read, reset, state, taken } from './exemptionFixture';
 
@@ -56,7 +57,7 @@ describe('sending the žádost o výjimku', () => {
   });
 
   it('no read after a timeout: locked until one comes, then IS decides', async () => {
-    const loadPage = vi.fn(() => Promise.reject(new Error('offline')));
+    const loadPage = vi.fn<RegistrationIo['loadPage']>(() => Promise.reject(new Error('offline')));
     useAppStore.setState({
       registrationIo: io({ exemptionSend: async () => ({ kind: 'failed' }), loadPage }),
     });
