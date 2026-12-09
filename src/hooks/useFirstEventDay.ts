@@ -8,8 +8,7 @@ export const dateInfoIso = (d: DateInfo): string =>
 
 /**
  * The first of `isos` with a visible society event: where the week's one-time
- * event bubble points (RE-009), and what holds the lesson bubble back until
- * that one is done with.
+ * event bubble points (RE-009).
  */
 export function useFirstEventDay(isos: readonly string[]): string | null {
   const visible = useVisibleMapEvents();

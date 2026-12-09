@@ -12,7 +12,8 @@ vi.mock('../../../api/featureUsage', () => ({ trackFeatureSignal: vi.fn() }));
 
 /**
  * RE-009 variant A on the phone and iPad: a one-time bubble at a lesson in
- * Týden, "Klepni na hodinu a uvidíš detail předmětu", after the event one.
+ * Týden, "Klepni na hodinu a uvidíš detail předmětu", BEFORE the event one
+ * (Dominik, 9 Dec: a seminar matters more to a student than a party).
  */
 const lesson = {
   id: 'stat',
@@ -76,20 +77,36 @@ describe('Týden: the one-time lesson bubble', () => {
     expect(document.querySelector('[data-lesson-block="20261208:stat"]')).not.toBeNull();
   });
 
-  it('waits while the week has an event day and its bubble is not done with', () => {
+  it('comes first: the event bubble waits until it is done with', () => {
     setUp({ calendar_event_click: false, event_tap: false }, [event]);
     renderWeek();
-    expect(screen.getByTestId('event-tap-hint')).toBeTruthy();
-    expect(bubble()).toBeNull();
-    // Closing the first brings the second.
-    fireEvent.click(screen.getByTestId('event-tap-hint'));
     expect(bubble()).not.toBeNull();
+    expect(screen.queryByTestId('event-tap-hint')).toBeNull();
+    // Closing the first brings the second.
+    fireEvent.click(bubble()!);
+    expect(screen.getByTestId('event-tap-hint')).toBeTruthy();
   });
 
-  it('waits too while the event flag is not read yet, so the two never flash together', () => {
-    setUp({ calendar_event_click: false }, [event]);
+  it('the event bubble waits too while the lesson flag is not read, so the two never flash together', () => {
+    setUp({ event_tap: false }, [event]);
     renderWeek();
-    expect(bubble()).toBeNull();
+    expect(screen.queryByTestId('event-tap-hint')).toBeNull();
+  });
+
+  it('a week with no lesson to point at does not hold the event bubble back', () => {
+    setUp({ event_tap: false }, [event]);
+    render(
+      <WeekBody
+        lessons={[]}
+        selectedIso="2026-12-08"
+        lessonDates={new Set()}
+        nowNext={null}
+        onRoute={() => {}}
+        onSelectDay={() => {}}
+        pullSurfaceRef={createRef()}
+      />
+    );
+    expect(screen.getByTestId('event-tap-hint')).toBeTruthy();
   });
 
   it('goes for good when the student taps it', () => {

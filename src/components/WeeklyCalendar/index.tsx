@@ -7,7 +7,6 @@ import { useCalendarData } from './useCalendarData';
 import { hintLessons } from '../hints/hintLesson';
 import { LessonTapHint } from '../hints/LessonTapHint';
 import { useLessonTapHint } from '../hints/useLessonTapHint';
-import { dateInfoIso, useFirstEventDay } from '../../hooks/useFirstEventDay';
 import { WeeklyCalendarHeader } from './WeeklyCalendarHeader';
 import { WeeklyCalendarGrid } from './WeeklyCalendarGrid';
 import { CurrentTimeIndicator } from './CurrentTimeIndicator';
@@ -84,13 +83,11 @@ export function WeeklyCalendar({
   // Show skeletons if either data is loading (initial) or language is still being determined
   const showSkeleton = dataLoading || isLanguageLoading;
 
-  // The one-time lesson bubble (RE-009 variant A), after the event one in the
-  // header. It replaced the old pulsing dot (CalendarHint), which said the
+  // The one-time lesson bubble (RE-009 variant A), before the event one in
+  // the header. It replaced the old pulsing dot (CalendarHint), which said the
   // same on hover only, and keeps its flag.
-  const firstEventIso = useFirstEventDay(weekDates.slice(0, visibleDayCount).map(dateInfoIso));
   const lessonHint = useLessonTapHint(
-    showSkeleton ? [] : hintLessons(lessonsByDay, todayIndex, visibleDayCount, new Date()),
-    firstEventIso
+    showSkeleton ? [] : hintLessons(lessonsByDay, todayIndex, visibleDayCount, new Date())
   );
 
   const handleEventClick = (lesson: BlockLesson, anchor?: { x: number; y: number }) => {
@@ -182,6 +179,7 @@ export function WeeklyCalendar({
         holidaysByDay={holidaysByDay}
         dayCount={visibleDayCount}
         onShowMap={onShowMap}
+        eventHintWaits={lessonHint.pending}
       />
       <div className="flex-1 overflow-hidden">
         <div className="flex h-full">
