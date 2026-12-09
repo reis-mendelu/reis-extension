@@ -78,6 +78,8 @@ export interface PlanGroups {
   /** The semester being registered, from the group codes (…-PEF-PV4). */
   semester: number | null;
   groups: PlanGroup[];
+  /** Sub-plans as IS titles them ("ZBOI Zaměření pro Otevřenou informatiku"), form left out. */
+  subPlans: string[];
 }
 
 export type AddOutcome =

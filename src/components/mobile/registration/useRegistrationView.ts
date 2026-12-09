@@ -8,6 +8,7 @@ import {
 } from '../../../services/registration/requirements';
 import { isTime, pickOpensAt } from '../../../services/registration/opensAt';
 import { isClock } from '../../../services/registration/registrationSender';
+import { specializaceOf } from '../../../services/registration/subPlan';
 import { chooseBanner } from './chooseBanner';
 
 /** What Registrace draws, derived from the slice (no fetching here). */
@@ -34,6 +35,7 @@ export function useRegistrationView() {
   }, [r.picks, r.send.unsent, windows, now]);
 
   const banner = chooseBanner(r, now, nextPickAt);
+  const specializace = specializaceOf(r.plan?.subPlans ?? []);
 
   const missing = needs ? stillMissing(needs) : [];
   const semesterCredits =
@@ -52,5 +54,6 @@ export function useRegistrationView() {
     lastEnd,
     studyPlan,
     nextPickAt,
+    specializace,
   };
 }

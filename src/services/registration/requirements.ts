@@ -1,5 +1,6 @@
 import type { ArchRow, PlanGroup, PlanGroups, RegSubject } from '../../api/registration/types';
 import type { StudyPlan, SubjectStatus } from '../../types/studyPlan';
+import { poolGroupsFor } from './poolGroups';
 
 /**
  * "Na N. semestr potřebuješ" (decision 2): one line per group IS sets for the
@@ -13,9 +14,23 @@ export interface GroupNeed {
   unit: 'subjects' | 'credits' | null;
   min: number | null;
   have: number;
+  /** Of `have`: registered, or done in an earlier semester (whole-plan groups). */
+  done: number;
+  /** Of `have`: the student's own waiting picks. */
+  picked: number;
   missing: number;
   /** Whole-plan group (decision 18): due now only in the plan's last semester. */
   dueNow: boolean;
+  /**
+   * The chip (mockup rows 5–7): `met` nothing missing without the student's
+   * picks (collapsed), `ok` met with them, `short` a semester group still
+   * missing (amber), `later` a whole-plan group not due yet (grey), `urgent` a
+   * whole-plan group due this, the last, semester (red), or one a current
+   * subject will fill. Null: an optional group with no minimum.
+   */
+  tone: 'met' | 'ok' | 'short' | 'later' | 'urgent' | null;
+  /** 1, 2… when more than one whole-plan group is listed ("· skupina 1"); else null. */
+  wholeOrdinal: number | null;
   /** A subject the student is enrolled in now that will fill it ("nic nepřidávej"). */
   coveredByCurrent: string | null;
   /** Compulsory: what IS has not yet put in the arch. */
@@ -27,25 +42,22 @@ export function isPlaceholderGroup(g: PlanGroup): boolean {
   return g.subjects.length === 0 && g.placeholderRows > 0;
 }
 
-function studyPlanGroupFor(group: PlanGroup, plan: StudyPlan | null): SubjectStatus[] {
-  if (!plan) return [];
-  const codes = new Set(group.subjects.map((s) => s.code));
-  for (const block of plan.blocks) {
-    if (!block.isWholePlanPool) continue;
-    for (const g of block.groups) {
-      if (g.subjects.some((s) => codes.has(s.code))) return g.subjects;
-      if (group.minCount !== undefined && g.minCount === group.minCount && codes.size === 0) {
-        return g.subjects;
-      }
-    }
-  }
-  return [];
-}
-
 export function lastSemester(plan: StudyPlan | null): number | null {
   if (!plan) return null;
   const n = plan.blocks.filter((b) => !b.isWholePlanPool).length;
   return n > 0 ? n : null;
+}
+
+const amount = (credits: boolean, list: { credits: number }[]) =>
+  credits ? list.reduce((n, s) => n + s.credits, 0) : list.length;
+
+function toneOf(need: Omit<GroupNeed, 'tone' | 'wholeOrdinal'>): GroupNeed['tone'] {
+  if (need.group.kind === 'required') return need.missing > 0 ? 'short' : 'met';
+  // No minimum: an optional group is "nepovinné"; anything else asks nothing.
+  if (need.min === null) return need.group.kind === 'optional' ? null : 'met';
+  if (need.missing === 0) return need.done >= need.min ? 'met' : 'ok';
+  if (!need.group.wholePlan) return 'short';
+  return need.dueNow ? 'urgent' : 'later';
 }
 
 export function computeNeeds(
@@ -57,38 +69,37 @@ export function computeNeeds(
   const archCodes = new Set(arch.map((r) => r.code));
   const pickCodes = new Set(picks.map((p) => p.code));
   const last = lastSemester(studyPlan);
+  const pools = poolGroupsFor(plan.groups, studyPlan);
+  const wholeCount = plan.groups.filter((g) => g.wholePlan && !isPlaceholderGroup(g)).length;
+  let wholeSeen = 0;
   return plan.groups
     .map((group, index) => ({ group, index }))
     .filter(({ group }) => !isPlaceholderGroup(group))
     .map(({ group, index }) => {
-      const counted = group.subjects.filter((s) => archCodes.has(s.code) || pickCodes.has(s.code));
-      let have =
-        group.minCredits !== undefined
-          ? counted.reduce((n, s) => n + s.credits, 0)
-          : counted.length;
+      const credits = group.minCredits !== undefined;
+      let done = amount(
+        credits,
+        group.subjects.filter((s) => archCodes.has(s.code))
+      );
+      const picked = amount(
+        credits,
+        group.subjects.filter((s) => pickCodes.has(s.code) && !archCodes.has(s.code))
+      );
       let coveredByCurrent: string | null = null;
       let currentAmount = 0;
       if (group.wholePlan) {
-        const own = studyPlanGroupFor(group, studyPlan);
-        const done = own.filter(
-          (s) => s.isFulfilled && !archCodes.has(s.code) && !pickCodes.has(s.code)
+        const own: SubjectStatus[] = pools.get(index) ?? [];
+        done += amount(
+          credits,
+          own.filter((s) => s.isFulfilled && !archCodes.has(s.code) && !pickCodes.has(s.code))
         );
-        have +=
-          group.minCredits !== undefined ? done.reduce((n, s) => n + s.credits, 0) : done.length;
         const current = own.filter((s) => s.isEnrolled && !s.isFulfilled);
-        currentAmount =
-          group.minCredits !== undefined
-            ? current.reduce((n, s) => n + s.credits, 0)
-            : current.length;
+        currentAmount = amount(credits, current);
         coveredByCurrent = current.map((s) => s.name).join(', ') || null;
       }
+      const have = done + picked;
       const min = group.minCount ?? group.minCredits ?? null;
-      const unit =
-        group.minCount !== undefined
-          ? 'subjects'
-          : group.minCredits !== undefined
-            ? 'credits'
-            : null;
+      const unit = group.minCount !== undefined ? 'subjects' : credits ? 'credits' : null;
       const compulsoryMissing =
         group.kind === 'required'
           ? group.subjects.filter((s) => !archCodes.has(s.code) && !pickCodes.has(s.code))
@@ -99,17 +110,26 @@ export function computeNeeds(
           : min !== null
             ? Math.max(0, min - have)
             : 0;
-      return {
+      const need = {
         group,
         index,
         unit,
         min,
         have,
+        done,
+        picked,
         missing,
         dueNow: !group.wholePlan || (last !== null && plan.semester === last),
         // Only when what the student takes now fills the whole gap.
         coveredByCurrent: missing > 0 && currentAmount >= missing ? coveredByCurrent : null,
         compulsoryMissing,
+      } as const;
+      if (group.wholePlan) wholeSeen += 1;
+      return {
+        ...need,
+        // Covered by a subject taken now: not met yet, nothing to add (grey).
+        tone: need.coveredByCurrent ? 'later' : toneOf(need),
+        wholeOrdinal: group.wholePlan && wholeCount > 1 ? wholeSeen : null,
       };
     });
 }

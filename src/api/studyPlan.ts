@@ -11,6 +11,7 @@ import {
   labelledGroupHeading,
 } from './studyPlanGroupLayout';
 import { studyPlanPageShape, studyPlanSubjectCount } from './studyPlanPageShape';
+import { parsePlanComment } from './studyPlanComment';
 import { classifyIsPage, notUnderstood } from './isPage';
 import type {
   StudyPlan,
@@ -122,7 +123,12 @@ export async function fetchDualLanguageStudyPlan(
       }
     }
 
-    return { cz: czPlan, en: borrowZameranisFromCz(enPlan, czPlan) };
+    // The plan comment is the faculty's Czech text; the English page labels it otherwise.
+    const en = borrowZameranisFromCz(enPlan, czPlan);
+    return {
+      cz: czPlan,
+      en: czPlan.comment && !en.comment ? { ...en, comment: czPlan.comment } : en,
+    };
   } catch (e) {
     logError('Api.fetchDualLanguageStudyPlan', e);
     return null;
@@ -388,7 +394,14 @@ export function parseStudyPlanDOM(doc: Document, lang: Lang): StudyPlan {
     blocks,
     zameranis,
     zameraniMinimum: extractZameraniMinimum(doc, lang),
+    ...electiveComment(doc),
   };
+}
+
+/** The plan comment's elective rules (Registrace's "IS:" box), only when it states one. */
+function electiveComment(doc: Document): Pick<StudyPlan, 'comment'> {
+  const comment = parsePlanComment(doc);
+  return comment && comment.elective.length > 0 ? { comment } : {};
 }
 
 // Parse "(min. 2 př.)" / "(min. 6 kr.)" from group names — language-agnostic for numbers.

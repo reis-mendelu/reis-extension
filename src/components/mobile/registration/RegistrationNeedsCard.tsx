@@ -4,7 +4,12 @@ import { pluralSuffix } from '../../../utils/plural';
 import type { GroupNeed } from '../../../services/registration/requirements';
 import { groupLabel, needSubline } from './needText';
 
-/** "chybí 2 předměty" / "chybí 3 kr." / "nic nechybí" (decision 17: always with its unit). */
+/**
+ * "chybí 2 předměty" / "chybí 3 kr." / "nic nechybí" (decision 17: always with
+ * its unit). The colour is on the dot, never the words: text-error and
+ * text-warning on base-100 fail AA (verify-ui). Amber: this semester's group;
+ * red: a whole-plan group due in this, the last, semester; none: not due yet.
+ */
 export function NeedChip({ need }: { need: GroupNeed }) {
   const { t, language } = useTranslation();
   if (need.coveredByCurrent) {
@@ -14,15 +19,14 @@ export function NeedChip({ need }: { need: GroupNeed }) {
       </span>
     );
   }
-  if (need.missing === 0) {
-    if (need.unit === null && need.group.kind === 'optional') {
-      return <span className="text-sm text-base-content/70">{t('registration.optional')}</span>;
-    }
-    // Green on the glyph only: text-success fails AA on base-100 in the light theme.
+  if (need.tone === null) {
+    return <span className="text-sm text-base-content/70">{t('registration.optional')}</span>;
+  }
+  if (need.tone === 'met' || need.tone === 'ok') {
     return (
       <span className="inline-flex items-center gap-1 text-sm font-medium text-base-content/80">
         <Check size={14} className="text-success" aria-hidden />
-        {t('registration.nothingMissing')}
+        {t(need.tone === 'ok' ? 'registration.okPicked' : 'registration.nothingMissing')}
       </span>
     );
   }
@@ -32,13 +36,12 @@ export function NeedChip({ need }: { need: GroupNeed }) {
       : t(`registration.missingSubjects${pluralSuffix(language, need.missing)}`, {
           count: need.missing,
         });
-  const urgent = need.dueNow;
+  const dot = need.tone === 'urgent' ? 'bg-error' : need.tone === 'short' ? 'bg-warning' : null;
   return (
-    // The red is on the dot, not the words: text-error on base-100 fails AA (verify-ui).
     <span
-      className={`inline-flex items-center gap-1.5 text-sm font-semibold ${urgent ? 'text-base-content' : 'text-base-content/70'}`}
+      className={`inline-flex items-center gap-1.5 text-sm font-semibold ${dot ? 'text-base-content' : 'text-base-content/70'}`}
     >
-      {urgent && <span className="size-2 flex-shrink-0 rounded-full bg-error" aria-hidden />}
+      {dot && <span className={`size-2 flex-shrink-0 rounded-full ${dot}`} aria-hidden />}
       {text}
     </span>
   );
@@ -48,11 +51,19 @@ interface Props {
   needs: GroupNeed[] | null;
   semester: number | null;
   loading: boolean;
+  /** The specializace from IS, when the sub-plan is one: its groups say so. */
+  specializace: string | null;
   onOpenGroup: (index: number) => void;
 }
 
 /** "Na N. semestr potřebuješ": one line per IS group, each opening Přidat (decision 2). */
-export function RegistrationNeedsCard({ needs, semester, loading, onOpenGroup }: Props) {
+export function RegistrationNeedsCard({
+  needs,
+  semester,
+  loading,
+  specializace,
+  onOpenGroup,
+}: Props) {
   const { t } = useTranslation();
   return (
     <section data-testid="registration-needs" className="flex-shrink-0">
@@ -68,7 +79,7 @@ export function RegistrationNeedsCard({ needs, semester, loading, onOpenGroup }:
           </div>
         )}
         {needs?.map((need, i) => {
-          const sub = needSubline(need, t);
+          const sub = needSubline(need, t, specializace !== null);
           return (
             <button
               key={need.index}
