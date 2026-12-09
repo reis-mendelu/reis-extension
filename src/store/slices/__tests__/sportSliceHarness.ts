@@ -113,7 +113,7 @@ export function sportHarness(): SportHarness {
         return { registration: { ...st.registration, picks: next } };
       }),
     removeRegistrationPick: (code: string) => {
-      const companion = state.registration.picks.some((p) => p.after === code);
+      const companions = state.registration.picks.filter((p) => p.after === code);
       set((st: State) => ({
         registration: {
           ...st.registration,
@@ -121,7 +121,7 @@ export function sportHarness(): SportHarness {
         },
       }));
       // As v1 does: a credit that left with its sport goes to the next one.
-      if (companion) void state.reattachSportCredit();
+      if (companions.length) state.reattachSportCredit(companions);
     },
   } as unknown as State;
   Object.assign(state, createRegistrationSportSlice(set as never, get, {} as never));

@@ -153,7 +153,10 @@ describe('createRegistrationSportSlice: the credit', () => {
       resolve(process.cwd(), 'src/store/slices/createRegistrationSlice.ts'),
       'utf8'
     );
-    expect(v1).toContain('reattachSportCredit()');
+    const remove = v1.slice(v1.indexOf('removeRegistrationPick: (code)'));
+    // Before the sender is armed: no send can start between the removal and the handover.
+    expect(remove.indexOf('reattachSportCredit(')).toBeGreaterThan(0);
+    expect(remove.indexOf('reattachSportCredit(')).toBeLessThan(remove.indexOf('arm();'));
   });
 
   it('adding the credit leaves the sports in their order', async () => {
@@ -171,5 +174,17 @@ describe('createRegistrationSportSlice: the credit', () => {
     expect(h.state.registrationSport.optOutLoaded).toBe(false);
     await h.state.loadSportCreditOptOut();
     expect(h.state.registrationSport.optOutLoaded).toBe(true);
+  });
+
+  it('the credit moves to the next sport at once, without asking IS again', async () => {
+    await h.state.addSportPick('PLA');
+    await h.state.addSportPick('PIL');
+    h.search.mockClear();
+    h.state.removeRegistrationPick('PLA');
+    expect(h.state.registration.picks.map((p) => [p.code, p.after])).toEqual([
+      ['PIL', undefined],
+      ['KRED', 'PIL'],
+    ]);
+    expect(h.search).not.toHaveBeenCalled();
   });
 });

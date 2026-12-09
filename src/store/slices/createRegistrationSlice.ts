@@ -173,13 +173,14 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     removeRegistrationPick: (code) => {
       const r = get().registration;
       // A companion never stays without its lead.
-      const gone = [code, ...r.picks.filter((p) => p.after === code).map((p) => p.code)];
+      const companions = r.picks.filter((p) => p.after === code);
+      const gone = [code, ...companions.map((p) => p.code)];
       const picks = r.picks.filter((p) => !gone.includes(p.code));
       patch({ picks, send: gone.reduce(dropUnsent, r.send) });
       persistPicks(picks);
+      // A sport's credit left with it: the next picked sport takes it over before any send.
+      if (companions.length) get().reattachSportCredit(companions);
       arm();
-      // A sport's credit left with it: the next picked sport takes it over.
-      if (gone.length > 1) void get().reattachSportCredit();
     },
 
     dismissRegistrationRefused: (code) =>

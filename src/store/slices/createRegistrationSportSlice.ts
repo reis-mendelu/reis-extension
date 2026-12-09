@@ -1,9 +1,10 @@
 import type { AppSlice } from '../types';
 import type { RegSubject } from '../../api/registration/types';
+import type { RegPick } from './registration/registrationTypes';
 import { IndexedDBService } from '../../services/storage';
 import { logError } from '../../utils/reportError';
 import { creditPlan, sportCreditLabel } from '../../services/registration/sportRules';
-import { csaSportByCode } from '../../data/csaSports';
+import { csaCreditCode, csaSportByCode } from '../../data/csaSports';
 import { optOutKey, sportSemesterOf } from '../../services/registration/sportSemester';
 
 const OPT_OUT_KEY = 'registration_sport_credit_optout';
@@ -30,8 +31,8 @@ export interface RegistrationSportSlice {
   setSportCreditOptOut: (on: boolean) => Promise<void>;
   /** Reads "Bez kreditu" from storage once; Registrace and Přidat call it on open. */
   loadSportCreditOptOut: () => Promise<void>;
-  /** After a credit left with its sport: the next picked sport takes it over. */
-  reattachSportCredit: () => Promise<void>;
+  /** After a credit left with its sport (`gone`): the next picked sport takes it over. */
+  reattachSportCredit: (gone: RegPick[]) => void;
 }
 
 const norm = (code: string) => code.normalize('NFC').trim();
@@ -151,10 +152,14 @@ export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (s
       if (!inSend(code)) get().removeRegistrationPick(code);
     },
 
-    reattachSportCredit: async () => {
+    // The credit IS already found goes on at once, before v1 arms its sender.
+    reattachSportCredit: (gone) => {
+      const credit = gone.find((p) => csaCreditCode(p.code));
       const s = sportSemesterOf(get());
-      if (creditPlan(s).present || !s.picks.some(carriesCredit)) return;
-      await addSportCredit();
+      const carrier = s.picks.find(carriesCredit);
+      if (!credit || !carrier || s.creditOptOut || creditPlan(s).present || inSend(carrier)) return;
+      const lead = get().registration.picks.find((p) => p.code === carrier);
+      if (lead) get().addRegistrationPick(lead, { companion: credit });
     },
 
     addSportCredit,

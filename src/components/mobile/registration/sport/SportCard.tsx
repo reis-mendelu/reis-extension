@@ -8,6 +8,8 @@ export function SportCard() {
   const { t } = useTranslation();
   const open = useAppStore((s) => s.openRegistrationSport);
   const view = useSportView();
+  // Until "Bez kreditu" is read, the card promises nothing it might not keep.
+  const optOutLoaded = useAppStore((s) => s.registrationSport.optOutLoaded);
   const picked = view.mine.filter((m) => view.sem.picks.includes(m.code));
   return (
     <button
@@ -24,7 +26,7 @@ export function SportCard() {
             ? t('registrationSport.barPicked', { name: picked.map((p) => p.name).join(', ') })
             : // "s prvním 1 kredit" only when this semester still has a credit to give.
               t(
-                view.plan.credit && !view.plan.present
+                optOutLoaded && view.plan.credit && !view.plan.present
                   ? 'registrationSport.cardHint'
                   : 'registrationSport.subtitle',
                 { count: view.offered.length }
