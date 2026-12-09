@@ -103,9 +103,33 @@ describe('society events stay reduced', () => {
     ).toBe('');
   });
 
+  // The old follow (5.1.1–5.3.0) is gone. Its successor (RE-010, and adding a
+  // society: Dominik 2026-12-09) is a per-society choice, Vše / Jen kalendář /
+  // Skryto, reached only through an event card's quiet ⋯ and Nastavení
+  // (utils/societyPrefs). It changes what the calendar and Novinky show, never
+  // the map, and it is kept on the device: no reminder, no count, nothing sent.
   it('no follow store', () => {
     expect(
       grep('reis_subscribed_associations|toggleFollow|useSpolkySettings|createFollowSlice')
+    ).toBe('');
+  });
+
+  it('the per-society choice never reaches the map or Supabase', () => {
+    expect(
+      grep('societyPrefs|societyPrefFor|inMyCalendar', [
+        'src/utils/societyPrefs.ts',
+        'src/store',
+        'src/hooks/useVisibleMapEvents.ts',
+        'src/hooks/useNotificationFeed.ts',
+        'src/hooks/useSettingsSocieties.ts',
+        'src/utils/novinky/buildFeed.ts',
+        'src/components/CampusMap/SocietyEventMenu.tsx',
+        'src/components/mobile/screens/profile/SocietyCalendarRows.tsx',
+        'src/components/Sidebar/Profile/SocietyCalendarSection.tsx',
+        // Tests set the choice up; the locales name its strings.
+        '*__tests__*',
+        'src/i18n',
+      ])
     ).toBe('');
   });
 });

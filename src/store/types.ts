@@ -837,6 +837,7 @@ export type AppState = ScheduleSlice &
   import('./slices/createSklubMenuSlice').SklubMenuSlice &
   BulletinSlice &
   import('./slices/createIsNoticesSlice').IsNoticesSlice &
+  import('./slices/createSocietyPrefsSlice').SocietyPrefsSlice &
   ViewportSlice &
   MobileUiSlice &
   import('./slices/createHintsSlice').HintsSlice &

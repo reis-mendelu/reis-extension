@@ -4,6 +4,7 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { AppearanceRows } from '../screens/profile/AppearanceRows';
 import { SystemNotificationsRow } from '../screens/profile/SystemNotificationsRow';
 import { HiddenLessonsRows } from '../screens/profile/HiddenLessonsRows';
+import { SocietyCalendarRows } from '../screens/profile/SocietyCalendarRows';
 
 export interface SettingsSheetProps {
   onClose: () => void;
@@ -26,6 +27,8 @@ export function SettingsSheet({ onClose }: SettingsSheetProps) {
         <AppearanceRows />
         {/* Where the first-hide hint sends a student (HideLessonSheet). */}
         <HiddenLessonsRows />
+        {/* Where an event's ⋯ toast sends a student (RE-010). */}
+        <SocietyCalendarRows />
       </div>
     </Sheet>
   );

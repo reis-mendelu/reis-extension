@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAppStore } from '../../../store/useAppStore';
 import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
@@ -28,6 +28,12 @@ export function DayEventsSheet({
   const [openId, setOpenId] = useState<string | null>(sheet.eventId ?? null);
   const open = openId ? events.find((e) => e.id === openId) : undefined;
   const setMobileTab = useAppStore((s) => s.setMobileTab);
+  // Hiding the society of the day's only event (its card's ⋯, RE-010) leaves
+  // nothing to show; the toast's Zpět still brings it back.
+  const empty = events.length === 0;
+  useEffect(() => {
+    if (empty) onClose();
+  }, [empty, onClose]);
   // A campus venue on the card: leave the calendar for the map, as a lesson's
   // pin does (useShowLessonOnMap).
   const showMap = () => {

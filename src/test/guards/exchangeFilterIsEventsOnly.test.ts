@@ -15,14 +15,15 @@ import { describe, it, expect } from 'vitest';
  * on purpose, not by a hook that quietly starts reading `exchange`.
  */
 const READERS: Record<string, string> = {
-  'src/hooks/useVisibleMapEvents.ts': 'the calendar seam: filters through visibleToStudent',
+  'src/hooks/useVisibleMapEvents.ts':
+    "the calendar seam: filters through inMyCalendar (audience + the student's choices)",
   'src/hooks/useMapEvents.ts':
     "the map seam (RE-008, every society's events): filters through canSeeOnMap",
   'src/hooks/useNotificationFeed.ts': 'hands the raw list to buildFeed, the Novinky seam',
   'src/mobile/novinkyNotifications.ts':
     'watches the raw list only to know when to rebuild; its rows come from buildFeed',
   'src/utils/novinky/buildFeed.ts':
-    "the Novinky seam, both trees and the phone's system notifications: filters through canSee",
+    "the Novinky seam, both trees and the phone's system notifications: filters through societyPrefFor",
   'src/hooks/useOpenNotification.ts': 'looks up the event of a row the feed already filtered',
   'src/mobile/novinkyTaps.ts':
     'looks up the event of a notification posted from a row the feed already filtered (RE-004)',
@@ -77,13 +78,13 @@ describe('the exchange-student filter covers events only', () => {
   it.each(['src/hooks/useVisibleMapEvents.ts', 'src/utils/novinky/buildFeed.ts'])(
     '%s filters through the audience rule',
     (path) => {
-      expect(code(path)).toMatch(/\b(canSee|visibleToStudent)\(/);
+      expect(code(path)).toMatch(/\b(canSee|visibleToStudent|inMyCalendar|societyPrefFor)\(/);
     }
   );
 
   it.each(NOT_EVENTS)('%s does not apply the exchange filter', (path) => {
     const src = code(path);
     expect(src).not.toMatch(USES_EXCHANGE);
-    expect(src).not.toMatch(/\b(canSee|visibleToStudent)\(/);
+    expect(src).not.toMatch(/\b(canSee|visibleToStudent|inMyCalendar|societyPrefFor)\(/);
   });
 });

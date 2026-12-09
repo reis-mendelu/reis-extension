@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { renderHook } from '@testing-library/react';
+import { act, renderHook } from '@testing-library/react';
 import { useAppStore } from '../../store/useAppStore';
 import { overlayWrite } from '../../store/overlay/overlayGuard';
 import { identityOverlay } from '../../store/overlay/identityOverlay';
@@ -30,6 +30,7 @@ describe('Novinky audience', () => {
     useAppStore.setState(
       overlayWrite({
         societies: BUNDLED_SOCIETIES,
+        societyPrefs: {},
         userFaculty: 'PEF',
         userProgramme: 'B-OI',
         isErasmus: false,
@@ -51,15 +52,20 @@ describe('Novinky audience', () => {
     );
   });
 
-  it("shows my faculty's events, public or not, ESN's public ones and reIS rows, without any follow", () => {
+  // RE-008: Novinky carries "my societies" only, so ESN's public events reach a
+  // Czech student once they add ESN (an event's ⋯), not by default.
+  it("shows my faculty's events, public or not, and reIS rows; ESN's once added", () => {
     const { result } = renderHook(() => useNotificationFeed());
     expect(result.current.notifications.map((n) => n.id)).toEqual([
       'pub',
       'mine',
-      'esnPub',
       'reisNotice',
       'deadline',
     ]);
+    act(() => useAppStore.setState({ societyPrefs: { esn: 'all' } }));
+    expect(
+      renderHook(() => useNotificationFeed()).result.current.notifications.map((n) => n.id)
+    ).toEqual(['pub', 'mine', 'esn', 'esnPub', 'reisNotice', 'deadline']);
   });
 
   // The persona's identity is in the store, as createImpersonationSlice puts it.
@@ -74,7 +80,6 @@ describe('Novinky audience', () => {
     const { result } = renderHook(() => useNotificationFeed());
     expect(result.current.notifications.map((n) => n.id)).toEqual([
       'otherFacultyPub',
-      'esnPub',
       'frrms',
       'reisNotice',
       'deadline',

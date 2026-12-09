@@ -2222,5 +2222,22 @@
     "amountSubjectsFew": "{count} předměty",
     "amountSubjectsOther": "{count} předmětů",
     "amountCredits": "{count} kr."
+  },
+  "societyPrefs": {
+    "menuLabel": "Možnosti pro {society}",
+    "muteNotifications": "Vypnout jen upozornění od {society}",
+    "unmuteNotifications": "Zapnout upozornění od {society}",
+    "hide": "Skrýt akce spolku {society}",
+    "add": "Zobrazovat akce {society} v kalendáři",
+    "mutedToast": "Upozornění od {society} jsou vypnutá. Změnit to můžeš v nastavení.",
+    "unmutedToast": "Upozornění od {society} jsou zapnutá.",
+    "hiddenToast": "Akce spolku {society} jsou skryté. Změnit to můžeš v nastavení.",
+    "addedToast": "Akce {society} uvidíš v kalendáři i v Novinkách. Změnit to můžeš v nastavení.",
+    "undo": "Zpět",
+    "settingsTitle": "Spolky v kalendáři",
+    "settingsNote": "Skryté spolky najdeš dál na mapě.",
+    "stateAll": "Vše",
+    "stateCalendar": "Jen kalendář",
+    "stateHidden": "Skryto"
   }
 }

@@ -51,6 +51,7 @@ import { createIsNoticesSlice } from './slices/createIsNoticesSlice';
 import { createViewportSlice } from './slices/createViewportSlice';
 import { createMobileUiSlice } from './slices/createMobileUiSlice';
 import { createHintsSlice } from './slices/createHintsSlice';
+import { createSocietyPrefsSlice } from './slices/createSocietyPrefsSlice';
 import { createMapSlice } from './slices/createMapSlice';
 import { createSocietiesSlice } from './slices/createSocietiesSlice';
 import { createAdminSlice } from './slices/createAdminSlice';
@@ -140,6 +141,7 @@ export const useAppStore = create<AppState>()(
     ...createViewportSlice(...a),
     ...createMobileUiSlice(...a),
     ...createHintsSlice(...a),
+    ...createSocietyPrefsSlice(...a),
     ...createMapSlice(...a),
     ...createSocietiesSlice(...a),
     ...createAdminSlice(...a),
@@ -262,6 +264,7 @@ export const initializeStore = async () => {
     await s2.hydrateLastExamClassmatesFetchedAt();
     s2.fetchZaznamnik();
     s2.loadHiddenItems();
+    void s2.hydrateSocietyPrefs();
     // Before the calendar loads its blocks, so a retired RSVP block is never
     // drawn once (see retireSocietyFeatures). Never rejects.
     void retireSocietyFeatures().finally(() => s2.loadCalendarCustomEvents());
