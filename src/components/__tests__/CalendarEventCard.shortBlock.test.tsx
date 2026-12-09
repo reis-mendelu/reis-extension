@@ -4,7 +4,6 @@ import type { LessonWithRow } from '../../types/calendarTypes';
 
 const timeline = vi.hoisted(() => ({ value: null as null | { weeksLeft: number; short: string } }));
 vi.mock('../../hooks/useTimeline', () => ({ useTimeline: () => timeline.value }));
-vi.mock('../../hooks/ui/useHintStatus', () => ({ useHintStatus: () => ({ seen: true }) }));
 vi.mock('../../hooks/ui/useCourseName', () => ({ useCourseName: (_c?: string, n?: string) => n }));
 
 import { CalendarEventCard } from '../CalendarEventCard';

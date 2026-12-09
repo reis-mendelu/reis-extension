@@ -11,8 +11,10 @@ import { WeekNowStrip } from './WeekNowStrip';
 import { DayChips } from './DayChips';
 import { WeekGrid } from './WeekGrid';
 import { useWeekDayEvents } from './useWeekDayEvents';
+import { hintLessons } from '../../../hints/hintLesson';
+import { useLessonTapHint } from '../../../hints/useLessonTapHint';
 import { weekColumnMinWidths } from './weekLayout';
-import { toIso, weekDays } from '../../../../utils/mobile/weekDays';
+import { toCompact, toIso, weekDays } from '../../../../utils/mobile/weekDays';
 
 export interface WeekBodyProps {
   lessons: BlockLesson[];
@@ -51,7 +53,8 @@ export function WeekBody({
   const gridRef = useRef<HTMLDivElement>(null);
   const scheduleRefreshing = useAppStore((s) => s.scheduleRefreshing);
   const triggerScheduleRefresh = useAppStore((s) => s.triggerScheduleRefresh);
-  const todayIso = toIso(useAppStore((s) => s.now));
+  const now = useAppStore((s) => s.now);
+  const todayIso = toIso(now);
   const eventDays = useEventStartDays();
   // One answer for the grid's columns and the chips above them, so a day that
   // widens for a clash keeps its chip over it (weekLayout's weekColumnMinWidths).
@@ -60,6 +63,16 @@ export function WeekBody({
   // Society events under each day's name (RE-006, m6), the day a control that
   // opens them (RE-009).
   const week = useWeekDayEvents(days);
+  // The one-time lesson bubble (RE-009 variant A), after the event one.
+  const lessonHint = useLessonTapHint(
+    hintLessons(
+      days.map((iso) => lessons.filter((l) => l.date === toCompact(iso))),
+      days.indexOf(todayIso),
+      days.length,
+      now
+    ),
+    week.first
+  );
   // How many installs use Týden at all — Tonda's "people pick a view once and
   // never switch", answered with a number (decision 15). A write, not a
   // fetch: the counter latches once per session, the database once a day.
@@ -102,6 +115,7 @@ export function WeekBody({
             lessonDates={lessonDates}
             onSelectDay={onSelectDay}
             columnMinWidths={columnMinWidths}
+            lessonHint={lessonHint}
           />
         </div>
       </div>

@@ -38,7 +38,7 @@ export function HeaderDayEvents({
   children: ReactNode;
 }) {
   const { t, language } = useTranslation();
-  const markHintSeen = useAppStore((s) => s.markEventTapHintSeen);
+  const markHintSeen = useAppStore((s) => s.markHintSeen);
   const [isOpen, setIsOpen] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -49,7 +49,7 @@ export function HeaderDayEvents({
     setOpenId(null);
   };
   const show = () => {
-    markHintSeen();
+    markHintSeen('event_tap');
     // One event is its card straight away; the back chevron needs a list.
     setOpenId(events.length === 1 ? (events[0]?.id ?? null) : null);
     setIsOpen(true);

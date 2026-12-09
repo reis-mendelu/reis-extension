@@ -26,7 +26,7 @@ export interface WeekDayEvents {
 export function useWeekDayEvents(days: readonly string[]): WeekDayEvents {
   const visible = useVisibleMapEvents();
   const pushSheet = useAppStore((s) => s.pushSheet);
-  const markHintSeen = useAppStore((s) => s.markEventTapHintSeen);
+  const markHintSeen = useAppStore((s) => s.markHintSeen);
   const byDay = new Map(days.map((iso) => [iso, eventsOnDay(visible, iso)]));
   return {
     byDay,
@@ -36,7 +36,7 @@ export function useWeekDayEvents(days: readonly string[]): WeekDayEvents {
       const only = events.length === 1 ? events[0] : undefined;
       if (events.length === 0) return undefined;
       return () => {
-        markHintSeen();
+        markHintSeen('event_tap');
         pushSheet(
           only
             ? { kind: 'dayEvents', dayIso: iso, eventId: only.id }

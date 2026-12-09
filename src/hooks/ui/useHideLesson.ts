@@ -30,7 +30,7 @@ export function canHideLesson(lesson: HideableLesson): boolean {
  * would be noise by the third one.
  *
  * The hint's status is read when the hide HAPPENS, not when the menu mounts:
- * a per-component `useHintStatus` starts as "seen" until IndexedDB answers, so
+ * a per-component status hook started as "seen" until IndexedDB answered, so
  * a quick first hide skipped the hint, and every mounted card held its own
  * copy of the answer (PR #638 review).
  *
