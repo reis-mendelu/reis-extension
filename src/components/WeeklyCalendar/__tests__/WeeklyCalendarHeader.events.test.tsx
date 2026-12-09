@@ -156,8 +156,7 @@ describe('WeeklyCalendarHeader — RE-009', () => {
     expect(tue.textContent).toContain('8');
     expect(tue.textContent).toContain('Úterý');
     const pill = within(tue).getByTestId('day-events-pill');
-    expect(pill.className).toContain('bg-base-content/10');
-    expect(pill.className).toContain('ring-base-content/50');
+    expect(pill.className).toContain('bg-base-content/15');
     expect(pill.className).toContain('group-active:');
     expect(pill.className).not.toMatch(/primary/);
   });

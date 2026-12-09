@@ -13,7 +13,7 @@ function EmojiLine({ events, max }: { events: MapEvent[]; max: number }) {
           key={e.id}
           src={eventEmojiSrc(e)}
           alt=""
-          className="h-[14px] w-[14px] flex-shrink-0 @[56px]:h-[18px] @[56px]:w-[18px]"
+          className="h-[14px] w-[14px] flex-shrink-0 @[72px]:h-[18px] @[72px]:w-[18px]"
         />
       ))}
       <EventMoreCount n={events.length - max} testId={`day-events-more-${max}`} />
@@ -27,23 +27,22 @@ function EmojiLine({ events, max }: { events: MapEvent[]; max: number }) {
  * control". Bare emoji under a day's name read as decoration: Elijah's
  * roommate tapped the day and never found out what they did (RE-009).
  *
- * The pill is a neutral fill with a 1px inset outline in `base-content`,
- * never primary: lime in the calendar means today. Both translucent, so it
- * reads on the phone's `base-200` page, the extension's `base-100` header and
- * today's tinted header cell in either theme; the outline is what makes it
- * read as a control (Elijah's review of #853: the bare fill measured 1.2-1.35
- * against the page). At 50% the outline measures 3.3-4.9:1 against the page
- * on both trees and themes (WCAG 1.4.11's 3:1), today's tint included. It is not a button itself: the whole day is (the chip,
- * the header cell), marked `group`, and the pill shows that control's hover,
- * press and open state.
+ * The pill is a neutral translucent fill, `base-content/15`, never primary:
+ * lime in the calendar means today. Translucent so it reads on the phone's
+ * `base-200` page, the extension's `base-100` header and today's tinted
+ * header cell in either theme. No outline and real padding: with a 1px
+ * outline and 1px of padding around two pictures it looked squeezed
+ * (Dominik, 9. 12., picked this one of four variants in the app). It is not a
+ * button itself: the whole day is (the chip, the header cell), marked
+ * `group`, and the pill shows that control's hover, press and open state.
  *
  * Which line a cell shows is its own width (`@container`), not the number of
- * days, at #849's thresholds; the pill's padding is what makes them fit,
- * 1px a side below 56px, measured in the browser:
+ * days. Two pictures need 56px with the padding, so below that a day shows
+ * one and the count (it was two from 44px in #849, at 1px of padding):
  *  - under 44px (a week of six or seven on a 320pt phone, 31px) one 14px
- *    picture and the rest as a count;
- *  - from 44px (320pt's five, 45px) two 14px pictures and the count;
- *  - from 56px (a 390pt phone's five, an iPad, the extension) 18px pictures.
+ *    picture and the count, 2px of padding, so "+2" fits;
+ *  - 44-56px (320pt's five, 45px; 390pt's five, 55.6px) the same at 6px;
+ *  - from 56px two pictures, 18px from 72px (an iPad, the extension).
  */
 export function DayEventsPill({ events, anchorIso }: { events: MapEvent[]; anchorIso?: string }) {
   return (
@@ -52,18 +51,12 @@ export function DayEventsPill({ events, anchorIso }: { events: MapEvent[]; ancho
         data-testid="day-events-pill"
         // Where the one-time bubble points (EventTapHint).
         data-event-hint-anchor={anchorIso}
-        className="flex h-[18px] items-center rounded-full bg-base-content/10 px-px ring-1 ring-inset ring-base-content/50 transition-colors group-hover:bg-base-content/15 group-active:bg-base-content/25 group-active:ring-base-content/70 group-aria-expanded:bg-base-content/20 group-aria-expanded:ring-base-content/70 @[56px]:h-[22px] @[56px]:px-1 @[72px]:px-1.5"
+        className="flex h-5 items-center rounded-full bg-base-content/15 px-0.5 transition-colors group-hover:bg-base-content/20 group-active:bg-base-content/30 group-aria-expanded:bg-base-content/25 @[44px]:px-1.5 @[72px]:h-[22px]"
       >
-        <span
-          data-testid="day-events-two"
-          className="hidden items-center gap-px @[44px]:flex @[56px]:gap-0.5"
-        >
+        <span data-testid="day-events-two" className="hidden items-center gap-0.5 @[56px]:flex">
           <EmojiLine events={events} max={MAX_EMOJI} />
         </span>
-        <span
-          data-testid="day-events-one"
-          className="flex items-center gap-px @[44px]:hidden @[56px]:gap-0.5"
-        >
+        <span data-testid="day-events-one" className="flex items-center gap-0.5 @[56px]:hidden">
           <EmojiLine events={events} max={1} />
         </span>
       </span>

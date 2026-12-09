@@ -90,9 +90,9 @@ describe('Týden: a day with events is one control', () => {
     renderWeek();
     const pill = within(chip('2026-12-08')).getByTestId('day-events-pill');
     expect(pill.className).toContain('rounded-full');
-    expect(pill.className).toContain('bg-base-content/10');
-    // Review of #853: the fill alone was 1.2:1 to the page; the outline is 3:1+.
-    expect(pill.className).toContain('ring-base-content/50');
+    expect(pill.className).toContain('bg-base-content/15');
+    // Dominik 9. 12.: an outline around two pictures looked squeezed.
+    expect(pill.className).not.toMatch(/ring-/);
     expect(pill.className).toContain('group-active:');
     expect(pill.className).not.toMatch(/primary/);
     expect(chip('2026-12-08').className).toContain('group');
@@ -146,15 +146,15 @@ describe('Týden: a day with events is one control', () => {
     expect(within(chip('2026-12-12')).getByTestId('day-events-pill')).toBeTruthy();
   });
 
-  // Elijah 8. 12.: by the column's width, not the day count; #849's 44px
-  // (review of #853: a 320pt week of five shows two pictures again).
+  // Elijah 8. 12.: by the column's width, not the day count. Two pictures
+  // from 56px, where they fit with real padding (Dominik 9. 12., variant B).
   it('renders both layouts and the cell width picks one', () => {
     renderWeek();
     const pill = within(chip('2026-12-08')).getByTestId('day-events-pill');
     expect(pill.parentElement!.className).toContain('@container');
-    expect(within(pill).getByTestId('day-events-two').className).toContain('@[44px]:flex');
+    expect(within(pill).getByTestId('day-events-two').className).toContain('@[56px]:flex');
     const one = within(pill).getByTestId('day-events-one');
-    expect(one.className).toContain('@[44px]:hidden');
+    expect(one.className).toContain('@[56px]:hidden');
     expect(one.querySelectorAll('img')).toHaveLength(1);
     expect(one.textContent).toBe('+2');
   });

@@ -29,7 +29,7 @@ export function WeekDaySlot({ iso, events }: { iso: string; events: MapEvent[] }
       // 9px and tight below 360pt: "holiday" at 10px is 35px, wider than a
       // seventh of a 320pt phone (31px). A flex box centres what is left over
       // both ways instead of to the right.
-      className="mt-1 flex h-[18px] w-full justify-center whitespace-nowrap text-[10px] font-medium leading-[18px] text-[var(--tone-error)] max-[359px]:text-[9px] max-[359px]:tracking-tight"
+      className="mt-1 flex h-5 w-full justify-center whitespace-nowrap text-[10px] font-medium leading-5 text-[var(--tone-error)] max-[359px]:text-[9px] max-[359px]:tracking-tight"
     >
       {getCzechHoliday(new Date(`${iso}T00:00:00`), language === 'en' ? 'en' : 'cz')
         ? t('mobile.calendar.holidayShort')
