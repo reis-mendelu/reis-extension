@@ -99,7 +99,7 @@ describe('the žádost o výjimku in the store', () => {
   it('a timeout IS took after all: reads IS, closes, no second send offered', async () => {
     const taken = {
       ...page,
-      arch: page.arch?.map((r) =>
+      arch: (page.arch ?? []).map((r) =>
         r.code === 'PLA'
           ? { ...r, exemption: { kind: 'waiting' as const, label: '', sentOn: null } }
           : r
