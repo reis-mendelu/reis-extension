@@ -26,9 +26,11 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
   const { r, banner, now } = view;
 
   // Decision 13: the screen stays on in the last 15 minutes and while sending.
+  // Decided from the picks, not the banner: an earlier refusal on screen must
+  // not let the phone lock before the next send.
   const keepOn =
-    banner.kind === 'sending' ||
-    (banner.kind === 'before' && banner.hasPicks && banner.at - now <= LAST_MINUTES_MS);
+    r.send.phase === 'sending' ||
+    (view.nextPickAt !== null && view.nextPickAt - now <= LAST_MINUTES_MS);
   useScreenWakeLock(keepOn);
 
   const period = r.page?.windows[0]?.period ?? '';

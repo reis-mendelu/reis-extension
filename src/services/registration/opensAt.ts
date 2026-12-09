@@ -1,11 +1,41 @@
 import type { RegWindow } from '../../api/registration/types';
-import { parseRegistrationStart } from '../../utils/termUtils';
 
-/** IS's "DD.MM.YYYY HH:MM" as ms, read as Prague wall time on a phone set to it. */
+/** Prague's offset from UTC at one instant, in ms (CET +1 h, CEST +2 h). */
+function pragueOffset(utcMs: number): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Europe/Prague',
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+    second: 'numeric',
+  }).formatToParts(new Date(utcMs));
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+  const wall = Date.UTC(
+    get('year'),
+    get('month') - 1,
+    get('day'),
+    get('hour'),
+    get('minute'),
+    get('second')
+  );
+  return wall - Math.floor(utcMs / 1000) * 1000;
+}
+
+/**
+ * IS's "DD.MM.YYYY HH:MM" as the instant it means: Prague wall time, whatever
+ * zone the phone is set to (a student abroad must not send an hour off).
+ */
 export function isTime(text: string): number | null {
-  const d = parseRegistrationStart(text);
-  const ms = d?.getTime();
-  return ms !== undefined && Number.isFinite(ms) ? ms : null;
+  const m = /(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})\s+(\d{1,2}):(\d{2})/.exec(text);
+  if (!m) return null;
+  const [, d, mo, y, h, mi] = m.map(Number) as [number, number, number, number, number, number];
+  const asUtc = Date.UTC(y, mo - 1, d, h, mi);
+  if (!Number.isFinite(asUtc)) return null;
+  const first = asUtc - pragueOffset(asUtc);
+  return asUtc - pragueOffset(first);
 }
 
 export interface Openable {

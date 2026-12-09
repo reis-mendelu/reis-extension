@@ -9,6 +9,7 @@ import {
 import { isTime, nextOpening, pickOpensAt } from '../../../services/registration/opensAt';
 import { isClock } from '../../../services/registration/registrationSender';
 import type { RegWindow } from '../../../api/registration/types';
+import { LAST_MINUTES_MS } from './format';
 
 export type BannerState =
   | { kind: 'loading' }
@@ -50,6 +51,7 @@ export function useRegistrationView() {
         ? null
         : nextOpening(windows, now);
   const ownOpen = homeWindow?.open ? homeWindow : windows.find((w) => w.open);
+  const soon = nextPickAt !== null && nextPickAt - now <= LAST_MINUTES_MS;
   let banner: BannerState;
   if (!r.page) banner = { kind: 'loading' };
   else if (r.send.phase === 'sending')
@@ -58,8 +60,11 @@ export function useRegistrationView() {
       attempt: Math.max(1, r.send.attempt),
       elapsedMs: r.send.startedAt ? Math.max(0, now - r.send.startedAt) : 0,
     };
-  else if (r.send.phase === 'unsent') banner = { kind: 'unsent' };
-  else if (r.refused.length > 0) banner = { kind: 'refused', names: r.refused.map((x) => x.name) };
+  // In the last 15 minutes the countdown wins over an earlier result, so the
+  // student sees that the next send is coming (and the screen stays on).
+  else if (r.send.phase === 'unsent' && !soon) banner = { kind: 'unsent' };
+  else if (r.refused.length > 0 && !soon)
+    banner = { kind: 'refused', names: r.refused.map((x) => x.name) };
   else if (nextPickAt !== null) {
     const w = windows.find((x) => isTime(x.start) === nextPickAt) ?? upcoming;
     banner = w
@@ -79,5 +84,17 @@ export function useRegistrationView() {
     arch.reduce((n, a) => n + a.credits, 0) + r.picks.reduce((n, p) => n + p.credits, 0);
   const lastEnd = windows.map((w) => w.end).sort((a, b) => (isTime(b) ?? 0) - (isTime(a) ?? 0))[0];
 
-  return { r, now, windows, arch, needs, missing, banner, semesterCredits, lastEnd, studyPlan };
+  return {
+    r,
+    now,
+    windows,
+    arch,
+    needs,
+    missing,
+    banner,
+    semesterCredits,
+    lastEnd,
+    studyPlan,
+    nextPickAt,
+  };
 }

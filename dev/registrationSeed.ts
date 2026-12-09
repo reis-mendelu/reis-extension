@@ -99,7 +99,15 @@ async function seed(mode: string): Promise<void> {
     });
   }
   if (mode === 'unsent') {
-    s.patchRegistration({ send: { phase: 'unsent', attempt: 13, startedAt: null, codes: [] } });
+    s.patchRegistration({
+      send: {
+        phase: 'unsent',
+        attempt: 13,
+        startedAt: null,
+        codes: [],
+        unsent: two.map((x) => x.code),
+      },
+    });
   }
 }
 

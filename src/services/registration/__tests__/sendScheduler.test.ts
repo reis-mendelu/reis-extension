@@ -117,6 +117,19 @@ describe('runSend', () => {
     expect(await run.done).toEqual({ kind: 'finished', results: { PLA: { kind: 'done' } } });
   });
 
+  it('finishes at 5 s plus the grace even when a request never comes back', async () => {
+    const post = vi.fn(() => new Promise<AddAnswer>(() => {}));
+    const run = runSend([PLA], opening, { now: isNow, post });
+    let result: unknown = null;
+    void run.done.then((r) => (result = r));
+    await vi.advanceTimersByTimeAsync(10_000 + SEND.budgetMs + SEND.graceMs + 400);
+    expect(result).toEqual({
+      kind: 'finished',
+      results: { PLA: { kind: 'unsent', notYetAt: null } },
+    });
+    expect(post.mock.calls.length).toBe(SEND.maxInFlight);
+  });
+
   it('stops at once when IS answers signed out', async () => {
     const { calls, post } = fakePost(100, () => ({ kind: 'signedOut' }));
     const run = runSend([PLA], opening, { now: isNow, post });

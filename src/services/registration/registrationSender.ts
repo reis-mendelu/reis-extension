@@ -42,14 +42,9 @@ export function armRegistrationSender(host: SenderHost): void {
   clearTimeout(armTimer);
   const s = host.state();
   if (running || !s.page || s.picks.length === 0) return;
-  // After a send that got nothing in, only Zkusit znovu or opening Registrace
-  // sends again (Claude's call 2): no loop of 5 s bursts.
-  if (s.send.phase === 'unsent') return;
-  const now = isClock(s.clockOffset);
-  const due = s.picks
-    .map((p) => ({ p, at: pickOpensAt(p, s.page!.windows, now) }))
-    .filter((x): x is { p: RegPick; at: number } => x.at !== null);
+  const due = duePicks(s);
   if (due.length === 0) return;
+  const now = isClock(s.clockOffset);
   const next = Math.min(...due.map((d) => d.at));
   const wait = next - now;
   if (wait > PRE_READ_MS) {
@@ -59,20 +54,49 @@ export function armRegistrationSender(host: SenderHost): void {
     );
     return;
   }
-  if (preReadAt === null || Date.now() - preReadAt > PRE_READ_MS + SEND.budgetMs) {
+  // A fresh read a minute before (predane_obdobi, the clock), never awaited:
+  // a slow IS must not hold the send. When it lands it re-arms with its clock.
+  if (
+    wait > LEAD_MS &&
+    (preReadAt === null || Date.now() - preReadAt > PRE_READ_MS + SEND.budgetMs)
+  ) {
     preReadAt = Date.now();
-    void host.reload().finally(() => armRegistrationSender(host));
-    return;
+    void host
+      .reload()
+      .catch(() => undefined)
+      .finally(() => armRegistrationSender(host));
   }
-  const batch = due.filter((d) => d.at <= next).map((d) => d.p);
+  // The batch is taken when the timer fires, not now: a pick removed in the
+  // last minute is not sent, and "Odesílám" starts at the opening.
+  armTimer = setTimeout(() => fireDue(host, next), Math.max(0, wait - LEAD_MS));
+}
+
+/** Picks that can be sent, with when: not the ones the last send left unsent (Claude's call 2). */
+function duePicks(s: RegistrationState): { p: RegPick; at: number }[] {
+  const now = isClock(s.clockOffset);
+  return s.picks
+    .filter((p) => !s.send.unsent.includes(p.code))
+    .map((p) => ({ p, at: pickOpensAt(p, s.page?.windows ?? [], now) }))
+    .filter((x): x is { p: RegPick; at: number } => x.at !== null);
+}
+
+function fireDue(host: SenderHost, next: number): void {
+  if (running) return;
+  const batch = duePicks(host.state())
+    .filter((d) => d.at <= next)
+    .map((d) => d.p);
+  if (batch.length === 0) return armRegistrationSender(host);
   fire(host, batch, next);
 }
+
+/** The timer wakes this much before the opening; runSend waits out the rest on IS's clock. */
+const LEAD_MS = 250;
 
 function fire(host: SenderHost, batch: RegPick[], at: number): void {
   const start = host.state();
   const codes = batch.map((p) => p.code);
   let lastPage: RegistrationPage | null = null;
-  host.patch({ send: { phase: 'sending', attempt: 0, startedAt: null, codes } });
+  host.patch({ send: { ...start.send, phase: 'sending', attempt: 0, startedAt: null, codes } });
   running = runSend(
     batch.map((p) => ({ code: p.code, addValue: p.addValue })),
     at,
@@ -80,18 +104,34 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
       now: () => isClock(host.state().clockOffset),
       post: async (picks) => {
         const s = host.state();
+        // A pick removed while the send runs is not sent again.
+        const still = picks.filter((p) => s.picks.some((x) => x.code === p.code));
+        const gone = picks.filter((p) => !still.includes(p));
+        const goneDone = Object.fromEntries(gone.map((p) => [p.code, { kind: 'done' as const }]));
+        if (still.length === 0) return { kind: 'answer', outcomes: goneDone };
         const page = await host.io().add(
           { studium: s.studium ?? start.studium ?? '', predaneObdobi: s.page?.predaneObdobi ?? '' },
-          picks.map((p) => p.addValue)
+          still.map((p) => p.addValue)
         );
         if (page.arch) lastPage = page;
-        return classifyAdd(
+        const answer = classifyAdd(
           page,
-          picks.map((p) => p.code)
+          still.map((p) => p.code)
         );
+        // No arch table: an IS error page under load as often as a sign-out (the
+        // transport reports a real one). Count it as "not yet" and try again.
+        if (answer.kind === 'signedOut')
+          return {
+            kind: 'answer',
+            outcomes: Object.fromEntries(
+              still.map((p) => [p.code, { kind: 'notYet' as const, at: null }])
+            ),
+          };
+        return { kind: 'answer', outcomes: { ...answer.outcomes, ...goneDone } };
       },
       onProgress: (p) => {
         const send = host.state().send;
+        if (send.phase !== 'sending') return;
         host.patch({
           send: {
             ...send,
@@ -107,34 +147,46 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
       const s = host.state();
       const now = isClock(s.clockOffset);
       const refused: RegRefused[] = [];
-      let unsent = false;
+      const unsent: string[] = s.send.unsent.filter((c) => s.picks.some((p) => p.code === c));
       const picks: RegPick[] = [];
       for (const p of s.picks) {
         const r = result.results[p.code];
-        if (!r) picks.push(p);
-        else if (r.kind === 'refused')
+        if (!r || r.kind === 'done') {
+          if (!r) picks.push(p);
+        } else if (r.kind === 'refused')
           refused.push({ code: p.code, name: p.name, reason: r.reason });
-        else if (r.kind === 'unsent') {
+        else {
           const later = r.notYetAt ? isTime(r.notYetAt) : null;
           // IS named a later opening than we fired at: wait for it instead.
           if (later !== null && later > now + SEND.budgetMs)
             picks.push({ ...p, openAt: r.notYetAt });
           else {
             picks.push(p);
-            unsent = true;
+            if (!unsent.includes(p.code)) unsent.push(p.code);
           }
         }
       }
+      const prev = s.page;
       host.patch({
         picks,
         refused: [...s.refused.filter((x) => !refused.some((r) => r.code === x.code)), ...refused],
         send: {
-          phase: unsent ? 'unsent' : 'idle',
+          phase: unsent.length > 0 ? 'unsent' : 'idle',
           attempt: s.send.attempt,
           startedAt: null,
           codes: [],
+          unsent,
         },
-        ...(lastPage ? { page: lastPage } : {}),
+        // The add answer has no window tables: keep the ones already read.
+        ...(lastPage
+          ? {
+              page: {
+                ...lastPage,
+                windows: lastPage.windows.length ? lastPage.windows : (prev?.windows ?? []),
+                predaneObdobi: lastPage.predaneObdobi || (prev?.predaneObdobi ?? ''),
+              },
+            }
+          : {}),
       });
       host.persistPicks(picks);
     })

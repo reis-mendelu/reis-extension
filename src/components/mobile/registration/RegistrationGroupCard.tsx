@@ -28,7 +28,11 @@ export function RegistrationGroupCard({ need, zam }: Props) {
   const sub = needSubline(need, t);
   // "Přidat zbývající N": when what is left is exactly what is still missing.
   const fillAll =
-    !choose && need.unit === 'subjects' && need.missing > 0 && remaining.length === need.missing;
+    !choose &&
+    !need.coveredByCurrent &&
+    need.unit === 'subjects' &&
+    need.missing > 0 &&
+    remaining.length === need.missing;
 
   return (
     <section

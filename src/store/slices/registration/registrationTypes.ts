@@ -23,6 +23,9 @@ export interface RegistrationSendState {
   startedAt: number | null;
   /** Codes in the send under way. */
   codes: string[];
+  /** Codes the last send could not get in: they wait for Zkusit znovu or for
+   *  Registrace to be opened (Claude's call 2); other picks still fire. */
+  unsent: string[];
 }
 
 /** Everything that talks to IS, injectable so tests and the dev webapp never reach it. */
@@ -90,7 +93,7 @@ export const initialRegistrationState: RegistrationState = {
   picks: [],
   picksLoaded: false,
   refused: [],
-  send: { phase: 'idle', attempt: 0, startedAt: null, codes: [] },
+  send: { phase: 'idle', attempt: 0, startedAt: null, codes: [], unsent: [] },
   clockOffset: 0,
   removing: null,
 };

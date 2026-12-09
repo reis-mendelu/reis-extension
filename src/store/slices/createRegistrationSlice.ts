@@ -71,7 +71,8 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
         const studium = r.studium ?? (await io.studium());
         if (!studium) throw new Error('no studium');
         const res = await io.loadPage(studium);
-        const offset = res.serverDate !== null ? res.serverDate - res.midpoint : 0;
+        // The Date header is floored to the second: +500 ms is its expected middle.
+        const offset = res.serverDate !== null ? res.serverDate + 500 - res.midpoint : 0;
         const keep = get().registration.page?.predaneObdobi ?? '';
         patch({
           page: { ...res.value, predaneObdobi: res.value.predaneObdobi || keep },
@@ -91,8 +92,9 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
       get().pushSheet({ kind: 'registration' });
       // Decision 5: a send that did not get in, or one missed while reIS was
       // closed, goes out as soon as Registrace is opened.
-      if (get().registration.send.phase === 'unsent')
-        patch({ send: { ...get().registration.send, phase: 'idle' } });
+      const send = get().registration.send;
+      if (send.phase !== 'sending' && send.unsent.length > 0)
+        patch({ send: { ...get().registration.send, phase: 'idle', unsent: [] } });
       // The plan POST only while Registrace or Přidat is open (Claude's call 4),
       // after the fresh read so it carries IS's predane_obdobi.
       void get()
@@ -191,7 +193,7 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     },
 
     retryRegistrationSend: () => {
-      patch({ send: { ...get().registration.send, phase: 'idle' } });
+      patch({ send: { ...get().registration.send, phase: 'idle', unsent: [] } });
       arm();
     },
   };

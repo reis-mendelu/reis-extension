@@ -9,7 +9,9 @@ import type { AddAnswer } from '../../api/registration/types';
  * Pure: the clock, the POST and the timers are injected, so it runs the same
  * under fake timers as on the phone.
  */
-export const SEND = { cadenceMs: 400, maxInFlight: 3, budgetMs: 5_000 } as const;
+export const SEND = { cadenceMs: 400, maxInFlight: 3, budgetMs: 5_000, graceMs: 1_500 } as const;
+// graceMs: how long after the 5 s an answer still in flight is waited for. A
+// request with no timeout (the native HTTP has none) must not hold the send open.
 
 export interface SendPick {
   code: string;
@@ -113,6 +115,7 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
     if (finished) return;
     if (elapsed() >= SEND.budgetMs) {
       maybeFinish();
+      if (!finished) timer = setTimeout(finish, SEND.graceMs);
       return;
     }
     if (inFlight < SEND.maxInFlight && pending().length > 0) launch();
