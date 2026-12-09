@@ -10,8 +10,8 @@ import { RegistrationBanner } from './RegistrationBanner';
 import { RegistrationNeedsCard } from './RegistrationNeedsCard';
 import { RefusedList, RegisteredList, WaitingList } from './RegistrationRows';
 import { RemoveArchSheet } from './RemoveArchSheet';
-import { useScreenWakeLock } from './useScreenWakeLock';
-import { LAST_MINUTES_MS, splitIsTime } from './format';
+import { useScreenHold } from './useScreenHold';
+import { splitIsTime } from './format';
 
 /**
  * Registrace: one screen in every state (decision 2, mockup rows 1 and 3).
@@ -25,13 +25,14 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
   const [removing, setRemoving] = useState<ArchRow | null>(null);
   const { r, banner, now } = view;
 
-  // Decision 13: the screen stays on in the last 15 minutes and while sending.
+  // Decision 13: on from the last 15 minutes until every waiting pick is sent.
   // Decided from the picks, not the banner: an earlier refusal on screen must
   // not let the phone lock before the next send.
-  const keepOn =
-    r.send.phase === 'sending' ||
-    (view.nextPickAt !== null && view.nextPickAt - now <= LAST_MINUTES_MS);
-  const screenHeld = useScreenWakeLock(keepOn);
+  const screenHeld = useScreenHold({
+    sending: r.send.phase === 'sending',
+    nextPickAt: view.nextPickAt,
+    now,
+  });
 
   const period = r.page?.windows[0]?.period ?? '';
   const end = view.lastEnd ? splitIsTime(view.lastEnd).date : '';

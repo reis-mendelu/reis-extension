@@ -9,13 +9,17 @@ import type { AddAnswer } from '../../api/registration/types';
  * Pure: the clock, the POST and the timers are injected, so it runs the same
  * under fake timers as on the phone.
  */
-export const SEND = { cadenceMs: 400, maxInFlight: 3, budgetMs: 5_000, graceMs: 1_500 } as const;
-// graceMs: how long after the 5 s an answer still in flight is waited for. A
-// request with no timeout (the native HTTP has none) must not hold the send open.
+export const SEND = { cadenceMs: 400, maxInFlight: 3, budgetMs: 5_000, settleMs: 30_000 } as const;
+// The 5 s stops new tries only. A try already sent still counts until it
+// answers: at the opening IS is slow, and the POST sent at 0.4 s may be the one
+// that got in, answering at 7 s. settleMs is the backstop for one that never
+// answers (the native HTTP has no timeout of its own).
 
 export interface SendPick {
   code: string;
   addValue: string;
+  /** A companion (the sport's credit): sent only once this code got in, right after it. */
+  after?: string;
 }
 
 export type PickResult =
@@ -51,6 +55,8 @@ export interface SendRun {
 export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): SendRun {
   const settled: Record<string, PickResult> = {};
   const notYetAt: Record<string, string | null> = {};
+  /** IS time each lead got in: its companion gets its own 5 s from then. */
+  const doneAt: Record<string, number> = {};
   let attempt = 0;
   let inFlight = 0;
   let start = 0;
@@ -65,20 +71,32 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
   const report = () =>
     deps.onProgress?.({ attempt, inFlight, elapsedMs: elapsed(), settled: { ...settled } });
 
+  /** What a new try would send now. */
+  const ready = () =>
+    pending().filter((p) => {
+      if (!p.after) return elapsed() < SEND.budgetMs;
+      const at = doneAt[p.after];
+      return at !== undefined && deps.now() - at < SEND.budgetMs;
+    });
+
   const finish = () => {
     if (finished) return;
     finished = true;
     clearTimeout(timer);
     const results: Record<string, PickResult> = { ...settled };
-    for (const p of pending())
-      results[p.code] = { kind: 'unsent', notYetAt: notYetAt[p.code] ?? null };
+    for (const p of pending()) {
+      const lead = p.after ? settled[p.after] : undefined;
+      results[p.code] =
+        lead?.kind === 'refused' ? lead : { kind: 'unsent', notYetAt: notYetAt[p.code] ?? null };
+    }
     resolveDone({ kind: signedOut ? 'signedOut' : 'finished', results });
   };
 
+  // Nothing in flight and nothing left to try: no answer can change anything.
   const maybeFinish = () => {
     if (finished) return;
     if (signedOut || pending().length === 0) finish();
-    else if (elapsed() >= SEND.budgetMs && inFlight === 0) finish();
+    else if (inFlight === 0 && ready().length === 0) finish();
   };
 
   const apply = (answer: AddAnswer) => {
@@ -89,15 +107,16 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
     for (const [code, outcome] of Object.entries(answer.outcomes)) {
       // Monotonic: the first final answer stands; a stale "not yet" never undoes it.
       if (settled[code]) continue;
-      if (outcome.kind === 'done') settled[code] = { kind: 'done' };
-      else if (outcome.kind === 'refused')
+      if (outcome.kind === 'done') {
+        settled[code] = { kind: 'done' };
+        doneAt[code] = deps.now();
+      } else if (outcome.kind === 'refused')
         settled[code] = { kind: 'refused', reason: outcome.reason };
       else if (outcome.at) notYetAt[code] = outcome.at;
     }
   };
 
-  const launch = () => {
-    const batch = pending();
+  const launch = (batch: SendPick[]) => {
     attempt += 1;
     inFlight += 1;
     report();
@@ -107,19 +126,21 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
       .finally(() => {
         inFlight -= 1;
         report();
+        // A companion whose lead just got in goes now, not at the next tick.
+        const companions = ready().filter((p) => p.after);
+        if (!finished && !signedOut && companions.length > 0 && inFlight < SEND.maxInFlight)
+          launch(companions);
         maybeFinish();
       });
   };
 
   const tick = () => {
     if (finished) return;
-    if (elapsed() >= SEND.budgetMs) {
-      maybeFinish();
-      if (!finished) timer = setTimeout(finish, SEND.graceMs);
-      return;
-    }
-    if (inFlight < SEND.maxInFlight && pending().length > 0) launch();
-    timer = setTimeout(tick, SEND.cadenceMs);
+    if (elapsed() >= SEND.budgetMs + SEND.settleMs) return finish();
+    const batch = ready();
+    if (batch.length > 0 && inFlight < SEND.maxInFlight) launch(batch);
+    maybeFinish();
+    if (!finished) timer = setTimeout(tick, SEND.cadenceMs);
   };
 
   const begin = () => {

@@ -31,9 +31,22 @@ const PHONE_ONLY = [
   'components/mobile/registration/ZameraniChooser.tsx',
   'components/mobile/registration/format.ts',
   'components/mobile/registration/needText.ts',
+  'components/mobile/registration/chooseBanner.ts',
+  'components/mobile/registration/screenHold.ts',
   'components/mobile/registration/useRegistrationView.ts',
-  'components/mobile/registration/useScreenWakeLock.ts',
+  'components/mobile/registration/useScreenHold.ts',
   'components/mobile/registration/useZameraniFilter.ts',
+];
+
+/**
+ * Touched by registration work but not phone-only, named so the tree-parity
+ * hook sees the decision: SheetHost is the phone's screen host (it renders the
+ * two Registrace screens), and requirements.ts is shared logic the extension
+ * will reuse when its Registrace lands.
+ */
+const ALSO_PHONE_REGISTRATION = [
+  'components/mobile/sheets/SheetHost.tsx',
+  'services/registration/requirements.ts',
 ];
 
 function walk(dir: string, out: string[] = []): string[] {
@@ -46,6 +59,10 @@ function walk(dir: string, out: string[] = []): string[] {
 }
 
 describe('registration placement', () => {
+  it('the files it names exist', () => {
+    for (const f of ALSO_PHONE_REGISTRATION) expect(statSync(join(SRC, f)).isFile()).toBe(true);
+  });
+
   it('lists every file of the phone folder', () => {
     const onDisk = readdirSync(join(SRC, 'components/mobile/registration'))
       .filter((n) => /\.(ts|tsx)$/.test(n))

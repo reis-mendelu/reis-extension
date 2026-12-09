@@ -117,17 +117,85 @@ describe('runSend', () => {
     expect(await run.done).toEqual({ kind: 'finished', results: { PLA: { kind: 'done' } } });
   });
 
-  it('finishes at 5 s plus the grace even when a request never comes back', async () => {
+  it('waits for a try still in flight: an answer at 7 s that got in counts, never "unsent" first', async () => {
+    // IS is slow at the opening: the first POST answers only after 7 s, and it got in.
+    const post = vi.fn((_picks: SendPick[]) =>
+      post.mock.calls.length === 1
+        ? new Promise<AddAnswer>((r) =>
+            setTimeout(() => r(answer({ PLA: { kind: 'done' } })), 7_000)
+          )
+        : new Promise<AddAnswer>(() => {})
+    );
+    const run = runSend([PLA], opening, { now: isNow, post });
+    let result: unknown = null;
+    void run.done.then((r) => (result = r));
+    await vi.advanceTimersByTimeAsync(10_000 + 6_000);
+    expect(result).toBeNull();
+    await vi.advanceTimersByTimeAsync(1_100);
+    expect(result).toEqual({ kind: 'finished', results: { PLA: { kind: 'done' } } });
+  });
+
+  it('gives up on a request that never comes back only after SEND.settleMs past the 5 s', async () => {
     const post = vi.fn(() => new Promise<AddAnswer>(() => {}));
     const run = runSend([PLA], opening, { now: isNow, post });
     let result: unknown = null;
     void run.done.then((r) => (result = r));
-    await vi.advanceTimersByTimeAsync(10_000 + SEND.budgetMs + SEND.graceMs + 400);
+    await vi.advanceTimersByTimeAsync(10_000 + SEND.budgetMs + SEND.settleMs - 500);
+    expect(result).toBeNull();
+    await vi.advanceTimersByTimeAsync(1_000);
     expect(result).toEqual({
       kind: 'finished',
       results: { PLA: { kind: 'unsent', notYetAt: null } },
     });
     expect(post.mock.calls.length).toBe(SEND.maxInFlight);
+  });
+
+  it('a stale "not yet" that lands after a "done" never undoes it', async () => {
+    const latencies = [2_000, 100];
+    const post = vi.fn((picks: SendPick[]) => {
+      const n = post.mock.calls.length - 1;
+      return new Promise<AddAnswer>((r) =>
+        setTimeout(
+          () => r(n === 0 ? notYetAll(0, picks) : answer({ PLA: { kind: 'done' } })),
+          latencies[n] ?? 100
+        )
+      );
+    });
+    const run = runSend([PLA], opening, { now: isNow, post });
+    await vi.advanceTimersByTimeAsync(10_000 + 3_000);
+    expect(await run.done).toEqual({ kind: 'finished', results: { PLA: { kind: 'done' } } });
+  });
+
+  it('a companion goes out right after its lead got in, never with it', async () => {
+    const SPORT: SendPick = { code: 'TVS-VOL', addValue: '170001' };
+    const KRED: SendPick = { code: 'KRED', addValue: '170002', after: 'TVS-VOL' };
+    const { post, calls } = fakePost(100, (_n, picks) =>
+      answer(Object.fromEntries(picks.map((p) => [p.code, { kind: 'done' as const }])))
+    );
+    const run = runSend([SPORT, KRED], opening, { now: isNow, post });
+    await vi.advanceTimersByTimeAsync(10_000 + 1_000);
+    expect(calls.map((c) => c.codes)).toEqual([['TVS-VOL'], ['KRED']]);
+    // Sent the moment the lead's answer landed, not at the next 0.4 s tick.
+    expect(calls[1]!.at - opening).toBe(100);
+    expect((await run.done).results).toEqual({
+      'TVS-VOL': { kind: 'done' },
+      KRED: { kind: 'done' },
+    });
+  });
+
+  it('a companion of a refused lead is never sent and carries the lead reason', async () => {
+    const SPORT: SendPick = { code: 'TVS-VOL', addValue: '170001' };
+    const KRED: SendPick = { code: 'KRED', addValue: '170002', after: 'TVS-VOL' };
+    const { post, calls } = fakePost(100, () =>
+      answer({ 'TVS-VOL': { kind: 'refused', reason: 'kapacita je naplněna' } })
+    );
+    const run = runSend([SPORT, KRED], opening, { now: isNow, post });
+    await vi.advanceTimersByTimeAsync(10_000 + 1_000);
+    expect(calls.map((c) => c.codes)).toEqual([['TVS-VOL']]);
+    expect((await run.done).results.KRED).toEqual({
+      kind: 'refused',
+      reason: 'kapacita je naplněna',
+    });
   });
 
   it('stops at once when IS answers signed out', async () => {

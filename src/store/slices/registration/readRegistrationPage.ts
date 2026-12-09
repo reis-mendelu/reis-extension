@@ -19,6 +19,12 @@ export function makeReadPage(
       const studium = await io.studium();
       if (!studium) throw new Error('no studium');
       const res = await io.loadPage(studium);
+      // On lang=cz the arch is on every signed-in page: none means signed out.
+      // Keep what was read before; Registrace asks to sign in again.
+      if (res.value.arch === null) {
+        patch({ loading: false, sessionLost: true, error: !get().registration.page });
+        return;
+      }
       // The Date header is floored to the second: +500 ms is its expected middle.
       const offset = res.serverDate !== null ? res.serverDate + 500 - res.midpoint : 0;
       const prev = get().registration;
@@ -33,11 +39,15 @@ export function makeReadPage(
         picks,
         ...(prev.studium !== studium ? { plan: null } : {}),
         clockOffset: Math.abs(offset) > CLOCK_TRUST_MS ? offset : 0,
+        // No Date header: the send runs on the phone's clock, and the screen says so.
+        clockFromPhone: res.serverDate === null,
+        sessionLost: false,
       });
       if (picks.length !== prev.picks.length) persistPicks(picks);
     } catch (e) {
       logError('Registration.load', e);
-      patch({ loading: false, error: true });
+      const expired = (e as { sessionExpired?: boolean } | null)?.sessionExpired === true;
+      patch({ loading: false, error: true, ...(expired ? { sessionLost: true } : {}) });
     }
   };
 }

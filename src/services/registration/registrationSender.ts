@@ -6,7 +6,7 @@ import type {
   RegPick,
 } from '../../store/slices/registration/registrationTypes';
 import { logError } from '../../utils/reportError';
-import { pickOpensAt } from './opensAt';
+import { duePicks } from './duePicks';
 import { sendOutcome } from './sendOutcome';
 import { runSend, SEND, type SendRun } from './sendScheduler';
 
@@ -28,6 +28,8 @@ export interface SenderHost {
 
 /** A fresh read this long before an opening (Claude's call 21). */
 export const PRE_READ_MS = 60_000;
+/** The session check as the last 15 minutes begin (the screen hold starts then too). */
+export const CHECK_MS = 15 * 60_000;
 /** setTimeout's ceiling; a later opening is re-armed when it fires. */
 const MAX_WAIT_MS = 6 * 60 * 60_000;
 
@@ -35,6 +37,8 @@ let armTimer: ReturnType<typeof setTimeout> | undefined;
 let running: SendRun | null = null;
 /** Phone time of the last pre-send read; null once a send has used it. */
 let preReadAt: number | null = null;
+/** The opening the 15-minute session check was made for. */
+let checkedFor: number | null = null;
 
 export function isClock(offset: number): number {
   return Date.now() + offset;
@@ -49,15 +53,25 @@ export function armRegistrationSender(host: SenderHost): void {
   const now = isClock(s.clockOffset);
   const next = Math.min(...due.map((d) => d.at));
   const wait = next - now;
-  if (wait > PRE_READ_MS) {
+  if (wait > CHECK_MS) {
     armTimer = setTimeout(
       () => armRegistrationSender(host),
-      Math.min(wait - PRE_READ_MS, MAX_WAIT_MS)
+      Math.min(wait - CHECK_MS, MAX_WAIT_MS)
     );
     return;
   }
-  // A fresh read a minute before (predane_obdobi, the clock), never awaited:
-  // a slow IS must not hold the send. When it lands it re-arms with its clock.
+  // The session, checked when the last 15 minutes begin: an expired login at
+  // night must show while the student can still sign in, not at the opening.
+  if (wait > PRE_READ_MS + LEAD_MS) {
+    if (checkedFor !== next) {
+      checkedFor = next;
+      void host.reload().catch(() => undefined);
+    }
+    armTimer = setTimeout(() => armRegistrationSender(host), wait - PRE_READ_MS);
+    return;
+  }
+  // A fresh read a minute before (predane_obdobi, the clock, the session again),
+  // never awaited: a slow IS must not hold the send. It re-arms with its clock.
   if (
     wait > LEAD_MS &&
     (preReadAt === null || Date.now() - preReadAt > PRE_READ_MS + SEND.budgetMs)
@@ -71,15 +85,6 @@ export function armRegistrationSender(host: SenderHost): void {
   // The batch is taken when the timer fires, not now: a pick removed in the
   // last minute is not sent, and "Odesílám" starts at the opening.
   armTimer = setTimeout(() => fireDue(host, next), Math.max(0, wait - LEAD_MS));
-}
-
-/** Picks that can be sent, with when: not the ones the last send left unsent (Claude's call 2). */
-function duePicks(s: RegistrationState): { p: RegPick; at: number }[] {
-  const now = isClock(s.clockOffset);
-  return s.picks
-    .filter((p) => !s.send.unsent.includes(p.code))
-    .map((p) => ({ p, at: pickOpensAt(p, s.page?.windows ?? [], now) }))
-    .filter((x): x is { p: RegPick; at: number } => x.at !== null);
 }
 
 function fireDue(host: SenderHost, next: number): void {
@@ -104,7 +109,12 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
   host.patch({ send: { ...start.send, phase: 'sending', attempt: 0, startedAt: null, codes } });
   host.onSend?.();
   running = runSend(
-    batch.map((p) => ({ code: p.code, addValue: p.addValue })),
+    batch.map((p) => ({
+      code: p.code,
+      addValue: p.addValue,
+      // Waits for its lead only when the lead goes in the same send.
+      ...(p.after && codes.includes(p.after) ? { after: p.after } : {}),
+    })),
     at,
     {
       now: () => isClock(host.state().clockOffset),
@@ -171,4 +181,5 @@ export function resetRegistrationSender(): void {
   running?.cancel();
   running = null;
   preReadAt = null;
+  checkedFor = null;
 }

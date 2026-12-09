@@ -2100,6 +2100,11 @@
     "zameraniPicked": "{picked} of {min} picked. The choice stays in reIS, nothing goes to IS. It also applies in the study plan.",
     "yourZamerani": "Your specialisations: {names}",
     "change": "Change",
-    "done": "Done"
+    "done": "Done",
+    "signedOutTitle": "Sign in again, or nothing goes out at {time}",
+    "signedOutTitleNoTime": "Sign in again, or your picks won't be sent",
+    "signedOutBody": "Your IS sign-in has expired.",
+    "signIn": "Sign in",
+    "phoneClock": "Timed by your phone's clock: IS didn't send its own."
   }
 }

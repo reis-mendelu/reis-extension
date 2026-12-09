@@ -17,7 +17,9 @@ import { isHarnessEnabled } from '../src/utils/harnessEnabled';
  * - `before`: PEF opens in two hours, nothing picked;
  * - `waiting`: PEF opens in ten minutes, two subjects waiting;
  * - `result`: open, the send done, one subject refused;
- * - `unsent`: open, the send ran out of time.
+ * - `unsent`: open, the send ran out of time;
+ * - `signedout`: as `waiting`, but the IS login has expired;
+ * - `phoneclock`: as `waiting`, but IS sent no Date header (the phone's clock).
  */
 const MIN = 60_000;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -43,11 +45,19 @@ function withWindows(page: RegistrationPage, startMs: number): RegistrationPage 
 let opensAt = Date.now() + 120 * MIN;
 /** `unsent` holds the send open, so the seeded state is the one on screen. */
 let hangAdds = false;
-const timed = <T>(value: T) => ({ value, serverDate: null, midpoint: Date.now() });
+/** `phoneclock`: answer without a Date header, as a transport that drops it would. */
+let noDate = false;
+let signedOut = false;
+const timed = <T>(value: T) => ({
+  value,
+  serverDate: noDate ? null : Date.now(),
+  midpoint: Date.now(),
+});
 
 const fixtureIo: RegistrationIo = {
   studium: async () => '000000',
-  loadPage: async () => timed(withWindows(base, opensAt)),
+  loadPage: async () =>
+    timed({ ...withWindows(base, opensAt), ...(signedOut ? { arch: null } : {}) }),
   loadPlan: async () => ({ plan, page: withWindows(base, opensAt) }),
   search: async () => ({
     results: parseSearchResults(searchHtml),
@@ -76,15 +86,22 @@ async function seed(mode: string): Promise<void> {
     .map((x) => pick(x.code))
     .filter((x): x is RegPick => !!x);
   if (mode === 'before') opensAt = Date.now() + 120 * MIN;
-  if (mode === 'waiting') opensAt = Date.now() + 10 * MIN;
+  const waits = mode === 'waiting' || mode === 'signedout' || mode === 'phoneclock';
+  if (waits) opensAt = Date.now() + 10 * MIN;
+  noDate = mode === 'phoneclock';
   if (mode === 'result' || mode === 'unsent') opensAt = Date.now() - 3 * MIN;
   hangAdds = mode === 'unsent';
   s.patchRegistration({
-    picks: mode === 'waiting' || mode === 'unsent' ? two : [],
+    picks: waits || mode === 'unsent' ? two : [],
     picksLoaded: true,
   });
   s.openRegistration();
   await new Promise((r) => setTimeout(r, 800));
+  // Expire the login after the first read, so the windows are on screen.
+  if (mode === 'signedout') {
+    signedOut = true;
+    await s.loadRegistration({ force: true });
+  }
   if (mode === 'result') {
     const page = withWindows(parseRegistrationPage(addHtml), opensAt);
     s.patchRegistration({

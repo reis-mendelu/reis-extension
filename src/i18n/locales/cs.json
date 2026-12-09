@@ -2100,6 +2100,11 @@
     "zameraniPicked": "Vybráno {picked} z {min}. Výběr je jen v reIS, do IS nic nejde. Platí i ve Studijním plánu.",
     "yourZamerani": "Tvá zaměření: {names}",
     "change": "Změnit",
-    "done": "Hotovo"
+    "done": "Hotovo",
+    "signedOutTitle": "Přihlas se znovu, jinak ve {time} nic neodejde",
+    "signedOutTitleNoTime": "Přihlas se znovu, jinak se výběr neodešle",
+    "signedOutBody": "Přihlášení do IS vypršelo.",
+    "signIn": "Přihlásit se",
+    "phoneClock": "Čas bereme z telefonu: IS svůj neposlal."
   }
 }
