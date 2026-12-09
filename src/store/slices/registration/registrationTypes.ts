@@ -68,13 +68,15 @@ export interface ExemptionDraft {
 }
 
 /**
- * A žádost sent in this run that no read begun after it has settled yet: memory
- * only, never stored (decision 4). `at` is when IS answered the POST (Infinity
- * while it is out); a read of registrace.pl begun after that drops the lock.
+ * A žádost sent in this run: memory only, never stored (decision 4). `at` is
+ * the last read begun when IS answered the POST (Infinity while it is out, and
+ * once IS listed it); only a read begun after that settles it (`settleLocks`).
  */
 export interface ExemptionLock {
   code: string;
   at: number;
+  /** IS listed the žádost on a read after the POST. */
+  confirmed?: boolean;
 }
 
 export interface RegistrationState {
@@ -100,8 +102,8 @@ export interface RegistrationState {
   removing: string | null;
   exemption: ExemptionDraft | null;
   exemptionSent: ExemptionLock[];
-  /** When the read behind `page` began, to tell a read after a POST from one before it. */
-  readStartedAt: number | null;
+  /** The order number of the read behind `page` (`exemptionLocks.ts`). */
+  readSeq: number | null;
 }
 
 export interface RegistrationSlice {
@@ -146,5 +148,5 @@ export const initialRegistrationState: RegistrationState = {
   removing: null,
   exemption: null,
   exemptionSent: [],
-  readStartedAt: null,
+  readSeq: null,
 };

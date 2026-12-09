@@ -2,6 +2,7 @@ import type { AppState } from '../../types';
 import { trackFeatureSignal } from '../../../api/featureUsage';
 import { logError } from '../../../utils/reportError';
 import type { ExemptionDraft, RegistrationSlice, RegistrationState } from './registrationTypes';
+import { lastReadSeq } from './exemptionLocks';
 
 type ExemptionActions = Pick<
   RegistrationSlice,
@@ -9,6 +10,17 @@ type ExemptionActions = Pick<
 >;
 
 let openings = 0;
+
+/**
+ * A sheet Back left behind that holds nothing of the student's (no outcome to
+ * read, no words of their own): reopening Registrace does not bring it back.
+ */
+export function isUntouched(d: ExemptionDraft | null): boolean {
+  if (!d) return false;
+  return (
+    d.phase === 'loading' || d.phase === 'unavailable' || (d.phase === 'ready' && d.text === null)
+  );
+}
 
 /**
  * The žádost o výjimku (mockup 10b): read IS's own form first (decision 2), send
@@ -38,12 +50,11 @@ export function makeExemptionActions(
     });
 
   /** A read begun after IS answered (a read already under way is not one). */
-  const readAfter = async (at: number): Promise<boolean> => {
+  const readAfter = async (at: number): Promise<void> => {
     for (let i = 0; i < 2; i++) {
       await get().loadRegistration({ force: true });
-      if ((get().registration.readStartedAt ?? 0) >= at) return true;
+      if ((get().registration.readSeq ?? 0) > at) return;
     }
-    return false;
   };
 
   return {
@@ -100,20 +111,19 @@ export function makeExemptionActions(
         );
         return false;
       }
-      // Anything else may hide a žádost IS took: only a read begun after the answer decides.
-      const at = Date.now();
+      // Anything else may hide a žádost IS took: only a read begun after the answer
+      // decides, and it settles the lock (settleLocks): that lock is the verdict.
+      const at = lastReadSeq();
       setLock(code, at);
-      const fresh = await readAfter(at);
-      const row = get().registration.page?.arch?.find((r) => r.code === code);
-      const kind = fresh ? row?.exemption?.kind : undefined;
-      if (kind === 'waiting' || kind === 'approved' || kind === 'rejected') {
+      await readAfter(at);
+      const lock = locks().find((l) => l.code === code);
+      if (lock?.confirmed) {
         void trackFeatureSignal('registration_exemption_send');
         if (draft()?.id === id) patch({ exemption: null });
         return true;
       }
-      // Still offered (the read already dropped the lock): another try is fine.
-      if (kind === 'available')
-        update(id, { phase: answer.kind === 'failed' ? 'failed' : 'notConfirmed' });
+      // IS still offers it: another try is fine. Otherwise nobody knows: stay locked.
+      if (!lock) update(id, { phase: answer.kind === 'failed' ? 'failed' : 'notConfirmed' });
       else update(id, { phase: 'unknown' });
       return false;
     },

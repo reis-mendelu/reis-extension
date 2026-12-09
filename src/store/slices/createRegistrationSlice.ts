@@ -9,7 +9,7 @@ import {
 import { defaultRegistrationIo } from './registration/defaultRegistrationIo';
 import { makeReadPage } from './registration/readRegistrationPage';
 import { dropUnsent } from '../../services/registration/sendOutcome';
-import { makeExemptionActions } from './registration/exemptionActions';
+import { isUntouched, makeExemptionActions } from './registration/exemptionActions';
 import {
   initialRegistrationState,
   type RegPick,
@@ -84,7 +84,7 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
     openRegistration: () => {
       get().pushSheet({ kind: 'registration' });
-      if (get().registration.exemption?.phase !== 'sending') patch({ exemption: null });
+      if (isUntouched(get().registration.exemption)) patch({ exemption: null });
       // Decision 5: a send that did not get in, or one missed while reIS was
       // closed, goes out as soon as Registrace is opened.
       const send = get().registration.send;

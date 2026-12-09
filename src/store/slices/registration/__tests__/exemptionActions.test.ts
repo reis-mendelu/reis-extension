@@ -64,6 +64,23 @@ describe('opening the žádost o výjimku', () => {
     expect(state()).toMatchObject({ text: 'Prosím, plavu závodně.' });
   });
 
+  it('reopening Registrace drops an untouched sheet, keeps one with the student’s words', async () => {
+    useAppStore.setState({ registrationIo: io() });
+    await useAppStore.getState().openExemption(pla);
+    useAppStore.getState().openRegistration();
+    expect(state()).toBeNull();
+    await useAppStore.getState().openExemption(pla);
+    useAppStore.getState().setExemptionText('Plavu závodně.');
+    useAppStore.getState().openRegistration();
+    expect(state()).toMatchObject({ text: 'Plavu závodně.' });
+    const r = useAppStore.getState().registration;
+    useAppStore.setState({
+      registration: { ...r, exemption: { ...r.exemption!, text: null, phase: 'failed' } },
+    });
+    useAppStore.getState().openRegistration();
+    expect(state()).toMatchObject({ phase: 'failed' });
+  });
+
   it('a locked subject does not open again', async () => {
     const fake = io();
     useAppStore.setState({ registrationIo: fake });

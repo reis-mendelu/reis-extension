@@ -56,5 +56,5 @@ export const locked = () => useAppStore.getState().registration.exemptionSent.ma
 export function reset() {
   useAppStore.getState().closeExemption();
   const r = useAppStore.getState().registration;
-  useAppStore.setState({ registration: { ...r, exemptionSent: [], readStartedAt: null } });
+  useAppStore.setState({ registration: { ...r, exemptionSent: [], readSeq: null } });
 }

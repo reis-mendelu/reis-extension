@@ -2106,7 +2106,7 @@
       "overLimit": "Plno: limit je {limit} a jsi {rank}. Požádej o výjimku, garant limit obvykle rozšíří.",
       "notMet": "IS hlásí, že podmínky zápisu nejsou splněné.",
       "overLimitNoNumbers": "Plno: kapacita je obsazená. Požádej o výjimku, garant limit obvykle rozšíří.",
-      "pending": "Žádost odešla, IS ji zatím nepotvrdil. Stav uvidíš po dalším načtení.",
+      "pending": "Odeslání žádosti se nepodařilo ověřit. Před dalším pokusem zkontroluj stav v IS.",
       "unknown": "Nepodařilo se ověřit, jestli IS žádost přijal. Podívej se do IS, než ji pošleš znovu.",
       "request": "Požádat o výjimku",
       "sheetTitle": "Požádat o výjimku: {name}",

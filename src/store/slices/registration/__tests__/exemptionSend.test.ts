@@ -53,7 +53,25 @@ describe('sending the žádost o výjimku', () => {
     await useAppStore.getState().openExemption(pla);
     expect(await send()).toBe(false);
     expect(state()).toMatchObject({ phase: 'unknown' });
+    expect(locked()).toEqual(['PLA']);
     expect(track).not.toHaveBeenCalled();
+  });
+
+  it('a read already under way when IS answers decides nothing', async () => {
+    let early: (v: Awaited<ReturnType<RegistrationIo['loadPage']>>) => void = () => {};
+    const loadPage = vi
+      .fn<RegistrationIo['loadPage']>()
+      .mockImplementationOnce(() => new Promise((r) => (early = r)))
+      .mockImplementation(read(taken));
+    useAppStore.setState({ registrationIo: io({ loadPage }) });
+    await useAppStore.getState().openExemption(pla);
+    const before = useAppStore.getState().loadRegistration({ force: true });
+    await vi.waitFor(() => expect(loadPage).toHaveBeenCalledTimes(1));
+    const sending = send();
+    early({ value: page, serverDate: null, midpoint: 0 });
+    await before;
+    expect(await sending).toBe(true);
+    expect(loadPage).toHaveBeenCalledTimes(2);
   });
 
   it('no read after a timeout: locked until one comes, then IS decides', async () => {

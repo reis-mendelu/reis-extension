@@ -79,10 +79,18 @@ describe('the žádost on a red arch row (10a, 10c)', () => {
     expect(withSent(PLA, [{ code: 'LEZ', at: 1 }])).toBe(PLA);
     render(<ArchExemptionNote row={row} />);
     expect(
-      screen.getByText('Žádost odešla, IS ji zatím nepotvrdil. Stav uvidíš po dalším načtení.')
+      screen.getByText(
+        'Odeslání žádosti se nepodařilo ověřit. Před dalším pokusem zkontroluj stav v IS.'
+      )
     ).toBeInTheDocument();
     expect(screen.queryByText(/Odesláno/)).toBeNull();
     expect(screen.queryByRole('button', { name: 'Požádat o výjimku' })).toBeNull();
+  });
+
+  it('IS listed it after the POST: an older page saying "available" stays waiting', () => {
+    const row = withSent(PLA, [{ code: 'PLA', at: Infinity, confirmed: true }]);
+    expect(row.exemption?.kind).toBe('waiting');
+    expect(exemptionChip(row)?.key).toBe('registration.exemption.chipWaiting');
   });
 
   it('a green row says nothing', () => {

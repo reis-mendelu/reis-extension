@@ -20,7 +20,10 @@ export type ShownArchRow = ArchRow & { pending?: boolean };
  * "Odesláno", which only IS can say, and no second button.
  */
 export function withSent(row: ArchRow, locks: readonly ExemptionLock[]): ShownArchRow {
-  return row.exemption?.kind === 'available' && locks.some((l) => l.code === row.code)
-    ? { ...row, pending: true }
-    : row;
+  const lock = locks.find((l) => l.code === row.code);
+  if (row.exemption?.kind !== 'available' || !lock) return row;
+  // IS listed it on a read after the POST: an older page answer does not undo that.
+  return lock.confirmed
+    ? { ...row, exemption: { kind: 'waiting', label: '', sentOn: null } }
+    : { ...row, pending: true };
 }
