@@ -59,6 +59,7 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
               needs={view.needs}
               semester={r.plan?.semester ?? null}
               loading={r.planLoading || (!r.plan && r.loading)}
+              specializace={view.specializace}
               onOpenGroup={() => openAdd()}
             />
             <RefusedList />

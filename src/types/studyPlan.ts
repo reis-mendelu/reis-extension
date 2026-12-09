@@ -55,6 +55,11 @@ export interface StudyPlan {
   zameranis?: Zamerani[];
   /** Minimum number of zaměření the student must complete during the program (e.g. 2). */
   zameraniMinimum?: number;
+  /**
+   * Rules IS states only in the plan's comment, verbatim (N-DESG: "aspoň
+   * jeden předmět v AJ"). Absent when the comment states no elective rule.
+   */
+  comment?: { elective: string[] };
 }
 
 export interface DualLanguageStudyPlan {

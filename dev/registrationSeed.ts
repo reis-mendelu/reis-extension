@@ -10,6 +10,7 @@ import type { RegPick, RegistrationIo } from '../src/store/slices/registration/r
 import { useAppStore } from '../src/store/useAppStore';
 import { isHarnessEnabled } from '../src/utils/harnessEnabled';
 import { exemptionIo, exemptionPageNow, seedExemption } from './registrationExemptionSeed';
+import { SHAPES, shapeStudyPlan } from './registrationShapes';
 
 /**
  * Registrace předmětů on the dev webapp, with no IS at all. The harness always
@@ -23,6 +24,8 @@ import { exemptionIo, exemptionPageNow, seedExemption } from './registrationExem
  * - `phoneclock`: as `waiting`, but IS sent no Date header (the phone's clock);
  * - `zadost`, `zadost-sheet`, `zadost-states`: the žádost o výjimku
  *   (registrationExemptionSeed.ts).
+ * - `credits`, `stacked`, `specializace`, `rule`: Přidat open on one requirement
+ *   shape of mockup rows 5–7 (dev/registrationShapes.ts).
  */
 const MIN = 60_000;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -32,7 +35,7 @@ const isTime = (ms: number) => {
 };
 
 const base = parseRegistrationPage(pageHtml);
-const plan = parsePlanGroups(planHtml);
+let plan = parsePlanGroups(planHtml);
 
 function withWindows(page: RegistrationPage, startMs: number): RegistrationPage {
   const open = startMs <= Date.now();
@@ -84,7 +87,31 @@ function pick(code: string): RegPick | null {
   return null;
 }
 
+async function seedShape(mode: string): Promise<void> {
+  const s = useAppStore.getState();
+  plan = SHAPES[mode]!;
+  // The shape needs the study plan to replace: wait for the boot to load it.
+  for (let i = 0; i < 100 && !useAppStore.getState().studyPlanDual; i++) {
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  const dual = useAppStore.getState().studyPlanDual;
+  if (dual) {
+    useAppStore.setState({
+      studyPlanDual: { cz: shapeStudyPlan(mode, dual.cz), en: shapeStudyPlan(mode, dual.en) },
+    });
+  }
+  const first = plan.groups.find((g) => g.kind !== 'required')?.subjects[0];
+  s.patchRegistration({
+    picks: mode === 'credits' && first ? [{ ...first, openAt: null }] : [],
+    picksLoaded: true,
+  });
+  s.openRegistration();
+  await new Promise((r) => setTimeout(r, 800));
+  s.openRegistrationAdd();
+}
+
 async function seed(mode: string): Promise<void> {
+  if (SHAPES[mode]) return seedShape(mode);
   const s = useAppStore.getState();
   const electives = (plan?.groups ?? []).flatMap((g) => (g.kind === 'required' ? [] : g.subjects));
   const two = electives

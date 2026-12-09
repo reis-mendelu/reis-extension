@@ -73,6 +73,7 @@ export const StudyPlanSchema = z
     blocks: z.array(SemesterBlockSchema),
     zameranis: z.array(ZamerangSchema).optional(),
     zameraniMinimum: z.number().optional(),
+    comment: z.object({ elective: z.array(z.string()) }).optional(),
   })
   .passthrough() as unknown as z.ZodType<StudyPlan>;
 

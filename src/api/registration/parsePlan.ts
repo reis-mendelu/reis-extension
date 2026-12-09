@@ -42,10 +42,22 @@ export function parsePlanGroups(html: string): PlanGroups {
   const doc = parseHtml(html);
   const groups: PlanGroup[] = [];
   let semester: number | null = null;
+  const subPlans: string[] = [];
   let planIndex = -1;
   for (const el of doc.querySelectorAll('big, table')) {
     if (el.tagName === 'BIG') {
-      if (cellText(el).startsWith('Studijní plán:')) planIndex += 1;
+      const big = cellText(el);
+      if (big.startsWith('Studijní plán:')) {
+        planIndex += 1;
+        // "Studijní plán: ZBOI Zaměření pro …, prezenční": the form is the last part.
+        if (planIndex > 0)
+          subPlans.push(
+            big
+              .slice('Studijní plán:'.length)
+              .replace(/,[^,]*$/, '')
+              .trim()
+          );
+      }
       continue;
     }
     if (planIndex < 0) continue;
@@ -85,5 +97,5 @@ export function parsePlanGroups(html: string): PlanGroups {
     }
     planIndex = Math.max(planIndex, 0);
   }
-  return { semester, groups };
+  return { semester, groups, subPlans };
 }
