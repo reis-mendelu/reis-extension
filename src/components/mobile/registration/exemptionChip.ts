@@ -1,4 +1,5 @@
 import type { ArchRow } from '../../../api/registration/types';
+import type { ExemptionLock } from '../../../store/slices/registration/registrationTypes';
 
 export type Tone = 'info' | 'success' | 'error';
 
@@ -11,9 +12,15 @@ export function exemptionChip(row: ArchRow): { tone: Tone; key: string } | null 
   return null;
 }
 
-/** A žádost sent in this run that IS does not list yet reads as waiting (the latch). */
-export function withSent(row: ArchRow, sent: readonly string[]): ArchRow {
-  return row.exemption?.kind === 'available' && sent.includes(row.code)
-    ? { ...row, exemption: { kind: 'waiting', label: '', sentOn: null } }
+/** An arch row as the screen shows it: `pending` while reIS's own send is unsettled. */
+export type ShownArchRow = ArchRow & { pending?: boolean };
+
+/**
+ * A žádost sent in this run that no read since has settled (the lock): not
+ * "Odesláno", which only IS can say, and no second button.
+ */
+export function withSent(row: ArchRow, locks: readonly ExemptionLock[]): ShownArchRow {
+  return row.exemption?.kind === 'available' && locks.some((l) => l.code === row.code)
+    ? { ...row, pending: true }
     : row;
 }

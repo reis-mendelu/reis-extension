@@ -73,14 +73,15 @@ describe('the žádost on a red arch row (10a, 10c)', () => {
     expect(screen.getByText('IS hlásí, že podmínky zápisu nejsou splněné.')).toBeInTheDocument();
   });
 
-  it('sent in this run but IS still offers it: waiting, no second button', () => {
-    const row = withSent(PLA, ['PLA']);
-    expect(row.exemption?.kind).toBe('waiting');
-    expect(withSent(PLA, ['LEZ'])).toBe(PLA);
+  it('sent in this run, no read since: not "Odesláno" (only IS says that), no second button', () => {
+    const row = withSent(PLA, [{ code: 'PLA', at: 1 }]);
+    expect(row.pending).toBe(true);
+    expect(withSent(PLA, [{ code: 'LEZ', at: 1 }])).toBe(PLA);
     render(<ArchExemptionNote row={row} />);
     expect(
-      screen.getByText('Odesláno. Garant odpoví e-mailem, výsledek uvidíš tady.', { exact: false })
+      screen.getByText('Žádost odešla, IS ji zatím nepotvrdil. Stav uvidíš po dalším načtení.')
     ).toBeInTheDocument();
+    expect(screen.queryByText(/Odesláno/)).toBeNull();
     expect(screen.queryByRole('button', { name: 'Požádat o výjimku' })).toBeNull();
   });
 

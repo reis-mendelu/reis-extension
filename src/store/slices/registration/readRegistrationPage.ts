@@ -18,6 +18,7 @@ export function makeReadPage(
       // Follows the study the app has selected now (Claude's call 5).
       const studium = await io.studium();
       if (!studium) throw new Error('no studium');
+      const startedAt = Date.now();
       const res = await io.loadPage(studium);
       // The Date header is floored to the second: +500 ms is its expected middle.
       const offset = res.serverDate !== null ? res.serverDate + 500 - res.midpoint : 0;
@@ -28,6 +29,9 @@ export function makeReadPage(
       patch({
         page: { ...res.value, predaneObdobi: res.value.predaneObdobi || keep },
         fetchedAt: Date.now(),
+        readStartedAt: startedAt,
+        // IS's own word now covers every žádost answered before this read began.
+        exemptionSent: get().registration.exemptionSent.filter((l) => l.at > startedAt),
         loading: false,
         studium,
         picks,

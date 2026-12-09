@@ -3,7 +3,7 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { isOverLimit } from '../../../api/registration/exemption';
 import type { ArchRow } from '../../../api/registration/types';
-import { exemptionChip, type Tone } from './exemptionChip';
+import { exemptionChip, type ShownArchRow, type Tone } from './exemptionChip';
 
 const CHIP: Record<Tone, string> = {
   info: 'bg-info/15 text-[var(--tone-info)]',
@@ -35,12 +35,19 @@ const line = 'flex w-full items-start gap-1.5 text-sm text-base-content';
  * button is for the limit case only (decision 1): IS says an unmet prerequisite
  * is no reason, so any other reason is shown in IS's words.
  */
-export function ArchExemptionNote({ row }: { row: ArchRow }) {
+export function ArchExemptionNote({ row }: { row: ShownArchRow }) {
   const { t } = useTranslation();
   const open = useAppStore((s) => s.openExemption);
   const openAdd = useAppStore((s) => s.openRegistrationAdd);
   const ex = row.exemption;
 
+  if (row.pending)
+    return (
+      <p className={line}>
+        <Clock size={15} aria-hidden className="mt-0.5 shrink-0 text-[var(--tone-info)]" />
+        <span>{t('registration.exemption.pending')}</span>
+      </p>
+    );
   if (ex?.kind === 'waiting')
     return (
       <p className={line}>

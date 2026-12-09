@@ -53,6 +53,8 @@ export interface RegistrationIo {
 
 /** The žádost o výjimku sheet (mockup 10b). Its state after sending is IS's (decision 4). */
 export interface ExemptionDraft {
+  /** One per opening: an answer for an earlier opening never lands on this one. */
+  id: number;
   code: string;
   name: string;
   /** unknown: the read after the POST failed, so it stays locked (no second e-mail). */
@@ -61,6 +63,18 @@ export interface ExemptionDraft {
   garant: string | null;
   /** IS's red message when it handed the form back. */
   message: string;
+  /** What the student wrote; null is the prefilled request. Here so Back keeps it. */
+  text: string | null;
+}
+
+/**
+ * A žádost sent in this run that no read begun after it has settled yet: memory
+ * only, never stored (decision 4). `at` is when IS answered the POST (Infinity
+ * while it is out); a read of registrace.pl begun after that drops the lock.
+ */
+export interface ExemptionLock {
+  code: string;
+  at: number;
 }
 
 export interface RegistrationState {
@@ -85,8 +99,9 @@ export interface RegistrationState {
   /** An arch row being removed, for the button's busy state. */
   removing: string | null;
   exemption: ExemptionDraft | null;
-  /** Codes whose žádost is going or went in this run; memory only, never stored (decision 4). */
-  exemptionSent: string[];
+  exemptionSent: ExemptionLock[];
+  /** When the read behind `page` began, to tell a read after a POST from one before it. */
+  readStartedAt: number | null;
 }
 
 export interface RegistrationSlice {
@@ -108,6 +123,7 @@ export interface RegistrationSlice {
   /** true once IS took it; the row's state is then read from IS again. */
   sendExemptionRequest: (reason: string) => Promise<boolean>;
   closeExemption: () => void;
+  setExemptionText: (text: string) => void;
 }
 
 export const initialRegistrationState: RegistrationState = {
@@ -130,4 +146,5 @@ export const initialRegistrationState: RegistrationState = {
   removing: null,
   exemption: null,
   exemptionSent: [],
+  readStartedAt: null,
 };

@@ -18,8 +18,12 @@ const exemptionPage: RegistrationPage = parseRegistrationPage(archHtml);
 const form = parseExemptionForm(formHtml);
 let sentInDev = false;
 
-/** The fixture page; once the harness "sent" the žádost, IS lists PLA as waiting. */
-export function exemptionPageNow(): RegistrationPage {
+/**
+ * What every read of registrace.pl returns in a `zadost` mode: the states page in
+ * `zadost-states`, else the fixture, with PLA waiting once the harness "sent" it.
+ */
+export function exemptionPageNow(mode: string): RegistrationPage {
+  if (mode === 'zadost-states') return statesPage();
   if (!sentInDev) return exemptionPage;
   const arch = (exemptionPage.arch ?? []).map((r) =>
     r.code === 'PLA'
@@ -81,7 +85,6 @@ function statesPage(): RegistrationPage {
 /** Called once the registration seed has opened Registrace on the fixture page. */
 export async function seedExemption(mode: string): Promise<void> {
   const s = useAppStore.getState();
-  if (mode === 'zadost-states') s.patchRegistration({ page: statesPage() });
   // The arch is below the fold: bring it into view for the screenshot.
   setTimeout(() => {
     document

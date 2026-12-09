@@ -2106,6 +2106,7 @@
       "overLimit": "Full: the limit is {limit} and you are {rank}. Ask for an exception, the guarantor usually raises the limit.",
       "notMet": "IS says the conditions for this subject are not met.",
       "overLimitNoNumbers": "Full: the capacity is taken. Ask for an exception, the guarantor usually raises the limit.",
+      "pending": "The request went out; IS has not confirmed it yet. You will see its state after the next refresh.",
       "unknown": "reIS could not check whether IS took the request. Look in IS before sending it again.",
       "request": "Ask for an exception",
       "sheetTitle": "Ask for an exception: {name}",

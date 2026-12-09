@@ -135,7 +135,7 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
           const a = withSent(row, sent);
           const over = a.limit !== null && a.rank !== null && a.rank > a.limit;
           // IS's red row and the žádost (10a, 10c). A sent one waits on the garant: not red.
-          const red = a.met === false && a.exemption?.kind !== 'waiting';
+          const red = a.met === false && a.exemption?.kind !== 'waiting' && !a.pending;
           const chip = exemptionChip(a) !== null;
           // Approved: the chip says it is in, a place past the limit would contradict it.
           const rank = a.exemption?.kind === 'approved' ? null : a.rank;

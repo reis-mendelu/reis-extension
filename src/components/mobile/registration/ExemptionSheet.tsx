@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
+import { useEscapeLayer } from '../../../hooks/ui/useEscapeLayer';
 import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
 import { useTranslation } from '../../../hooks/useTranslation';
@@ -13,7 +14,7 @@ import type { ExemptionDraft } from '../../../store/slices/registration/registra
  */
 export function ExemptionSheet() {
   const draft = useAppStore((s) => s.registration.exemption);
-  return draft ? <ExemptionSheetBody key={draft.code} draft={draft} /> : null;
+  return draft ? <ExemptionSheetBody key={draft.id} draft={draft} /> : null;
 }
 
 function ExemptionSheetBody({ draft }: { draft: ExemptionDraft }) {
@@ -21,10 +22,9 @@ function ExemptionSheetBody({ draft }: { draft: ExemptionDraft }) {
   const studium = useAppStore((s) => s.registration.studium);
   const send = useAppStore((s) => s.sendExemptionRequest);
   const close = useAppStore((s) => s.closeExemption);
+  const setMessage = useAppStore((s) => s.setExemptionText);
   // Garants usually just raise the limit: a plain request the student can send as is.
-  const [message, setMessage] = useState(() =>
-    t('registration.exemption.prefill', { name: draft.name })
-  );
+  const message = draft.text ?? t('registration.exemption.prefill', { name: draft.name });
   const fieldId = useId();
 
   const { phase } = draft;
@@ -35,6 +35,8 @@ function ExemptionSheetBody({ draft }: { draft: ExemptionDraft }) {
   const dismiss = () => {
     if (!sending) close();
   };
+  // Escape closes this sheet only, not Registrace under it (and not mid-send).
+  useEscapeLayer(true, dismiss);
   const note =
     phase === 'loading'
       ? t('registration.exemption.loading')

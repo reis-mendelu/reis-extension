@@ -31,6 +31,8 @@ describe('the žádost sheet (10b)', () => {
     vi.clearAllMocks();
   });
   const draft = (over: object = {}) => ({
+    id: 1,
+    text: null,
     code: 'PLA',
     name: 'Plavání',
     phase: 'ready',
@@ -90,6 +92,25 @@ describe('the žádost sheet (10b)', () => {
     render(<ExemptionSheet />);
     fireEvent.click(screen.getByRole('button', { name: 'Zrušit' }));
     expect(closeExemption).toHaveBeenCalled();
+  });
+
+  it('Escape closes this sheet only, and never mid-send', () => {
+    withDraft(draft());
+    render(<ExemptionSheet />);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(closeExemption).toHaveBeenCalledTimes(1);
+    cleanup();
+    closeExemption.mockClear();
+    withDraft(draft({ phase: 'sending' }));
+    render(<ExemptionSheet />);
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(closeExemption).not.toHaveBeenCalled();
+  });
+
+  it('what the student wrote lives on the draft', () => {
+    withDraft(draft({ text: 'Plavu závodně.' }));
+    render(<ExemptionSheet />);
+    expect(screen.getByLabelText('Zpráva garantovi')).toHaveValue('Plavu závodně.');
   });
 
   it('IS offers no form: says so and sends nothing', () => {
