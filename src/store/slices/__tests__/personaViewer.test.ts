@@ -66,6 +66,7 @@ describe('a PEF B-F persona is seen as a PEF B-F student', () => {
       allNotifications: [row('bank'), row('software')],
       societies: SOCIETIES,
       viewer: viewerOf(useAppStore.getState()),
+      societyPrefs: {},
       todayIso: '2026-09-26',
       nowMinute: '2026-09-26T10:00',
       isNotices: { cz: [], en: [] },

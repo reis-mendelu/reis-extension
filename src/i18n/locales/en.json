@@ -2222,5 +2222,22 @@
     "amountSubjectsFew": "{count} subjects",
     "amountSubjectsOther": "{count} subjects",
     "amountCredits": "{count} cr."
+  },
+  "societyPrefs": {
+    "menuLabel": "Options for {society}",
+    "muteNotifications": "Turn off notifications from {society} only",
+    "unmuteNotifications": "Turn on notifications from {society}",
+    "hide": "Hide {society}'s events",
+    "add": "Show {society}'s events in my calendar",
+    "mutedToast": "Notifications from {society} are off. You can change this in settings.",
+    "unmutedToast": "Notifications from {society} are on.",
+    "hiddenToast": "{society}'s events are hidden. You can change this in settings.",
+    "addedToast": "You'll see {society}'s events in your calendar and in Novinky. You can change this in settings.",
+    "undo": "Undo",
+    "settingsTitle": "Societies in your calendar",
+    "settingsNote": "Hidden societies are still on the map.",
+    "stateAll": "All",
+    "stateCalendar": "Calendar only",
+    "stateHidden": "Hidden"
   }
 }

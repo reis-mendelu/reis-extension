@@ -26,6 +26,7 @@ export function useNotificationFeed() {
   const loadIsNoticesIfStale = useAppStore((s) => s.loadIsNoticesIfStale);
   const loadStudyAidsIfStale = useAppStore((s) => s.loadStudyAidsIfStale);
   const viewer = useViewer();
+  const societyPrefs = useAppStore((s) => s.societyPrefs);
 
   // A string, so it is stable across renders within a day and the memo below
   // does not rebuild the list (and re-render every consumer) on every tick.
@@ -53,13 +54,24 @@ export function useNotificationFeed() {
         allNotifications,
         societies,
         viewer,
+        societyPrefs,
         todayIso,
         nowMinute,
         isNotices,
         isNoticeMutes,
         language,
       }),
-    [allNotifications, societies, viewer, todayIso, nowMinute, isNotices, isNoticeMutes, language]
+    [
+      allNotifications,
+      societies,
+      viewer,
+      societyPrefs,
+      todayIso,
+      nowMinute,
+      isNotices,
+      isNoticeMutes,
+      language,
+    ]
   );
 
   // Novinky's questions refresh with the feed they sit in, and so does who the
