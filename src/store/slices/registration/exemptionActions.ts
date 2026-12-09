@@ -16,10 +16,8 @@ let openings = 0;
  * read, no words of their own): reopening Registrace does not bring it back.
  */
 export function isUntouched(d: ExemptionDraft | null): boolean {
-  if (!d) return false;
-  return (
-    d.phase === 'loading' || d.phase === 'unavailable' || (d.phase === 'ready' && d.text === null)
-  );
+  if (!d || d.text !== null) return false;
+  return d.phase === 'loading' || d.phase === 'unavailable' || d.phase === 'ready';
 }
 
 /**
