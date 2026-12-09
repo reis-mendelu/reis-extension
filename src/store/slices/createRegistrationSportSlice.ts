@@ -44,6 +44,11 @@ const carriesCredit = (code: string) => csaSportByCode(code)?.carriesCredit === 
  * the first sport (sportRules.ts) and is a waiting pick of its own.
  */
 export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (set, get) => {
+  // As in Registrace: a pick in the running send stays until IS answers.
+  const inSend = (code: string) => {
+    const send = get().registration.send;
+    return send.phase === 'sending' && send.codes.includes(code);
+  };
   const patch = (p: Partial<RegistrationSportState>) =>
     set((s) => ({ registrationSport: { ...s.registrationSport, ...p } }));
 
@@ -135,7 +140,9 @@ export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (s
     },
 
     // v1's removal takes the credit with its sport and calls reattachSportCredit.
-    removeSportPick: (code) => get().removeRegistrationPick(code),
+    removeSportPick: (code) => {
+      if (!inSend(code)) get().removeRegistrationPick(code);
+    },
 
     reattachSportCredit: async () => {
       const s = sportSemesterOf(get());
@@ -149,6 +156,8 @@ export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (s
 
     setSportCreditOptOut: async (on) => {
       await loadOptOut();
+      const waiting = creditPlan({ ...sportSemesterOf(get()), creditOptOut: false });
+      if (on && waiting.present === 'pick' && waiting.credit && inSend(waiting.credit)) return;
       const key = optOutKey(get());
       const rest = get().registrationSport.optOut.filter((k) => k !== key);
       const optOut = on ? [...rest, key] : rest;
@@ -157,8 +166,8 @@ export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (s
         logError('RegistrationSport.persistOptOut', e)
       );
       if (on) {
-        const credit = creditPlan({ ...sportSemesterOf(get()), creditOptOut: false });
-        if (credit.present === 'pick' && credit.credit) get().removeRegistrationPick(credit.credit);
+        if (waiting.present === 'pick' && waiting.credit)
+          get().removeRegistrationPick(waiting.credit);
       } else if (creditPlan(sportSemesterOf(get())).carrier) {
         await addSportCredit();
       }

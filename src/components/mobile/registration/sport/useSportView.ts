@@ -55,6 +55,8 @@ export function useSportView() {
       rest: offered.filter((s) => !isMine(s)),
       mine,
       inArch: (code: string) => archCodes.has(code),
+      sending: (code: string) =>
+        registration.send.phase === 'sending' && registration.send.codes.includes(code),
       plan,
       firstCarryingPick,
       declined,

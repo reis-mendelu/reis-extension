@@ -40,9 +40,11 @@ function SportNotes({ sport, view }: { sport: CsaSport; view: SportView }) {
       {sport.code === view.plan.carrier && view.plan.present === 'pick' && view.plan.credit && (
         <Note
           action={
-            <button type="button" onClick={() => void optOut(true)} className={linkBtn}>
-              {t('registrationSport.withoutCredit')}
-            </button>
+            !view.sending(view.plan.credit) && (
+              <button type="button" onClick={() => void optOut(true)} className={linkBtn}>
+                {t('registrationSport.withoutCredit')}
+              </button>
+            )
           }
         >
           {t('registrationSport.creditNote', {

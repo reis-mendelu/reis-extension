@@ -4,7 +4,7 @@ import { useTranslation } from '../../../../hooks/useTranslation';
 import { SportRulesCard } from './SportRulesCard';
 import { SportPickedList } from './SportPickedList';
 import { SportPlaces } from './SportPlaces';
-import { barText } from './sportText';
+import { barText, notFoundText } from './sportText';
 import { useSportView } from './useSportView';
 
 /**
@@ -31,7 +31,7 @@ export function SportSheet({ onClose }: { onClose: () => void }) {
                 role="status"
                 className="rounded-2xl bg-warning/15 px-4 py-3 text-sm text-base-content"
               >
-                {t('registrationSport.notFound', { name: view.notFound })}
+                {notFoundText(t, view.notFound)}
               </div>
             )}
             <SportPickedList view={view} />

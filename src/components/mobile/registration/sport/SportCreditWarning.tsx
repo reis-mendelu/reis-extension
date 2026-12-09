@@ -2,6 +2,7 @@ import { AlertTriangle } from 'lucide-react';
 import { useTranslation } from '../../../../hooks/useTranslation';
 import { useAppStore } from '../../../../store/useAppStore';
 import { csaSportByCode } from '../../../../data/csaSports';
+import { notFoundText } from './sportText';
 import { useSportView } from './useSportView';
 
 /**
@@ -50,6 +51,11 @@ export function SportCreditWarning() {
           {t('registrationSport.keepWithout')}
         </button>
       </div>
+      {view.notFound && (
+        <p role="status" className="mt-2 text-sm text-base-content">
+          {notFoundText(t, view.notFound)}
+        </p>
+      )}
     </section>
   );
 }

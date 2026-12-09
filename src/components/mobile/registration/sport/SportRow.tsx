@@ -46,6 +46,10 @@ export function SportRow({ sport, view, first }: Props) {
           <Check size={13} className="text-success" aria-hidden />
           {t('registration.registeredTitle')}
         </span>
+      ) : picked && view.sending(sport.code) ? (
+        <span className="flex-shrink-0 text-xs font-medium text-base-content/80">
+          {t('registration.sendingTag')}
+        </span>
       ) : picked ? (
         <button
           type="button"

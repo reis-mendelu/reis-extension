@@ -1,4 +1,4 @@
-import type { CsaSport } from '../../../../data/csaSports';
+import { csaCreditCode, csaSportByCode, type CsaSport } from '../../../../data/csaSports';
 import { sportCost, sportCreditLabel } from '../../../../services/registration/sportRules';
 import type { SportView } from './useSportView';
 
@@ -41,6 +41,14 @@ export function ruleText(t: T, view: SportView): string {
   if (view.sem.degree === 'bc') return t('registrationSport.ruleBc');
   if (view.sem.degree === 'nmgr') return t('registrationSport.ruleNmgr');
   return t('registrationSport.ruleAny');
+}
+
+/** "Plavání teď v IS nenašel", with the credit's own name for KRED/KRED2. */
+export function notFoundText(t: T, code: string): string {
+  const credit = csaCreditCode(code);
+  const name =
+    csaSportByCode(code)?.name ?? (credit ? t(`registrationSport.creditName.${credit}`) : code);
+  return t('registrationSport.notFound', { name });
 }
 
 /** The bottom bar's second line: free sports and credits so far. */

@@ -6,7 +6,7 @@ import { useTranslation } from '../../../../hooks/useTranslation';
 import { useAppStore } from '../../../../store/useAppStore';
 import { csaSportByCode } from '../../../../data/csaSports';
 import { sportCost } from '../../../../services/registration/sportRules';
-import { creditText } from './sportText';
+import { creditText, notFoundText } from './sportText';
 import { useSportView } from './useSportView';
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -79,6 +79,11 @@ export function SportDetailSheet({ code, onClose }: { code: string; onClose: () 
           </div>
         </div>
         <div className="border-t border-base-content/10 bg-base-100 px-4 pb-[calc(0.75rem_+_var(--safe-bottom,0px))] pt-3">
+          {view.notFound && (
+            <p role="status" className="mx-auto mb-2 max-w-2xl text-sm text-base-content">
+              {notFoundText(t, view.notFound)}
+            </p>
+          )}
           <div className="mx-auto flex max-w-2xl items-center gap-3">
             <div className="min-w-0 flex-1 text-sm font-semibold text-base-content">
               {inArch
@@ -88,7 +93,11 @@ export function SportDetailSheet({ code, onClose }: { code: string; onClose: () 
                   : creditText(t, code, view)}
             </div>
             {!inArch &&
-              (picked ? (
+              (picked && view.sending(code) ? (
+                <span className="flex-shrink-0 text-sm font-medium text-base-content/80">
+                  {t('registration.sendingTag')}
+                </span>
+              ) : picked ? (
                 <button
                   type="button"
                   onClick={() => remove(code)}
