@@ -179,7 +179,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: "Thirty-seven feature counters on the random install id and the school label, one whitelisted label each: twenty-three feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, an IS page sent from a screen reIS could not read, a school's IS pages sent from Profil, and reIS sending the subjects you picked to IS's subject registration) and fourteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase).",
+    what: "Thirty-eight feature counters on the random install id and the school label, one whitelisted label each: twenty-four feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, an IS page sent from a screen reIS could not read, a school's IS pages sent from Profil, reIS sending the subjects you picked to IS's subject registration, and reIS sending your exception request for a full subject to IS) and fourteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase).",
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
@@ -269,6 +269,11 @@ export const FLOWS: Flow[] = [
         'Subjects sent to registration',
         "reIS sends the subjects you picked to IS's subject registration when your faculty's registration in IS opens (or, if reIS was closed then, when you next open Registrace), once per app session; stored as one row per install per day",
         'the random install identifier, the school and the fixed `registration_send` label. We never see which subjects, how many, or what IS answered',
+      ],
+      [
+        'Exception request sent',
+        'you send IS a request for an exception on a full subject from reIS (IS e-mails it to the subject guarantor); counted once per app session and stored as one row per install per day',
+        'the random install identifier, the school and the fixed `registration_exemption_send` label. We never see which subject, what you wrote, or what the guarantor answers',
       ],
     ],
     stores: {

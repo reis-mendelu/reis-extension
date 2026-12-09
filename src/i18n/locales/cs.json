@@ -1369,6 +1369,7 @@
       "signalPageSent": "Odeslání stránky IS, kterou reIS neumí přečíst",
       "signalSchoolPagesSent": "Odeslání všech stránek, které reIS u školy čte",
       "signalRegistrationSend": "Odeslání vybraných předmětů do registrace v IS",
+      "signalRegistrationExemptionSend": "Odeslaná žádost o výjimku v registraci",
       "signalShare": "{pct} % denních instalací",
       "signalShareHint": "Průměrný den za 30 dní: kolik z instalací, které ten den reIS otevřely, otevřelo i tohle. Kalendář je na telefonu úvodní obrazovka, takže tam je skoro vždy.",
       "signalInstalls": "instalací",
