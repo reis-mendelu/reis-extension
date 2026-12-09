@@ -1,9 +1,11 @@
-import { ExternalLink, Clock } from 'lucide-react';
+import { ExternalLink, CalendarDays } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useSociety } from '../../hooks/useSociety';
 import { SocietyLogo } from '../SocietyLogo';
-import { parseEventDate } from './eventHelpers';
+import { formatEventWhen, formatEventCountdown } from './eventWhen';
+import { AddToCalendarButton } from './AddToCalendarButton';
 import { EventVenueLine } from './EventVenueLine';
+import { EventPoster } from './EventImage';
 import { eventDetailsLink } from './eventLinks';
 import type { MapEvent } from '../../types/events';
 
@@ -21,42 +23,45 @@ import type { MapEvent } from '../../types/events';
  * floating DetailPanel and the phone's sheet both still want it — there the
  * card IS the surface.
  */
-export function EventDetailCard({ event, flush = false }: { event: MapEvent; flush?: boolean }) {
+export function EventDetailCard({
+  event,
+  flush = false,
+  onShowMap,
+}: {
+  event: MapEvent;
+  flush?: boolean;
+  /** Off the map (the calendar's day list): bring the map up for a campus venue. */
+  onShowMap?: () => void;
+}) {
   const { t, language } = useTranslation();
   // A non-empty id always resolves: unknown ids get the neutral society.
   const soc = useSociety(event.societyId)!;
   const locale = language === 'en' ? 'en-US' : 'cs-CZ';
-  // A multi-day event (a trip) shows its whole span, so the card never reads as
-  // a one-evening event; formatRange keeps it one locale-ordered line
-  // ("po 23. 11. – ne 29. 11.", "Mon, November 23 – Sun, November 29"). `>`
-  // rather than `!==`: older engines throw on a reversed range.
-  const dateFormat = new Intl.DateTimeFormat(locale, {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'long',
-  });
-  const start = parseEventDate(event.date);
-  const dateLabel =
-    event.endDate && event.endDate > event.date
-      ? dateFormat.formatRange(start, parseEventDate(event.endDate))
-      : dateFormat.format(start);
+  // One way to say when, the same as the card, the rows and Novinky
+  // (formatEventWhen): "St 9. 12. · od 17:00 · za 4 dny" (mockup m2), a trip
+  // as its range ("Po 7. 12. – Ne 13. 12."), one under way as "Probíhá".
+  const when = formatEventWhen(event, locale, t, undefined, { absolute: true });
+  const countdown = formatEventCountdown(event, t);
+  const dateLabel = [when, countdown].filter(Boolean).join(' · ');
   const details = eventDetailsLink(event, soc);
 
   return (
     <div className={flush ? '' : 'overflow-hidden rounded-lg border border-base-300 bg-base-100'}>
+      {/* The society's poster leads the card when it has one (RE-007, m7). */}
+      <EventPoster event={event} alt={t('map.posterAlt', { title: event.title })} inPanel={flush} />
       <div className="space-y-3 p-3">
         {/* identity: avatar + title + host */}
         <div className="flex items-center gap-3">
           <SocietyLogo
             society={soc}
-            className="h-11 w-11 rounded-full ring-1 ring-base-300 text-sm"
+            className="h-11 w-11 rounded-xl ring-1 ring-base-300 text-sm"
           />
           <div className="min-w-0 flex-1">
             <h3 className="line-clamp-2 font-bold leading-tight text-base-content">
               {event.title}
             </h3>
             <span className="block min-w-0 truncate text-xs text-base-content/60">
-              {t('map.hostedBy')} {soc.shortName}
+              {t('map.hostedBy')} {soc.name}
             </span>
           </div>
         </div>
@@ -71,16 +76,18 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
 
         {/* the facts */}
         <div className="space-y-1.5">
-          <div className="flex items-center gap-1.5 text-sm text-base-content/70">
-            <Clock size={13} className="shrink-0" />
-            <span>
-              {dateLabel}
-              {event.time ? ` · ${event.time}` : ''}
-            </span>
+          {/* The when is the card's headline fact (mockup m2): full strength. */}
+          <div className="flex items-center gap-1.5 text-sm font-semibold text-base-content">
+            <CalendarDays size={13} className="shrink-0 text-base-content/70" />
+            <span>{dateLabel}</span>
           </div>
-          <EventVenueLine event={event} />
+          <EventVenueLine event={event} onShowMap={onShowMap} />
         </div>
 
+        <AddToCalendarButton event={event} />
+
+        {/* Small, under the one button: "Více informací", to the event's own
+            page or, with none, the society's Instagram (eventDetailsLink). */}
         {details && (
           <a
             href={details.href}
@@ -89,10 +96,9 @@ export function EventDetailCard({ event, flush = false }: { event: MapEvent; flu
             // No onClick of its own: on Capacitor installExternalLinkHandler
             // (capture phase) already opens every target=_blank link in the
             // in-app browser, and a second open here showed the page twice.
-            className="btn btn-primary btn-sm btn-block"
+            className="flex items-center justify-center gap-1 text-sm text-base-content/60 hover:underline"
           >
-            {details.kind === 'instagram' ? t('map.moreOnInstagram') : t('map.moreInfo')}{' '}
-            <ExternalLink size={13} />
+            {t('map.moreInfo')} <ExternalLink size={12} aria-hidden />
           </a>
         )}
       </div>

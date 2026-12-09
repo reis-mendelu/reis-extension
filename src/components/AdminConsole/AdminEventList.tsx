@@ -5,7 +5,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
 import { sortByDate } from '../CampusMap/eventHelpers';
 import { isFinishedEvent, hasFinished } from '../CampusMap/eventWindow';
-import { eventWhenLabel } from '../CampusMap/eventHelpers';
+import { formatEventWhen } from '../CampusMap/eventWhen';
 import { deletePost } from '../../api/societyPosts';
 import { EventRow } from '../CampusMap/EventRow';
 import { EventComposer } from '../CampusMap/EventComposer';
@@ -96,7 +96,7 @@ export function AdminEventList() {
   // the row does instead. See eventWindow.hasFinished for why not the bucket.
   // An unplaced (tba) event gets no line at all: the row simply shows no place.
   const subline = (e: MapEvent) => {
-    const day = eventWhenLabel(e, locale, t);
+    const day = formatEventWhen(e, locale, t);
     if (hasFinished(e)) return `${day} · ${t('map.finished')}`;
     return undefined;
   };
@@ -109,7 +109,9 @@ export function AdminEventList() {
   // A notice is listed with the events (it is how the society edits it) and
   // says so: students see it in Novinky only, never in Akce or on the map.
   const withKind = (e: MapEvent, line: string | undefined) =>
-    e.kind === 'notice' ? `${line ?? eventWhenLabel(e, locale, t)} · ${t('map.kindNotice')}` : line;
+    e.kind === 'notice'
+      ? `${line ?? formatEventWhen(e, locale, t)} · ${t('map.kindNotice')}`
+      : line;
 
   const section = (
     label: string,

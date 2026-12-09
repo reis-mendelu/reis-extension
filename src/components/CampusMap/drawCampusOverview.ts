@@ -112,7 +112,20 @@ export function drawCampusOverview(a: {
       );
     } else {
       const [lon, lat] = sel.coord;
-      flyAndReveal(map, () => map.setView([lat, lon], 18, { animate: false }));
+      flyAndReveal(map, () => {
+        map.setView([lat, lon], 18, { animate: false });
+        // A whole building (an event's venue, #845) or a landmark: re-centred in
+        // the map the tablet's rail leaves visible, as an event is below. It was
+        // centred on the full canvas, so the highlighted outline sat half under
+        // the rail (Elijah, 6 December 2026).
+        const dx = railOffsetPx(
+          map.getContainer().clientWidth,
+          isPhone,
+          railRef.current.width,
+          railRef.current.open
+        );
+        if (dx) map.panBy([dx, 0], { animate: false });
+      });
     }
   } else if (pinCoord) {
     // A society pin chosen in the search or from the Jídelníček's S-klub

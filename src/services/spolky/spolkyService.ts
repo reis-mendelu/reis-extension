@@ -20,6 +20,11 @@ const NotificationRowSchema = z.object({
   date: z.string(),
   end_date: z.string().nullable(),
   subscribers_only: z.boolean().nullable().optional(),
+  // Optional: a row from a select without them still parses, as do the
+  // fixtures and any older shape. Absent reads as unknown, never as an error.
+  time: z.string().nullable().optional(),
+  location: z.string().nullable().optional(),
+  venue_kind: z.string().nullable().optional(),
 });
 
 /**
@@ -92,7 +97,9 @@ export async function fetchNotifications(): Promise<SpolekNotification[] | null>
     const visible = `or(visible_from.is.null,visible_from.lte.${now})`;
     const { data, error } = await supabase
       .from('spolky_events')
-      .select('id, association_id, title, body, url, created_at, date, end_date, subscribers_only')
+      .select(
+        'id, association_id, title, body, url, created_at, date, end_date, subscribers_only, time, location, venue_kind'
+      )
       .lte('date', localTodayIso(horizon))
       .or(`and(date.gte.${today},${visible}),and(end_date.gte.${today},${visible})`)
       .order('date', { ascending: true })
@@ -118,6 +125,10 @@ export async function fetchNotifications(): Promise<SpolekNotification[] | null>
       createdAt: n.created_at,
       expiresAt: n.end_date || n.date, // events use their date as natural expiry
       startsAt: n.date, // decides the Novinky week, see dropBeyondNovinkyWindow
+      endDate: n.end_date,
+      time: n.time ?? null,
+      location: n.location ?? null,
+      venueKind: n.venue_kind ?? null,
       priority: 'normal' as const,
       subscribersOnly: n.subscribers_only ?? false,
     }));

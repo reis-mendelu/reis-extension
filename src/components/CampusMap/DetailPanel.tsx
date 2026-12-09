@@ -26,6 +26,7 @@ const COLOCATED = new Map<number, string[]>(
 export function DetailPanel() {
   const { t } = useTranslation();
   const sel = useAppStore((s) => s.mapSelection);
+  const openBuilding = useAppStore((s) => s.setMapBuilding);
   if (!sel) return null;
 
   if (sel.kind === 'event') return <EventDetailCard event={sel.event} />;
@@ -61,7 +62,19 @@ export function DetailPanel() {
         )}
         {p.phone && <p className="text-sm break-all">{p.phone}</p>}
         {p.email && <p className="text-sm break-all">{p.email}</p>}
-        <p className="text-xs text-base-content/50 pt-2">{t('map.noFloorPlan')}</p>
+        {/* A whole building an event is held in (focusBuildingByCode) has
+            floor plans, so the card offers them instead of saying none exist. */}
+        {sel.buildingId !== undefined ? (
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm -ml-2 mt-1 text-[var(--tone-primary)]"
+            onClick={() => openBuilding(sel.buildingId!)}
+          >
+            {t('map.openFloorPlans')}
+          </button>
+        ) : (
+          <p className="text-xs text-base-content/50 pt-2">{t('map.noFloorPlan')}</p>
+        )}
       </div>
     );
   }

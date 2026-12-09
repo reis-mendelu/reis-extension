@@ -55,8 +55,9 @@ yourself — see *Report attachments* below.
 | reIS in Claude guide opened | you open the guide from the "reIS v Claude" row in Novinky (browser extension, shown only to students of the programmes it launches to), once per app session; stored as one row per install per day | the random install identifier, the school and the fixed `reis_for_claude_guide_opened` label. We cannot see whether you go on to install it, or anything you ask Claude |
 | Fixed version explained | reIS marked your version as broken by a change in IS and the mobile app shows the window explaining it (at most twice), or you tap its Update button or the one on an empty Předměty or Zkoušky, once per app session; stored as one row per install per day | the random install identifier, the school and one fixed label (`critical_update_shown`, `critical_update_opened`). We cannot see whether you go on to update |
 | Project data line opened | you tap the "Data pro projekt" line above the open odevzdávárny of any subject (shown only to students of Otevřená informatika and Aplikovaná informatika), once per app session; stored as one row per install per day | the random install identifier, the school and the fixed `project_data_opened` label. We cannot see which subject or box, and nothing about what you do with the data |
-| Store rating asked | the mobile app asks your phone for its own app-store rating dialog, which it does only after you register for an exam on your first attempt at it, or after you have read files in reIS's reader several times, and only once you have used the app on several different days over more than a week (at most once in 120 days), stored as one row per install per day | the random install identifier, the school and one fixed label (`store_review_asked_exam`, `store_review_asked_file`). We count that reIS asked, never whether your phone showed the dialog or whether you rated |
+| Store rating asked | the mobile app asks your phone for its own app-store rating dialog, which it does only after you register for an exam on your first attempt at it, or after you have read files in reIS's reader several times (both once you have used the app on several different days over more than a week), or when you open the app after using it on three different days within a week, and in any case at most once in 120 days, stored as one row per install per day | the random install identifier, the school and one fixed label (`store_review_asked_exam`, `store_review_asked_file`, `store_review_asked_open`). We count that reIS asked, never whether your phone showed the dialog or whether you rated |
 | Toolbar popup used | you open reIS's toolbar popup in the browser extension, tap its "Otevřít reIS v IS", or switch reIS on at a school other than MENDELU by letting it use that school's IS, at most once while reIS's background stays awake; stored as one row per install per day for each label, with a count of how often | the random install identifier, the school the popup is about and one fixed label (`screen_popup`, `popup_open_is`, `school_enabled`). We cannot see which page you were on |
+| Subjects sent to registration | reIS sends the subjects you picked to IS's subject registration when your faculty's registration in IS opens (or, if reIS was closed then, when you next open Registrace), once per app session; stored as one row per install per day | the random install identifier, the school and the fixed `registration_send` label. We never see which subjects, how many, or what IS answered |
 | Library study-room booking (mobile app only) | you book or cancel a study room | your name, MENDELU e-mail, student number and faculty code, sent from your device straight to the library's Microsoft Bookings (MENDELU's tenant), never through reIS |
 | Checking for a newer version (mobile app only) | the app starts or you return to it | iPhone and iPad: reIS's app id, to Apple's public App Store lookup. Android: the Play Store app on your phone is asked. Nothing about you; the store sees your device's IP address, as it does for any app |
 <!-- END generated:flows -->
@@ -159,6 +160,10 @@ briefly, which come with the same notifications library; Wi-Fi state, only for
 optional one-tap eduroam, where Android's own dialog saves the network.
 Google Play Billing (`com.android.vending.BILLING`), only so you can buy the
 supporter badge; it asks you for nothing, and Play's own sheet takes the payment.
+Writing to the calendar (`WRITE_CALENDAR`), only when you tap "Do kalendáře"
+on a society event: Android asks you first, then its own calendar editor opens
+with the event filled in and saves it only if you confirm. reIS never reads
+your calendar (the read permission is removed) and sends nothing about it.
 
 **Android background check:** at most every 15 minutes (less often when the
 phone saves battery), while reIS is closed and the phone is online, the app asks IS Mendelu — with the sign-in you already gave
@@ -170,7 +175,10 @@ signing out, stops it.
 **iOS:** the camera, only if you choose to take a photo — to attach to a problem
 report, where the photo goes into the report form like any other picture, or, on
 an iPad, to put on a page of your notes, where it stays on the device with your
-ink. iOS asks you first. Notifications, for the same Novinky news and exam
+ink. iOS asks you first. The calendar, only when you tap "Do kalendáře" on a
+society event: the system's own editor opens with the event filled in and saves
+it only if you confirm; on iOS 17 and later that needs no permission, earlier
+versions ask first. reIS never reads your calendar. Notifications, for the same Novinky news and exam
 reminders as on Android, asked once you are registered for an exam.
 
 Notifications are made on the phone from what reIS already has there; nothing

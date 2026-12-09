@@ -109,6 +109,7 @@ export const FEATURE_SIGNALS = [
    */
   'store_review_asked_exam',
   'store_review_asked_file',
+  'store_review_asked_open',
   /*
    * reIS at every UIS school (spec 2026-12-01, "Counting"). Whitelisted with the
    * migration that opens the count to the twelve schools; the calls come with
@@ -151,6 +152,14 @@ export const FEATURE_SIGNALS = [
   'venue_designlab_menu',
   /** Directions or Instagram on Design Lab's card tapped. */
   'venue_designlab_link',
+  /**
+   * reIS sent the student's picked subjects to IS registration (called once per
+   * send, not per subject; spec 2026-12-09, decision 16). Latched once per app
+   * session like every label, so a second send in one session is not counted
+   * again. The counter carries nothing about which subjects or what IS answered;
+   * the subjects themselves go only to IS.
+   */
+  'registration_send',
 ] as const;
 
 /** Each label must also be in the database whitelist (featureSignalWhitelist.test.ts). */

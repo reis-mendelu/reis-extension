@@ -38,6 +38,8 @@ export function shiftIso(iso: string, days: number): string {
   return toIso(date);
 }
 
+const NONE: ReadonlySet<string> = new Set();
+
 /** Whether any stored lesson falls on the given weekday (0 = Sunday … 6). */
 function taughtOn(lessonDates: ReadonlySet<string>, weekday: number): boolean {
   for (const compact of lessonDates) {
@@ -76,17 +78,36 @@ function taughtOn(lessonDates: ReadonlySet<string>, weekday: number): boolean {
 export function weekDays(
   selectedIso: string,
   lessonDates: ReadonlySet<string>,
-  todayIso: string
+  todayIso: string,
+  /**
+   * Days ('YYYY-MM-DD') shown in their week whatever the weekend rule says:
+   * the days a society event the student may see starts on
+   * (`useEventStartDays`), so a Saturday party has a chip, an emoji and a
+   * column. Like today, a property of that week only.
+   */
+  alsoShow: ReadonlySet<string> = NONE
 ): Date[] {
   const monday = mondayOf(selectedIso);
   const saturday = taughtOn(lessonDates, 6);
   const sunday = taughtOn(lessonDates, 0);
+  // An event's Sunday brings its Saturday: a sixth column is read as Saturday,
+  // so a skipped one would mislead. The extension's grid is contiguous too, so
+  // for events both trees show Monday through the last day with one (Elijah
+  // 8. 12.). The lesson rule above stays per weekday, as Dominik decided it.
+  const sundayIso = new Date(monday);
+  sundayIso.setDate(monday.getDate() + 6);
+  const eventSunday = alsoShow.has(toIso(sundayIso));
   return Array.from({ length: 7 }, (_, i) => {
     const date = new Date(monday);
     date.setDate(monday.getDate() + i);
     return date;
   }).filter(
-    (date, i) => i < 5 || (i === 5 && saturday) || (i === 6 && sunday) || toIso(date) === todayIso
+    (date, i) =>
+      i < 5 ||
+      (i === 5 && (saturday || eventSunday)) ||
+      (i === 6 && sunday) ||
+      toIso(date) === todayIso ||
+      alsoShow.has(toIso(date))
   );
 }
 
@@ -103,12 +124,13 @@ export function stepDay(
   iso: string,
   steps: -1 | 1,
   lessonDates: ReadonlySet<string>,
-  todayIso: string
+  todayIso: string,
+  alsoShow: ReadonlySet<string> = NONE
 ): string {
   let candidate = iso;
   for (let i = 0; i < 7; i++) {
     candidate = shiftIso(candidate, steps);
-    if (weekDays(candidate, lessonDates, todayIso).some((d) => toIso(d) === candidate)) {
+    if (weekDays(candidate, lessonDates, todayIso, alsoShow).some((d) => toIso(d) === candidate)) {
       return candidate;
     }
   }
@@ -135,11 +157,12 @@ export function stepWeek(
   iso: string,
   steps: number,
   lessonDates: ReadonlySet<string>,
-  todayIso: string
+  todayIso: string,
+  alsoShow: ReadonlySet<string> = NONE
 ): string {
   const target = shiftIso(iso, steps * 7);
   if (toIso(mondayOf(target)) === toIso(mondayOf(todayIso))) return todayIso;
-  const shown = weekDays(target, lessonDates, todayIso).map(toIso);
+  const shown = weekDays(target, lessonDates, todayIso, alsoShow).map(toIso);
   return shown.includes(target) ? target : (shown[shown.length - 1] ?? target);
 }
 
@@ -152,9 +175,10 @@ export function stepWeek(
 export function denLandingDay(
   selectedIso: string,
   lessonDates: ReadonlySet<string>,
-  todayIso: string
+  todayIso: string,
+  alsoShow: ReadonlySet<string> = NONE
 ): string {
-  const days = weekDays(selectedIso, lessonDates, todayIso).map(toIso);
+  const days = weekDays(selectedIso, lessonDates, todayIso, alsoShow).map(toIso);
   if (days.includes(todayIso)) return todayIso;
   return days.find((iso) => lessonDates.has(toCompact(iso))) ?? days[0] ?? selectedIso;
 }

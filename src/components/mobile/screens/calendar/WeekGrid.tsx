@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import type { BlockLesson } from '../../../../types/calendarTypes';
 import { useAppStore } from '../../../../store/useAppStore';
+import { useEventStartDays } from '../../../../hooks/useEventStartDays';
 import { useTranslation } from '../../../../hooks/useTranslation';
 import { useWideViewport } from '../../../../hooks/ui/useWideViewport';
 import { getCzechHoliday } from '../../../../utils/holidays';
@@ -63,7 +64,8 @@ export function WeekGrid({
   const gridPx = useElementHeight(columnsRef);
 
   const todayIso = toIso(now);
-  const days = weekDays(selectedIso, lessonDates, todayIso).map(toIso);
+  const eventDays = useEventStartDays();
+  const days = weekDays(selectedIso, lessonDates, todayIso, eventDays).map(toIso);
   const weekLessons = lessons.filter((l) => days.some((d) => toCompact(d) === l.date));
   const range = weekHourRange(weekLessons);
   const span = range.end - range.start;
@@ -101,7 +103,7 @@ export function WeekGrid({
     onMove: setOffset,
     onEnd: (steps) => {
       setOffset(null);
-      if (steps !== 0) onSelectDay(stepWeek(selectedIso, steps, lessonDates, todayIso));
+      if (steps !== 0) onSelectDay(stepWeek(selectedIso, steps, lessonDates, todayIso, eventDays));
     },
     onCancel: () => setOffset(null),
   });

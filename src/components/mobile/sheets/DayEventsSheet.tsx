@@ -1,0 +1,56 @@
+import { useState } from 'react';
+import { useAppStore } from '../../../store/useAppStore';
+import { Sheet } from '../primitives/Sheet';
+import { SheetHeader } from '../primitives/SheetHeader';
+import { useTranslation } from '../../../hooks/useTranslation';
+import { useVisibleMapEvents } from '../../../hooks/useVisibleMapEvents';
+import { DayEventsBody } from '../../CampusMap/DayEventsBody';
+import { eventsOnDay, dayEventsTitle } from '../../../utils/dayEvents';
+
+/**
+ * One calendar day's society events (RE-006), opened from the Den strip or a
+ * day's emoji in Týden: the list (emoji, title, time, place), or one event's
+ * card. A bottom sheet over the calendar, on purpose: opening the map instead
+ * would lose the week the student was reading. Dragged down, it closes.
+ *
+ * Opened on one event (the strip's title), it shows that card at once; the
+ * back chevron then leads to the day's list when the day has more than one.
+ */
+export function DayEventsSheet({
+  sheet,
+  onClose,
+}: {
+  sheet: { dayIso: string; eventId?: string };
+  onClose: () => void;
+}) {
+  const { t, language } = useTranslation();
+  const events = eventsOnDay(useVisibleMapEvents(), sheet.dayIso);
+  const [openId, setOpenId] = useState<string | null>(sheet.eventId ?? null);
+  const open = openId ? events.find((e) => e.id === openId) : undefined;
+  const setMobileTab = useAppStore((s) => s.setMobileTab);
+  // A campus venue on the card: leave the calendar for the map, as a lesson's
+  // pin does (useShowLessonOnMap).
+  const showMap = () => {
+    onClose();
+    setMobileTab('map');
+  };
+
+  return (
+    <Sheet size="content" onClose={onClose}>
+      <SheetHeader
+        title={dayEventsTitle(sheet.dayIso, language, t)}
+        onClose={onClose}
+        onBack={open && events.length > 1 ? () => setOpenId(null) : undefined}
+      />
+      <div data-testid="day-events-sheet" className="overflow-y-auto pb-4">
+        <DayEventsBody
+          events={events}
+          dayIso={sheet.dayIso}
+          open={open}
+          onOpen={setOpenId}
+          onShowMap={showMap}
+        />
+      </div>
+    </Sheet>
+  );
+}

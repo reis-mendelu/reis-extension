@@ -582,7 +582,11 @@ export type MobileSheet =
   | { kind: 'libraryBook'; featureId: number; day: string; from: number; to: number }
   | { kind: 'libraryCancel'; eventId: string }
   // A library booking's own drawer (from its calendar block or "Máš rezervováno").
-  | { kind: 'libraryBooking'; eventId: string };
+  | { kind: 'libraryBooking'; eventId: string }
+  // The society events on one day of the calendar (RE-006), over Den or Týden:
+  // the list, or one event's card when `eventId` names it. Never the map: the
+  // week the student was reading stays where it was.
+  | { kind: 'dayEvents'; dayIso: string; eventId?: string };
 
 export type MobileCalendarView = 'day' | 'week';
 
@@ -604,6 +608,9 @@ export interface MobileUiSlice {
   /** Whether the tablet rail is showing. A rail has exactly two states — the
    *  sheet's three detents are a phone answer to a phone problem. */
   mapRailOpen: boolean;
+  /** Phone only: the full-screen events overview over the map (RE-002). The
+   *  phone has no events sheet; an event selected anywhere also shows here. */
+  mapEventsOpen: boolean;
   /** Dev-only forced phone/desktop branch. null = defer to viewport. */
   devPhoneOverride: boolean | null;
   /**
@@ -648,6 +655,7 @@ export interface MobileUiSlice {
   setMapCardReturn: (state: MapSheetState | null) => void;
   setMapRailWidth: (px: number) => void;
   setMapRailOpen: (open: boolean) => void;
+  setMapEventsOpen: (open: boolean) => void;
   setDevPhoneOverride: (value: boolean | null) => void;
 }
 
@@ -682,6 +690,11 @@ export interface MapSlice {
   focusCampus: () => void;
   /** Fly to an arbitrary named coordinate without a real landmark/poi (e.g. the JAK dorm cluster centre). */
   focusPoint: (name: string, coord: [number, number]) => void;
+  /**
+   * Show a whole campus building on the overview, its outline highlighted: an
+   * event held in "Budova Q" with no hall named. `code` is its letter ('Q').
+   */
+  focusBuildingByCode: (code: string) => void;
   loadMapBuilding: (id: number) => Promise<void>;
   /** Geometry for whatever room a room STRING names — resolves, then loads. */
   loadRoomGeometry: (roomName: string) => Promise<void>;

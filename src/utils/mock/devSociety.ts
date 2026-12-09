@@ -32,6 +32,7 @@ function rowFrom(input: PostInput, associationId: string, createdBy: string): Sp
     time: input.time ?? null,
     venue_kind: input.venueKind,
     room_code: input.roomCode ?? null,
+    building_code: input.buildingCode ?? null,
     coord_lng: input.coordLng ?? null,
     coord_lat: input.coordLat ?? null,
     location: input.location ?? null,

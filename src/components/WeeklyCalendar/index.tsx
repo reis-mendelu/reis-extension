@@ -27,12 +27,15 @@ export function WeeklyCalendar({
   countVisit = true,
   onPrevWeek,
   onNextWeek,
+  onShowMap,
 }: {
   initialDate?: Date;
   /** False while the app is still restoring the saved view (AppMain). */
   countVisit?: boolean;
   onPrevWeek?: () => void;
   onNextWeek?: () => void;
+  /** The map view, for a society event's campus venue opened from the header. */
+  onShowMap?: () => void;
 }) {
   // Not until the saved view is restored: useAppLogic boots on 'calendar' and
   // then reads the saved view, so a student who left reIS on Předměty would
@@ -176,6 +179,7 @@ export function WeeklyCalendar({
         todayIndex={todayIndex}
         holidaysByDay={holidaysByDay}
         dayCount={visibleDayCount}
+        onShowMap={onShowMap}
       />
       <div className="flex-1 overflow-hidden">
         <div className="flex h-full">

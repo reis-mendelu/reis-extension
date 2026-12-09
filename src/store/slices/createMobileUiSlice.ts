@@ -41,6 +41,7 @@ export const createMobileUiSlice: AppSlice<MobileUiSlice> = (set, get) => ({
   mapCardReturn: null,
   mapRailWidth: RAIL_PX,
   mapRailOpen: true,
+  mapEventsOpen: false,
   devPhoneOverride: null,
   welcomeSeen: null,
   externalOpening: false,
@@ -138,7 +139,7 @@ export const createMobileUiSlice: AppSlice<MobileUiSlice> = (set, get) => ({
       ...(tab === 'profile' ? {} : { lastNonProfileTab: tab }),
       ...(tab === 'map' ? {} : { routeSuggestion: null }),
       ...(arriving ? { mapSheetState: 'peek', mapCardReturn: null, mapRailOpen: true } : {}),
-      ...(leaving ? { mapSelection: null, venueMenuSection: null } : {}),
+      ...(leaving ? { mapSelection: null, venueMenuSection: null, mapEventsOpen: false } : {}),
     });
     // A file opened from the Subjects tab should be in the calendar's
     // "recently opened" strip by the time the student gets there.
@@ -183,6 +184,7 @@ export const createMobileUiSlice: AppSlice<MobileUiSlice> = (set, get) => ({
   // camera offset that halves it — ever has to re-check.
   setMapRailWidth: (px) => set({ mapRailWidth: clampRailWidth(px, window.innerWidth) }),
   setMapRailOpen: (open) => set({ mapRailOpen: open }),
+  setMapEventsOpen: (open) => set({ mapEventsOpen: open }),
 
   setDevPhoneOverride: (value) => set({ devPhoneOverride: value }),
 });

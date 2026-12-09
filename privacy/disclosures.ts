@@ -179,7 +179,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: "Thirty-five feature counters on the random install id and the school label, one whitelisted label each: twenty-one feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, an IS page sent from a screen reIS could not read, and a school's IS pages sent from Profil) and fourteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase).",
+    what: "Thirty-seven feature counters on the random install id and the school label, one whitelisted label each: twenty-three feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, an IS page sent from a screen reIS could not read, a school's IS pages sent from Profil, and reIS sending the subjects you picked to IS's subject registration) and fourteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase).",
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
@@ -262,13 +262,18 @@ export const FLOWS: Flow[] = [
       ],
       [
         'Store rating asked',
-        "the mobile app asks your phone for its own app-store rating dialog, which it does only after you register for an exam on your first attempt at it, or after you have read files in reIS's reader several times, and only once you have used the app on several different days over more than a week (at most once in 120 days), stored as one row per install per day",
-        'the random install identifier, the school and one fixed label (`store_review_asked_exam`, `store_review_asked_file`). We count that reIS asked, never whether your phone showed the dialog or whether you rated',
+        "the mobile app asks your phone for its own app-store rating dialog, which it does only after you register for an exam on your first attempt at it, or after you have read files in reIS's reader several times (both once you have used the app on several different days over more than a week), or when you open the app after using it on three different days within a week, and in any case at most once in 120 days, stored as one row per install per day",
+        'the random install identifier, the school and one fixed label (`store_review_asked_exam`, `store_review_asked_file`, `store_review_asked_open`). We count that reIS asked, never whether your phone showed the dialog or whether you rated',
       ],
       [
         'Toolbar popup used',
         "you open reIS's toolbar popup in the browser extension, tap its \"Otevřít reIS v IS\", or switch reIS on at a school other than MENDELU by letting it use that school's IS, at most once while reIS's background stays awake; stored as one row per install per day for each label, with a count of how often",
         'the random install identifier, the school the popup is about and one fixed label (`screen_popup`, `popup_open_is`, `school_enabled`). We cannot see which page you were on',
+      ],
+      [
+        'Subjects sent to registration',
+        "reIS sends the subjects you picked to IS's subject registration when your faculty's registration in IS opens (or, if reIS was closed then, when you next open Registrace), once per app session; stored as one row per install per day",
+        'the random install identifier, the school and the fixed `registration_send` label. We never see which subjects, how many, or what IS answered',
       ],
     ],
     stores: {
@@ -338,7 +343,7 @@ export const EXEMPT: Exempt[] = [
       'src/services/spolky/spolkyService.ts',
       'src/api/societyPosts.ts',
     ],
-    why: 'Public society feed reads; writes are by reIS staff or a society login, never a student.',
+    why: 'Public society feed reads (posters are paths in the public event-posters bucket, loaded as plain image GETs from the same project); writes are by reIS staff or a society login, never a student.',
   },
   {
     call: 'societies',
@@ -450,7 +455,15 @@ export const SCHOOL_LISTING_FLOWS: Record<string, string[]> = {
 
 export const PLATFORM_PERMISSIONS = {
   /** Info.plist NS*UsageDescription keys. */
-  ios: ['NSCameraUsageDescription'],
+  ios: [
+    'NSCameraUsageDescription',
+    // "Do kalendáře" on an event card (RE-005): the system's own event editor,
+    // prefilled, saved only when the student confirms it. iOS 17+ needs no
+    // permission for that editor; iOS 15–16 ask for calendar access first.
+    // Nothing is read from the calendar and nothing leaves the phone.
+    'NSCalendarsWriteOnlyAccessUsageDescription',
+    'NSCalendarsUsageDescription',
+  ],
   /**
    * What the merged release manifest requests (app manifest + every Capacitor
    * plugin's, minus tools:node="remove"), without the android.permission. prefix.
@@ -477,5 +490,9 @@ export const PLATFORM_PERMISSIONS = {
     'RECEIVE_BOOT_COMPLETED',
     'WAKE_LOCK',
     'com.android.vending.BILLING',
+    // "Do kalendáře" (RE-005, @capacitor/calendar): the plugin asks for it before
+    // opening the system's event editor. READ_CALENDAR, which the plugin also
+    // declares, is removed in the app manifest: reIS never reads the calendar.
+    'WRITE_CALENDAR',
   ],
 };

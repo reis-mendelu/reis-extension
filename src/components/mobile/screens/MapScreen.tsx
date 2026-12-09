@@ -17,6 +17,7 @@ import type { MapSelection } from '../../../types/campusMap';
 import { FloorSwitcher } from './map/FloorSwitcher';
 import { MapSheet } from './map/MapSheet';
 import { MapRail } from './map/MapRail';
+import { MapEventsButton, MapEventsScreen } from './map/MapEventsScreen';
 import { useWideViewport } from '../../../hooks/ui/useWideViewport';
 import { useMapDwell } from '../../../hooks/useMapDwell';
 
@@ -174,7 +175,17 @@ export function MapScreen() {
           vertical — grab pill, detents, a chevron pointing down — and none of
           it survives being turned on its side; a rail is open or closed and
           sets its own width. They share `MapPanelBody` and nothing else. */}
-      {isRail ? <MapRail /> : <MapSheet />}
+      {isRail ? (
+        <MapRail />
+      ) : (
+        // The phone: the events are a page over the map behind a button, not
+        // the sheet (RE-002). The sheet stays for rooms, pins and the library.
+        <>
+          <MapEventsButton />
+          <MapSheet />
+          <MapEventsScreen />
+        </>
+      )}
     </div>
   );
 }

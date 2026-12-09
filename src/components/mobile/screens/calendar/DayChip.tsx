@@ -1,3 +1,5 @@
+import { CHIP_LABEL_FORMS, type ChipLabelForm } from './useChipLabelForm';
+import { DayChipLine } from './DayChipLine';
 import { getCzechHoliday } from '../../../../utils/holidays';
 import { toIso } from '../../../../utils/mobile/weekDays';
 
@@ -24,6 +26,18 @@ export interface DayChipProps {
   holidayWord?: string;
   /** Týden only: the CSS min-width of the column under this chip. */
   minWidth?: string;
+  /**
+   * Týden with the event row under it: no slot and no bottom padding, so the
+   * row's emoji sit 4–6px under the name (Elijah, 8 Dec 2026).
+   */
+  tight?: boolean;
+  /**
+   * "Mon", "Mo", or "Mo" a size down: the strip measures its labels and picks
+   * the widest that fits (useChipLabelForm). Czech is two letters in all three.
+   */
+  labelForm?: ChipLabelForm;
+  /** Render the unseen copies the strip measures (English only). */
+  measureForms?: boolean;
 }
 
 /** One day of the strip — see DayChips for the row around it. */
@@ -38,6 +52,9 @@ export function DayChip({
   onClick,
   holidayWord,
   minWidth,
+  tight = false,
+  labelForm = 'full',
+  measureForms = false,
 }: DayChipProps) {
   const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(date);
   const label = weekday.charAt(0).toUpperCase() + weekday.slice(1);
@@ -68,7 +85,7 @@ export function DayChip({
       // day even though it's not". Colour now belongs to the today mark
       // alone; the selected day — which the header names as well — is simply
       // the one chip at full strength.
-      className={`flex-1 whitespace-nowrap rounded-full py-2 text-center text-sm transition-colors max-[359px]:text-[11px] ${
+      className={`relative flex min-w-0 flex-1 flex-col items-center whitespace-nowrap rounded-full ${tight ? 'pb-0 pt-2' : 'py-2'} text-center text-sm transition-colors max-[359px]:text-[11px] ${
         isSelected ? 'font-semibold text-base-content' : 'font-medium text-base-content/70'
       }`}
     >
@@ -89,28 +106,33 @@ export function DayChip({
           nothing (`isSelected` undefined) and keeps the fill. A ring is a
           box-shadow, so the circle keeps its size and the row its height;
           `--tone-primary`, not `primary`, because lime on the light theme is
-          under 3:1 for a mark. */}
-      <span
-        className={
-          isToday
-            ? `text-[var(--tone-primary)] ${todayFilled ? 'font-bold' : 'font-semibold'}`
-            : undefined
-        }
-      >
-        {label}
-      </span>{' '}
-      <span
-        data-testid={isToday ? 'day-chip-today' : undefined}
-        className={`inline-flex h-6 items-center justify-center rounded-full tabular-nums max-[359px]:h-5 ${
-          !isToday
-            ? ''
-            : todayFilled
-              ? 'min-w-6 bg-primary px-1 font-bold text-primary-content max-[359px]:min-w-5'
-              : 'min-w-6 px-1 font-semibold text-[var(--tone-primary)] ring-[1.5px] ring-inset ring-[var(--tone-primary)] max-[359px]:min-w-5'
-        }`}
-      >
-        {date.getDate()}
-      </span>
+          under 3:1 for a mark.
+          The name and number are one item of a centred column: in a 31px
+          seventh of a 320pt phone "Út 8" with today's circle is wider than
+          the chip, and a centred line of text overflows to the right only,
+          which put the day 2-3px off its column (Elijah, 8 Dec 2026). A flex
+          item overflows both ways evenly. */}
+      <DayChipLine
+        label={label}
+        day={date.getDate()}
+        isToday={isToday}
+        todayFilled={todayFilled}
+        form={labelForm}
+      />
+      {/* What the strip measures to pick the form (useChipLabelForm): the line
+          in each form, laid out but unseen and out of the flow. */}
+      {measureForms &&
+        CHIP_LABEL_FORMS.map((form) => (
+          <DayChipLine
+            key={form}
+            label={label}
+            day={date.getDate()}
+            isToday={isToday}
+            todayFilled={todayFilled}
+            form={form}
+            measure
+          />
+        ))}
       {/* One dot, three states: a holiday is red, a day with something
           on it is primary, and an empty day carries nothing — absence
           is the clearest way to say "nothing here", and it is the only
@@ -126,7 +148,9 @@ export function DayChip({
         // Týden: the slot is a line of text tall on every chip, so a week
         // with a holiday is not a different height from one without.
         // --tone-error, not error: raw red on the light page is under AA.
-        <span className="mx-auto block h-3 text-[10px] font-medium leading-3 text-[var(--tone-error)]">
+        // 9px and tight below 360pt, as in WeekEventEmojiRow: "holiday" at
+        // 10px is wider than a seventh of a 320pt phone.
+        <span className="mx-auto block h-3 text-[10px] font-medium leading-3 text-[var(--tone-error)] max-[359px]:text-[9px] max-[359px]:tracking-tight">
           {holiday ? holidayWord : null}
         </span>
       ) : showDot && holiday ? (
@@ -139,7 +163,7 @@ export function DayChip({
           data-testid="day-chip-lessons"
           className="mx-auto mt-0.5 block h-1 w-1 rounded-full bg-base-content/40"
         />
-      ) : (
+      ) : tight ? null : (
         // Keeps every chip the same height, so the row does not jitter
         // as the week changes.
         <span className="mx-auto mt-0.5 block h-1 w-1" />
