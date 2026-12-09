@@ -1561,7 +1561,9 @@
       "eventsOn": "Akce · {day}",
       "eventsOnCount": "Akce tento den: {n}",
       "moreEvents": "Další akce: {n}",
-      "noEventsOnDay": "Tento den žádná akce není"
+      "noEventsOnDay": "Tento den žádná akce není",
+      "eventTapHint": "Klepni a uvidíš akci",
+      "eventTapHintClick": "Klikni a uvidíš akci"
     },
     "exams": {
       "title": "Zkoušky",
@@ -2058,7 +2060,7 @@
     "missingCredits": "chybí {count} kr.",
     "wholeLater": "do konce studia, ne nutně teď",
     "wholeNow": "To je tento semestr, takže teď",
-    "coveredBy": "stačí {name}, který máš tento semestr",
+    "coveredBy": "stačí předmět {name}, který máš tento semestr",
     "nothingToAdd": "nic nepřidávej",
     "waitingTitle": "Čeká na odeslání",
     "waitingEmpty": "Zatím nic.",

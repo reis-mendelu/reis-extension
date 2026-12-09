@@ -10,6 +10,8 @@ import { MenuPopoverContent } from './MenuPopoverContent';
 import { HeaderDayEvents } from './HeaderDayEvents';
 import { useVisibleMapEvents } from '../../hooks/useVisibleMapEvents';
 import { eventsOnDay } from '../../utils/dayEvents';
+import { EventTapHint } from '../CampusMap/EventTapHint';
+import { useEventTapHint } from '../CampusMap/useEventTapHint';
 
 // ─── WeeklyCalendarHeader ────────────────────────────────────────────────────
 
@@ -39,6 +41,15 @@ export function WeeklyCalendarHeader({
   // hours below never jump when the student pages to a week with none.
   const visibleEvents = useVisibleMapEvents();
   const showEvents = visibleEvents.length > 0;
+  const colIso = (d: DateInfo | undefined) =>
+    d ? `${d.year}-${d.month.padStart(2, '0')}-${d.day.padStart(2, '0')}` : '';
+  // The one-time bubble (RE-009) points at the week's first day with events.
+  const firstEventIso =
+    weekDates
+      .slice(0, dayCount)
+      .map(colIso)
+      .find((iso) => iso && eventsOnDay(visibleEvents, iso).length > 0) ?? null;
+  const hint = useEventTapHint(firstEventIso);
 
   const locale = language === 'en' ? 'en-GB' : 'cs-CZ';
 
@@ -59,7 +70,7 @@ export function WeeklyCalendarHeader({
 
   return (
     <div
-      className={`relative z-20 flex border-b border-base-300 bg-base-100 flex-shrink-0 ${showEvents ? 'h-[68px]' : 'h-[48px]'}`}
+      className={`relative z-20 flex border-b border-base-300 bg-base-100 flex-shrink-0 ${showEvents ? 'h-[72px]' : 'h-[48px]'}`}
       data-testid="weekly-calendar-header"
     >
       {/* The corner above the hours never holds a day or a lesson, which is
@@ -72,13 +83,25 @@ export function WeeklyCalendarHeader({
         const isToday = index === todayIndex;
         const holiday = holidaysByDay[index];
         // The column's day, 'YYYY-MM-DD'; also the key of its open popover.
-        const colDateKey = dateInfo
-          ? `${dateInfo.year}-${dateInfo.month.padStart(2, '0')}-${dateInfo.day.padStart(2, '0')}`
-          : '';
+        const colDateKey = colIso(dateInfo);
         const colDate = new Date(`${colDateKey}T00:00:00`);
         // The hat goes where SKM serves; S-klub joins inside, as a tab.
         const hasMenu = !holiday && !!dateInfo && menuForDay(menu, colDate).length > 0;
         const isOpen = openDayKey === colDateKey;
+        const dayLabel = (
+          <>
+            <div
+              className={`text-lg font-semibold leading-tight ${holiday ? 'text-[var(--tone-error)]' : isToday ? 'text-current-day' : 'text-base-content'}`}
+            >
+              {dateInfo?.day}
+            </div>
+            <div
+              className={`text-[13px] leading-tight ${holiday ? 'text-error' : 'text-base-content'}`}
+            >
+              {t(`days.${dayKeys[index]}`)}
+            </div>
+          </>
+        );
 
         return (
           <div
@@ -86,26 +109,18 @@ export function WeeklyCalendarHeader({
             className={`flex-1 relative py-1 px-2 text-center border-r border-base-300 last:border-r-0
                                    ${isToday ? 'bg-current-day-header' : ''}`}
           >
-            <div className="flex flex-col items-center justify-center h-full">
-              <div
-                className={`text-lg font-semibold leading-tight ${holiday ? 'text-[var(--tone-error)]' : isToday ? 'text-current-day' : 'text-base-content'}`}
+            {showEvents && dateInfo ? (
+              <HeaderDayEvents
+                dayIso={colDateKey}
+                events={eventsOnDay(visibleEvents, colDateKey)}
+                alignLeft={index <= 1}
+                onShowMap={onShowMap}
               >
-                {dateInfo?.day}
-              </div>
-              <div
-                className={`text-[13px] leading-tight ${holiday ? 'text-error' : 'text-base-content'}`}
-              >
-                {t(`days.${dayKeys[index]}`)}
-              </div>
-              {showEvents && dateInfo && (
-                <HeaderDayEvents
-                  dayIso={colDateKey}
-                  events={eventsOnDay(visibleEvents, colDateKey)}
-                  alignLeft={index <= 1}
-                  onShowMap={onShowMap}
-                />
-              )}
-            </div>
+                {dayLabel}
+              </HeaderDayEvents>
+            ) : (
+              <div className="flex flex-col items-center justify-center h-full">{dayLabel}</div>
+            )}
 
             {/* ChefHat — on every day with menu data */}
             {hasMenu && (
@@ -155,6 +170,9 @@ export function WeeklyCalendarHeader({
           </div>
         );
       })}
+      {hint.show && firstEventIso && (
+        <EventTapHint anchorIso={firstEventIso} pointer="click" onDismiss={hint.dismiss} />
+      )}
     </div>
   );
 }

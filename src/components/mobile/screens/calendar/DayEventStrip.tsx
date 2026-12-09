@@ -18,6 +18,8 @@ import { clock } from '../../../CampusMap/eventWhen';
 export function DayEventStrip({ dayIso }: { dayIso: string }) {
   const { t } = useTranslation();
   const pushSheet = useAppStore((s) => s.pushSheet);
+  // Opening a day's events here teaches what Týden's bubble would (RE-009).
+  const markHintSeen = useAppStore((s) => s.markEventTapHintSeen);
   const events = eventsOnDay(useVisibleMapEvents(), dayIso);
   const first = events[0];
   if (!first) return null;
@@ -30,7 +32,10 @@ export function DayEventStrip({ dayIso }: { dayIso: string }) {
     >
       <button
         type="button"
-        onClick={() => pushSheet({ kind: 'dayEvents', dayIso, eventId: first.id })}
+        onClick={() => {
+          markHintSeen();
+          pushSheet({ kind: 'dayEvents', dayIso, eventId: first.id });
+        }}
         className="flex min-h-11 min-w-0 flex-1 items-center gap-2 px-3 py-2 text-left"
       >
         <img src={eventEmojiSrc(first)} alt="" className="h-5 w-5 flex-shrink-0" />
@@ -48,7 +53,10 @@ export function DayEventStrip({ dayIso }: { dayIso: string }) {
         <button
           type="button"
           data-testid="day-event-strip-more"
-          onClick={() => pushSheet({ kind: 'dayEvents', dayIso })}
+          onClick={() => {
+            markHintSeen();
+            pushSheet({ kind: 'dayEvents', dayIso });
+          }}
           aria-label={t('mobile.calendar.moreEvents', { n: more })}
           className="flex min-h-11 flex-shrink-0 items-center px-3 text-sm font-bold text-[var(--tone-primary)]"
         >

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { CHIP_LABEL_FORMS, type ChipLabelForm } from './useChipLabelForm';
 import { DayChipLine } from './DayChipLine';
 import { getCzechHoliday } from '../../../../utils/holidays';
@@ -16,8 +17,16 @@ export interface DayChipProps {
   hasLessons: boolean;
   /** The lesson/holiday dot. Off in the week view, where the grid says it. */
   showDot: boolean;
-  /** Selects the day in Den; in Týden it opens the day in Den. Absent = a label. */
+  /**
+   * Selects the day in Den; in Týden it opens the day's events (RE-009).
+   * Absent = a label, with no press: a Týden day without events.
+   */
   onClick?: () => void;
+  /**
+   * Týden with event rows: the day's pill or holiday word, inside the chip, so
+   * the name, the date and the emoji are one control (WeekDaySlot).
+   */
+  below?: ReactNode;
   /**
    * Týden only: the word under a holiday ("svátek"). Its column in the grid is
    * washed red and empty, and that alone did not say why — Dominik on the
@@ -55,6 +64,7 @@ export function DayChip({
   tight = false,
   labelForm = 'full',
   measureForms = false,
+  below,
 }: DayChipProps) {
   const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(date);
   const label = weekday.charAt(0).toUpperCase() + weekday.slice(1);
@@ -85,7 +95,7 @@ export function DayChip({
       // day even though it's not". Colour now belongs to the today mark
       // alone; the selected day — which the header names as well — is simply
       // the one chip at full strength.
-      className={`relative flex min-w-0 flex-1 flex-col items-center whitespace-nowrap rounded-full ${tight ? 'pb-0 pt-2' : 'py-2'} text-center text-sm transition-colors max-[359px]:text-[11px] ${
+      className={`group relative flex min-w-0 flex-1 flex-col items-center whitespace-nowrap rounded-full ${tight ? 'pb-0 pt-2' : 'py-2'} text-center text-sm transition-colors max-[359px]:text-[11px] ${
         isSelected ? 'font-semibold text-base-content' : 'font-medium text-base-content/70'
       }`}
     >
@@ -148,7 +158,7 @@ export function DayChip({
         // Týden: the slot is a line of text tall on every chip, so a week
         // with a holiday is not a different height from one without.
         // --tone-error, not error: raw red on the light page is under AA.
-        // 9px and tight below 360pt, as in WeekEventEmojiRow: "holiday" at
+        // 9px and tight below 360pt, as in WeekDaySlot: "holiday" at
         // 10px is wider than a seventh of a 320pt phone.
         <span className="mx-auto block h-3 text-[10px] font-medium leading-3 text-[var(--tone-error)] max-[359px]:text-[9px] max-[359px]:tracking-tight">
           {holiday ? holidayWord : null}
@@ -163,7 +173,9 @@ export function DayChip({
           data-testid="day-chip-lessons"
           className="mx-auto mt-0.5 block h-1 w-1 rounded-full bg-base-content/40"
         />
-      ) : tight ? null : (
+      ) : tight ? (
+        below
+      ) : (
         // Keeps every chip the same height, so the row does not jitter
         // as the week changes.
         <span className="mx-auto mt-0.5 block h-1 w-1" />

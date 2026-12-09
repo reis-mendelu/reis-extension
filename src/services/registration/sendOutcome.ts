@@ -1,5 +1,6 @@
 import type { RegistrationPage } from '../../api/registration/types';
 import type {
+  RegistrationSendState,
   RegistrationState,
   RegPick,
   RegRefused,
@@ -60,4 +61,11 @@ export function sendOutcome(
         }
       : {}),
   };
+}
+
+/** A pick added or removed is no longer "left unsent": it may fire again. */
+export function dropUnsent(send: RegistrationSendState, code: string): RegistrationSendState {
+  const unsent = send.unsent.filter((c) => c !== code);
+  const phase = send.phase === 'unsent' && unsent.length === 0 ? 'idle' : send.phase;
+  return { ...send, unsent, phase };
 }
