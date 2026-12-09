@@ -2096,8 +2096,8 @@
     "sendsAt": "Sends {date} at {time}",
     "sendsIn": "in {countdown} · keep reIS open at {time}",
     "lastMinutes": "Sending in {countdown}",
-    "screenOn": "We keep the screen on. Keep reIS open: closed, it sends your picks only when you open it again, and you lose your place in the queue.",
-    "screenOnManual": "Keep the screen on and reIS open: closed, it sends your picks only when you open it again, and you lose your place in the queue.",
+    "screenOn": "We keep the screen on. Keep reIS open: closed, it sends nothing until you open it again.",
+    "screenOnManual": "Keep the screen on and reIS open: closed, it sends nothing until you open it again.",
     "openNow": "Registration is open",
     "openNowHint": "Whatever you add is sent right away.",
     "sending": "Sending… try {attempt}",
@@ -2147,14 +2147,11 @@
     "countCredits": "{count} · {credits} cr.",
     "barCredits": "{count} credits this semester",
     "barAllSet": "Nothing missing",
-    "barMissingOne": "{count} group still missing",
-    "barMissingFew": "{count} groups still missing",
-    "barMissingOther": "{count} groups still missing",
     "add": "Add",
     "addSubjects": "Add subjects",
     "removeTitle": "Remove {name}?",
-    "removeBody": "You lose place #{rank} in the queue; adding it again puts you at the end.",
-    "removeBodyNoRank": "Adding it again puts you at the end of the queue.",
+    "removeBody": "You lose place #{rank} in the queue. Add it again and IS places you in the queue anew.",
+    "removeBodyNoRank": "Add it again and IS places you in the queue anew.",
     "keep": "Keep",
     "removeFailed": "Could not remove it. Try in IS.",
     "addTitle": "Add subjects",
@@ -2217,6 +2214,12 @@
       "otherSport": "Pick another sport",
       "otherSubject": "Pick another subject",
       "prefill": "Dobrý den, prosím o zápis do předmětu {name}, kapacita je už plná. Děkuji."
-    }
+    },
+    "prereqInProgress": "Met once you pass {name} (you're taking it now).",
+    "barMissingNamed": "Still missing: {groups}",
+    "amountSubjectsOne": "{count} subject",
+    "amountSubjectsFew": "{count} subjects",
+    "amountSubjectsOther": "{count} subjects",
+    "amountCredits": "{count} cr."
   }
 }

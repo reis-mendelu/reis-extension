@@ -35,7 +35,14 @@ const line = 'flex w-full items-start gap-1.5 text-sm text-base-content';
  * button is for the limit case only (decision 1): IS says an unmet prerequisite
  * is no reason, so any other reason is shown in IS's words.
  */
-export function ArchExemptionNote({ row }: { row: ShownArchRow }) {
+export function ArchExemptionNote({
+  row,
+  prereq = null,
+}: {
+  row: ShownArchRow;
+  /** A prerequisite the student is taking now (usePrereqInProgress): a calm line. */
+  prereq?: string | null;
+}) {
   const { t } = useTranslation();
   const open = useAppStore((s) => s.openExemption);
   const openAdd = useAppStore((s) => s.openRegistrationAdd);
@@ -84,6 +91,12 @@ export function ArchExemptionNote({ row }: { row: ShownArchRow }) {
     return <p className={line}>{t('registration.isReason', { reason: ex.label })}</p>;
 
   if (row.met !== false) return null;
+  if (prereq)
+    return (
+      <p className="w-full text-sm text-base-content/70">
+        {t('registration.prereqInProgress', { name: prereq })}
+      </p>
+    );
   if (!isOverLimit(row, row.limit, row.rank))
     return (
       <p className={line}>

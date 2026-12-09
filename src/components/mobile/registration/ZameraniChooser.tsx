@@ -8,10 +8,12 @@ interface Props {
   picks: Set<string>;
   minimum: number;
   onToggle: (normalizedName: string) => void;
+  /** Reopened with Změnit: a Hotovo closes it again, once the minimum is met. */
+  onDone?: () => void;
 }
 
 /** Mockup 2a: pick the zaměření first, inside the group, with IS's description. */
-export function ZameraniChooser({ zameranis, picks, minimum, onToggle }: Props) {
+export function ZameraniChooser({ zameranis, picks, minimum, onToggle, onDone }: Props) {
   const { t } = useTranslation();
   const picked = zameranis.filter((z) => picks.has(normalizeZameraniName(z.name))).length;
   return (
@@ -59,6 +61,16 @@ export function ZameraniChooser({ zameranis, picks, minimum, onToggle }: Props) 
           </button>
         );
       })}
+      {onDone && (
+        <button
+          type="button"
+          onClick={onDone}
+          disabled={picked < minimum}
+          className="btn btn-outline btn-sm min-h-11 self-end px-6"
+        >
+          {t('registration.done')}
+        </button>
+      )}
     </div>
   );
 }

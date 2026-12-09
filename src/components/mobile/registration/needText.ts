@@ -1,4 +1,5 @@
 import type { GroupNeed } from '../../../services/registration/requirements';
+import { pluralSuffix } from '../../../utils/plural';
 
 /** The group's name on screen. */
 export function groupLabel(
@@ -35,4 +36,28 @@ export function needSubline(
   }
   if (need.tone === null && need.group.kind === 'optional') return t('registration.optionalNone');
   return null;
+}
+
+/**
+ * The bottom bar's line while something is missing: one group by name with what
+ * it lacks ("Ještě chybí: Povinně volitelné (1 předmět)"), several by name only.
+ */
+export function barMissing(
+  missing: GroupNeed[],
+  t: (k: string, p?: Record<string, string | number>) => string,
+  language: string
+): string {
+  const one = missing.length === 1 ? missing[0] : undefined;
+  if (one) {
+    const amount =
+      one.unit === 'credits'
+        ? t('registration.amountCredits', { count: one.missing })
+        : t(`registration.amountSubjects${pluralSuffix(language, one.missing)}`, {
+            count: one.missing,
+          });
+    return t('registration.barMissingNamed', { groups: `${groupLabel(one, t)} (${amount})` });
+  }
+  return t('registration.barMissingNamed', {
+    groups: missing.map((n) => groupLabel(n, t)).join(', '),
+  });
 }
