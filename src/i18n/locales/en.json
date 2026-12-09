@@ -1368,6 +1368,7 @@
       "signalSchoolEnabled": "reIS switched on for another school from the school picker",
       "signalPageSent": "IS page reIS cannot read sent to reIS",
       "signalSchoolPagesSent": "Every page reIS reads at the school sent",
+      "signalRegistrationSend": "Picked subjects sent to IS registration",
       "signalShare": "{pct}% of daily installs",
       "signalShareHint": "An average day over 30 days: of the installs that opened reIS that day, how many also opened this. The calendar is the phone’s start screen, so it is near 100% there.",
       "signalInstalls": "installs",
