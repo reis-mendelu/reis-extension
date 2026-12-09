@@ -27,6 +27,7 @@ const PHONE_ONLY = [
   'components/mobile/registration/RegistrationNeedsCard.tsx',
   'components/mobile/registration/RegistrationRow.tsx',
   'components/mobile/registration/RegistrationRows.tsx',
+  'components/mobile/registration/RegistrationSearch.tsx',
   'components/mobile/registration/RegistrationSheet.tsx',
   'components/mobile/registration/RegistrationSubjectRow.tsx',
   'components/mobile/registration/RemoveArchSheet.tsx',
@@ -48,8 +49,8 @@ const PHONE_ONLY = [
 /**
  * Touched by registration work but not phone-only, named so the tree-parity
  * hook sees the decision: SheetHost is the phone's screen host (it renders the
- * two Registrace screens), and requirements.ts, poolGroups.ts, subPlan.ts and prereqInProgress.ts
- * are shared logic the extension will reuse when its Registrace lands.
+ * two Registrace screens), and requirements.ts, poolGroups.ts, subPlan.ts, prereqInProgress.ts and
+ * homeFaculty.ts are shared logic the extension will reuse when its Registrace lands.
  */
 const ALSO_PHONE_REGISTRATION = [
   'components/mobile/sheets/SheetHost.tsx',
@@ -57,6 +58,7 @@ const ALSO_PHONE_REGISTRATION = [
   'services/registration/poolGroups.ts',
   'services/registration/subPlan.ts',
   'services/registration/prereqInProgress.ts',
+  'services/registration/homeFaculty.ts',
 ];
 
 function walk(dir: string, out: string[] = []): string[] {

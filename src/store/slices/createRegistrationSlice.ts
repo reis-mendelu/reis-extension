@@ -102,6 +102,8 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
     openRegistrationAdd: () => {
       get().pushSheet({ kind: 'registrationAdd' });
+      // Its search field opens empty, so the hits of an earlier visit go too.
+      patch({ searchQuery: '', searchResults: null, searchLoading: false });
       void get().loadSportCreditOptOut();
       if (!get().registration.plan) void get().loadRegistrationPlan();
     },
@@ -132,8 +134,11 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
     searchRegistrationSubjects: async (text) => {
       const query = text.trim();
+      // Under two letters is no query: the hits go, and a late answer for an
+      // earlier one no longer matches searchQuery, so it is dropped.
+      if (query.length < 2)
+        return patch({ searchQuery: '', searchResults: null, searchLoading: false });
       patch({ searchQuery: query });
-      if (query.length < 2) return patch({ searchResults: null });
       patch({ searchLoading: true });
       try {
         const { results } = await get().registrationIo.search(ctx(), query);

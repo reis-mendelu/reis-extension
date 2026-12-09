@@ -1,14 +1,11 @@
-import { useState } from 'react';
-import { Search } from 'lucide-react';
 import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
 import { useTranslation } from '../../../hooks/useTranslation';
-import { useAppStore } from '../../../store/useAppStore';
 import { barMissing } from './needText';
 import { useRegistrationView } from './useRegistrationView';
 import { useZameraniFilter } from './useZameraniFilter';
 import { RegistrationGroupCard } from './RegistrationGroupCard';
-import { RegistrationSubjectRow } from './RegistrationSubjectRow';
+import { RegistrationSearch } from './RegistrationSearch';
 import { PlanNotes } from './PlanNotes';
 import { SportCard } from './sport/SportCard';
 
@@ -21,8 +18,6 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
   const { t, language } = useTranslation();
   const view = useRegistrationView();
   const zam = useZameraniFilter();
-  const search = useAppStore((s) => s.searchRegistrationSubjects);
-  const [query, setQuery] = useState('');
   const { r } = view;
   const missing = view.missing.length;
   // The comment's rule goes in the semester's elective card (mockup 7d), else above them all.
@@ -43,42 +38,7 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
         />
         <div className="flex-1 overflow-y-auto">
           <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pb-32 pt-2">
-            <form
-              role="search"
-              onSubmit={(e) => {
-                e.preventDefault();
-                void search(query);
-              }}
-              className="flex flex-shrink-0 items-center gap-2 rounded-2xl border border-base-300 bg-base-100 px-3"
-            >
-              <Search size={16} className="text-base-content/60" aria-hidden />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t('registration.searchPlaceholder')}
-                aria-label={t('registration.searchPlaceholder')}
-                className="min-h-11 flex-1 bg-transparent text-base text-base-content outline-none"
-              />
-            </form>
-            {r.searchQuery && (
-              <section className="flex-shrink-0 overflow-hidden rounded-2xl border border-base-300 bg-base-100">
-                {r.searchLoading && (
-                  <div className="px-4 py-3 text-sm text-base-content/70">
-                    {t('registration.searching')}
-                  </div>
-                )}
-                {!r.searchLoading && r.searchResults?.length === 0 && (
-                  <div className="px-4 py-3 text-sm text-base-content/70">
-                    {t('registration.searchEmpty')}
-                  </div>
-                )}
-                {!r.searchLoading &&
-                  r.searchResults?.map((s, i) => (
-                    <RegistrationSubjectRow key={s.addValue} subject={s} first={i === 0} />
-                  ))}
-              </section>
-            )}
+            <RegistrationSearch />
             {!view.needs && (
               <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-3 text-sm text-base-content/70">
                 {r.planLoading ? t('registration.needsLoading') : t('registration.needsFailed')}
