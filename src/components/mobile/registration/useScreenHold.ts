@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { holdScreenAwake, isScreenKeptOn } from '../../../mobile/screenAwake';
+import { holdScreenAwake, isScreenKeptOn, onScreenKeptChange } from '../../../mobile/screenAwake';
 import { shouldHoldScreen, type HoldInput } from './screenHold';
 
 /**
  * Keeps the screen on while Registrace is open and `shouldHoldScreen` says so,
  * through the ScreenAwake plugin (native) or its Wake Lock fallback. Returns
- * whether the screen really is kept on (the hold took), for the banner's note:
- * false while the request is pending or refused, so the banner asks the
- * student to keep it on.
+ * whether the screen really is kept on now, for the banner's note: false while
+ * the request is pending or refused, or after the browser took the lock back,
+ * so the banner asks the student to keep it on.
  */
 export function useScreenHold(input: HoldInput): boolean {
   const [holding, setHolding] = useState(false);
@@ -19,6 +19,7 @@ export function useScreenHold(input: HoldInput): boolean {
     if (!active) return;
     let release: (() => Promise<void>) | null = null;
     let alive = true;
+    const stop = onScreenKeptChange(() => setKept(isScreenKeptOn()));
     void holdScreenAwake().then((r) => {
       if (!alive) return void r();
       release = r;
@@ -26,6 +27,7 @@ export function useScreenHold(input: HoldInput): boolean {
     });
     return () => {
       alive = false;
+      stop();
       setKept(false);
       void release?.();
     };

@@ -38,6 +38,17 @@ let sentinel: WakeLockSentinel | null = null;
 /** Every change runs after the previous one, so a slow answer cannot reorder them. */
 let queue: Promise<void> = Promise.resolve();
 let listening = false;
+/** Who wants to know when the screen stops or starts being kept on. */
+const keptListeners = new Set<() => void>();
+let lastKept = false;
+
+/** Tells the listeners, once per real change of isScreenKeptOn(). */
+function publish(): void {
+  const now = isScreenKeptOn();
+  if (now === lastKept) return;
+  lastKept = now;
+  keptListeners.forEach((l) => l());
+}
 
 function wakeLockApi(): WakeLock | undefined {
   return typeof navigator === 'undefined' ? undefined : navigator.wakeLock;
@@ -69,6 +80,7 @@ async function applyWeb(): Promise<void> {
     const granted = await api.request('screen');
     granted.addEventListener('release', () => {
       if (sentinel === granted) sentinel = null;
+      publish();
     });
     sentinel = granted;
   } catch {
@@ -82,7 +94,8 @@ function apply(): Promise<void> {
   // release: holdScreenAwake promises never to reject.
   queue = queue
     .then(() => (Capacitor.isNativePlatform() ? applyNative() : applyWeb()))
-    .catch((e) => logError('screenAwake.apply', e));
+    .catch((e) => logError('screenAwake.apply', e))
+    .then(publish);
   return queue;
 }
 
@@ -122,10 +135,22 @@ export function isScreenKeptOn(): boolean {
   return Capacitor.isNativePlatform() ? nativeOn : sentinel !== null;
 }
 
+/**
+ * Calls `listener` whenever isScreenKeptOn() changes: the lock granted, taken
+ * back by the browser (a hidden page), granted again or refused. Returns the
+ * unsubscribe.
+ */
+export function onScreenKeptChange(listener: () => void): () => void {
+  keptListeners.add(listener);
+  return () => keptListeners.delete(listener);
+}
+
 /** Test-only. Never call from app code. */
 export function __resetScreenAwakeForTests(): void {
   holds = 0;
   nativeOn = false;
   sentinel = null;
   queue = Promise.resolve();
+  lastKept = false;
+  keptListeners.clear();
 }

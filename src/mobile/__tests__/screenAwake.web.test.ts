@@ -13,7 +13,7 @@ vi.mock('@capacitor/core', () => ({
   Capacitor: { isNativePlatform: () => native },
 }));
 
-const { holdScreenAwake, isScreenKeptOn, __resetScreenAwakeForTests } =
+const { holdScreenAwake, isScreenKeptOn, onScreenKeptChange, __resetScreenAwakeForTests } =
   await import('../screenAwake');
 
 beforeEach(() => {
@@ -54,6 +54,31 @@ describe('holdScreenAwake on web and in the extension', () => {
     expect(isScreenKeptOn()).toBe(true);
     await granted();
     expect(isScreenKeptOn()).toBe(false);
+  });
+
+  it('tells listeners when the browser takes the lock back and when it is granted again', async () => {
+    const first = fakeSentinel();
+    const request = vi.fn(async () => first);
+    setWakeLock({ request });
+    const seen: boolean[] = [];
+    const stop = onScreenKeptChange(() => seen.push(isScreenKeptOn()));
+    const release = await holdScreenAwake();
+    expect(seen).toEqual([true]);
+    setVisibility('hidden');
+    await settle();
+    expect(seen).toEqual([true, false]);
+    request.mockRejectedValueOnce(new Error('NotAllowedError'));
+    setVisibility('visible');
+    await settle();
+    expect(seen).toEqual([true, false]);
+    request.mockResolvedValueOnce(fakeSentinel());
+    setVisibility('hidden');
+    setVisibility('visible');
+    await settle();
+    expect(seen).toEqual([true, false, true]);
+    stop();
+    await release();
+    expect(seen).toEqual([true, false, true]);
   });
 
   it('counts holds on web too', async () => {
