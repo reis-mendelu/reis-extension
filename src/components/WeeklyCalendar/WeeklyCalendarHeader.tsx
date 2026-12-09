@@ -24,6 +24,8 @@ interface WeeklyCalendarHeaderProps {
   dayCount: number;
   /** Switches the extension to its map view (AppMain). */
   onShowMap?: () => void;
+  /** The lesson bubble comes first: the event one waits for it (useEventTapHint). */
+  eventHintWaits?: boolean;
 }
 
 export function WeeklyCalendarHeader({
@@ -32,6 +34,7 @@ export function WeeklyCalendarHeader({
   holidaysByDay,
   dayCount,
   onShowMap,
+  eventHintWaits = false,
 }: WeeklyCalendarHeaderProps) {
   const { t, language } = useTranslation();
   const dayKeys = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
@@ -45,7 +48,7 @@ export function WeeklyCalendarHeader({
   const colIso = (d: DateInfo | undefined) => (d ? dateInfoIso(d) : '');
   // The one-time bubble (RE-009) points at the week's first day with events.
   const firstEventIso = useFirstEventDay(weekDates.slice(0, dayCount).map(dateInfoIso));
-  const hint = useEventTapHint(firstEventIso);
+  const hint = useEventTapHint(firstEventIso, eventHintWaits);
 
   const locale = language === 'en' ? 'en-GB' : 'cs-CZ';
 

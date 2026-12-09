@@ -87,4 +87,27 @@ describe('extension week: the one-time lesson bubble', () => {
     expect(bubble()).toBeNull();
     expect(useAppStore.getState().hintSeen.calendar_event_click).toBe(true);
   });
+
+  it('comes before the event bubble in the header', () => {
+    setUp({ calendar_event_click: false, event_tap: false });
+    useAppStore.setState({
+      mapEvents: [
+        {
+          id: 'pdv',
+          title: 'Pro Dobro Vánoc',
+          date: '2026-12-09',
+          societyId: 'nobody',
+          organizerKey: 'mendelu',
+          kind: 'event',
+          category: 'party',
+          emoji: '1f381',
+        },
+      ],
+    } as never);
+    render(<WeeklyCalendar countVisit={false} />);
+    expect(bubble()).not.toBeNull();
+    expect(screen.queryByTestId('event-tap-hint')).toBeNull();
+    fireEvent.click(bubble()!);
+    expect(screen.getByTestId('event-tap-hint')).toBeTruthy();
+  });
 });

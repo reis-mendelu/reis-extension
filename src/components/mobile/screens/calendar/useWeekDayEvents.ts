@@ -10,6 +10,8 @@ export interface WeekDayEvents {
   first: string | null;
   /** A day with events opens them; a day without has no action at all. */
   openOf: (iso: string) => (() => void) | undefined;
+  /** The lesson bubble is still to come; the event one waits for it. */
+  eventHintWaits?: boolean;
 }
 
 /**

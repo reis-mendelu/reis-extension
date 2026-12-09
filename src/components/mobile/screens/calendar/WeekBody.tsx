@@ -62,17 +62,17 @@ export function WeekBody({
   const columnMinWidths = weekColumnMinWidths(lessons, days, todayIso);
   // Society events under each day's name (RE-006, m6), the day a control that
   // opens them (RE-009).
-  const week = useWeekDayEvents(days);
-  // The one-time lesson bubble (RE-009 variant A), after the event one.
+  // The one-time lesson bubble (RE-009 variant A) comes first; the events'
+  // bubble waits for it (Dominik: a seminar matters more than a party).
   const lessonHint = useLessonTapHint(
     hintLessons(
       days.map((iso) => lessons.filter((l) => l.date === toCompact(iso))),
       days.indexOf(todayIso),
       days.length,
       now
-    ),
-    week.first
+    )
   );
+  const week = { ...useWeekDayEvents(days), eventHintWaits: lessonHint.pending };
   // How many installs use Týden at all — Tonda's "people pick a view once and
   // never switch", answered with a number (decision 15). A write, not a
   // fetch: the counter latches once per session, the database once a day.

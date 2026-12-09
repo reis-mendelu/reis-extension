@@ -42,7 +42,7 @@ export function WeekDaySlot({ iso, events }: { iso: string; events: MapEvent[] }
 
 /** The one-time bubble under the week's first event day (EventTapHint). */
 export function WeekEventHint({ week }: { week: WeekDayEvents }) {
-  const { show, dismiss } = useEventTapHint(week.first);
+  const { show, dismiss } = useEventTapHint(week.first, week.eventHintWaits);
   if (!show || !week.first) return null;
   return <EventTapHint anchorIso={week.first} pointer="tap" onDismiss={dismiss} />;
 }
