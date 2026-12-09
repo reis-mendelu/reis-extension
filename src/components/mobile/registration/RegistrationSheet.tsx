@@ -3,7 +3,7 @@ import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
-import { pluralSuffix } from '../../../utils/plural';
+import { barMissing } from './needText';
 import type { ArchRow } from '../../../api/registration/types';
 import { useRegistrationView } from './useRegistrationView';
 import { RegistrationBanner } from './RegistrationBanner';
@@ -70,13 +70,11 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
         <div className="border-t border-base-content/10 bg-base-100 px-4 pb-[calc(0.75rem_+_var(--safe-bottom,0px))] pt-3">
           <div className="mx-auto flex max-w-2xl items-center gap-3">
             <div className="min-w-0 flex-1">
-              <div className="text-sm font-semibold text-base-content">
+              <div className="line-clamp-2 text-sm font-semibold text-base-content">
                 {!view.needs
                   ? t(r.planLoading ? 'registration.needsLoading' : 'registration.needsFailed')
                   : missing > 0
-                    ? t(`registration.barMissing${pluralSuffix(language, missing)}`, {
-                        count: missing,
-                      })
+                    ? barMissing(view.missing, t, language)
                     : t('registration.barAllSet')}
               </div>
               <div className="text-xs text-base-content/70">

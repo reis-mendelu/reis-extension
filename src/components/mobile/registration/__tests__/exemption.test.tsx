@@ -58,6 +58,16 @@ describe('the žádost on a red arch row (10a, 10c)', () => {
     expect(screen.queryByRole('button', { name: 'Požádat o výjimku' })).toBeNull();
   });
 
+  it('a prerequisite the student takes now: one calm line, no IS words, no button', () => {
+    const row = { ...PLA, reasons: ['Nesplněné prerekvizity: EBC-VWA.'] };
+    render(<ArchExemptionNote row={row} prereq="Vývoj webových aplikací" />);
+    expect(
+      screen.getByText('Splníš, až uděláš Vývoj webových aplikací (máš ho teď).')
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/^IS:/)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Požádat o výjimku' })).toBeNull();
+  });
+
   it('over its limit with no numbers in IS: still the way out', () => {
     render(<ArchExemptionNote row={{ ...PLA, limit: null, rank: null }} />);
     expect(

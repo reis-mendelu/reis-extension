@@ -171,7 +171,7 @@ when the screen closes. A new native plugin next to the others in `native/`.
 `src/components/mobile/registration/useScreenWakeLock.ts`) instead of the plugin: the
 same window (Registrace open, under 15 minutes, or a send under way), re-requested when
 the app comes back to the front, released on close. Where the WebView has no Wake Lock
-the banner says "Nech displej zapnutý a reIS otevřený: zavřený pošle výběr až po dalším otevření a přijdeš o místo v pořadí." and nothing else (worded from the persona walk: "když reIS zavřeš, odešleme…" read as permission to close it). The native plugin is
+the banner says "Nech displej zapnutý a reIS otevřený: zavřený nic nepošle, dokud ho znovu neotevřeš." (since 9 Dec: no copy may say that sending first puts you at the top, see "Pořadí" below) and nothing else (worded from the persona walk: "když reIS zavřeš, odešleme…" read as permission to close it). The native plugin is
 piece 4.
 
 ## Counting and privacy
@@ -270,3 +270,18 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
 
 Component and file names, the store shape, how the sender is scheduled inside the app,
 and how plan groups are matched to zaměření.
+
+## Pořadí is not insert time (first live send, 9 Dec 2026)
+
+reIS sent EBC-AOS, EBC-WAF and EBC-WGD in the first second (Vloženo 09.12.2026 02:45:01),
+and IS ranked Dominik last in all three queues (199/199, 32/32, 32/32). So IS's Pořadí is
+not the insert time alone. No copy says or implies "first = top of the queue". It may say
+that a closed reIS sends nothing, and that removing a row loses its place. It must not say
+that adding again puts you at the end.
+
+EBC-WAF came back "Nesplněn": its prerequisite (Vývoj webových aplikací) is being taken
+this semester. That is normal, so the row is not red. It gets one grey line, "Splníš, až
+uděláš X (máš ho teď).", when every IS reason names a subject the Studijní plán shows as
+enrolled and not yet passed (`prereqInProgress`). Otherwise IS's reason stays red. Přidat
+gives no warning before the pick: the plan view carries no prerequisites, and Dominik does
+not want a warning that scares students off a normal pick.
