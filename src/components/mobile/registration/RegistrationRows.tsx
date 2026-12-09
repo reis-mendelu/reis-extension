@@ -3,6 +3,7 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { registrationUrl } from '../../../api/registration/registration';
 import type { ArchRow } from '../../../api/registration/types';
+import { ArchExemptionNote, ExemptionChip, exemptionChip } from './ArchExemptionNote';
 
 const card = 'overflow-hidden rounded-2xl border border-base-300 bg-base-100';
 const rowCls = (i: number) =>
@@ -130,8 +131,15 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
         )}
         {arch.map((a, i) => {
           const over = a.limit !== null && a.rank !== null && a.rank > a.limit;
+          // IS's red row and the žádost o výjimku (mockup 10a, 10c).
+          const red = a.met === false;
+          const chip = exemptionChip(a) !== null;
           return (
-            <div key={a.code} className={`${rowCls(i)} flex-wrap`}>
+            <div
+              key={a.code}
+              data-testid="registration-arch-row"
+              className={`${rowCls(i)} flex-wrap ${red ? 'bg-error/10' : ''}`}
+            >
               <div className="min-w-0 flex-1">
                 <div className="line-clamp-2 font-medium text-base-content">{a.name}</div>
                 <div className="text-xs text-base-content/70">
@@ -139,10 +147,14 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
                 </div>
                 {(a.rank !== null || a.required) && (
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-base-content/70">
-                    {a.rank !== null && (
-                      <span className="font-semibold text-base-content">
-                        {t('registration.rank', { rank: a.rank })}
-                      </span>
+                    {chip ? (
+                      <ExemptionChip row={a} />
+                    ) : (
+                      a.rank !== null && (
+                        <span className="font-semibold text-base-content">
+                          {t('registration.rank', { rank: a.rank })}
+                        </span>
+                      )
                     )}
                     {a.rank !== null && a.limit !== null && (
                       <span>· {t('registration.limit', { limit: a.limit })}</span>
@@ -166,10 +178,15 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
                   {t('registration.remove')}
                 </button>
               )}
-              {over && a.limit !== null && (
-                <div className="w-full rounded-lg bg-warning/15 px-2 py-1 text-xs text-base-content">
-                  {t('registration.overLimit', { limit: a.limit })}
-                </div>
+              {red || a.exemption ? (
+                <ArchExemptionNote row={a} />
+              ) : (
+                over &&
+                a.limit !== null && (
+                  <div className="w-full rounded-lg bg-warning/15 px-2 py-1 text-xs text-base-content">
+                    {t('registration.overLimit', { limit: a.limit })}
+                  </div>
+                )
               )}
             </div>
           );

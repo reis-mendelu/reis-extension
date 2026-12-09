@@ -2099,6 +2099,30 @@
     "zameraniPicked": "{picked} of {min} picked. The choice stays in reIS, nothing goes to IS. It also applies in the study plan.",
     "yourZamerani": "Your specialisations: {names}",
     "change": "Change",
-    "done": "Done"
+    "done": "Done",
+    "exemption": {
+      "overLimit": "Full: the limit is {limit} and you are {rank}. You move up when someone leaves, or ask for an exception.",
+      "request": "Ask for an exception",
+      "sheetTitle": "Ask for an exception: {name}",
+      "bodyGarant": "The subject's guarantor ({garant}) gets the request by e-mail. Only necessary cases are approved.",
+      "body": "The subject's guarantor gets the request by e-mail. Only necessary cases are approved.",
+      "reasonLabel": "Why you need it",
+      "cancel": "Cancel",
+      "send": "Send request",
+      "sending": "Sending…",
+      "loading": "Loading the request from IS…",
+      "unavailable": "IS does not offer a request right now. Try it in IS.",
+      "failed": "The request could not be sent. Try again.",
+      "notConfirmed": "IS did not accept the request: {message}",
+      "notConfirmedNoMessage": "IS did not confirm the request. Check it in IS.",
+      "chipWaiting": "request pending",
+      "chipApproved": "exception approved",
+      "chipRejected": "rejected",
+      "waiting": "Sent on {date}. The guarantor answers by e-mail; you will see the result here.",
+      "waitingNoDate": "Sent. The guarantor answers by e-mail; you will see the result here.",
+      "rejected": "The guarantor rejected the request. Remove it and pick another.",
+      "otherSport": "Pick another sport",
+      "otherSubject": "Pick another subject"
+    }
   }
 }

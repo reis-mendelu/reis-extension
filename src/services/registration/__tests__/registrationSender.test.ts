@@ -45,6 +45,9 @@ const row = (code: string): ArchRow => ({
   limit: null,
   rank: 1,
   rowId: code,
+  met: true,
+  reasons: [],
+  exemption: null,
 });
 const page = (arch: string[], windows: RegWindow[] = WINDOWS): RegistrationPage => ({
   windows,

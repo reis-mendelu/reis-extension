@@ -77,7 +77,10 @@
         "insertedAt": "05.12.2026 20:54:50",
         "limit": null,
         "rank": 82,
-        "rowId": null
+        "rowId": null,
+        "met": true,
+        "reasons": [],
+        "exemption": null
       },
       {
         "code": "LEZ",
@@ -89,7 +92,10 @@
         "insertedAt": "07.12.2026 00:00:23",
         "limit": 66,
         "rank": 1,
-        "rowId": "3255972"
+        "rowId": "3255972",
+        "met": true,
+        "reasons": [],
+        "exemption": null
       },
       {
         "code": "EBC-ST",
@@ -101,7 +107,10 @@
         "insertedAt": "05.12.2026 20:54:50",
         "limit": null,
         "rank": 234,
-        "rowId": null
+        "rowId": null,
+        "met": true,
+        "reasons": [],
+        "exemption": null
       }
     ],
     "messages": [],

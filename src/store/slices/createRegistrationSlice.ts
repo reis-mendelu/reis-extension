@@ -8,6 +8,7 @@ import {
 } from '../../services/registration/registrationSender';
 import { defaultRegistrationIo } from './registration/defaultRegistrationIo';
 import { makeReadPage } from './registration/readRegistrationPage';
+import { makeExemptionActions } from './registration/exemptionActions';
 import {
   initialRegistrationState,
   type RegPick,
@@ -63,6 +64,7 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     registration: initialRegistrationState,
     registrationIo: defaultRegistrationIo,
     patchRegistration: patch,
+    ...makeExemptionActions(get, patch),
 
     loadRegistration: async (opts) => {
       await loadPicks();

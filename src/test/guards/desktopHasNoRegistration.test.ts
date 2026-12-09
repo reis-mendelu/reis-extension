@@ -19,6 +19,8 @@ import { describe, expect, it } from 'vitest';
 const SRC = resolve(process.cwd(), 'src');
 
 const PHONE_ONLY = [
+  'components/mobile/registration/ArchExemptionNote.tsx',
+  'components/mobile/registration/ExemptionSheet.tsx',
   'components/mobile/registration/RegistrationAddSheet.tsx',
   'components/mobile/registration/RegistrationBanner.tsx',
   'components/mobile/registration/RegistrationGroupCard.tsx',

@@ -2099,6 +2099,30 @@
     "zameraniPicked": "Vybráno {picked} z {min}. Výběr je jen v reIS, do IS nic nejde. Platí i ve Studijním plánu.",
     "yourZamerani": "Tvá zaměření: {names}",
     "change": "Změnit",
-    "done": "Hotovo"
+    "done": "Hotovo",
+    "exemption": {
+      "overLimit": "Plno: limit je {limit} a jsi {rank}. Posuneš se, když se někdo odhlásí, nebo požádej o výjimku.",
+      "request": "Požádat o výjimku",
+      "sheetTitle": "Požádat o výjimku: {name}",
+      "bodyGarant": "Žádost dostane garant předmětu ({garant}) e-mailem. Schvaluje jen nutné případy.",
+      "body": "Žádost dostane garant předmětu e-mailem. Schvaluje jen nutné případy.",
+      "reasonLabel": "Proč ho potřebuješ",
+      "cancel": "Zrušit",
+      "send": "Odeslat žádost",
+      "sending": "Odesílám…",
+      "loading": "Načítám žádost z IS…",
+      "unavailable": "IS teď žádost nenabízí. Zkus to v IS.",
+      "failed": "Žádost se nepodařilo odeslat. Zkus to znovu.",
+      "notConfirmed": "IS žádost nepřijal: {message}",
+      "notConfirmedNoMessage": "IS žádost nepotvrdil. Zkontroluj ji v IS.",
+      "chipWaiting": "žádost čeká",
+      "chipApproved": "výjimka schválena",
+      "chipRejected": "zamítnuto",
+      "waiting": "Odesláno {date}. Garant odpoví e-mailem, výsledek uvidíš tady.",
+      "waitingNoDate": "Odesláno. Garant odpoví e-mailem, výsledek uvidíš tady.",
+      "rejected": "Garant žádost zamítl. Odeber ho a vyber jiný.",
+      "otherSport": "Vybrat jiný sport",
+      "otherSubject": "Vybrat jiný předmět"
+    }
   }
 }

@@ -2,7 +2,9 @@
 // student cannot get: a red arch row of registrace.pl and the form of
 // zadani_zadosti.pl. Built from real pages of 9 Dec 2026 (__fixtures__/zadost).
 // Columns and tables are found by their header text, never by position. See
-// CLAUDE.md "Parser Rules" before editing. Imports nothing: shared code.
+// CLAUDE.md "Parser Rules" before editing. Shared code: imports only domText.
+
+import { cellText as text, parseHtml as parse } from './domText';
 
 /** What the arch row's Žádost cell says. Read from IS on every load; reIS stores nothing. */
 export type ExemptionState =
@@ -37,19 +39,8 @@ export interface ExemptionForm {
 const STUDENT_PATH = '/auth/student/';
 const LIMIT_REASON = 'Překročen limit přihlášených.';
 
-function text(node: Element | null | undefined): string {
-  return (node?.textContent ?? '')
-    .replace(/\u00a0/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
 function attr(node: Element | null | undefined, name: string): string {
   return (node?.getAttribute(name) ?? '').replace(/\u00a0/g, ' ').trim();
-}
-
-function parse(html: string): Document {
-  return new DOMParser().parseFromString(html, 'text/html');
 }
 
 function headers(table: Element): string[] {
@@ -111,9 +102,8 @@ function reasonsByCode(doc: Document): Map<string, string[]> {
   return out;
 }
 
-/** Each arch row's Stav, IS's reasons and its žádost, from a registrace.pl page. */
-export function parseArchExemptions(html: string): ArchExemption[] {
-  const doc = parse(html);
+/** Each arch row's Stav, IS's reasons and its žádost, from a parsed registrace.pl page. */
+export function archExemptionsOf(doc: Document): ArchExemption[] {
   const table = tableWith(doc, 'Pořadí');
   if (!table) return [];
   const head = headers(table);
@@ -139,6 +129,10 @@ export function parseArchExemptions(html: string): ArchExemption[] {
     });
   }
   return rows;
+}
+
+export function parseArchExemptions(html: string): ArchExemption[] {
+  return archExemptionsOf(parse(html));
 }
 
 /**

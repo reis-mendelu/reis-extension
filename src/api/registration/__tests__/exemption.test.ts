@@ -144,3 +144,24 @@ describe('parseExemptionForm (zadani_zadosti.pl, real page)', () => {
     expect(parseExemptionForm('<html><body></body></html>')).toBeNull();
   });
 });
+
+describe('parseRegistrationPage carries the žádost on each arch row', () => {
+  it('the red row has its Stav, reason and link; a green one has none', async () => {
+    const { parseRegistrationPage } = await import('../parsePage');
+    const arch = parseRegistrationPage(fixture('arch-over-limit.html')).arch ?? [];
+    const pla = arch.find((r) => r.code === 'PLA');
+    expect(pla).toMatchObject({
+      limit: 20,
+      rank: 25,
+      rowId: '900973',
+      met: false,
+      reasons: ['Překročen limit přihlášených.'],
+      exemption: { kind: 'available' },
+    });
+    expect(arch.find((r) => r.code === 'LEZ')).toMatchObject({
+      met: true,
+      reasons: [],
+      exemption: null,
+    });
+  });
+});

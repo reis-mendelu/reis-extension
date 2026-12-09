@@ -9,6 +9,7 @@ import type { RegWindow, RegistrationPage } from '../src/api/registration/types'
 import type { RegPick, RegistrationIo } from '../src/store/slices/registration/registrationTypes';
 import { useAppStore } from '../src/store/useAppStore';
 import { isHarnessEnabled } from '../src/utils/harnessEnabled';
+import { exemptionIo, exemptionPage, seedExemption } from './registrationExemptionSeed';
 
 /**
  * Registrace předmětů on the dev webapp, with no IS at all. The harness always
@@ -17,7 +18,9 @@ import { isHarnessEnabled } from '../src/utils/harnessEnabled';
  * - `before`: PEF opens in two hours, nothing picked;
  * - `waiting`: PEF opens in ten minutes, two subjects waiting;
  * - `result`: open, the send done, one subject refused;
- * - `unsent`: open, the send ran out of time.
+ * - `unsent`: open, the send ran out of time;
+ * - `zadost`, `zadost-sheet`, `zadost-states`: the žádost o výjimku
+ *   (registrationExemptionSeed.ts).
  */
 const MIN = 60_000;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -43,21 +46,24 @@ function withWindows(page: RegistrationPage, startMs: number): RegistrationPage 
 let opensAt = Date.now() + 120 * MIN;
 /** `unsent` holds the send open, so the seeded state is the one on screen. */
 let hangAdds = false;
+/** The žádost states read the arch with PLA over its limit. */
+let archPage: RegistrationPage = base;
 const timed = <T>(value: T) => ({ value, serverDate: null, midpoint: Date.now() });
 
 const fixtureIo: RegistrationIo = {
   studium: async () => '000000',
-  loadPage: async () => timed(withWindows(base, opensAt)),
-  loadPlan: async () => ({ plan, page: withWindows(base, opensAt) }),
+  loadPage: async () => timed(withWindows(archPage, opensAt)),
+  loadPlan: async () => ({ plan, page: withWindows(archPage, opensAt) }),
   search: async () => ({
     results: parseSearchResults(searchHtml),
-    page: withWindows(base, opensAt),
+    page: withWindows(archPage, opensAt),
   }),
   add: async () => {
     if (hangAdds) await new Promise(() => {});
     return withWindows(parseRegistrationPage(addHtml), opensAt);
   },
   remove: async () => withWindows(base, opensAt),
+  ...exemptionIo,
 };
 
 function pick(code: string): RegPick | null {
@@ -79,12 +85,18 @@ async function seed(mode: string): Promise<void> {
   if (mode === 'waiting') opensAt = Date.now() + 10 * MIN;
   if (mode === 'result' || mode === 'unsent') opensAt = Date.now() - 3 * MIN;
   hangAdds = mode === 'unsent';
+  const exemption = mode.startsWith('zadost');
+  if (exemption) {
+    archPage = exemptionPage;
+    opensAt = Date.now() - 3 * MIN;
+  }
   s.patchRegistration({
     picks: mode === 'waiting' || mode === 'unsent' ? two : [],
     picksLoaded: true,
   });
   s.openRegistration();
   await new Promise((r) => setTimeout(r, 800));
+  if (exemption) await seedExemption(mode);
   if (mode === 'result') {
     const page = withWindows(parseRegistrationPage(addHtml), opensAt);
     s.patchRegistration({

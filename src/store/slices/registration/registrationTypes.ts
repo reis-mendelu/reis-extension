@@ -1,5 +1,8 @@
 import type { PlanGroups, RegSubject, RegistrationPage } from '../../../api/registration/types';
 import type { RegistrationContext, Timed } from '../../../api/registration/registration';
+import type { ArchRow } from '../../../api/registration/types';
+import type { ExemptionForm } from '../../../api/registration/exemption';
+import type { ExemptionAnswer } from '../../../api/registration/exemptionWrite';
 
 /** A subject waiting in "Čeká na odeslání". Lives on the device (Claude's call 6). */
 export interface RegPick extends RegSubject {
@@ -41,6 +44,22 @@ export interface RegistrationIo {
   ) => Promise<{ results: RegSubject[]; page: RegistrationPage }>;
   add: (ctx: RegistrationContext, addValues: string[]) => Promise<RegistrationPage>;
   remove: (ctx: RegistrationContext, rowIds: string[]) => Promise<RegistrationPage>;
+  /** The žádost o výjimku form behind an arch row's link (GET). */
+  exemptionForm: (href: string) => Promise<ExemptionForm | null>;
+  exemptionSend: (form: ExemptionForm, reason: string) => Promise<ExemptionAnswer>;
+  /** The subject's garant from its syllabus, for the sheet's one line. */
+  garant: (subjectId: string) => Promise<string | null>;
+}
+
+/** The žádost o výjimku sheet (mockup 10b). Its state after sending is IS's (decision 4). */
+export interface ExemptionDraft {
+  code: string;
+  name: string;
+  phase: 'loading' | 'ready' | 'unavailable' | 'sending' | 'notConfirmed' | 'failed';
+  form: ExemptionForm | null;
+  garant: string | null;
+  /** IS's red message when it handed the form back. */
+  message: string;
 }
 
 export interface RegistrationState {
@@ -64,6 +83,7 @@ export interface RegistrationState {
   clockOffset: number;
   /** An arch row being removed, for the button's busy state. */
   removing: string | null;
+  exemption: ExemptionDraft | null;
 }
 
 export interface RegistrationSlice {
@@ -81,6 +101,10 @@ export interface RegistrationSlice {
   removeFromRegistrationArch: (rowId: string) => Promise<boolean>;
   retryRegistrationSend: () => void;
   patchRegistration: (patch: Partial<RegistrationState>) => void;
+  openExemption: (row: ArchRow) => Promise<void>;
+  /** true once IS took it; the row's state is then read from IS again. */
+  sendExemptionRequest: (reason: string) => Promise<boolean>;
+  closeExemption: () => void;
 }
 
 export const initialRegistrationState: RegistrationState = {
@@ -101,4 +125,5 @@ export const initialRegistrationState: RegistrationState = {
   send: { phase: 'idle', attempt: 0, startedAt: null, codes: [], unsent: [] },
   clockOffset: 0,
   removing: null,
+  exemption: null,
 };
