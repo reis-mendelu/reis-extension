@@ -68,4 +68,19 @@ describe('chooseBanner', () => {
     expect(b).toMatchObject({ kind: 'before', hasPicks: true, phoneClock: true });
     expect(chooseBanner(state({}), now, PEF_AT)).toMatchObject({ phoneClock: false });
   });
+
+  it('an unknown home faculty is not matched to a window IS gave no faculty for', () => {
+    const unknown = {
+      ...page.windows[0]!,
+      workplace: '?',
+      faculty: null,
+      start: '09.12.2026 08:00',
+    };
+    const b = chooseBanner(
+      state({ picks: [], page: { ...page, windows: [unknown, ...page.windows] } }),
+      now,
+      null
+    );
+    expect(b).toMatchObject({ kind: 'before', window: { faculty: 'PEF' }, at: PEF_AT });
+  });
 });

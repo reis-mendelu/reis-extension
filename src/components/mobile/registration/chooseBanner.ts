@@ -30,7 +30,8 @@ export function chooseBanner(
 ): BannerState {
   const windows = r.page?.windows ?? [];
   const home = homeFaculty(r);
-  const homeWindow = windows.find((w) => w.faculty === home);
+  // Only a known faculty has a window: an unknown one must not match a window IS gave none for.
+  const homeWindow = home ? windows.find((w) => w.faculty === home) : undefined;
   const upcoming =
     homeWindow && !homeWindow.open && (isTime(homeWindow.start) ?? 0) > now
       ? homeWindow
