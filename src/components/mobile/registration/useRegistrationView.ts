@@ -6,19 +6,9 @@ import {
   stillMissing,
   type GroupNeed,
 } from '../../../services/registration/requirements';
-import { isTime, nextOpening, pickOpensAt } from '../../../services/registration/opensAt';
+import { isTime, pickOpensAt } from '../../../services/registration/opensAt';
 import { isClock } from '../../../services/registration/registrationSender';
-import type { RegWindow } from '../../../api/registration/types';
-import { LAST_MINUTES_MS } from './format';
-
-export type BannerState =
-  | { kind: 'loading' }
-  | { kind: 'before'; window: RegWindow; at: number; hasPicks: boolean }
-  | { kind: 'open'; end: string | null }
-  | { kind: 'sending'; attempt: number; elapsedMs: number }
-  | { kind: 'unsent' }
-  | { kind: 'refused'; names: string[] }
-  | { kind: 'added'; names: string[] };
+import { chooseBanner } from './chooseBanner';
 
 /** What Registrace draws, derived from the slice (no fetching here). */
 export function useRegistrationView() {
@@ -43,44 +33,7 @@ export function useRegistrationView() {
     return times.length ? Math.min(...times) : null;
   }, [r.picks, r.send.unsent, windows, now]);
 
-  // The student's own faculty: where IS's compulsory subjects come from.
-  const home = arch.find((a) => a.required)?.faculty ?? r.plan?.groups[0]?.subjects[0]?.faculty;
-  const homeWindow = windows.find((w) => w.faculty === home);
-  const upcoming =
-    homeWindow && !homeWindow.open && (isTime(homeWindow.start) ?? 0) > now
-      ? homeWindow
-      : homeWindow?.open
-        ? null
-        : nextOpening(windows, now);
-  const ownOpen = homeWindow?.open ? homeWindow : windows.find((w) => w.open);
-  const soon = nextPickAt !== null && nextPickAt - now <= LAST_MINUTES_MS;
-  let banner: BannerState;
-  if (!r.page) banner = { kind: 'loading' };
-  else if (r.send.phase === 'sending')
-    banner = {
-      kind: 'sending',
-      attempt: Math.max(1, r.send.attempt),
-      elapsedMs: r.send.startedAt ? Math.max(0, now - r.send.startedAt) : 0,
-    };
-  // In the last 15 minutes the countdown wins over an earlier result, so the
-  // student sees that the next send is coming (and the screen stays on).
-  else if (r.send.phase === 'unsent' && !soon) banner = { kind: 'unsent' };
-  else if (r.refused.length > 0 && !soon)
-    banner = { kind: 'refused', names: r.refused.map((x) => x.name) };
-  else if (r.added.length > 0 && r.picks.length === 0) banner = { kind: 'added', names: r.added };
-  else if (nextPickAt !== null) {
-    const w = windows.find((x) => isTime(x.start) === nextPickAt) ?? upcoming;
-    banner = w
-      ? { kind: 'before', window: w, at: nextPickAt, hasPicks: true }
-      : { kind: 'open', end: null };
-  } else if (upcoming && r.picks.length === 0)
-    banner = {
-      kind: 'before',
-      window: upcoming,
-      at: isTime(upcoming.start) ?? now,
-      hasPicks: false,
-    };
-  else banner = { kind: 'open', end: ownOpen?.end ?? null };
+  const banner = chooseBanner(r, now, nextPickAt);
 
   const missing = needs ? stillMissing(needs) : [];
   const semesterCredits =

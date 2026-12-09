@@ -2102,6 +2102,11 @@
     "yourZamerani": "Tvá zaměření: {names}",
     "change": "Změnit",
     "done": "Hotovo",
+    "signedOutTitle": "Přihlas se znovu, jinak ve {time} nic neodejde",
+    "signedOutTitleNoTime": "Přihlas se znovu, jinak se výběr neodešle",
+    "signedOutBody": "Přihlášení do IS vypršelo.",
+    "signIn": "Přihlásit se",
+    "phoneClock": "Čas bereme z telefonu: IS svůj neposlal.",
     "exemption": {
       "overLimit": "Plno: limit je {limit} a jsi {rank}. Požádej o výjimku, garant limit obvykle rozšíří.",
       "notMet": "IS hlásí, že podmínky zápisu nejsou splněné.",

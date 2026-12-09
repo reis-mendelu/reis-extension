@@ -2102,6 +2102,11 @@
     "yourZamerani": "Your specialisations: {names}",
     "change": "Change",
     "done": "Done",
+    "signedOutTitle": "Sign in again, or nothing goes out at {time}",
+    "signedOutTitleNoTime": "Sign in again, or your picks won't be sent",
+    "signedOutBody": "Your IS sign-in has expired.",
+    "signIn": "Sign in",
+    "phoneClock": "Timed by your phone's clock: IS didn't send its own.",
     "exemption": {
       "overLimit": "Full: the limit is {limit} and you are {rank}. Ask for an exception, the guarantor usually raises the limit.",
       "notMet": "IS says the conditions for this subject are not met.",

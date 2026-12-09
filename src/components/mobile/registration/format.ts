@@ -18,3 +18,15 @@ export function countdown(ms: number): string {
 
 /** The last 15 minutes: the screen stays on (decision 13). */
 export const LAST_MINUTES_MS = 15 * 60_000;
+
+/** An IS-clock instant as Prague's "2:45", like splitIsTime's time. */
+export function pragueTime(ms: number): string {
+  const parts = new Intl.DateTimeFormat('cs-CZ', {
+    timeZone: 'Europe/Prague',
+    hour: 'numeric',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date(ms));
+  const get = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
+  return `${Number(get('hour'))}:${get('minute')}`;
+}

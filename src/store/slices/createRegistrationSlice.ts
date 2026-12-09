@@ -8,6 +8,7 @@ import {
 } from '../../services/registration/registrationSender';
 import { defaultRegistrationIo } from './registration/defaultRegistrationIo';
 import { makeReadPage } from './registration/readRegistrationPage';
+import { makeRemoveFromArch } from './registration/removeFromArch';
 import { dropUnsent } from '../../services/registration/sendOutcome';
 import { isUntouched, makeExemptionActions } from './registration/exemptionActions';
 import {
@@ -60,7 +61,6 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
   let inflight: Promise<void> | null = null;
   const readPage = makeReadPage(get, patch, persistPicks);
-  const withoutUnsent = (code: string) => ({ send: dropUnsent(get().registration.send, code) });
 
   return {
     registration: initialRegistrationState,
@@ -143,25 +143,32 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
       }
     },
 
-    addRegistrationPick: (subject) => {
+    addRegistrationPick: (subject, opts) => {
       const r = get().registration;
       if (r.picks.some((p) => p.code === subject.code)) return;
-      const picks = [
-        ...r.picks,
-        { ...subject, openAt: null, ...(r.studium ? { studium: r.studium } : {}) },
-      ];
+      const own = r.studium ? { studium: r.studium } : {};
+      const companion = opts?.companion;
+      const withCompanion =
+        companion && !r.picks.some((p) => p.code === companion.code)
+          ? [{ ...companion, openAt: null, after: subject.code, ...own }]
+          : [];
+      const picks = [...r.picks, { ...subject, openAt: null, ...own }, ...withCompanion];
+      const codes = [subject.code, ...withCompanion.map((c) => c.code)];
       patch({
         picks,
-        refused: r.refused.filter((x) => x.code !== subject.code),
-        ...withoutUnsent(subject.code),
+        refused: r.refused.filter((x) => !codes.includes(x.code)),
+        send: codes.reduce(dropUnsent, r.send),
       });
       persistPicks(picks);
       arm();
     },
 
     removeRegistrationPick: (code) => {
-      const picks = get().registration.picks.filter((p) => p.code !== code);
-      patch({ picks, ...withoutUnsent(code) });
+      const r = get().registration;
+      // A companion never stays without its lead.
+      const gone = [code, ...r.picks.filter((p) => p.after === code).map((p) => p.code)];
+      const picks = r.picks.filter((p) => !gone.includes(p.code));
+      patch({ picks, send: gone.reduce(dropUnsent, r.send) });
       persistPicks(picks);
       arm();
     },
@@ -169,30 +176,7 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     dismissRegistrationRefused: (code) =>
       patch({ refused: get().registration.refused.filter((x) => x.code !== code) }),
 
-    removeFromRegistrationArch: async (rowId) => {
-      patch({ removing: rowId });
-      try {
-        const page = await get().registrationIo.remove(ctx(), [rowId]);
-        const removed = page.arch !== null && !page.arch.some((r) => r.rowId === rowId);
-        const prev = get().registration.page;
-        patch({
-          removing: null,
-          ...(page.arch
-            ? {
-                page: {
-                  ...page,
-                  windows: page.windows.length ? page.windows : (prev?.windows ?? []),
-                },
-              }
-            : {}),
-        });
-        return removed;
-      } catch (e) {
-        logError('Registration.removeFromArch', e);
-        patch({ removing: null });
-        return false;
-      }
-    },
+    removeFromRegistrationArch: makeRemoveFromArch(get, patch, ctx),
 
     retryRegistrationSend: () => {
       patch({ send: { ...get().registration.send, phase: 'idle', unsent: [] } });

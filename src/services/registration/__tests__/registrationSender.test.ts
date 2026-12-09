@@ -152,4 +152,46 @@ describe('registrationSender', () => {
     await vi.advanceTimersByTimeAsync(31_000);
     expect(add.mock.calls.map((c) => c[1])).toEqual([['EBC-WGD:5']]);
   });
+
+  it('checks the session twice: as the last 15 minutes begin and a minute before', async () => {
+    vi.setSystemTime(new Date(PEF_AT - 20 * 60_000));
+    const add = vi.fn(async (_c: unknown, values: string[]) =>
+      page(values.map((v) => v.split(':')[0]!))
+    );
+    const h = harness([pick('EBC-WGD', 'PEF')], add);
+    armRegistrationSender(h.host);
+    await vi.advanceTimersByTimeAsync(5 * 60_000 - 1_000);
+    expect(h.host.reload).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(h.host.reload).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(14 * 60_000);
+    expect(h.host.reload).toHaveBeenCalledTimes(2);
+    expect(add).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(62_000);
+    expect(add).toHaveBeenCalledTimes(1);
+  });
+
+  it('sends a companion right after its lead got in, in its own POST', async () => {
+    const add = vi.fn(async (_c: unknown, values: string[]) =>
+      page(values.map((v) => v.split(':')[0]!))
+    );
+    const kred = { ...pick('KRED', 'CSA'), after: 'TVS-VOL' };
+    const h = harness([pick('TVS-VOL', 'CSA'), kred], add);
+    armRegistrationSender(h.host);
+    vi.setSystemTime(Date.now() + 3);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(add.mock.calls.map((c) => c[1])).toEqual([['TVS-VOL:5'], ['KRED:5']]);
+    expect(h.get().picks).toEqual([]);
+  });
+
+  it('never sends a companion whose lead is neither waiting nor registered', async () => {
+    const add = vi.fn(async (_c: unknown, values: string[]) =>
+      page(values.map((v) => v.split(':')[0]!))
+    );
+    const h = harness([{ ...pick('KRED', 'CSA'), after: 'TVS-VOL' }], add);
+    armRegistrationSender(h.host);
+    vi.setSystemTime(Date.now() + 3);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(add).not.toHaveBeenCalled();
+  });
 });

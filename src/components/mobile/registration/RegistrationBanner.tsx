@@ -1,8 +1,9 @@
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { registrationUrl } from '../../../api/registration/registration';
-import type { BannerState } from './useRegistrationView';
-import { countdown, LAST_MINUTES_MS, splitIsTime } from './format';
+import type { BannerState } from './chooseBanner';
+import { countdown, LAST_MINUTES_MS, pragueTime, splitIsTime } from './format';
+import { recoverSession } from '../../../mobile/sessionRecovery';
 
 interface Props {
   banner: BannerState;
@@ -17,6 +18,7 @@ export function RegistrationBanner({ banner, now, studium, screenHeld }: Props) 
   const { t } = useTranslation();
   const retry = useAppStore((s) => s.retryRegistrationSend);
   const added = useAppStore((s) => s.registration.added);
+  const reload = useAppStore((s) => s.loadRegistration);
   const box = 'flex-shrink-0 rounded-2xl border px-4 py-3';
 
   if (banner.kind === 'loading') {
@@ -33,6 +35,28 @@ export function RegistrationBanner({ banner, now, studium, screenHeld }: Props) 
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-base-content/10">
           <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
         </div>
+      </div>
+    );
+  }
+  if (banner.kind === 'signedOut') {
+    const signIn = async () => {
+      if (await recoverSession()) await reload({ force: true });
+    };
+    return (
+      <div data-testid="registration-banner" className={`${box} border-error/40 bg-error/10`}>
+        <div className="font-semibold text-base-content">
+          {banner.at !== null
+            ? t('registration.signedOutTitle', { time: pragueTime(banner.at) })
+            : t('registration.signedOutTitleNoTime')}
+        </div>
+        <div className="mt-0.5 text-sm text-base-content/70">{t('registration.signedOutBody')}</div>
+        <button
+          type="button"
+          onClick={() => void signIn()}
+          className="btn btn-primary btn-sm mt-3 min-h-11 w-full"
+        >
+          {t('registration.signIn')}
+        </button>
       </div>
     );
   }
@@ -111,6 +135,9 @@ export function RegistrationBanner({ banner, now, studium, screenHeld }: Props) 
                 : t('registration.screenOnManual')
               : t('registration.sendsIn', { countdown: countdown(left), time })}
           </div>
+          {banner.phoneClock && (
+            <div className="mt-1 text-xs text-base-content/70">{t('registration.phoneClock')}</div>
+          )}
         </>
       ) : (
         <>

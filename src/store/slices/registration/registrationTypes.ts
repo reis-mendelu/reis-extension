@@ -10,6 +10,8 @@ export interface RegPick extends RegSubject {
   openAt: string | null;
   /** The study it was picked in; picks never cross to another study. */
   studium?: string;
+  /** A companion (the sport's credit, decision 22): sent right after this code got in, never alone. */
+  after?: string;
 }
 
 /** A pick IS refused: shown as "Nepřidáno" with IS's reason until dismissed. */
@@ -98,6 +100,10 @@ export interface RegistrationState {
   send: RegistrationSendState;
   /** IS clock minus the phone's, in ms; 0 unless the phone is clearly off. */
   clockOffset: number;
+  /** IS sent no Date header: the send fires on the phone's own clock. */
+  clockFromPhone: boolean;
+  /** The last read found the IS session expired: nothing can be sent until sign-in. */
+  sessionLost: boolean;
   /** An arch row being removed, for the button's busy state. */
   removing: string | null;
   exemption: ExemptionDraft | null;
@@ -115,7 +121,12 @@ export interface RegistrationSlice {
   openRegistrationAdd: () => void;
   loadRegistrationPlan: () => Promise<void>;
   searchRegistrationSubjects: (text: string) => Promise<void>;
-  addRegistrationPick: (subject: RegSubject) => void;
+  /**
+   * Waits a subject in "Čeká na odeslání". A `companion` (the sport's credit,
+   * decision 22) waits with it and is sent right after it got in; removing the
+   * subject removes its companion.
+   */
+  addRegistrationPick: (subject: RegSubject, opts?: { companion?: RegSubject }) => void;
   removeRegistrationPick: (code: string) => void;
   dismissRegistrationRefused: (code: string) => void;
   removeFromRegistrationArch: (rowId: string) => Promise<boolean>;
@@ -145,6 +156,8 @@ export const initialRegistrationState: RegistrationState = {
   added: [],
   send: { phase: 'idle', attempt: 0, startedAt: null, codes: [], unsent: [] },
   clockOffset: 0,
+  clockFromPhone: false,
+  sessionLost: false,
   removing: null,
   exemption: null,
   exemptionSent: [],
