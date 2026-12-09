@@ -28,6 +28,8 @@ export const PHONE_SHEET_CAPABILITY = {
   studyPlan: 'studyPlan',
   registration: 'subjectRegistration',
   registrationAdd: 'subjectRegistration',
+  registrationSport: 'subjectRegistration',
+  registrationSportDetail: 'subjectRegistration',
   person: 'person',
   personPhoto: 'personPhoto',
   eduroam: 'eduroam',

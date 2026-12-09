@@ -37,6 +37,7 @@ import { createSystemNotificationsSlice } from './slices/createSystemNotificatio
 import { createQuestionsSlice } from './slices/createQuestionsSlice';
 import { createStudyAidsSlice } from './slices/createStudyAidsSlice';
 import { createRegistrationSlice } from './slices/createRegistrationSlice';
+import { createRegistrationSportSlice } from './slices/createRegistrationSportSlice';
 import { createAdminStudyAidsSlice } from './slices/createAdminStudyAidsSlice';
 import { createSocietyPinsSlice } from './slices/createSocietyPinsSlice';
 import { createSportPlacesSlice } from './slices/createSportPlacesSlice';
@@ -125,6 +126,7 @@ export const useAppStore = create<AppState>()(
     ...createQuestionsSlice(...a),
     ...createStudyAidsSlice(...a),
     ...createRegistrationSlice(...a),
+    ...createRegistrationSportSlice(...a),
     ...createAdminStudyAidsSlice(...a),
     ...createSocietyPinsSlice(...a),
     ...createSportPlacesSlice(...a),

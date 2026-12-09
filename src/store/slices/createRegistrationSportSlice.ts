@@ -1,0 +1,162 @@
+import type { AppSlice } from '../types';
+import type { RegSubject } from '../../api/registration/types';
+import { IndexedDBService } from '../../services/storage';
+import { logError } from '../../utils/reportError';
+import { creditPlan, sportCreditLabel } from '../../services/registration/sportRules';
+import { csaSportByCode } from '../../data/csaSports';
+import { optOutKey, sportSemesterOf } from '../../services/registration/sportSemester';
+
+const OPT_OUT_KEY = 'registration_sport_credit_optout';
+
+export interface RegistrationSportState {
+  /** Study-and-semester keys where the student chose "Bez kreditu". */
+  optOut: string[];
+  optOutLoaded: boolean;
+  /** The code being looked up in IS, for the button's busy state. */
+  resolving: string | null;
+  /** A code IS did not find just now. */
+  notFound: string | null;
+}
+
+export interface RegistrationSportSlice {
+  registrationSport: RegistrationSportState;
+  openRegistrationSport: () => void;
+  openRegistrationSportDetail: (code: string) => void;
+  /** Picks a sport, found in IS by its code, with the credit when it brings one. */
+  addSportPick: (code: string) => Promise<void>;
+  removeSportPick: (code: string) => void;
+  /** Adds the semester's credit: with a picked sport, or for one in the arch (8d). */
+  addSportCredit: () => Promise<void>;
+  setSportCreditOptOut: (on: boolean) => Promise<void>;
+  /** Reads "Bez kreditu" from storage once; Registrace and Přidat call it on open. */
+  loadSportCreditOptOut: () => Promise<void>;
+}
+
+const norm = (code: string) => code.normalize('NFC').trim();
+const carriesCredit = (code: string) => csaSportByCode(code)?.carriesCredit === true;
+
+/**
+ * Sport in Přidat (design decisions 21–23). The list is reIS's own table
+ * (data/csaSports.ts); a pick is looked up in IS by its code at the moment it
+ * is picked, since IS's subject ids change every period. The credit rides with
+ * the first sport (sportRules.ts) and is a waiting pick of its own.
+ */
+export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (set, get) => {
+  const patch = (p: Partial<RegistrationSportState>) =>
+    set((s) => ({ registrationSport: { ...s.registrationSport, ...p } }));
+
+  // One read for every caller, so none acts on an opt-out not loaded yet.
+  let loading: Promise<void> | null = null;
+  const loadOptOut = () => {
+    loading ??= IndexedDBService.get('meta', OPT_OUT_KEY)
+      .catch(() => null)
+      .then((stored) => {
+        if (get().registrationSport.optOutLoaded) return;
+        patch({
+          optOut: Array.isArray(stored) ? stored.filter((x) => typeof x === 'string') : [],
+          optOutLoaded: true,
+        });
+      });
+    return loading;
+  };
+
+  /** IS's own row for a code, from registration search; null when IS has none now. */
+  const resolve = async (code: string): Promise<RegSubject | null> => {
+    const r = get().registration;
+    const ctx = { studium: r.studium ?? '', predaneObdobi: r.page?.predaneObdobi ?? '' };
+    const { results } = await get().registrationIo.search(ctx, code);
+    const exact = results.filter((x) => norm(x.code) === norm(code));
+    return exact.find((x) => x.faculty === 'CSA') ?? exact[0] ?? null;
+  };
+
+  /** IS's row for a code, with the busy state and "not found" for the screen. */
+  const lookUp = async (code: string): Promise<RegSubject | null> => {
+    patch({ resolving: code, notFound: null });
+    try {
+      const found = await resolve(code);
+      patch({ resolving: null, notFound: found ? null : code });
+      return found;
+    } catch (e) {
+      logError('RegistrationSport.resolve', e);
+      patch({ resolving: null, notFound: code });
+      return null;
+    }
+  };
+
+  /**
+   * The credit as its sport's companion (v1's companion picks): sent right
+   * after the sport got in, never alone, gone with the sport. With the sport
+   * already in the arch (8d) it is a plain pick, safe to send at once.
+   */
+  const addSportCredit: RegistrationSportSlice['addSportCredit'] = async () => {
+    await loadOptOut();
+    const plan = creditPlan(sportSemesterOf(get()));
+    if (!plan.credit || plan.present || !plan.carrier) return;
+    const credit = await lookUp(plan.credit);
+    if (!credit) return;
+    const lead = get().registration.picks.find((p) => p.code === plan.carrier);
+    if (lead) {
+      // A companion is attached when its lead is added: add the sport once more.
+      get().removeRegistrationPick(lead.code);
+      get().addRegistrationPick(lead, { companion: credit });
+    } else if (sportSemesterOf(get()).arch.includes(plan.carrier)) {
+      get().addRegistrationPick(credit);
+    }
+  };
+
+  return {
+    registrationSport: { optOut: [], optOutLoaded: false, resolving: null, notFound: null },
+
+    openRegistrationSport: () => {
+      get().pushSheet({ kind: 'registrationSport' });
+      void loadOptOut();
+    },
+
+    openRegistrationSportDetail: (code) => {
+      get().pushSheet({ kind: 'registrationSportDetail', code });
+    },
+
+    addSportPick: async (code) => {
+      await loadOptOut();
+      // The label is read before the pick: "1 kredit" is what the student tapped.
+      const before = sportSemesterOf(get());
+      const brings = sportCreditLabel(code, before) === 'credit';
+      const sport = await lookUp(code);
+      if (!sport) return;
+      // The credit is found first, so the sport and its credit land together.
+      const creditCode = brings ? creditPlan(before).credit : null;
+      const credit = creditCode ? await lookUp(creditCode) : null;
+      get().addRegistrationPick(sport, credit ? { companion: credit } : undefined);
+    },
+
+    removeSportPick: (code) => {
+      const hadCredit = creditPlan(sportSemesterOf(get())).present === 'pick';
+      get().removeRegistrationPick(code);
+      // The credit left with its sport: another picked sport takes it over.
+      const after = sportSemesterOf(get());
+      if (hadCredit && !creditPlan(after).present && after.picks.some(carriesCredit))
+        void addSportCredit();
+    },
+
+    addSportCredit,
+
+    loadSportCreditOptOut: loadOptOut,
+
+    setSportCreditOptOut: async (on) => {
+      await loadOptOut();
+      const key = optOutKey(get());
+      const rest = get().registrationSport.optOut.filter((k) => k !== key);
+      const optOut = on ? [...rest, key] : rest;
+      patch({ optOut });
+      IndexedDBService.set('meta', OPT_OUT_KEY, optOut).catch((e) =>
+        logError('RegistrationSport.persistOptOut', e)
+      );
+      if (on) {
+        const credit = creditPlan({ ...sportSemesterOf(get()), creditOptOut: false });
+        if (credit.present === 'pick' && credit.credit) get().removeRegistrationPick(credit.credit);
+      } else if (creditPlan(sportSemesterOf(get())).carrier) {
+        await addSportCredit();
+      }
+    },
+  };
+};

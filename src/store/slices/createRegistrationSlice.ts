@@ -85,6 +85,8 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     openRegistration: () => {
       get().pushSheet({ kind: 'registration' });
       if (isUntouched(get().registration.exemption)) patch({ exemption: null });
+      // Sport's "Bez kreditu" decides whether the 8d warning shows.
+      void get().loadSportCreditOptOut();
       // Decision 5: a send that did not get in, or one missed while reIS was
       // closed, goes out as soon as Registrace is opened.
       const send = get().registration.send;
@@ -100,6 +102,7 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
     openRegistrationAdd: () => {
       get().pushSheet({ kind: 'registrationAdd' });
+      void get().loadSportCreditOptOut();
       if (!get().registration.plan) void get().loadRegistrationPlan();
     },
 

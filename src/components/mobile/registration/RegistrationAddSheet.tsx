@@ -9,6 +9,7 @@ import { useRegistrationView } from './useRegistrationView';
 import { useZameraniFilter } from './useZameraniFilter';
 import { RegistrationGroupCard } from './RegistrationGroupCard';
 import { RegistrationSubjectRow } from './RegistrationSubjectRow';
+import { SportCard } from './sport/SportCard';
 
 /**
  * Přidat: search on top, then one card per requirement group IS sets for the
@@ -82,6 +83,7 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
             {view.needs?.map((need) => (
               <RegistrationGroupCard key={need.index} need={need} zam={zam} />
             ))}
+            <SportCard />
           </div>
         </div>
         <div className="border-t border-base-content/10 bg-base-100 px-4 pb-[calc(0.75rem_+_var(--safe-bottom,0px))] pt-3">
