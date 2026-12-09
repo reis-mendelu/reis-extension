@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { computeNeeds } from '../requirements';
-import type { PlanGroup, PlanGroups, RegSubject } from '../../../api/registration/types';
+import type { ArchRow, PlanGroup, PlanGroups, RegSubject } from '../../../api/registration/types';
 import type { StudyPlan, SubjectStatus } from '../../../types/studyPlan';
 
 const subj = (code: string, credits = 5): RegSubject => ({
@@ -53,7 +53,7 @@ function studyPlan(semesters: number, pools: SubjectStatus[][]): StudyPlan {
     ],
   };
 }
-const arch = (code: string, credits = 5) => ({
+const arch = (code: string, credits = 5): ArchRow => ({
   code,
   name: code,
   subjectId: code,
@@ -64,6 +64,9 @@ const arch = (code: string, credits = 5) => ({
   limit: null,
   rank: 1,
   rowId: '1',
+  met: true,
+  reasons: [],
+  exemption: null,
 });
 
 describe('computeNeeds: the shapes of rows 5–7', () => {
