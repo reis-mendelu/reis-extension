@@ -89,6 +89,7 @@ async function seed(mode: string): Promise<void> {
     const page = withWindows(parseRegistrationPage(addHtml), opensAt);
     s.patchRegistration({
       page: { ...page, messages: [] },
+      added: ['Webová grafika a design'],
       refused: [
         {
           code: 'EBC-ALG',

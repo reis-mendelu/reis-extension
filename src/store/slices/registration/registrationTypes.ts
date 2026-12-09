@@ -55,6 +55,8 @@ export interface RegistrationState {
   picks: RegPick[];
   picksLoaded: boolean;
   refused: RegRefused[];
+  /** Names IS added in the last send: the result says what got in, not only what did not. */
+  added: string[];
   send: RegistrationSendState;
   /** IS clock minus the phone's, in ms; 0 unless the phone is clearly off. */
   clockOffset: number;
@@ -93,6 +95,7 @@ export const initialRegistrationState: RegistrationState = {
   picks: [],
   picksLoaded: false,
   refused: [],
+  added: [],
   send: { phase: 'idle', attempt: 0, startedAt: null, codes: [], unsent: [] },
   clockOffset: 0,
   removing: null,

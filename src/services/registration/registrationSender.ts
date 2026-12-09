@@ -4,10 +4,10 @@ import type {
   RegistrationIo,
   RegistrationState,
   RegPick,
-  RegRefused,
 } from '../../store/slices/registration/registrationTypes';
 import { logError } from '../../utils/reportError';
-import { isTime, pickOpensAt } from './opensAt';
+import { pickOpensAt } from './opensAt';
+import { sendOutcome } from './sendOutcome';
 import { runSend, SEND, type SendRun } from './sendScheduler';
 
 /**
@@ -22,6 +22,8 @@ export interface SenderHost {
   /** A fresh GET of registrace.pl (predane_obdobi, the clock, the session). */
   reload: () => Promise<void>;
   persistPicks: (picks: RegPick[]) => void;
+  /** Once per send, not per subject: the `registration_send` counter (decision 16). */
+  onSend?: () => void;
 }
 
 /** A fresh read this long before an opening (Claude's call 21). */
@@ -97,6 +99,7 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
   const codes = batch.map((p) => p.code);
   let lastPage: RegistrationPage | null = null;
   host.patch({ send: { ...start.send, phase: 'sending', attempt: 0, startedAt: null, codes } });
+  host.onSend?.();
   running = runSend(
     batch.map((p) => ({ code: p.code, addValue: p.addValue })),
     at,
@@ -144,51 +147,9 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
   );
   void running.done
     .then((result) => {
-      const s = host.state();
-      const now = isClock(s.clockOffset);
-      const refused: RegRefused[] = [];
-      const unsent: string[] = s.send.unsent.filter((c) => s.picks.some((p) => p.code === c));
-      const picks: RegPick[] = [];
-      for (const p of s.picks) {
-        const r = result.results[p.code];
-        if (!r || r.kind === 'done') {
-          if (!r) picks.push(p);
-        } else if (r.kind === 'refused')
-          refused.push({ code: p.code, name: p.name, reason: r.reason });
-        else {
-          const later = r.notYetAt ? isTime(r.notYetAt) : null;
-          // IS named a later opening than we fired at: wait for it instead.
-          if (later !== null && later > now + SEND.budgetMs)
-            picks.push({ ...p, openAt: r.notYetAt });
-          else {
-            picks.push(p);
-            if (!unsent.includes(p.code)) unsent.push(p.code);
-          }
-        }
-      }
-      const prev = s.page;
-      host.patch({
-        picks,
-        refused: [...s.refused.filter((x) => !refused.some((r) => r.code === x.code)), ...refused],
-        send: {
-          phase: unsent.length > 0 ? 'unsent' : 'idle',
-          attempt: s.send.attempt,
-          startedAt: null,
-          codes: [],
-          unsent,
-        },
-        // The add answer has no window tables: keep the ones already read.
-        ...(lastPage
-          ? {
-              page: {
-                ...lastPage,
-                windows: lastPage.windows.length ? lastPage.windows : (prev?.windows ?? []),
-                predaneObdobi: lastPage.predaneObdobi || (prev?.predaneObdobi ?? ''),
-              },
-            }
-          : {}),
-      });
-      host.persistPicks(picks);
+      const update = sendOutcome(host.state(), result, lastPage);
+      host.patch(update);
+      host.persistPicks(update.picks);
     })
     .catch((e) => logError('Registration.send', e))
     .finally(() => {

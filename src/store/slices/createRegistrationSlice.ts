@@ -1,6 +1,7 @@
 import type { AppSlice } from '../types';
 import { IndexedDBService } from '../../services/storage';
 import { logError } from '../../utils/reportError';
+import { trackFeatureSignal } from '../../api/featureUsage';
 import {
   armRegistrationSender,
   type SenderHost,
@@ -41,6 +42,7 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     patch,
     reload: () => get().loadRegistration({ force: true }),
     persistPicks,
+    onSend: () => void trackFeatureSignal('registration_send'),
   };
   const arm = () => armRegistrationSender(host);
 

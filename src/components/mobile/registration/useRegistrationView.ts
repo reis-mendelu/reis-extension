@@ -17,7 +17,8 @@ export type BannerState =
   | { kind: 'open'; end: string | null }
   | { kind: 'sending'; attempt: number; elapsedMs: number }
   | { kind: 'unsent' }
-  | { kind: 'refused'; names: string[] };
+  | { kind: 'refused'; names: string[] }
+  | { kind: 'added'; names: string[] };
 
 /** What Registrace draws, derived from the slice (no fetching here). */
 export function useRegistrationView() {
@@ -65,6 +66,7 @@ export function useRegistrationView() {
   else if (r.send.phase === 'unsent' && !soon) banner = { kind: 'unsent' };
   else if (r.refused.length > 0 && !soon)
     banner = { kind: 'refused', names: r.refused.map((x) => x.name) };
+  else if (r.added.length > 0 && r.picks.length === 0) banner = { kind: 'added', names: r.added };
   else if (nextPickAt !== null) {
     const w = windows.find((x) => isTime(x.start) === nextPickAt) ?? upcoming;
     banner = w

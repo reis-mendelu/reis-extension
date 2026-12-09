@@ -171,7 +171,7 @@ when the screen closes. A new native plugin next to the others in `native/`.
 `src/components/mobile/registration/useScreenWakeLock.ts`) instead of the plugin: the
 same window (Registrace open, under 15 minutes, or a send under way), re-requested when
 the app comes back to the front, released on close. Where the WebView has no Wake Lock
-the banner says "Nech displej zapnutý. Když reIS zavřeš, odešleme výběr hned, jak ho zase otevřeš." and nothing else. The native plugin is
+the banner says "Nech displej zapnutý a reIS otevřený: zavřený pošle výběr až po dalším otevření a přijdeš o místo v pořadí." and nothing else (worded from the persona walk: "když reIS zavřeš, odešleme…" read as permission to close it). The native plugin is
 piece 4.
 
 ## Counting and privacy

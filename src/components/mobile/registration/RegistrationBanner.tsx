@@ -15,6 +15,7 @@ interface Props {
 export function RegistrationBanner({ banner, now, studium }: Props) {
   const { t } = useTranslation();
   const retry = useAppStore((s) => s.retryRegistrationSend);
+  const added = useAppStore((s) => s.registration.added);
   const box = 'flex-shrink-0 rounded-2xl border px-4 py-3';
 
   if (banner.kind === 'loading') {
@@ -64,6 +65,21 @@ export function RegistrationBanner({ banner, now, studium }: Props) {
           {t('registration.refusedBanner', { names: banner.names.join(', ') })}
         </div>
         <div className="mt-0.5 text-sm text-base-content/70">{t('registration.refusedHint')}</div>
+        {added.length > 0 && (
+          <div className="mt-1 text-sm text-base-content/80">
+            {t('registration.addedLine', { names: added.join(', ') })}
+          </div>
+        )}
+      </div>
+    );
+  }
+  if (banner.kind === 'added') {
+    return (
+      <div data-testid="registration-banner" className={`${box} border-success/40 bg-success/10`}>
+        <div className="font-semibold text-base-content">
+          {t('registration.addedLine', { names: banner.names.join(', ') })}
+        </div>
+        <div className="mt-0.5 text-sm text-base-content/70">{t('registration.addedHint')}</div>
       </div>
     );
   }
