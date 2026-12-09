@@ -267,7 +267,7 @@ export const FLOWS: Flow[] = [
       ],
       [
         'Subjects sent to registration',
-        "reIS sends the subjects you picked to IS's subject registration when it opens (or, if reIS was closed then, when you next open Registrace), once per app session; stored as one row per install per day",
+        "reIS sends the subjects you picked to IS's subject registration when your faculty's registration in IS opens (or, if reIS was closed then, when you next open Registrace), once per app session; stored as one row per install per day",
         'the random install identifier, the school and the fixed `registration_send` label. We never see which subjects, how many, or what IS answered',
       ],
     ],

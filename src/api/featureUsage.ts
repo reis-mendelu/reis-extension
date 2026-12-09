@@ -132,10 +132,11 @@ export const FEATURE_SIGNALS = [
    */
   'screen_support',
   /**
-   * reIS sent the student's picked subjects to IS registration (once per send,
-   * not per subject; spec 2026-12-09, decision 16). Latched once per app session
-   * like every label. Nothing about which subjects or what IS answered leaves
-   * the device.
+   * reIS sent the student's picked subjects to IS registration (called once per
+   * send, not per subject; spec 2026-12-09, decision 16). Latched once per app
+   * session like every label, so a second send in one session is not counted
+   * again. The counter carries nothing about which subjects or what IS answered;
+   * the subjects themselves go only to IS.
    */
   'registration_send',
 ] as const;
