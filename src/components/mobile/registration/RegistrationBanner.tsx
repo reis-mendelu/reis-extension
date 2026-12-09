@@ -3,16 +3,17 @@ import { useAppStore } from '../../../store/useAppStore';
 import { registrationUrl } from '../../../api/registration/registration';
 import type { BannerState } from './useRegistrationView';
 import { countdown, LAST_MINUTES_MS, splitIsTime } from './format';
-import { wakeLockSupported } from './useScreenWakeLock';
 
 interface Props {
   banner: BannerState;
   now: number;
   studium: string | null;
+  /** The wake lock is actually held (not just offered by the WebView). */
+  screenHeld: boolean;
 }
 
 /** The status on top of Registrace (mockup 1b–1d, 3a–3d). */
-export function RegistrationBanner({ banner, now, studium }: Props) {
+export function RegistrationBanner({ banner, now, studium, screenHeld }: Props) {
   const { t } = useTranslation();
   const retry = useAppStore((s) => s.retryRegistrationSend);
   const added = useAppStore((s) => s.registration.added);
@@ -105,7 +106,7 @@ export function RegistrationBanner({ banner, now, studium }: Props) {
           </div>
           <div className="mt-0.5 text-sm text-base-content/70">
             {last
-              ? wakeLockSupported()
+              ? screenHeld
                 ? t('registration.screenOn')
                 : t('registration.screenOnManual')
               : t('registration.sendsIn', { countdown: countdown(left), time })}

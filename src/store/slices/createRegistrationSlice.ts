@@ -7,6 +7,7 @@ import {
   type SenderHost,
 } from '../../services/registration/registrationSender';
 import { defaultRegistrationIo } from './registration/defaultRegistrationIo';
+import { makeReadPage } from './registration/readRegistrationPage';
 import {
   initialRegistrationState,
   type RegPick,
@@ -17,8 +18,6 @@ export type { RegistrationSlice } from './registration/registrationTypes';
 
 const PICKS_KEY = 'registration_picks';
 const DAY_MS = 24 * 60 * 60_000;
-/** The Date header has 1 s resolution: below this the phone's clock is the better one. */
-const CLOCK_TRUST_MS = 1_500;
 
 /**
  * Subject registration (Registrace předmětů), design doc 2026-12-09. One read
@@ -57,6 +56,9 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     patch({ picks: Array.isArray(stored) ? (stored as RegPick[]) : [], picksLoaded: true });
   };
 
+  let inflight: Promise<void> | null = null;
+  const readPage = makeReadPage(get, patch, persistPicks);
+
   return {
     registration: initialRegistrationState,
     registrationIo: defaultRegistrationIo,
@@ -66,28 +68,14 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
       await loadPicks();
       const r = get().registration;
       if (!opts?.force && r.page && r.fetchedAt && Date.now() - r.fetchedAt < DAY_MS) return arm();
-      if (r.loading) return;
-      patch({ loading: true, error: false });
-      try {
-        const io = get().registrationIo;
-        const studium = r.studium ?? (await io.studium());
-        if (!studium) throw new Error('no studium');
-        const res = await io.loadPage(studium);
-        // The Date header is floored to the second: +500 ms is its expected middle.
-        const offset = res.serverDate !== null ? res.serverDate + 500 - res.midpoint : 0;
-        const keep = get().registration.page?.predaneObdobi ?? '';
-        patch({
-          page: { ...res.value, predaneObdobi: res.value.predaneObdobi || keep },
-          fetchedAt: Date.now(),
-          loading: false,
-          studium,
-          clockOffset: Math.abs(offset) > CLOCK_TRUST_MS ? offset : 0,
-        });
-      } catch (e) {
-        logError('Registration.load', e);
-        patch({ loading: false, error: true });
-      }
-      arm();
+      // One read at a time; a caller that comes in meanwhile waits for it, so
+      // the plan POST after it carries IS's studium and predane_obdobi.
+      if (inflight) return inflight;
+      inflight = readPage().finally(() => {
+        inflight = null;
+        arm();
+      });
+      return inflight;
     },
 
     openRegistration: () => {
@@ -153,7 +141,10 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     addRegistrationPick: (subject) => {
       const r = get().registration;
       if (r.picks.some((p) => p.code === subject.code)) return;
-      const picks = [...r.picks, { ...subject, openAt: null }];
+      const picks = [
+        ...r.picks,
+        { ...subject, openAt: null, ...(r.studium ? { studium: r.studium } : {}) },
+      ];
       patch({ picks, refused: r.refused.filter((x) => x.code !== subject.code) });
       persistPicks(picks);
       arm();

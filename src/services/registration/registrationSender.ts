@@ -153,6 +153,9 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
       const update = sendOutcome(host.state(), result, lastPage);
       host.patch(update);
       host.persistPicks(update.picks);
+      // Up to three answers can land out of order: read the arch once more
+      // so Zaregistrované shows what IS really holds.
+      void host.reload().catch(() => undefined);
     })
     .catch((e) => logError('Registration.send', e))
     .finally(() => {

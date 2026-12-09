@@ -67,6 +67,7 @@ export function computeNeeds(
           ? counted.reduce((n, s) => n + s.credits, 0)
           : counted.length;
       let coveredByCurrent: string | null = null;
+      let currentAmount = 0;
       if (group.wholePlan) {
         const own = studyPlanGroupFor(group, studyPlan);
         const done = own.filter(
@@ -74,7 +75,12 @@ export function computeNeeds(
         );
         have +=
           group.minCredits !== undefined ? done.reduce((n, s) => n + s.credits, 0) : done.length;
-        coveredByCurrent = own.find((s) => s.isEnrolled && !s.isFulfilled)?.name ?? null;
+        const current = own.filter((s) => s.isEnrolled && !s.isFulfilled);
+        currentAmount =
+          group.minCredits !== undefined
+            ? current.reduce((n, s) => n + s.credits, 0)
+            : current.length;
+        coveredByCurrent = current.map((s) => s.name).join(', ') || null;
       }
       const min = group.minCount ?? group.minCredits ?? null;
       const unit =
@@ -101,7 +107,8 @@ export function computeNeeds(
         have,
         missing,
         dueNow: !group.wholePlan || (last !== null && plan.semester === last),
-        coveredByCurrent: missing > 0 ? coveredByCurrent : null,
+        // Only when what the student takes now fills the whole gap.
+        coveredByCurrent: missing > 0 && currentAmount >= missing ? coveredByCurrent : null,
         compulsoryMissing,
       };
     });

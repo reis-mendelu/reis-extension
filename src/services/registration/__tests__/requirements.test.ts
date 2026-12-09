@@ -91,6 +91,24 @@ describe('computeNeeds', () => {
     expect(stillMissing(needs).map((n) => n.group.wholePlan)).toEqual([false]);
   });
 
+  it('whole-plan: one current subject does not cover a gap it cannot fill', () => {
+    const wide = {
+      ...plan,
+      groups: plan.groups.map((g) =>
+        g.wholePlan ? { ...g, minCount: 2, minCredits: undefined } : g
+      ),
+    };
+    const needs = computeNeeds(
+      wide,
+      arch,
+      [],
+      studyPlan(6, { code: 'EBC-MAN', name: 'Management' })
+    );
+    const whole = needs.find((n) => n.group.wholePlan)!;
+    expect(whole.missing).toBe(2);
+    expect(whole.coveredByCurrent).toBeNull();
+  });
+
   it('whole-plan is due now in the plan last semester', () => {
     const needs = computeNeeds(
       plan,

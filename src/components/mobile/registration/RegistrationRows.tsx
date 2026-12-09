@@ -1,6 +1,7 @@
 import { Lock } from 'lucide-react';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
+import { registrationUrl } from '../../../api/registration/registration';
 import type { ArchRow } from '../../../api/registration/types';
 
 const card = 'overflow-hidden rounded-2xl border border-base-300 bg-base-100';
@@ -71,6 +72,7 @@ export function WaitingList() {
 export function RefusedList() {
   const { t } = useTranslation();
   const refused = useAppStore((s) => s.registration.refused);
+  const studium = useAppStore((s) => s.registration.studium);
   const dismiss = useAppStore((s) => s.dismissRegistrationRefused);
   if (refused.length === 0) return null;
   return (
@@ -89,6 +91,16 @@ export function RefusedList() {
             <div className="w-full text-sm text-base-content/80">
               {t('registration.isReason', { reason: r.reason })}
             </div>
+            {studium && (
+              <a
+                href={registrationUrl(studium)}
+                target="_blank"
+                rel="noreferrer"
+                className="link text-sm font-medium text-base-content"
+              >
+                {t('registration.finishInIs')}
+              </a>
+            )}
           </div>
         ))}
       </div>

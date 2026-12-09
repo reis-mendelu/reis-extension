@@ -92,7 +92,7 @@ describe('registrationSender', () => {
     const h = harness([pick('EBC-WGD', 'PEF')], add, () => new Promise(() => {}));
     armRegistrationSender(h.host);
     await vi.advanceTimersByTimeAsync(10 * 60_000 + 100);
-    expect(h.host.reload).toHaveBeenCalledTimes(1);
+    expect(h.host.reload).toHaveBeenCalled();
     expect(add).toHaveBeenCalledTimes(1);
     expect(h.get().picks).toEqual([]);
   });

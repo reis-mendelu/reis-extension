@@ -76,9 +76,7 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
             )}
             {!view.needs && (
               <div className="rounded-2xl border border-base-300 bg-base-100 px-4 py-3 text-sm text-base-content/70">
-                {r.planLoading || !r.plan
-                  ? t('registration.needsLoading')
-                  : t('registration.needsFailed')}
+                {r.planLoading ? t('registration.needsLoading') : t('registration.needsFailed')}
               </div>
             )}
             {view.needs?.map((need) => (
@@ -89,9 +87,13 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
         <div className="border-t border-base-content/10 bg-base-100 px-4 pb-[calc(0.75rem_+_var(--safe-bottom,0px))] pt-3">
           <div className="mx-auto flex max-w-2xl items-center gap-3">
             <div className="min-w-0 flex-1 text-sm font-semibold text-base-content">
-              {missing > 0
-                ? t(`registration.barMissing${pluralSuffix(language, missing)}`, { count: missing })
-                : t('registration.barAllSet')}
+              {!view.needs
+                ? t(r.planLoading ? 'registration.needsLoading' : 'registration.needsFailed')
+                : missing > 0
+                  ? t(`registration.barMissing${pluralSuffix(language, missing)}`, {
+                      count: missing,
+                    })
+                  : t('registration.barAllSet')}
               <div className="text-xs font-normal text-base-content/70">
                 {t('registration.barCredits', { count: view.semesterCredits })}
               </div>
@@ -99,7 +101,7 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={onClose}
-              className={`btn min-h-11 px-6 ${missing > 0 ? 'btn-outline' : 'btn-primary'}`}
+              className={`btn min-h-11 px-6 ${missing > 0 || !view.needs ? 'btn-outline' : 'btn-primary'}`}
             >
               {t('registration.done')}
             </button>

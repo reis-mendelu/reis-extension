@@ -5,6 +5,8 @@ import type { RegistrationContext, Timed } from '../../../api/registration/regis
 export interface RegPick extends RegSubject {
   /** IS's own "bude jej možné přidat od …", once IS has said it; beats the window table. */
   openAt: string | null;
+  /** The study it was picked in; picks never cross to another study. */
+  studium?: string;
 }
 
 /** A pick IS refused: shown as "Nepřidáno" with IS's reason until dismissed. */

@@ -31,7 +31,7 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
   const keepOn =
     r.send.phase === 'sending' ||
     (view.nextPickAt !== null && view.nextPickAt - now <= LAST_MINUTES_MS);
-  useScreenWakeLock(keepOn);
+  const screenHeld = useScreenWakeLock(keepOn);
 
   const period = r.page?.windows[0]?.period ?? '';
   const end = view.lastEnd ? splitIsTime(view.lastEnd).date : '';
@@ -47,7 +47,12 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
         />
         <div className="flex-1 overflow-y-auto">
           <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pb-32 pt-2">
-            <RegistrationBanner banner={banner} now={now} studium={r.studium} />
+            <RegistrationBanner
+              banner={banner}
+              now={now}
+              studium={r.studium}
+              screenHeld={screenHeld}
+            />
             <RegistrationNeedsCard
               needs={view.needs}
               semester={r.plan?.semester ?? null}
@@ -63,11 +68,13 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
           <div className="mx-auto flex max-w-2xl items-center gap-3">
             <div className="min-w-0 flex-1">
               <div className="text-sm font-semibold text-base-content">
-                {missing > 0
-                  ? t(`registration.barMissing${pluralSuffix(language, missing)}`, {
-                      count: missing,
-                    })
-                  : t('registration.barAllSet')}
+                {!view.needs
+                  ? t(r.planLoading ? 'registration.needsLoading' : 'registration.needsFailed')
+                  : missing > 0
+                    ? t(`registration.barMissing${pluralSuffix(language, missing)}`, {
+                        count: missing,
+                      })
+                    : t('registration.barAllSet')}
               </div>
               <div className="text-xs text-base-content/70">
                 {t('registration.barCredits', { count: view.semesterCredits })}
