@@ -1,0 +1,104 @@
+import pageHtml from '../src/api/registration/__fixtures__/page.html?raw';
+import planHtml from '../src/api/registration/__fixtures__/plan.html?raw';
+import searchHtml from '../src/api/registration/__fixtures__/search.html?raw';
+import addHtml from '../src/api/registration/__fixtures__/add-mixed.html?raw';
+import { parseRegistrationPage } from '../src/api/registration/parsePage';
+import { parsePlanGroups } from '../src/api/registration/parsePlan';
+import { parseSearchResults } from '../src/api/registration/parseSearch';
+import type { RegWindow, RegistrationPage } from '../src/api/registration/types';
+import type { RegPick, RegistrationIo } from '../src/store/slices/registration/registrationTypes';
+import { useAppStore } from '../src/store/useAppStore';
+import { isHarnessEnabled } from '../src/utils/harnessEnabled';
+
+/**
+ * Registrace předmětů on the dev webapp, with no IS at all. The harness always
+ * answers registration from the anonymised fixtures (so a dev run can never
+ * send anything to the real IS), and `?registration=` seeds one state:
+ * - `before`: PEF opens in two hours, nothing picked;
+ * - `waiting`: PEF opens in ten minutes, two subjects waiting;
+ * - `result`: open, the send done, one subject refused;
+ * - `unsent`: open, the send ran out of time.
+ */
+const MIN = 60_000;
+const pad = (n: number) => String(n).padStart(2, '0');
+const isTime = (ms: number) => {
+  const d = new Date(ms);
+  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+
+const base = parseRegistrationPage(pageHtml);
+const plan = parsePlanGroups(planHtml);
+
+function withWindows(page: RegistrationPage, startMs: number): RegistrationPage {
+  const open = startMs <= Date.now();
+  const windows: RegWindow[] = base.windows.map((w) => ({
+    ...w,
+    start: isTime(startMs),
+    end: isTime(startMs + 7 * 24 * 60 * MIN),
+    open,
+  }));
+  return { ...page, windows, predaneObdobi: page.predaneObdobi || '829' };
+}
+
+let opensAt = Date.now() + 120 * MIN;
+/** `unsent` holds the send open, so the seeded state is the one on screen. */
+let hangAdds = false;
+const timed = <T,>(value: T) => ({ value, serverDate: null, midpoint: Date.now() });
+
+const fixtureIo: RegistrationIo = {
+  studium: async () => '000000',
+  loadPage: async () => timed(withWindows(base, opensAt)),
+  loadPlan: async () => ({ plan, page: withWindows(base, opensAt) }),
+  search: async () => ({ results: parseSearchResults(searchHtml), page: withWindows(base, opensAt) }),
+  add: async () => {
+    if (hangAdds) await new Promise(() => {});
+    return withWindows(parseRegistrationPage(addHtml), opensAt);
+  },
+  remove: async () => withWindows(base, opensAt),
+};
+
+function pick(code: string): RegPick | null {
+  for (const g of plan?.groups ?? []) {
+    const s = g.subjects.find((x) => x.code === code);
+    if (s) return { ...s, openAt: null };
+  }
+  return null;
+}
+
+async function seed(mode: string): Promise<void> {
+  const s = useAppStore.getState();
+  const electives = (plan?.groups ?? []).flatMap((g) => (g.kind === 'required' ? [] : g.subjects));
+  const two = electives.slice(0, 2).map((x) => pick(x.code)).filter((x): x is RegPick => !!x);
+  if (mode === 'before') opensAt = Date.now() + 120 * MIN;
+  if (mode === 'waiting') opensAt = Date.now() + 10 * MIN;
+  if (mode === 'result' || mode === 'unsent') opensAt = Date.now() - 3 * MIN;
+  hangAdds = mode === 'unsent';
+  s.patchRegistration({ picks: mode === 'waiting' || mode === 'unsent' ? two : [], picksLoaded: true });
+  s.openRegistration();
+  await new Promise((r) => setTimeout(r, 800));
+  if (mode === 'result') {
+    const page = withWindows(parseRegistrationPage(addHtml), opensAt);
+    s.patchRegistration({
+      page: { ...page, messages: [] },
+      refused: [
+        {
+          code: 'EBC-ALG',
+          name: 'Algoritmizace',
+          reason: 'Předmět nelze zapsat, nesplněné prerekvizity.',
+        },
+      ],
+    });
+  }
+  if (mode === 'unsent') {
+    s.patchRegistration({ send: { phase: 'unsent', attempt: 13, startedAt: null, codes: [] } });
+  }
+}
+
+if (isHarnessEnabled(import.meta.env)) {
+  useAppStore.setState({ registrationIo: fixtureIo });
+  const mode = new URLSearchParams(window.location.search).get('registration');
+  if (mode) {
+    // After the boot settles, so the seeded state is not overwritten by it.
+    setTimeout(() => void seed(mode), 1500);
+  }
+}

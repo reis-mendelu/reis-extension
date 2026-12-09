@@ -19,7 +19,8 @@
  * - novinky, partners, adminConsole, impersonation: Supabase rows that are
  *   MENDELU's content (spec 2026-12-01, Q9);
  * - eduroam (MENDELU's RADIUS server), welcome (its eduroam set-up),
- *   studyDocuments, practiceTests: MENDELU only;
+ *   studyDocuments, practiceTests, registration (Registrace předmětů, built
+ *   and tested on MENDELU's registrace.pl only): MENDELU only;
  * - storeRating ("Ohodnotit reIS"): the store listings are MENDELU's reIS;
  * - guides (Nápověda): reisapp.cz's guides describe MENDELU's IS, eduroam
  *   and ISIC;
@@ -53,6 +54,7 @@ export const ALL_FEATURES = [
   'storeRating',
   'guides',
   'usageCounts',
+  'registration',
 ] as const;
 
 export type Feature = (typeof ALL_FEATURES)[number];

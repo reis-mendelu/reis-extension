@@ -35,6 +35,7 @@ import { createNotificationSlice } from './slices/createNotificationSlice';
 import { createSystemNotificationsSlice } from './slices/createSystemNotificationsSlice';
 import { createQuestionsSlice } from './slices/createQuestionsSlice';
 import { createStudyAidsSlice } from './slices/createStudyAidsSlice';
+import { createRegistrationSlice } from './slices/createRegistrationSlice';
 import { createAdminStudyAidsSlice } from './slices/createAdminStudyAidsSlice';
 import { createSocietyPinsSlice } from './slices/createSocietyPinsSlice';
 import { createSportPlacesSlice } from './slices/createSportPlacesSlice';
@@ -112,6 +113,7 @@ export const useAppStore = create<AppState>()(
     ...createSystemNotificationsSlice(...a),
     ...createQuestionsSlice(...a),
     ...createStudyAidsSlice(...a),
+    ...createRegistrationSlice(...a),
     ...createAdminStudyAidsSlice(...a),
     ...createSocietyPinsSlice(...a),
     ...createSportPlacesSlice(...a),
@@ -190,6 +192,9 @@ export const initializeStore = async () => {
   s.fetchSchedule();
   s.fetchExams();
   s.fetchSubjects();
+  // Subject registration's windows: one read of registrace.pl a day (Claude's
+  // call 4 in the design doc), which also arms the sender for waiting picks.
+  if (!demo && currentSchool.has('registration')) void s.loadRegistration();
   s.loadTheme();
   // The promise is kept, not discarded: the jídelníček below is scraped per
   // language from two different SKM pages, so a request that beats the stored

@@ -81,7 +81,7 @@ app. Common fields: `lang=cz`, `_pzu=1`, `studium`, `predane_obdobi`.
 | --- | --- |
 | Windows (when each faculty opens and closes) | GET page: tables "Nyní je možné pracovat…" and "Termíny budoucích akcí › Registrace" |
 | Arch | GET page: the table whose header has "Pořadí". Mandatory rows have no `_mazane_predmety` box. |
-| What the student may register from the plan | POST `_zobraz_plan`: groups with "min. N př." / "min. N kr.", "chybí N", rows with a checkbox value `<id>:5`. Zaměření rows have no checkbox. |
+| What the student may register from the plan | POST `_zobraz_plan`: groups with "min. N př." / "min. N kr." and rows with a checkbox value `<id>:5`. Zaměření rows have no checkbox. IS prints no "chybí": reIS computes it from the group minimum, the arch and the waiting picks (`src/services/registration/requirements.ts`). |
 | Search | POST `_predm_vzorek=<text>`, `_predm_dohledat`, `_mezifakultni_zapis=1` |
 | Add | POST `_predm_pridat=<id>` (repeatable), `_pridat_oznacene`. The plan sends `<id>:5`, search the bare id; IS accepts both. |
 | Remove | POST `_mazane_predmety=<arch row id>`, `_odebrat_predmety` |
@@ -167,6 +167,13 @@ open and the opening is under 15 minutes away, the app keeps the screen on (iOS
 `isIdleTimerDisabled`, Android `FLAG_KEEP_SCREEN_ON`) and releases it after the send or
 when the screen closes. A new native plugin next to the others in `native/`.
 
+**v1 uses the Web Screen Wake Lock API** (`navigator.wakeLock.request('screen')`,
+`src/components/mobile/registration/useScreenWakeLock.ts`) instead of the plugin: the
+same window (Registrace open, under 15 minutes, or a send under way), re-requested when
+the app comes back to the front, released on close. Where the WebView has no Wake Lock
+the banner says "Nech displej zapnutý. Když reIS zavřeš, odešleme výběr hned, jak ho zase otevřeš." and nothing else. The native plugin is
+piece 4.
+
 ## Counting and privacy
 
 One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out, per
@@ -216,6 +223,20 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
 6. **Picks live on the device that made them.** There is no server, by design. In the
    extension one sender runs per browser (a lock across tabs). Duplicates across devices
    are harmless ("Předmět je již přidaný." keeps the first insert time).
+
+7. **Reading again a minute before.** The sender reads `registrace.pl` 60 s before the
+   opening, so the send carries a fresh `predane_obdobi` and IS's clock.
+8. **IS's clock from the Date header**, used only when the phone is off by more than
+   1.5 s (the header has 1 s resolution). The Capacitor transport passes the header
+   through.
+9. **A subject whose faculty reIS cannot tell** fires at the earliest upcoming window;
+   IS's own "bude jej možné přidat od …" then reschedules it to the right second.
+10. **A subject IS neither added nor named** counts as "not yet" and is retried within
+    the 5 s.
+11. **Starting reIS after an opening** sends the overdue picks at once, the same rule as
+    opening Registrace (decision 5).
+12. **MENDELU only** for now: a `registration` school feature in
+    `src/utils/schoolProfiles.ts`, so the other UIS schools never read `registrace.pl`.
 
 ## Left to the builder
 
