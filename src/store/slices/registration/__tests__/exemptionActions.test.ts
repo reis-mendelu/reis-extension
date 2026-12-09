@@ -79,6 +79,12 @@ describe('opening the žádost o výjimku', () => {
     });
     useAppStore.getState().openRegistration();
     expect(state()).toMatchObject({ phase: 'failed' });
+    // Words typed while IS's form is still loading are kept too.
+    useAppStore.setState({
+      registration: { ...r, exemption: { ...r.exemption!, text: 'Už píšu.', phase: 'loading' } },
+    });
+    useAppStore.getState().openRegistration();
+    expect(state()).toMatchObject({ text: 'Už píšu.' });
   });
 
   it('a locked subject does not open again', async () => {
