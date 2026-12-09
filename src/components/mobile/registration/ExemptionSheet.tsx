@@ -71,6 +71,7 @@ export function ExemptionSheet() {
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               rows={4}
+              placeholder={t('registration.exemption.reasonPlaceholder')}
               disabled={sending}
               className="textarea textarea-bordered w-full text-base"
             />
@@ -90,7 +91,7 @@ export function ExemptionSheet() {
               type="button"
               onClick={() => void send(reason)}
               disabled={!hasForm || sending || reason.trim() === ''}
-              className="btn btn-primary min-h-11 flex-1 rounded-xl text-base"
+              className="btn btn-primary min-h-11 flex-1 rounded-xl text-base disabled:opacity-50"
             >
               {t(sending ? 'registration.exemption.sending' : 'registration.exemption.send')}
             </button>

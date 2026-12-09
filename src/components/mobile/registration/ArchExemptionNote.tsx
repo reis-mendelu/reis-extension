@@ -3,17 +3,7 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { isOverLimit } from '../../../api/registration/exemption';
 import type { ArchRow } from '../../../api/registration/types';
-
-type Tone = 'info' | 'success' | 'error';
-
-/** The chip that stands in for the queue place once a žádost went (mockup 10c). */
-export function exemptionChip(row: ArchRow): { tone: Tone; key: string } | null {
-  const kind = row.exemption?.kind;
-  if (kind === 'waiting') return { tone: 'info', key: 'registration.exemption.chipWaiting' };
-  if (kind === 'approved') return { tone: 'success', key: 'registration.exemption.chipApproved' };
-  if (kind === 'rejected') return { tone: 'error', key: 'registration.exemption.chipRejected' };
-  return null;
-}
+import { exemptionChip, type Tone } from './exemptionChip';
 
 const CHIP: Record<Tone, string> = {
   info: 'bg-info/15 text-[var(--tone-info)]',

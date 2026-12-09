@@ -3,7 +3,8 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { registrationUrl } from '../../../api/registration/registration';
 import type { ArchRow } from '../../../api/registration/types';
-import { ArchExemptionNote, ExemptionChip, exemptionChip } from './ArchExemptionNote';
+import { ArchExemptionNote, ExemptionChip } from './ArchExemptionNote';
+import { exemptionChip } from './exemptionChip';
 
 const card = 'overflow-hidden rounded-2xl border border-base-300 bg-base-100';
 const rowCls = (i: number) =>
@@ -132,7 +133,8 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
         {arch.map((a, i) => {
           const over = a.limit !== null && a.rank !== null && a.rank > a.limit;
           // IS's red row and the žádost o výjimku (mockup 10a, 10c).
-          const red = a.met === false;
+          // A sent žádost is waiting on the garant, not an error: no red tint then.
+          const red = a.met === false && a.exemption?.kind !== 'waiting';
           const chip = exemptionChip(a) !== null;
           return (
             <div
@@ -147,14 +149,12 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
                 </div>
                 {(a.rank !== null || a.required) && (
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-base-content/70">
-                    {chip ? (
-                      <ExemptionChip row={a} />
-                    ) : (
-                      a.rank !== null && (
-                        <span className="font-semibold text-base-content">
-                          {t('registration.rank', { rank: a.rank })}
-                        </span>
-                      )
+                    {chip && <ExemptionChip row={a} />}
+                    {a.rank !== null && (
+                      <span className="font-semibold text-base-content">
+                        {chip && '· '}
+                        {t('registration.rank', { rank: a.rank })}
+                      </span>
                     )}
                     {a.rank !== null && a.limit !== null && (
                       <span>· {t('registration.limit', { limit: a.limit })}</span>
@@ -178,7 +178,7 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
                   {t('registration.remove')}
                 </button>
               )}
-              {red || a.exemption ? (
+              {a.met === false || a.exemption ? (
                 <ArchExemptionNote row={a} />
               ) : (
                 over &&

@@ -2101,7 +2101,7 @@
     "change": "Change",
     "done": "Done",
     "exemption": {
-      "overLimit": "Full: the limit is {limit} and you are {rank}. You move up when someone leaves, or ask for an exception.",
+      "overLimit": "Full, you are in the queue: the limit is {limit} and you are {rank}. You move up when someone leaves, or ask for an exception.",
       "request": "Ask for an exception",
       "sheetTitle": "Ask for an exception: {name}",
       "bodyGarant": "The subject's guarantor ({garant}) gets the request by e-mail. Only necessary cases are approved.",
@@ -2120,9 +2120,10 @@
       "chipRejected": "rejected",
       "waiting": "Sent on {date}. The guarantor answers by e-mail; you will see the result here.",
       "waitingNoDate": "Sent. The guarantor answers by e-mail; you will see the result here.",
-      "rejected": "The guarantor rejected the request. Remove it and pick another.",
+      "rejected": "The guarantor rejected the request. You stay in the queue, but picking another is safer.",
       "otherSport": "Pick another sport",
-      "otherSubject": "Pick another subject"
+      "otherSubject": "Pick another subject",
+      "reasonPlaceholder": "Briefly, e.g. why another one does not fit your timetable."
     }
   }
 }

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { ArchExemptionNote, exemptionChip } from '../ArchExemptionNote';
+import { ArchExemptionNote } from '../ArchExemptionNote';
+import { exemptionChip } from '../exemptionChip';
 import { ExemptionSheet } from '../ExemptionSheet';
 import { useAppStore } from '../../../../store/useAppStore';
 import type { ArchRow } from '../../../../api/registration/types';
@@ -57,7 +58,7 @@ describe('the žádost on a red arch row (10a, 10c)', () => {
     render(<ArchExemptionNote row={PLA} />);
     expect(
       screen.getByText(
-        'Plno: limit je 20 a jsi 25. Posuneš se, když se někdo odhlásí, nebo požádej o výjimku.'
+        'Plno, jsi ve frontě: limit je 20 a jsi 25. Posuneš se, když se někdo odhlásí, nebo požádej o výjimku.'
       )
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Požádat o výjimku' }));
@@ -112,7 +113,9 @@ describe('the žádost on a red arch row (10a, 10c)', () => {
       exemption: { kind: 'rejected', label: 'Žádost zamítnuta', sentOn: null },
     };
     render(<ArchExemptionNote row={row} />);
-    expect(screen.getByText('Garant žádost zamítl. Odeber ho a vyber jiný.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Garant žádost zamítl. Ve frontě zůstáváš, ale jistější je vybrat jiný.')
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Vybrat jiný sport' }));
     expect(openRegistrationAdd).toHaveBeenCalled();
   });

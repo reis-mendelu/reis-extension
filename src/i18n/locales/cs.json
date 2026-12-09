@@ -2101,7 +2101,7 @@
     "change": "Změnit",
     "done": "Hotovo",
     "exemption": {
-      "overLimit": "Plno: limit je {limit} a jsi {rank}. Posuneš se, když se někdo odhlásí, nebo požádej o výjimku.",
+      "overLimit": "Plno, jsi ve frontě: limit je {limit} a jsi {rank}. Posuneš se, když se někdo odhlásí, nebo požádej o výjimku.",
       "request": "Požádat o výjimku",
       "sheetTitle": "Požádat o výjimku: {name}",
       "bodyGarant": "Žádost dostane garant předmětu ({garant}) e-mailem. Schvaluje jen nutné případy.",
@@ -2120,9 +2120,10 @@
       "chipRejected": "zamítnuto",
       "waiting": "Odesláno {date}. Garant odpoví e-mailem, výsledek uvidíš tady.",
       "waitingNoDate": "Odesláno. Garant odpoví e-mailem, výsledek uvidíš tady.",
-      "rejected": "Garant žádost zamítl. Odeber ho a vyber jiný.",
+      "rejected": "Garant žádost zamítl. Ve frontě zůstáváš, ale jistější je vybrat jiný.",
       "otherSport": "Vybrat jiný sport",
-      "otherSubject": "Vybrat jiný předmět"
+      "otherSubject": "Vybrat jiný předmět",
+      "reasonPlaceholder": "Stručně, např. proč ti jiný nesedí do rozvrhu."
     }
   }
 }

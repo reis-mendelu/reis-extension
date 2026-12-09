@@ -31,6 +31,7 @@ const PHONE_ONLY = [
   'components/mobile/registration/RegistrationSubjectRow.tsx',
   'components/mobile/registration/RemoveArchSheet.tsx',
   'components/mobile/registration/ZameraniChooser.tsx',
+  'components/mobile/registration/exemptionChip.ts',
   'components/mobile/registration/format.ts',
   'components/mobile/registration/needText.ts',
   'components/mobile/registration/useRegistrationView.ts',
