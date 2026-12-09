@@ -1,5 +1,6 @@
 import type { CsaSemester } from '../../data/csaSports';
 import type { AppState } from '../../store/types';
+import { csaCreditCode } from '../../data/csaSports';
 import { degreeOf, sportHistoryFromPlan, type SportSemester } from './sportRules';
 
 /** The part of the store the sport rules are read from. */
@@ -34,5 +35,6 @@ export function sportSemesterOf(s: SportSource): SportSemester {
     arch: (s.registration.page?.arch ?? []).map((a) => a.code),
     picks: s.registration.picks.map((p) => p.code),
     creditOptOut: s.registrationSport.optOut.includes(optOutKey(s)),
+    creditAfter: s.registration.picks.find((p) => csaCreditCode(p.code))?.after ?? null,
   };
 }

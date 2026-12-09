@@ -38,6 +38,8 @@ export interface SportSemester {
   picks: string[];
   /** The student chose "Bez kreditu" for this semester. */
   creditOptOut: boolean;
+  /** The sport a waiting credit is the companion of (v1's `after`), when it is one. */
+  creditAfter?: string | null;
 }
 
 /** Bc. from "B-…", NMgr. from "N-…" (as catalogNav does); anything else unknown. */
@@ -132,7 +134,11 @@ export function creditPlan(s: SportSemester): CreditPlan {
   const inArch = s.arch.map(csaCreditCode).find(Boolean) ?? null;
   if (inArch) return { credit: inArch, carrier: s.arch.find(carries) ?? carrier, present: 'arch' };
   const inPicks = s.picks.map(csaCreditCode).find(Boolean) ?? null;
-  if (inPicks) return { credit: inPicks, carrier, present: 'pick' };
+  if (inPicks) {
+    // The credit stays with the sport it waits behind, wherever that sport sits.
+    const lead = s.creditAfter && s.picks.includes(s.creditAfter) ? s.creditAfter : null;
+    return { credit: inPicks, carrier: lead ?? carrier, present: 'pick' };
+  }
   const credit = s.creditOptOut ? null : nextCredit(s.history);
   return { credit, carrier: credit ? carrier : null, present: null };
 }

@@ -30,6 +30,8 @@ export interface RegistrationSportSlice {
   setSportCreditOptOut: (on: boolean) => Promise<void>;
   /** Reads "Bez kreditu" from storage once; Registrace and Přidat call it on open. */
   loadSportCreditOptOut: () => Promise<void>;
+  /** After a credit left with its sport: the next picked sport takes it over. */
+  reattachSportCredit: () => Promise<void>;
 }
 
 const norm = (code: string) => code.normalize('NFC').trim();
@@ -94,12 +96,15 @@ export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (s
     if (!plan.credit || plan.present || !plan.carrier) return;
     const credit = await lookUp(plan.credit);
     if (!credit) return;
-    const lead = get().registration.picks.find((p) => p.code === plan.carrier);
+    // The student may have chosen "Bez kreditu", or the sport gone, meanwhile.
+    const now = creditPlan(sportSemesterOf(get()));
+    if (!now.carrier || now.present || now.credit !== plan.credit) return;
+    const lead = get().registration.picks.find((p) => p.code === now.carrier);
     if (lead) {
       // A companion is attached when its lead is added: add the sport once more.
       get().removeRegistrationPick(lead.code);
       get().addRegistrationPick(lead, { companion: credit });
-    } else if (sportSemesterOf(get()).arch.includes(plan.carrier)) {
+    } else if (sportSemesterOf(get()).arch.includes(now.carrier)) {
       get().addRegistrationPick(credit);
     }
   };
@@ -129,13 +134,13 @@ export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (s
       get().addRegistrationPick(sport, credit ? { companion: credit } : undefined);
     },
 
-    removeSportPick: (code) => {
-      const hadCredit = creditPlan(sportSemesterOf(get())).present === 'pick';
-      get().removeRegistrationPick(code);
-      // The credit left with its sport: another picked sport takes it over.
-      const after = sportSemesterOf(get());
-      if (hadCredit && !creditPlan(after).present && after.picks.some(carriesCredit))
-        void addSportCredit();
+    // v1's removal takes the credit with its sport and calls reattachSportCredit.
+    removeSportPick: (code) => get().removeRegistrationPick(code),
+
+    reattachSportCredit: async () => {
+      const s = sportSemesterOf(get());
+      if (creditPlan(s).present || !s.picks.some(carriesCredit)) return;
+      await addSportCredit();
     },
 
     addSportCredit,

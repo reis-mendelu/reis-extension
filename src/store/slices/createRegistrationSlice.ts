@@ -174,6 +174,8 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
       patch({ picks, send: gone.reduce(dropUnsent, r.send) });
       persistPicks(picks);
       arm();
+      // A sport's credit left with it: the next picked sport takes it over.
+      if (gone.length > 1) void get().reattachSportCredit();
     },
 
     dismissRegistrationRefused: (code) =>
