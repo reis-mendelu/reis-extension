@@ -15,7 +15,9 @@ import { describe, it, expect } from 'vitest';
  * on purpose, not by a hook that quietly starts reading `exchange`.
  */
 const READERS: Record<string, string> = {
-  'src/hooks/useVisibleMapEvents.ts': 'the map seam: filters through visibleToStudent',
+  'src/hooks/useVisibleMapEvents.ts': 'the calendar seam: filters through visibleToStudent',
+  'src/hooks/useMapEvents.ts':
+    "the map seam (RE-008, every society's events): filters through canSeeOnMap",
   'src/hooks/useNotificationFeed.ts': 'hands the raw list to buildFeed, the Novinky seam',
   'src/mobile/novinkyNotifications.ts':
     'watches the raw list only to know when to rebuild; its rows come from buildFeed',
