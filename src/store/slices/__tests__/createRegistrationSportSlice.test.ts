@@ -35,6 +35,9 @@ const archRow = (code: string) => ({
   limit: null,
   rank: 8,
   rowId: `a-${code}`,
+  met: true,
+  reasons: [],
+  exemption: null,
 });
 
 describe('createRegistrationSportSlice', () => {
@@ -212,6 +215,9 @@ describe('createRegistrationSportSlice', () => {
         limit: null,
         rank: 8,
         rowId: '9',
+        met: true,
+        reasons: [],
+        exemption: null,
       },
     ];
     await state.addSportCredit();
