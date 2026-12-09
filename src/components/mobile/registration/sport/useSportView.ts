@@ -46,8 +46,11 @@ export function useSportView() {
     const declined = sem.creditOptOut ? creditPlan({ ...sem, creditOptOut: false }).credit : null;
     // A picked sport whose credit did not come along (IS did not find it then).
     const missing = !plan.present && firstCarryingPick ? plan.credit : null;
-    const creditsUsed =
-      (sem.history?.creditsTaken.length ?? 0) + (plan.present && plan.credit ? 1 : 0);
+    // One KRED in both the study plan and this period's arch is one credit.
+    const creditsUsed = new Set([
+      ...(sem.history?.creditsTaken ?? []),
+      ...(plan.present && plan.credit ? [plan.credit] : []),
+    ]).size;
     return {
       sem,
       period,

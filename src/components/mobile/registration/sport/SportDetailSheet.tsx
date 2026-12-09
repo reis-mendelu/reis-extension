@@ -100,6 +100,7 @@ export function SportDetailSheet({ code, onClose }: { code: string; onClose: () 
               ) : picked ? (
                 <button
                   type="button"
+                  disabled={view.resolving !== null}
                   onClick={() => remove(code)}
                   className="btn btn-outline min-h-11 px-5"
                 >

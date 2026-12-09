@@ -99,17 +99,18 @@ export function sportHarness(): SportHarness {
     // right behind its lead, marked `after`, and leaves with it.
     addRegistrationPick: (s: RegSubject, opts?: { companion?: RegSubject }) =>
       set((st: State) => {
+        // As v1: a companion for a lead already waiting goes right behind it.
         const picks = st.registration.picks;
-        if (picks.some((p) => p.code === s.code)) return {};
         const c = opts?.companion;
         const comp =
           c && !picks.some((p) => p.code === c.code) ? [{ ...c, openAt: null, after: s.code }] : [];
-        return {
-          registration: {
-            ...st.registration,
-            picks: [...picks, { ...s, openAt: null }, ...comp],
-          },
-        };
+        const at = picks.findIndex((p) => p.code === s.code);
+        if (at >= 0 && !comp.length) return {};
+        const next =
+          at >= 0
+            ? [...picks.slice(0, at + 1), ...comp, ...picks.slice(at + 1)]
+            : [...picks, { ...s, openAt: null }, ...comp];
+        return { registration: { ...st.registration, picks: next } };
       }),
     removeRegistrationPick: (code: string) => {
       const companion = state.registration.picks.some((p) => p.after === code);

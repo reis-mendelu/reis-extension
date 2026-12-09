@@ -57,9 +57,12 @@ function SportNotes({ sport, view }: { sport: CsaSport; view: SportView }) {
         <Note
           tone="warn"
           action={
-            <button type="button" onClick={() => void optOut(false)} className={linkBtn}>
-              {t('registrationSport.addCredit')}
-            </button>
+            // While the sport is being sent the credit waits for IS's answer.
+            !view.sending(sport.code) && (
+              <button type="button" onClick={() => void optOut(false)} className={linkBtn}>
+                {t('registrationSport.addCredit')}
+              </button>
+            )
           }
         >
           {t('registrationSport.warnBody', { name: sport.name })}

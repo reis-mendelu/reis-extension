@@ -148,15 +148,19 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
     addRegistrationPick: (subject, opts) => {
       const r = get().registration;
-      if (r.picks.some((p) => p.code === subject.code)) return;
       const own = r.studium ? { studium: r.studium } : {};
       const companion = opts?.companion;
       const withCompanion =
         companion && !r.picks.some((p) => p.code === companion.code)
           ? [{ ...companion, openAt: null, after: subject.code, ...own }]
           : [];
-      const picks = [...r.picks, { ...subject, openAt: null, ...own }, ...withCompanion];
-      const codes = [subject.code, ...withCompanion.map((c) => c.code)];
+      // A lead already waiting keeps its place and time; its companion goes behind it.
+      const at = r.picks.findIndex((p) => p.code === subject.code);
+      if (at >= 0 && !withCompanion.length) return;
+      const lead = at >= 0 ? [] : [{ ...subject, openAt: null, ...own }];
+      const cut = at >= 0 ? at + 1 : r.picks.length;
+      const picks = [...r.picks.slice(0, cut), ...lead, ...withCompanion, ...r.picks.slice(cut)];
+      const codes = [...lead, ...withCompanion].map((c) => c.code);
       patch({
         picks,
         refused: r.refused.filter((x) => !codes.includes(x.code)),

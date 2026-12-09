@@ -133,7 +133,12 @@ async function seed(mode: string): Promise<void> {
   useAppStore.setState({ studyPlanDual: { cz: p, en: p }, userProgramme: 'B-OI' });
   s.patchRegistration({
     page: { ...(useAppStore.getState().registration.page ?? base), arch },
-    picks: m.picks.map((c) => ({ ...csaSubject(c)!, openAt: null })),
+    // A credit waits behind the sport before it, as a real pick does.
+    picks: m.picks.map((c, i) => ({
+      ...csaSubject(c)!,
+      openAt: null,
+      ...(c.startsWith('KRED') && i > 0 ? { after: m.picks[i - 1] } : {}),
+    })),
     picksLoaded: true,
   });
   useAppStore.setState({

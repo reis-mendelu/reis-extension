@@ -22,7 +22,13 @@ export function SportCard() {
         <span className="block text-xs text-base-content/70">
           {picked.length
             ? t('registrationSport.barPicked', { name: picked.map((p) => p.name).join(', ') })
-            : t('registrationSport.cardHint', { count: view.offered.length })}
+            : // "s prvním 1 kredit" only when this semester still has a credit to give.
+              t(
+                view.plan.credit && !view.plan.present
+                  ? 'registrationSport.cardHint'
+                  : 'registrationSport.subtitle',
+                { count: view.offered.length }
+              )}
         </span>
       </span>
       <ChevronRight size={18} className="flex-shrink-0 text-base-content/40" aria-hidden />

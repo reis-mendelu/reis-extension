@@ -55,15 +55,20 @@ export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (s
   // One read for every caller, so none acts on an opt-out not loaded yet.
   let loading: Promise<void> | null = null;
   const loadOptOut = () => {
-    loading ??= IndexedDBService.get('meta', OPT_OUT_KEY)
-      .catch(() => null)
-      .then((stored) => {
+    loading ??= IndexedDBService.get('meta', OPT_OUT_KEY).then(
+      (stored) => {
         if (get().registrationSport.optOutLoaded) return;
         patch({
           optOut: Array.isArray(stored) ? stored.filter((x) => typeof x === 'string') : [],
           optOutLoaded: true,
         });
-      });
+      },
+      (e) => {
+        // Unknown, not empty: no credit is added on its own until a read succeeds.
+        logError('RegistrationSport.loadOptOut', e);
+        loading = null;
+      }
+    );
     return loading;
   };
 
@@ -98,16 +103,17 @@ export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (s
   const addSportCredit: RegistrationSportSlice['addSportCredit'] = async () => {
     await loadOptOut();
     const plan = creditPlan(sportSemesterOf(get()));
-    if (!plan.credit || plan.present || !plan.carrier) return;
+    if (!get().registrationSport.optOutLoaded) return;
+    // A sport in the running send gets its credit once IS has answered.
+    if (!plan.credit || plan.present || !plan.carrier || inSend(plan.carrier)) return;
     const credit = await lookUp(plan.credit);
     if (!credit) return;
     // The student may have chosen "Bez kreditu", or the sport gone, meanwhile.
     const now = creditPlan(sportSemesterOf(get()));
-    if (!now.carrier || now.present || now.credit !== plan.credit) return;
+    if (!now.carrier || now.present || now.credit !== plan.credit || inSend(now.carrier)) return;
     const lead = get().registration.picks.find((p) => p.code === now.carrier);
     if (lead) {
-      // A companion is attached when its lead is added: add the sport once more.
-      get().removeRegistrationPick(lead.code);
+      // The sport stays where it is; the credit waits right behind it.
       get().addRegistrationPick(lead, { companion: credit });
     } else if (sportSemesterOf(get()).arch.includes(now.carrier)) {
       get().addRegistrationPick(credit);
@@ -130,7 +136,8 @@ export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (s
       await loadOptOut();
       // The label is read before the pick: "1 kredit" is what the student tapped.
       const before = sportSemesterOf(get());
-      const brings = sportCreditLabel(code, before) === 'credit';
+      const brings =
+        get().registrationSport.optOutLoaded && sportCreditLabel(code, before) === 'credit';
       const sport = await lookUp(code);
       if (!sport) return;
       // The credit is found first, so the sport and its credit land together.
@@ -161,7 +168,8 @@ export const createRegistrationSportSlice: AppSlice<RegistrationSportSlice> = (s
       const key = optOutKey(get());
       const rest = get().registrationSport.optOut.filter((k) => k !== key);
       const optOut = on ? [...rest, key] : rest;
-      patch({ optOut });
+      // The student's own choice: known from here on, even after a failed read.
+      patch({ optOut, optOutLoaded: true });
       IndexedDBService.set('meta', OPT_OUT_KEY, optOut).catch((e) =>
         logError('RegistrationSport.persistOptOut', e)
       );
