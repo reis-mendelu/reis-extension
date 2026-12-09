@@ -94,23 +94,37 @@ whatever the store is doing.
    GitHub release still cannot run code on a phone without that key. (The encryption itself hides
    nothing: the key that decrypts is in the app. Signing is what matters.)
 
-### The native compatibility number
+### Which apps a bundle may go to: every app at or above a minimum
 
-A bundle may only go to a shell that has every native piece it calls. A constant
-`NATIVE_API = <n>` is compiled into both the shell and the bundle. A guard test hashes the
-native surface (the native package versions in `package.json`, `native/`, `ios/App/App`,
-`android/app/src/main`, `capacitor.config.ts`) and fails when the hash changes without the
-constant being bumped. A phone accepts a bundle only when the bundle's `NATIVE_API` equals its
-shell's. When a release changes the native surface, its bundle simply does not go to older
-shells, and those students get the fix through the store as today, with "Nová verze reISu" and
-the critical pop-up still working for them.
+The point is parser fixes, and the phones that most need one are the ones that skip store
+updates. So a bundle does not go only to apps with exactly the native code it was built
+against: **it goes to every app at or above its minimum native version** (agreed 2026-12-09).
+
+- A constant `NATIVE_API = <n>` is compiled into each shell. A guard test hashes the native
+  surface (the native package versions in `package.json`, `native/`, `ios/App/App`,
+  `android/app/src/main`, `capacitor.config.ts`) and fails when the hash changes without the
+  constant being bumped.
+- **The web code tolerates older shells.** Every call to a plugin that not every live-update
+  shell has is guarded with `Capacitor.isPluginAvailable()`: on an older shell the feature it
+  belongs to is hidden, never broken. A guard test lists the plugins the first live-update
+  shell has, and fails when web code calls any other plugin unguarded.
+- **Each bundle carries a minimum** (`min_native_api` in the row): the oldest shell it runs on.
+  Normally that is the first shell with the updater, so a bundle reaches every phone that has
+  one. It is raised only when web code cannot work at all without a newer native piece, which
+  a parser fix never needs.
+- A phone takes a bundle when its shell's `NATIVE_API` is at or above the bundle's minimum.
+
+**Phones that never installed a shell with the updater cannot be reached this way**, including
+the ones on 5.6.0 today. They need one more store update; "Nová verze reISu" and the critical
+pop-up stay for them. From that update on, every parser fix reaches them without the store.
 
 ### On the phone (`src/mobile/liveUpdate.ts`, phone tree only)
 
 At start and on return to the app, next to `checkAppUpdate()` in `capacitor/startApp.ts`:
 
 1. Read `live_bundle` anonymously. A failed read means "no update", never an error shown.
-2. If its version is newer than the running bundle, its `NATIVE_API` matches, and it is not the
+2. If its version is newer than the running bundle, the shell's `NATIVE_API` is at or above the
+   bundle's minimum, and it is not the
    bundle already downloaded: `download({ url, version, checksum, sessionKey })` (the plugin
    checks the signature), then `next()`. The plugin makes it active when the app goes to the
    background or is started again (**D2**). Never in the middle of a screen. Failed downloads
@@ -149,8 +163,22 @@ order: the phones that can take the bundle have it within minutes of the merge, 
 update a few days later brings the same code built in. The extension is untouched: Chrome and
 Firefox review and deliver it as now.
 
-Hotfixes take the same path: a fix merged to `test` and released. There is no second, faster
-path that skips the release PR. The release PR stays the last gate, as `CLAUDE.md` requires.
+### Parser fixes ship on their own (agreed 2026-12-09)
+
+A parser fix is always web code (`src/api/`, `src/utils/parsers/`), so it can always go out as a
+live update. It must not wait for whatever else is on `test`: of the 16 phone releases since
+September, 12 carried native changes, and a fix inside one of them reached phones only through
+the store. So:
+
+- The fix is made on a branch cut from the **released** code (`main`), reviewed like any PR, and
+  released alone. Its bundle needs nothing native, so its minimum is the first updater shell
+  and it reaches every phone that has the updater within minutes of the merge.
+- The same fix is merged into `test` too, so the next regular release keeps it.
+- It still goes to the stores and to Chrome and Firefox in the same run: the extension has no
+  other way to update, and new installs should start with the fix.
+
+This needs one change to the release gate, which today lets only `test` into `main` (see
+**D5**).
 
 ### Versions after a live update
 
@@ -319,6 +347,11 @@ matching; the same bundle signed with another key: **refused**.
   `VITE_LIVE_CHANNEL=test` (Dominik's phone via `push-to-phone`), so a bundle can be tried on a
   real phone before every student gets it.
 
+- **D5. A path for hotfixes into `main`.** *Open.* `release-gate.yml` refuses any head but `test`.
+  Proposed: also allow a `hotfix/*` branch cut from `main` whose diff touches no native file (the
+  same hash as `NATIVE_API`), with the same CI and `check:app` requirement, the version bump and
+  release notes as now, and `main` merged back into `test` afterwards. Dominik decides.
+
 ## Steps
 
 0. **The key, first.** Dominik runs `npx tsx scripts/live-bundle/sign-bundle.ts --keygen <dir>`
@@ -328,7 +361,8 @@ matching; the same bundle signed with another key: **refused**.
    shell that ships without it can never check a signature, and those phones would have to be
    left out of live updates for good.
 1. **Spike:** desk part done (above). Device part: the five checks above, on a test build.
-2. **Native surface guard:** `NATIVE_API` plus the hash test, and
+2. **Native surface guard:** `NATIVE_API` plus the hash test, the guard that web code calls
+   newer plugins only behind `isPluginAvailable()`, and
    `src/test/guards/extensionHasNoLiveUpdate.test.ts` (the extension never imports the plugin,
    with the reason above), and a guard on the plugin config (no Capgo URLs, `publicKey` set).
 3. **Device side:** `src/mobile/liveUpdate.ts` with a pure decision function
