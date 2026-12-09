@@ -6,6 +6,7 @@ import { parseExemptionForm, type ExemptionForm } from '../../../../api/registra
 import { parseRegistrationPage } from '../../../../api/registration/parsePage';
 import type { ArchRow } from '../../../../api/registration/types';
 import type { RegistrationIo } from '../registrationTypes';
+import type { ExemptionAnswer } from '../../../../api/registration/exemptionWrite';
 import * as featureUsage from '../../../../api/featureUsage';
 
 const fx = (name: string) =>
@@ -164,7 +165,7 @@ describe('the žádost o výjimku in the store', () => {
   it('Back mid-send: Registrace reopened keeps the lock and the sending sheet', async () => {
     let answer: (v: { kind: 'unconfirmed' }) => void = () => {};
     const fake = io({
-      exemptionSend: vi.fn(() => new Promise((r) => (answer = r))),
+      exemptionSend: vi.fn(() => new Promise<ExemptionAnswer>((r) => (answer = r))),
       loadPage: read(taken),
     });
     useAppStore.setState({ registrationIo: fake });
