@@ -55,7 +55,7 @@ second the faculty opens, while reIS is open.
 | 3 | **One Přidat screen, ordered by requirement:** search on top, then the groups IS sets for the semester being registered (Povinné, Povinně volitelné, Pro celé studium), each with "chybí N". Later semesters are folded below. Done returns to Registrace. | Dominik 2026-12-09 |
 | 4 | **No Naplánovat button.** Anything in "Čeká na odeslání" is scheduled. | Dominik 2026-12-09 ("I love this") |
 | 5 | Sends only while reIS is open. If reIS was closed at the opening, it sends as soon as Registrace is opened, without asking. | Dominik 2026-12-08; simplification 2026-12-09 |
-| 6 | Retry: fire at the opening second on **IS's clock** (`src/utils/serverTime.ts`); a new try every 0.4 s, at most 3 in flight, stop after **5 s**. | Dominik 2026-12-08 ("max 5 seconds") |
+| 6 | Retry: fire at the opening second on **IS's clock**, read from the `Date` header of the `registrace.pl` GET through the same transport as the send (call 8; `serverTime.ts` asks with a bare `HEAD`, which the Capacitor transport does not carry). If that probe fails the screen says the time is the phone's; a new try every 0.4 s, at most 3 in flight, stop after **5 s**. | Dominik 2026-12-08 ("max 5 seconds") |
 | 7 | Partial success is the normal case: each subject shows its own result. A refused subject shows IS's reason and a link to the IS page. | Dominik 2026-12-08 |
 | 8 | Removal is a visible text button "Odebrat" on every row that can be removed (waiting or in the arch). Removing from the arch asks first (the place in the queue is lost); removing a waiting pick does not. Mandatory rows show a lock. | Dominik 2026-12-08 |
 | 9 | **Zaměření:** Povinně volitelné shows only the subjects of the student's own zaměření for that semester, tagged with the zaměření. The choice is the one Studijní plán already stores (`useZameraniPicks`, IndexedDB `subjects_zamerani_picks`; IS does not record it), so a pick in one place holds in both. A student with fewer picks than the minimum chooses first, inside the group: each zaměření with IS's description, its subjects across semesters and their failure rates. Other programmes show IS's groups; a credit minimum is shown in credits. A whole-plan group notes a subject the student is enrolled in now ("když ho uděláš, je splněno"). | Dominik 2026-12-08, 2026-12-09 |
@@ -70,6 +70,9 @@ second the faculty opens, while reIS is open.
 | 18 | **Pro celé studium** ("Skupiny předmětů pro celý plán") counts what the student has already passed and is enrolled in (`SubjectStatus.isFulfilled` / `isEnrolled` in the student's own plan) against the group's minimum. Normally it reads "do konce studia, ne nutně teď" in grey. **In the plan's last semester it is due now:** "To je tento semestr, takže teď", red when something is missing. A current subject that will fill it shows "nic nepřidávej". | Claude's call 2026-12-09, from the live catalogue (B-APS, B-RER, B-FLT, N-OI, N-DESG) |
 | 19 | Recognised exchange subjects (`EXA-UP*`, `Uznaný předmět …`) are shown as one row "po výjezdu", without IS's 999 kr. placeholder: Zahraniční mobilita is a real choice. | Dominik 2026-12-09 |
 | 20 | A **specializace** comes from IS (shown "podle IS", no Změnit) and its groups join the semester's; a **zaměření** is the reIS pick (decision 9). A rule IS states only in the plan's comment (N-DESG: "aspoň 1 předmět v AJ") is shown as IS's own text, marked "IS:"; reIS does not check it. | Claude's call 2026-12-09 |
+| 21 | **Sport** is one more card inside Přidat (decision 3 still holds: it opens a list within Přidat, not a second top-level screen): the 37 subjects IS lists under the faculty "Centrum sportovních aktivit" (catalogue, Předměty dle pracovišť, `fakulta=43980932`), grouped by **where they take place**. The place, what to bring and the description live only on csa.mendelu.cz, so reIS keeps a hand-made table code → place and CSA page, and links CSA's page for the rest. Rules shown: Bc. 3 sports free, NMgr. 2, **for the whole study**; each further one 540 Kč a semester; Posilovna always 1 200 Kč; an unpaid fee blocks the state exams; the hour is chosen at zápis, not now. | Dominik 2026-12-09 ("per the whole study"); rules from csa.mendelu.cz 26228, 26229, 26311, 26317 |
+| 22 | **The credit rides with the sport.** The first sport picked in a semester that can carry the credit (any but Posilovna) adds Sport – kredit (KRED) with it, or Sport – Kredit 2 (KRED2) once KRED is done; one row "1 kr. s kreditem" with one line naming the credit subject and a "Bez kreditu" link. A Posilovna picked first leaves the credit for the next eligible sport. Other sports that semester read "0 kr."; after both credits, every sport reads "0 kr.". Posilovna never carries the credit. At most 2 credits per study, one per semester. The sport is sent before its credit, in its own POST, and the credit only once the sport is in the arch (IS requires a sport registered at the same time); this is the one exception to call 3. | Dominik 2026-12-09 ("let's go with that", mockup row 8) |
+| 23 | A sport that can carry the credit (not Posilovna) registered **without** it while one is still available (for example straight in IS) shows a warning in Registrace with "Přidat kredit": without it the student gets 0 kr. for the sport. | Dominik 2026-12-09 (mockup 8d) |
 
 ## How it talks to IS
 
@@ -164,15 +167,17 @@ The extension shows the same rows in its bell.
 
 iOS suspends the WebView once the phone locks, and nothing is sent. While Registrace is
 open and the opening is under 15 minutes away, the app keeps the screen on (iOS
-`isIdleTimerDisabled`, Android `FLAG_KEEP_SCREEN_ON`) and releases it after the send or
-when the screen closes. A new native plugin next to the others in `native/`.
+`isIdleTimerDisabled`, Android `FLAG_KEEP_SCREEN_ON`) and releases it once every waiting pick has
+been sent (a later faculty's window may open after the first send) or when the screen closes. A new native plugin next to the others in `native/`.
 
-**v1 uses the Web Screen Wake Lock API** (`navigator.wakeLock.request('screen')`,
-`src/components/mobile/registration/useScreenWakeLock.ts`) instead of the plugin: the
-same window (Registrace open, under 15 minutes, or a send under way), re-requested when
-the app comes back to the front, released on close. Where the WebView has no Wake Lock
-the banner says "Nech displej zapnutý a reIS otevřený: zavřený nic nepošle, dokud ho znovu neotevřeš." (since 9 Dec: no copy may say that sending first puts you at the top, see "Pořadí" below) and nothing else (worded from the persona walk: "když reIS zavřeš, odešleme…" read as permission to close it). The native plugin is
-piece 4.
+**As built (#859, on test):** `src/components/mobile/registration/useScreenHold.ts` holds the
+screen through `src/mobile/screenAwake.ts`: the ScreenAwake plugin on the phone and iPad, the Web
+Wake Lock in the dev webapp. On native there is no fallback; if the plugin fails, the banner asks
+the student to keep the screen on. `screenHold.ts` latches: once a hold began it stays while any
+pick still waits, so a later faculty's opening more than 15 minutes after the first send is
+covered; it ends when nothing waits or Registrace closes. When the screen is not held, the banner
+says "Nech displej zapnutý a reIS otevřený: zavřený nic nepošle, dokud ho znovu neotevřeš." (no
+copy may say that sending first puts you at the top, see "Pořadí" below).
 
 ## Counting and privacy
 
@@ -222,7 +227,7 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
    (decision 5).
 3. **One POST carries every pick due at that second.** Tested on 2026-12-08: a mixed add
    returns the arch plus a refusal per subject, and the rest are added. Retries resend
-   only the picks not yet in the arch. No ordering or priority within a send in v1.
+   only the picks not yet in the arch. No ordering or priority within a send, except a sport credit (`KRED`/`KRED2`): it waits out of the batch until its sport is in the arch, then goes in the next POST (decision 22).
 4. **Background reads:** at most one GET of `registrace.pl` a day in sync, to learn the
    windows (it carries the row on Předměty and notifications a–c). The plan POST
    (`_zobraz_plan`) runs only while Registrace or Přidat is open. Notifications a and c
