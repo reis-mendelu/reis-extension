@@ -10,6 +10,7 @@ import { RegistrationBanner } from './RegistrationBanner';
 import { RegistrationNeedsCard } from './RegistrationNeedsCard';
 import { RefusedList, RegisteredList, WaitingList } from './RegistrationRows';
 import { RemoveArchSheet } from './RemoveArchSheet';
+import { ExemptionSheet } from './ExemptionSheet';
 import { useScreenHold } from './useScreenHold';
 import { splitIsTime } from './format';
 
@@ -93,6 +94,7 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
         </div>
       </div>
       {removing && <RemoveArchSheet row={removing} onClose={() => setRemoving(null)} />}
+      <ExemptionSheet />
     </Sheet>
   );
 }

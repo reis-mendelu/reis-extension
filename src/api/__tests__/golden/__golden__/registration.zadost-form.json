@@ -1,0 +1,37 @@
+{
+  "result": {
+    "action": "/auth/student/zadani_zadosti.pl",
+    "title": "PLA Plavání",
+    "hidden": [
+      [
+        "lang",
+        "cz"
+      ],
+      [
+        "id",
+        "900973"
+      ],
+      [
+        "zapis",
+        ""
+      ],
+      [
+        "studium",
+        "100001"
+      ],
+      [
+        "predane_obdobi",
+        ""
+      ],
+      [
+        "_pzt_frm",
+        "1"
+      ]
+    ],
+    "reasonField": "oduvodneni",
+    "submit": [
+      "podat_zadost",
+      "Podat žádost"
+    ]
+  }
+}

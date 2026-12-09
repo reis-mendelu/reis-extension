@@ -9,6 +9,7 @@ import type { RegWindow, RegistrationPage } from '../src/api/registration/types'
 import type { RegPick, RegistrationIo } from '../src/store/slices/registration/registrationTypes';
 import { useAppStore } from '../src/store/useAppStore';
 import { isHarnessEnabled } from '../src/utils/harnessEnabled';
+import { exemptionIo, exemptionPageNow, seedExemption } from './registrationExemptionSeed';
 
 /**
  * Registrace předmětů on the dev webapp, with no IS at all. The harness always
@@ -19,7 +20,9 @@ import { isHarnessEnabled } from '../src/utils/harnessEnabled';
  * - `result`: open, the send done, one subject refused;
  * - `unsent`: open, the send ran out of time;
  * - `signedout`: as `waiting`, but the IS login has expired;
- * - `phoneclock`: as `waiting`, but IS sent no Date header (the phone's clock).
+ * - `phoneclock`: as `waiting`, but IS sent no Date header (the phone's clock);
+ * - `zadost`, `zadost-sheet`, `zadost-states`: the žádost o výjimku
+ *   (registrationExemptionSeed.ts).
  */
 const MIN = 60_000;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -48,6 +51,8 @@ let hangAdds = false;
 /** `phoneclock`: answer without a Date header, as a transport that drops it would. */
 let noDate = false;
 let signedOut = false;
+/** The žádost states read the arch with PLA over its limit. */
+let archPage: () => RegistrationPage = () => base;
 const timed = <T>(value: T) => ({
   value,
   serverDate: noDate ? null : Date.now(),
@@ -57,17 +62,18 @@ const timed = <T>(value: T) => ({
 const fixtureIo: RegistrationIo = {
   studium: async () => '000000',
   loadPage: async () =>
-    timed({ ...withWindows(base, opensAt), ...(signedOut ? { arch: null } : {}) }),
-  loadPlan: async () => ({ plan, page: withWindows(base, opensAt) }),
+    timed({ ...withWindows(archPage(), opensAt), ...(signedOut ? { arch: null } : {}) }),
+  loadPlan: async () => ({ plan, page: withWindows(archPage(), opensAt) }),
   search: async () => ({
     results: parseSearchResults(searchHtml),
-    page: withWindows(base, opensAt),
+    page: withWindows(archPage(), opensAt),
   }),
   add: async () => {
     if (hangAdds) await new Promise(() => {});
     return withWindows(parseRegistrationPage(addHtml), opensAt);
   },
   remove: async () => withWindows(base, opensAt),
+  ...exemptionIo,
 };
 
 function pick(code: string): RegPick | null {
@@ -91,6 +97,9 @@ async function seed(mode: string): Promise<void> {
   noDate = mode === 'phoneclock';
   if (mode === 'result' || mode === 'unsent') opensAt = Date.now() - 3 * MIN;
   hangAdds = mode === 'unsent';
+  const exemption = mode.startsWith('zadost');
+  archPage = exemption ? () => exemptionPageNow(mode) : () => base;
+  if (exemption) opensAt = Date.now() - 3 * MIN;
   s.patchRegistration({
     picks: waits || mode === 'unsent' ? two : [],
     picksLoaded: true,
@@ -102,6 +111,7 @@ async function seed(mode: string): Promise<void> {
     signedOut = true;
     await s.loadRegistration({ force: true });
   }
+  if (exemption) await seedExemption(mode);
   if (mode === 'result') {
     const page = withWindows(parseRegistrationPage(addHtml), opensAt);
     s.patchRegistration({
