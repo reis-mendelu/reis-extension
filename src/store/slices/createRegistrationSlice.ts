@@ -8,6 +8,7 @@ import {
 } from '../../services/registration/registrationSender';
 import { defaultRegistrationIo } from './registration/defaultRegistrationIo';
 import { makeReadPage } from './registration/readRegistrationPage';
+import { dropUnsent } from '../../services/registration/sendOutcome';
 import {
   initialRegistrationState,
   type RegPick,
@@ -58,6 +59,7 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
   let inflight: Promise<void> | null = null;
   const readPage = makeReadPage(get, patch, persistPicks);
+  const withoutUnsent = (code: string) => ({ send: dropUnsent(get().registration.send, code) });
 
   return {
     registration: initialRegistrationState,
@@ -134,7 +136,8 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
           patch({ searchResults: results, searchLoading: false });
       } catch (e) {
         logError('Registration.search', e);
-        patch({ searchLoading: false, searchResults: [] });
+        if (get().registration.searchQuery === query)
+          patch({ searchLoading: false, searchResults: [] });
       }
     },
 
@@ -145,14 +148,18 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
         ...r.picks,
         { ...subject, openAt: null, ...(r.studium ? { studium: r.studium } : {}) },
       ];
-      patch({ picks, refused: r.refused.filter((x) => x.code !== subject.code) });
+      patch({
+        picks,
+        refused: r.refused.filter((x) => x.code !== subject.code),
+        ...withoutUnsent(subject.code),
+      });
       persistPicks(picks);
       arm();
     },
 
     removeRegistrationPick: (code) => {
       const picks = get().registration.picks.filter((p) => p.code !== code);
-      patch({ picks });
+      patch({ picks, ...withoutUnsent(code) });
       persistPicks(picks);
       arm();
     },

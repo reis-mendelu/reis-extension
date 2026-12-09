@@ -37,10 +37,11 @@ export function useRegistrationView() {
 
   const nextPickAt = useMemo(() => {
     const times = r.picks
+      .filter((p) => !r.send.unsent.includes(p.code))
       .map((p) => pickOpensAt(p, windows, now))
       .filter((t): t is number => t !== null && t > now);
     return times.length ? Math.min(...times) : null;
-  }, [r.picks, windows, now]);
+  }, [r.picks, r.send.unsent, windows, now]);
 
   // The student's own faculty: where IS's compulsory subjects come from.
   const home = arch.find((a) => a.required)?.faculty ?? r.plan?.groups[0]?.subjects[0]?.faculty;
