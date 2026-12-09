@@ -39,7 +39,9 @@ export function io(over: Partial<RegistrationIo> = {}): RegistrationIo {
   return {
     studium: async () => '100001',
     loadPage: read(page),
-    loadPlan: vi.fn(),
+    // Opening Registrace loads the plan in the background: answer it, so no error
+    // is logged after a test file has already ended (CI teardown error).
+    loadPlan: vi.fn(async () => ({ plan: null, page })),
     search: vi.fn(),
     add: vi.fn(),
     remove: vi.fn(),
