@@ -11,6 +11,7 @@ import { useAppStore } from '../src/store/useAppStore';
 import { isHarnessEnabled } from '../src/utils/harnessEnabled';
 import { exemptionIo, exemptionPageNow, seedExemption } from './registrationExemptionSeed';
 import { SHAPES, shapeStudyPlan } from './registrationShapes';
+import { seedPrereq } from './registrationPrereqSeed';
 
 /**
  * Registrace předmětů on the dev webapp, with no IS at all. The harness always
@@ -23,7 +24,9 @@ import { SHAPES, shapeStudyPlan } from './registrationShapes';
  * - `signedout`: as `waiting`, but the IS login has expired;
  * - `phoneclock`: as `waiting`, but IS sent no Date header (the phone's clock);
  * - `zadost`, `zadost-sheet`, `zadost-states`: the žádost o výjimku
- *   (registrationExemptionSeed.ts).
+ *   (registrationExemptionSeed.ts);
+ * - `prereq`: a row waiting on a prerequisite taken now, and one red
+ *   (registrationPrereqSeed.ts).
  * - `credits`, `stacked`, `specializace`, `rule`: Přidat open on one requirement
  *   shape of mockup rows 5–7 (dev/registrationShapes.ts).
  */
@@ -142,6 +145,7 @@ async function seed(mode: string): Promise<void> {
     await s.loadRegistration({ force: true });
   }
   if (exemption) await seedExemption(mode);
+  if (mode === 'prereq') seedPrereq();
   if (mode === 'result') {
     const page = withWindows(parseRegistrationPage(addHtml), opensAt);
     s.patchRegistration({

@@ -32,9 +32,11 @@ export function RegistrationGroupCard({ need, zam, specializace, rules = [] }: P
   const arch = useAppStore((s) => s.registration.page?.arch ?? []);
   const add = useAppStore((s) => s.addRegistrationPick);
   const [opened, setOpened] = useState(false);
+  /** Změnit reopens the chooser over the current picks (mockup row 2, PlanZam). */
+  const [editing, setEditing] = useState(false);
   const { group } = need;
   const hasZam = zameraniApplies(group, zam.groupHasZamerani(group.subjects), specializace);
-  const choose = hasZam && zam.needsChoice;
+  const choose = hasZam && (zam.needsChoice || editing);
   const listed = hasZam ? group.subjects.filter(zam.visible) : group.subjects;
   const taken = (code: string) =>
     picks.some((p) => p.code === code) || arch.some((a) => a.code === code);
@@ -68,7 +70,14 @@ export function RegistrationGroupCard({ need, zam, specializace, rules = [] }: P
           {sub && <p className="text-xs text-base-content/70">{sub}</p>}
           {hasZam && !choose && zam.pickedNames.length > 0 && (
             <p className="mt-0.5 text-xs text-base-content/70">
-              {t('registration.yourZamerani', { names: zam.pickedNames.join(', ') })}
+              {t('registration.yourZamerani', { names: zam.pickedNames.join(', ') })}{' '}
+              <button
+                type="button"
+                onClick={() => setEditing(true)}
+                className="link -my-[15px] inline-flex min-h-11 items-center align-middle font-medium text-base-content"
+              >
+                {t('registration.change')}
+              </button>
             </p>
           )}
         </div>
@@ -92,6 +101,7 @@ export function RegistrationGroupCard({ need, zam, specializace, rules = [] }: P
           picks={zam.picks}
           minimum={zam.minimum}
           onToggle={zam.togglePick}
+          onDone={editing ? () => setEditing(false) : undefined}
         />
       ) : collapsed ? (
         <button

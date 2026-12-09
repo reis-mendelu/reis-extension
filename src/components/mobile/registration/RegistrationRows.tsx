@@ -5,6 +5,7 @@ import { registrationUrl } from '../../../api/registration/registration';
 import type { ArchRow } from '../../../api/registration/types';
 import { ArchExemptionNote, ExemptionChip } from './ArchExemptionNote';
 import { exemptionChip, withSent } from './exemptionChip';
+import { usePrereqInProgress } from './usePrereqInProgress';
 
 const card = 'overflow-hidden rounded-2xl border border-base-300 bg-base-100';
 const rowCls = (i: number) =>
@@ -115,6 +116,7 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
   const arch = useAppStore((s) => s.registration.page?.arch ?? []);
   const removing = useAppStore((s) => s.registration.removing);
   const sent = useAppStore((s) => s.registration.exemptionSent);
+  const prereqOf = usePrereqInProgress();
   const credits = arch.reduce((n, a) => n + a.credits, 0);
   return (
     <section data-testid="registration-registered" className="flex-shrink-0">
@@ -134,8 +136,10 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
         {arch.map((row, i) => {
           const a = withSent(row, sent);
           const over = a.limit !== null && a.rank !== null && a.rank > a.limit;
-          // IS's red row and the žádost (10a, 10c). A sent one waits on the garant: not red.
-          const red = a.met === false && a.exemption?.kind !== 'waiting' && !a.pending;
+          // IS's red row and the žádost (10a, 10c). A sent one waits on the garant, and a
+          // prerequisite the student is taking now is normal: neither is red.
+          const prereq = prereqOf(a);
+          const red = a.met === false && a.exemption?.kind !== 'waiting' && !a.pending && !prereq;
           const chip = exemptionChip(a) !== null;
           // Approved: the chip says it is in, a place past the limit would contradict it.
           const rank = a.exemption?.kind === 'approved' ? null : a.rank;
@@ -182,7 +186,7 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
                 </button>
               )}
               {a.met === false || a.exemption ? (
-                <ArchExemptionNote row={a} />
+                <ArchExemptionNote row={a} prereq={prereq} />
               ) : (
                 over &&
                 a.limit !== null && (
