@@ -157,6 +157,9 @@ describe('WeeklyCalendarHeader — RE-009', () => {
     expect(tue.textContent).toContain('Úterý');
     const pill = within(tue).getByTestId('day-events-pill');
     expect(pill.className).toContain('bg-base-content/15');
+    // Its name says which day, not only how many events (Greptile on #853).
+    expect(tue).toHaveAccessibleName(/úterý 8\. 12\..*Akce tento den: 3/);
+    expect(day('2026-12-10')).toHaveAccessibleName(/čtvrtek 10\. 12\./);
     expect(pill.className).toContain('group-active:');
     expect(pill.className).not.toMatch(/primary/);
   });
