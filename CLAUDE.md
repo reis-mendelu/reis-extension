@@ -367,39 +367,12 @@ counter, say so in the PR in one line.
 
 **When you add something a student has to act on at a certain time (it opens,
 closes, changes, or a result arrives), ask whether a notification should bring
-them back into reIS, and build it with the feature, not later.** A notification
-is how a student gets into reIS to do something; a time-bound feature without one
-relies on the student remembering, which is the thing reIS replaces.
-
-The model is settled (decided 2026-11-17; don't reopen it without new facts):
-
-- **1:1 with Novinky.** A new news row of Novinky is also a system notification
-  with the same words, and a tap on either opens the same screen
-  (`src/mobile/novinkyNotifications.ts`, `src/utils/novinky/pushPlan.ts`). Only
-  rows not yet read or seen are posted; society rows only with their switch on.
-  Rows found while reIS is open go quietly into Notification Center. Several rows
-  of one kind in one sync become one summary notification, whose tap opens
-  Novinky. Exception: Podpořit reIS rows never become notifications
-  (`src/test/guards/podporitRowsStayInNovinky.test.ts`).
-- **Scheduled ahead, on the device, no server.** Reminders are computed from the
-  student's own data and scheduled locally, so they fire with reIS closed:
-  `src/utils/deadlineReminders.ts` + `src/mobile/deadlineReminders.ts` (exam
-  tomorrow, deadlines) and `src/utils/examOpeningReminders.ts` (exam sign-up
-  opens in 1 h). IS shows its data only to a signed-in student, so there is no
-  push server.
-- **Phone and iPad only.** The extension has the bell: Chrome's `notifications`
-  permission would disable reIS at update
-  (`src/test/guards/desktopHasNoDeadlineReminders.test.ts`).
-- **Delivery is inexact** (`isExactNotification: false`, so Android may deliver
-  late). Pick the lead time so a late one is still useful.
-
-Write it as one line in the student's words, Czech and English, saying what
-happens, when, and the one thing to do (cs: "Registrace PEF otevírá za 15 min. Otevři reIS
-a nech ho otevřený, výběr pak odešle sám." en: "PEF registration opens in 15 min.
-Open reIS and keep it open; it sends your picks itself." Registration really
-does send the picks itself while reIS is open, and 15 min is its lead time). It fires only while acting is still
-possible, and only for students it concerns. If a new feature needs no
-notification, say so in the PR in one line.
+them back into reIS, and build it with the feature, not later.** A time-bound
+feature without one relies on the student remembering, which is the thing reIS
+replaces. The settled model (1:1 with Novinky, scheduled on the device, phone and
+iPad only, inexact delivery), where each tap leads and how to word one:
+`docs/notifications.md`. If a new feature needs no notification, say so in the PR
+in one line.
 
 ## Who sees it is data
 
