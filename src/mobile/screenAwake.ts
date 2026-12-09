@@ -113,6 +113,15 @@ export async function holdScreenAwake(): Promise<() => Promise<void>> {
   };
 }
 
+/**
+ * Whether the screen is really being kept on now: the native flag took, or the
+ * browser granted its lock. False while a request is pending or was refused, so
+ * the screen can tell the student to keep it on themselves.
+ */
+export function isScreenKeptOn(): boolean {
+  return Capacitor.isNativePlatform() ? nativeOn : sentinel !== null;
+}
+
 /** Test-only. Never call from app code. */
 export function __resetScreenAwakeForTests(): void {
   holds = 0;

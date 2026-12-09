@@ -57,6 +57,8 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
   const notYetAt: Record<string, string | null> = {};
   /** IS time each lead got in: its companion gets its own 5 s from then. */
   const doneAt: Record<string, number> = {};
+  /** Codes sent at least once: only a companion's first try skips the cadence. */
+  const tried = new Set<string>();
   let attempt = 0;
   let inFlight = 0;
   let start = 0;
@@ -79,6 +81,18 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
       return at !== undefined && deps.now() - at < SEND.budgetMs;
     });
 
+  /**
+   * When the run gives up on answers still out: the 5 s plus the backstop, or
+   * later for a companion whose lead got in late (its own 5 s run from then).
+   */
+  const deadline = () =>
+    Math.max(
+      SEND.budgetMs,
+      ...picks
+        .filter((p) => p.after && !settled[p.code] && doneAt[p.after] !== undefined)
+        .map((p) => doneAt[p.after!]! - start + SEND.budgetMs)
+    ) + SEND.settleMs;
+
   const finish = () => {
     if (finished) return;
     finished = true;
@@ -86,8 +100,9 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
     const results: Record<string, PickResult> = { ...settled };
     for (const p of pending()) {
       const lead = p.after ? settled[p.after] : undefined;
-      results[p.code] =
-        lead?.kind === 'refused' ? lead : { kind: 'unsent', notYetAt: notYetAt[p.code] ?? null };
+      // An untried companion follows its lead: to a later opening IS named, or unsent.
+      const own = notYetAt[p.code] ?? (p.after && !tried.has(p.code) ? notYetAt[p.after] : null);
+      results[p.code] = lead?.kind === 'refused' ? lead : { kind: 'unsent', notYetAt: own ?? null };
     }
     resolveDone({ kind: signedOut ? 'signedOut' : 'finished', results });
   };
@@ -119,6 +134,7 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
   const launch = (batch: SendPick[]) => {
     attempt += 1;
     inFlight += 1;
+    for (const p of batch) tried.add(p.code);
     report();
     deps
       .post(batch)
@@ -126,8 +142,8 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
       .finally(() => {
         inFlight -= 1;
         report();
-        // A companion whose lead just got in goes now, not at the next tick.
-        const companions = ready().filter((p) => p.after);
+        // A companion whose lead just got in goes now; its retries keep the cadence.
+        const companions = ready().filter((p) => p.after && !tried.has(p.code));
         if (!finished && !signedOut && companions.length > 0 && inFlight < SEND.maxInFlight)
           launch(companions);
         maybeFinish();
@@ -136,7 +152,7 @@ export function runSend(picks: SendPick[], fireAt: number, deps: SendDeps): Send
 
   const tick = () => {
     if (finished) return;
-    if (elapsed() >= SEND.budgetMs + SEND.settleMs) return finish();
+    if (elapsed() >= deadline()) return finish();
     const batch = ready();
     if (batch.length > 0 && inFlight < SEND.maxInFlight) launch(batch);
     maybeFinish();

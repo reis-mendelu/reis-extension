@@ -13,7 +13,8 @@ vi.mock('@capacitor/core', () => ({
   Capacitor: { isNativePlatform: () => native },
 }));
 
-const { holdScreenAwake, __resetScreenAwakeForTests } = await import('../screenAwake');
+const { holdScreenAwake, isScreenKeptOn, __resetScreenAwakeForTests } =
+  await import('../screenAwake');
 
 beforeEach(() => {
   __resetScreenAwakeForTests();
@@ -41,6 +42,18 @@ describe('holdScreenAwake on web and in the extension', () => {
     await release();
     expect(sentinel.release).toHaveBeenCalledTimes(1);
     expect(plugin.keepAwake).not.toHaveBeenCalled();
+  });
+
+  it('says the screen is kept on only once the browser granted the lock', async () => {
+    setWakeLock({ request: vi.fn(async () => Promise.reject(new Error('NotAllowedError'))) });
+    const refused = await holdScreenAwake();
+    expect(isScreenKeptOn()).toBe(false);
+    await refused();
+    setWakeLock({ request: vi.fn(async () => fakeSentinel()) });
+    const granted = await holdScreenAwake();
+    expect(isScreenKeptOn()).toBe(true);
+    await granted();
+    expect(isScreenKeptOn()).toBe(false);
   });
 
   it('counts holds on web too', async () => {

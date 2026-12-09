@@ -52,6 +52,17 @@ describe('chooseBanner', () => {
     );
   });
 
+  it('asks to sign in even when the first read failed or every pick was left unsent', () => {
+    expect(chooseBanner(state({ sessionLost: true, page: null }), now, PEF_AT).kind).toBe(
+      'signedOut'
+    );
+    const unsent = state({
+      sessionLost: true,
+      send: { phase: 'unsent', attempt: 3, startedAt: null, codes: [], unsent: [pick.code] },
+    });
+    expect(chooseBanner(unsent, now, null)).toEqual({ kind: 'signedOut', at: null });
+  });
+
   it('says when the countdown runs on the phone clock', () => {
     const b = chooseBanner(state({ clockFromPhone: true }), now, PEF_AT);
     expect(b).toMatchObject({ kind: 'before', hasPicks: true, phoneClock: true });

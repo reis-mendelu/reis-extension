@@ -15,7 +15,8 @@ vi.mock('@capacitor/core', () => ({
   Capacitor: { isNativePlatform: () => native },
 }));
 
-const { holdScreenAwake, __resetScreenAwakeForTests } = await import('../screenAwake');
+const { holdScreenAwake, isScreenKeptOn, __resetScreenAwakeForTests } =
+  await import('../screenAwake');
 // Read now: the suite's config clears mock calls between tests.
 const registeredAs = registerPlugin.mock.calls.map((c) => c[0]);
 
@@ -34,6 +35,17 @@ afterEach(() => {
 describe('holdScreenAwake on the native app', () => {
   it('registers the plugin under its native jsName', () => {
     expect(registeredAs).toEqual(['ScreenAwake']);
+  });
+
+  it('says the screen is kept on only when the native flag took', async () => {
+    plugin.keepAwake.mockRejectedValueOnce(new Error('no window'));
+    const failed = await holdScreenAwake();
+    expect(isScreenKeptOn()).toBe(false);
+    await failed();
+    const ok = await holdScreenAwake();
+    expect(isScreenKeptOn()).toBe(true);
+    await ok();
+    expect(isScreenKeptOn()).toBe(false);
   });
 
   it('turns the screen-on flag on for the first hold and off when it is released', async () => {

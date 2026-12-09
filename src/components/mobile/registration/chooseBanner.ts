@@ -41,10 +41,10 @@ export function chooseBanner(
   const ownOpen = homeWindow?.open ? homeWindow : windows.find((w) => w.open);
   const soon = nextPickAt !== null && nextPickAt - now <= LAST_MINUTES_MS;
   let banner: BannerState;
-  if (!r.page) banner = { kind: 'loading' };
-  // An expired login beats every other state: at the opening nothing would go out.
-  else if (r.sessionLost && r.picks.some((p) => !r.send.unsent.includes(p.code)))
-    banner = { kind: 'signedOut', at: nextPickAt };
+  // An expired login beats every other state, a failed first read and a send
+  // left unsent included: until the student signs in, nothing goes out.
+  if (r.sessionLost && r.picks.length > 0) banner = { kind: 'signedOut', at: nextPickAt };
+  else if (!r.page) banner = { kind: 'loading' };
   else if (r.send.phase === 'sending')
     banner = {
       kind: 'sending',
