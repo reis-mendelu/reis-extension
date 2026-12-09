@@ -31,6 +31,8 @@ public class ScreenAwakePlugin: CAPPlugin, CAPBridgedPlugin {
 
     /// What JS asked for. Read and written on the main queue only.
     private var held = false
+    /// Watches the page reloading; see load().
+    private var loading: NSKeyValueObservation?
 
     override public func load() {
         let center = NotificationCenter.default
@@ -43,6 +45,19 @@ public class ScreenAwakePlugin: CAPPlugin, CAPBridgedPlugin {
         }
         for name in [UIApplication.willEnterForegroundNotification, UIScene.willEnterForegroundNotification] {
             center.addObserver(self, selector: #selector(cameToForeground), name: name, object: nil)
+        }
+        // A page load starts JS over with no holds, but this instance survives
+        // it: iOS kills a background app's web content process under memory
+        // pressure and Capacitor reloads the page. Without this the held flag
+        // would come back on return with nobody left to release it, and the
+        // phone would never auto-lock while reIS is in front. The app routes
+        // in-page (pushState), so only a real reload sets isLoading.
+        loading = bridge?.webView?.observe(\.isLoading, options: [.new]) { [weak self] _, change in
+            guard change.newValue == true else { return }
+            DispatchQueue.main.async {
+                self?.held = false
+                UIApplication.shared.isIdleTimerDisabled = false
+            }
         }
     }
 

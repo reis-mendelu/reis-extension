@@ -2,10 +2,12 @@ package cz.reis.app;
 
 import android.app.Activity;
 import android.view.WindowManager;
+import android.webkit.WebView;
 
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.WebViewListener;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 /**
@@ -34,6 +36,23 @@ public class ScreenAwakePlugin extends Plugin {
     private boolean held = false;
     /** Whether the activity is started (visible). UI thread only. */
     private boolean started = true;
+
+    /**
+     * A page load starts JS over with no holds, but this instance survives it
+     * (a reload, or the WebView renderer restarting), so the flag goes too.
+     * Otherwise nobody would be left to release it. The app routes in-page
+     * (pushState), so only a real load reaches onPageStarted. UI thread.
+     */
+    @Override
+    public void load() {
+        getBridge().addWebViewListener(new WebViewListener() {
+            @Override
+            public void onPageStarted(WebView webView) {
+                held = false;
+                apply(false);
+            }
+        });
+    }
 
     @PluginMethod
     public void keepAwake(PluginCall call) {

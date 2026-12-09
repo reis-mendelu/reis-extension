@@ -20,7 +20,9 @@ interface ScreenAwakePlugin {
  * Off the native app (the dev webapp, the extension's iframe app) it falls back
  * to the Screen Wake Lock API where the browser has one, and otherwise does
  * nothing. A browser drops that lock whenever the page is hidden; it is asked
- * for again when the page is shown while a hold is still live.
+ * for again when the page is shown while a hold is still live. One the browser
+ * drops while the page stays visible (battery saver) is asked for again only
+ * at the next visibility change: good enough for a fallback.
  *
  * Never imported by the content script:
  * src/test/guards/screenAwakeIsNotInContentScript.test.ts.
@@ -76,7 +78,11 @@ async function applyWeb(): Promise<void> {
 }
 
 function apply(): Promise<void> {
-  queue = queue.then(() => (Capacitor.isNativePlatform() ? applyNative() : applyWeb()));
+  // The catch keeps one unexpected throw from rejecting every later hold and
+  // release: holdScreenAwake promises never to reject.
+  queue = queue
+    .then(() => (Capacitor.isNativePlatform() ? applyNative() : applyWeb()))
+    .catch((e) => logError('screenAwake.apply', e));
   return queue;
 }
 
