@@ -1,8 +1,10 @@
 # Live updates for the phone and iPad apps (design record)
 
-Status: **proposal, 2026-12-09. Nothing is built.** Asked for by Dominik ("install the update via
-the internet when the person opens the app"). Every decision marked **D** below is his to make
-before step 1.
+Status: **decisions agreed 2026-12-09; spike in progress (results below).** Asked for by Dominik
+("install the update via the internet when the person opens the app"), who took the
+recommendation on all four decisions. Measuring for the spike changed one of them (D3, hosting):
+the bundle is too big for Supabase's free plan, so it moves to GitHub Releases. See "Capacity".
+Nothing reaches a student yet: the plugin is not in the app.
 
 ## Why
 
@@ -70,20 +72,26 @@ whatever the store is doing.
    confirms it). Every Capgo cloud
    endpoint (updates, statistics, channels) is switched off in `capacitor.config.ts`, and a
    guard test pins that. Plugin specifics are in "Plugin facts" below.
-2. **The pointer: one Supabase row, `live_bundle`.** It holds the newest bundle's version, the
+2. **The pointer: one Supabase row, `live_bundle`** (a few hundred bytes per read). It holds the newest bundle's version, the
    native compatibility number it needs (below), its download URL, its signed SHA-256 checksum
    and its session key. Public anonymous read, written only by the release pipeline. Same
    pattern as `critical_app_version`: a row, not a file on a CDN, so publishing and pulling a bundle take
    effect at once. A jsDelivr file can stay cached for hours, which would defeat the point.
-3. **The bundle: a zip in a public Supabase Storage bucket, `live-bundles`**, one immutable file
-   per version and hash (`5.8.2-<sha>.zip`).
+3. **The bundle: an asset on a GitHub release of this repository**, `live-v5.8.2`, one immutable
+   file per version. GitHub: "There is no limit on the total size of a release, nor bandwidth
+   usage" (About releases), so no egress bill, where Supabase's free plan cannot carry one
+   release (see "Capacity"). The link to an asset never changes, so caching does not matter:
+   only the pointer has to be fresh, and it stays in Supabase. GitHub's acceptable use policy
+   still reserves throttling for "significantly excessive" use; at about 50 GB a month reIS is
+   far from that, but it is the reason the URL lives in the row and can be switched to another
+   host without an app release.
 4. **The signature: the plugin's own Encryption V2.** The public key goes in the plugin's
    `publicKey` setting in `capacitor.config.ts`, compiled into the shell. The release job
    encrypts each bundle and signs its SHA-256 with the private key, which exists only as a
    GitHub secret in a protected environment. The plugin installs a bundle "only when its
    checksum and session key were produced with the matching private key". On a mismatch it
    deletes the download and stays on the bundle it has. Whoever controls the Supabase row or the
-   bucket still cannot run code on a phone without that key. (The encryption itself hides
+   GitHub release still cannot run code on a phone without that key. (The encryption itself hides
    nothing: the key that decrypts is in the app. Signing is what matters.)
 
 ### The native compatibility number
@@ -116,18 +124,30 @@ At start and on return to the app, next to `checkAppUpdate()` in `capacitor/star
    downloaded bundles, so a store update never runs an older downloaded bundle. That it then
    falls back to the built-in bundle is implied by the docs but not stated: the spike confirms it.
 
-**Pulling a bad bundle:** point `live_bundle` back to the previous version, or to a "built-in"
-marker that tells phones to reset to the bundle that shipped in their shell. Both are a single
-SQL update, like the critical version.
+**Pulling a bad bundle:** set `live_bundle` to a "built-in" marker that tells phones to reset to
+the bundle that shipped in their shell (`reset()`), or publish a fixed version. A single SQL
+update, like the critical version. The phone never takes a version at or below the one it runs,
+so whoever controls the row cannot push an older signed bundle back onto phones (the plugin
+itself also refuses anything below the shell's built-in version).
 
 ### In the release run (`ship.yml`)
 
 A new job, **Live bundle**, after **Database** and in parallel with the stores: build
-`dist-capacitor` with the same command as the store builds, zip it, sign it, upload it, then
-update `live_bundle`. It runs on every release (**D1**). Because it does not wait for App Review,
+`dist-capacitor` with the same command as the store builds, zip it, sign it
+(`scripts/live-bundle/sign-bundle.ts`), attach it to a `live-vX.Y.Z` GitHub release (the repo
+already publishes releases for the test APKs), then update `live_bundle`. It runs on every release (**D1**). Because it does not wait for App Review,
 a native-compatible phone has the release within minutes of the merge. Like the other jobs it
-is idempotent: a bundle already uploaded with the same hash is not uploaded again, and the
+is idempotent: a release that already has its asset is not uploaded again, and the
 summary table gets one more row.
+
+**The stores keep getting every release.** Live updates add a path; they remove none. A fresh
+install from the store starts with the shell's built-in bundle, so the store build has to stay
+current, or every new student would start on old code and wait for a download. A release that
+changes native code (a plugin, a permission) can only arrive through the store. And App Review
+keeps seeing every version, which is what keeps D1 within Apple's rules. What changes is the
+order: the phones that can take the bundle have it within minutes of the merge, and the store
+update a few days later brings the same code built in. The extension is untouched: Chrome and
+Firefox review and deliver it as now.
 
 Hotfixes take the same path: a fix merged to `test` and released. There is no second, faster
 path that skips the release PR. The release PR stays the last gate, as `CLAUDE.md` requires.
@@ -151,25 +171,28 @@ update it reports the running code, which is what matters:
 
 ## Privacy and security
 
-- **New flow: `live_update_check`** in `privacy/disclosures.ts`. Two anonymous reads (the
-  `live_bundle` row and, when there is one, the zip from Storage), with no identifier and no
-  version, the same shape as the `critical_app_version` exemption. Policy row: "Checking for a
+- **New flow: `live_update_check`** in `privacy/disclosures.ts`. Two anonymous reads: the
+  `live_bundle` row from Supabase and, when there is a new one, the zip from GitHub (github.com,
+  which redirects to its download host). No identifier and no version, the same shape as the
+  `critical_app_version` exemption; GitHub sees the device's IP address, as the App Store lookup
+  does. Policy row: "Checking for a
   fix to reIS (mobile app only) — the app starts or you return to it — nothing about you".
   Apple/Play labels: no new data types.
 - **Capgo's cloud off.** By default the plugin talks to `plugin.capgo.app` for updates, channels
   and statistics. The statistics include a device id and health signals (crashes, ANRs, memory
   warnings), and Capgo's `/updates` keeps device data. Config: `autoUpdate: false`,
   `statsUrl: ""` (the documented way to turn statistics off), and `updateUrl` and `channelUrl`
-  pointed away from Capgo. The docs do not say whether `autoUpdate: false` alone stops every
-  request to `updateUrl`, so the spike checks it with a network capture. A guard pins the config,
+  set to `""` too. The plugin's source settles what its docs leave open (see "Spike results"):
+  with those set it sends nothing anywhere on its own. A guard pins the config,
   and `check:app` already fails a build that calls an unexpected host at boot. reIS never calls
   `getDeviceId()`.
 - **Signing key.** A new secret `LIVE_BUNDLE_SIGNING_KEY` in a GitHub environment `live-bundle`
   that only `ship.yml` on `main` can use. Dominik makes the key pair once, offline, and keeps a
   copy of the private key off GitHub. Rotating it means a new shell release, since the public
   key is compiled in.
-- **Who can write the row and the bucket:** only `service_role`. RLS gives `anon` select only. The
-  release job uses a service-role key scoped to this job's environment.
+- **Who can write the row:** only `service_role`. RLS gives `anon` select only. The release job
+  uses a service-role key scoped to this job's environment; the GitHub release is made with the
+  run's own `GITHUB_TOKEN`.
 - **What a stolen signing key would mean:** code on every compatible phone at its next start,
   with the student's IS session. That is the same as a stolen App Store or Play upload key today,
   except there is no review in between, which is why the key lives in a protected environment
@@ -199,37 +222,119 @@ returned 404.
   review. With D1 "every release", the bundle is published while that same version is in
   review, but the reviewer's build is the store build, which already contains the code.
 
-## Decisions for Dominik
+## Capacity (measured 2026-12-09)
 
-- **D1. Every release, or only fixes?** *Recommended: every release.* The same code is submitted
+**Supabase.** The `reIS` organization is on the **Free plan**, and its quota is shared by both
+of its projects (`reis-notifications` and `rebyt`): **5 GB uncached + 5 GB cached egress a month**,
+1 GB of storage. Exceeding it brings Supabase's Fair Use restrictions, which can mean a 402 for
+every API request of the organization: Novinky, notifications, the daily count, the critical
+version, everything reIS reads from Supabase. Pro is $25 a month with 250 GB + 250 GB.
+
+**The bundle.** `npm run build:capacitor` gives 8.4 MB in 190 files; zipped, **3.0 MB**
+(3,001,986 bytes). The biggest parts: the main chunk (1.9 MB), the PDF worker (1.3 MB), the PDF
+viewer (0.7 MB), the 3D building view (0.7 MB).
+
+**The students** (`daily_active_usage`, phones and iPads only):
+
+| | Installs |
+| --- | --- |
+| active in the last 3 days | 2,479 |
+| active in the last 7 days | 2,811 |
+| active in the last 30 days | 3,362 (iOS 2,940, Android 422) |
+| active in the last 90 days | 3,928 |
+
+They opened the app about 99,000 times in 30 days (some 3,300 a day). Releases: 7 in September,
+4 in October, 5 in November, so about 5 a month.
+
+**What one release would cost**, everyone active in 30 days downloading it once:
+3,362 × 3.0 MB ≈ **10 GB**. At 5 releases a month, **about 50 GB a month**, growing with the next
+semester's installs. The pointer row is small: 99,000 opens, plus returns to the app, at about
+1 KB a read is **0.1 to 0.3 GB a month**.
+
+| | Free plan (5 + 5 GB) | Pro plan (250 + 250 GB) | GitHub Releases |
+| --- | --- | --- | --- |
+| pointer row, ~0.3 GB/month | fits | fits | n/a |
+| bundles, ~10 GB per release | **one release exceeds the whole quota** | fits, about 25 releases a month | no bandwidth limit stated |
+
+Hence D3 as revised: the row stays on the Free plan; the zip goes to GitHub. Delta updates
+(downloading only the changed files, which the plugin supports) would cut the size per release,
+but they skip the whole-zip checksum (see "Spike results"), so they are not used.
+
+## Spike results (2026-12-09)
+
+Done in a cloud container, without a phone. Plugin read: `@capgo/capacitor-updater` **8.54.2**
+(latest v8; MPL-2.0; peer `@capacitor/core ^8`).
+
+**From the plugin's source** (iOS Swift and Android Java of 8.54.2):
+
+- **No calls to Capgo.** Statistics go out only when `statsUrl` is non-empty; channel calls only
+  from the channel methods, which reIS never calls, and only with a non-empty `channelUrl`;
+  `updateUrl` is used only by `getLatest()` and by auto-update, which is off when `autoUpdate`
+  is false or `updateUrl` is `""`. Its App Store and Play lookups run only from its own
+  update-prompt methods (`nativeUpdatePrompt` is off by default) and are never called by reIS.
+  So, with `autoUpdate: false` and the three URLs `""`, the plugin sends nothing on its own.
+- **A full-zip download without a checksum is refused** ("Checksum required"), and with
+  `publicKey` set the checksum must be a 256-byte RSA block opened by that key. The zip is
+  checked against it **before** it is unpacked. A session key is required too.
+- **Delta (manifest) downloads skip that whole-zip check.** reIS never passes `manifest`; the
+  device code will have a guard for it.
+- **Nothing below the shell's built-in version is accepted** (`requireVersionNotBelowBuiltin`).
+- **Same origin:** the plugin switches bundles with Capacitor's `setServerBasePath`, which keeps
+  the WebView's origin, so IndexedDB should carry over (to confirm on a device).
+- **Redirects are followed**, except HTTPS to HTTP (GitHub's download redirect is HTTPS to HTTPS).
+- `resetWhenUpdate` defaults to true and is checked against a change of the native build version.
+
+**Signing, tested.** `scripts/live-bundle/signBundle.ts` makes the key pair and signs a bundle;
+`signBundle.test.ts` decrypts it the way the plugin does. `scripts/live-bundle/crossCheckPlugin.sh`
+compiles the plugin's **own** `CryptoCipher.java` (from the npm package, with Android's Base64
+stubbed) and runs it on the real 3.0 MB bundle: **accepted**, decrypted byte for byte, SHA-256
+matching; the same bundle signed with another key: **refused**.
+
+**Left for a real iPhone and Android phone** (needs the plugin in a build, so after step 0):
+
+1. A signed bundle from a GitHub release installs, and becomes active at the next return to the
+   app, not before.
+2. IndexedDB, settings and the stored IS session survive the switch.
+3. Withholding `notifyAppReady()` rolls back after 10 s to the bundle that last started.
+4. A store update of the shell goes back to its built-in bundle (`resetWhenUpdate`).
+5. A network capture during all of the above shows no request to `capgo.app`.
+
+## Decisions (agreed 2026-12-09)
+
+- **D1. Every release, or only fixes?** *Agreed: every release.* The same code is submitted
   to Apple in the same run, so nothing reaches students that Apple will not also review, and
   phones never run a mix of old and new web code. The risk: Apple may read "the release was on
   phones before we reviewed it" as bypassing review when the release carries a large new
   feature. The fallback is "fixes only": a release labelled as a fix publishes a bundle, and a
   feature release waits for the store.
-- **D2. When the new bundle becomes active.** *Recommended: at the next cold start or return to
-  the app, never immediately.* Switching while the app is open reloads the screen under the
+- **D2. When the new bundle becomes active.** *Agreed: at the next cold start or return to the
+  app, never immediately.* Switching while the app is open reloads the screen under the
   student. The cost: a fix lands one app-open later.
-- **D3. Hosting.** *Recommended: Supabase row plus Storage* (above). The alternative, a GitHub
-  release asset, needs no new key, but its "latest" link is cached and a rollback is slower.
-  Egress: bundle size × installs per release; measured in step 1.
-- **D4. Staging channel.** A second row, `live_bundle_test`, read only by builds made with
+- **D3. Hosting.** *Agreed: Supabase row plus Storage; revised after measuring to the row in
+  Supabase plus the zip on GitHub Releases.* One release would use the whole free egress quota of
+  the organization (see "Capacity"). The worry about GitHub was a cached "latest" link; with
+  the pointer in Supabase and one immutable asset per version, there is no such link.
+  To be confirmed by Dominik, as it changes his choice.
+- **D4. Staging channel.** *Agreed.* A second row, `live_bundle_test`, read only by builds made with
   `VITE_LIVE_CHANNEL=test` (Dominik's phone via `push-to-phone`), so a bundle can be tried on a
   real phone before every student gets it.
 
 ## Steps
 
-1. **Spike** (no student impact): add the plugin with every Capgo endpoint off, build
-   `dist-capacitor`, measure the zipped size, and on a real iPhone and Android phone confirm that
-   a bundle served from Storage installs, keeps IndexedDB and the stored session, rolls back
-   when `notifyAppReady()` is withheld, and resets after a store update. Record the results here.
+0. **The key, first.** Dominik runs `npx tsx scripts/live-bundle/sign-bundle.ts --keygen <dir>`
+   on his own machine, keeps the private key off GitHub, and adds it as the secret
+   `LIVE_BUNDLE_SIGNING_KEY` in a `live-bundle` environment. The public key goes into
+   `capacitor.config.ts`. **The plugin enters the app only together with the public key:** a
+   shell that ships without it can never check a signature, and those phones would have to be
+   left out of live updates for good.
+1. **Spike:** desk part done (above). Device part: the five checks above, on a test build.
 2. **Native surface guard:** `NATIVE_API` plus the hash test, and
    `src/test/guards/extensionHasNoLiveUpdate.test.ts` (the extension never imports the plugin,
-   with the reason above).
+   with the reason above), and a guard on the plugin config (no Capgo URLs, `publicKey` set).
 3. **Device side:** `src/mobile/liveUpdate.ts` with a pure decision function
    (`utils/liveUpdateDecision.ts`, test first), `notifyAppReady()` after boot, the
-   `appUpdateOffer` version fix, the disclosure, and the migration (`live_bundle` with
-   `live-bundles` and RLS, additive).
+   `appUpdateOffer` version fix, the disclosure, and the migration (`live_bundle` and
+   `live_bundle_test`, RLS, additive).
 4. **Release job:** the **Live bundle** job in `ship.yml` and its dry run in `ship-dryrun.yml`,
    the signing secret and environment, a row in the summary, and a section in
    `docs/release-pipeline.md`.
