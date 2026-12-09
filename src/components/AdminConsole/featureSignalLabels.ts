@@ -39,4 +39,5 @@ export const SIGNAL_LABEL_KEY: Record<FeatureSignal, string> = {
   school_enabled: 'signalSchoolEnabled',
   page_sent: 'signalPageSent',
   school_pages_sent: 'signalSchoolPagesSent',
+  registration_send: 'signalRegistrationSend',
 };
