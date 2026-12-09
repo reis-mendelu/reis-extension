@@ -1,0 +1,20 @@
+/** "09.12.2026 02:45" → { date: "9. 12.", time: "2:45" } (Czech style, both languages). */
+export function splitIsTime(text: string): { date: string; time: string } {
+  const m = /^(\d{2})\.(\d{2})\.\d{4}\s+(\d{2}):(\d{2})/.exec(text.trim());
+  if (!m) return { date: text, time: '' };
+  return { date: `${Number(m[1])}. ${Number(m[2])}.`, time: `${Number(m[3])}:${m[4]}` };
+}
+
+/** "5 h 12 min" far out, "0:12:30" in the last hour. */
+export function countdown(ms: number): string {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  if (h >= 24) return `${Math.floor(h / 24)} d ${h % 24} h`;
+  if (h >= 1) return `${h} h ${m} min`;
+  return `0:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+}
+
+/** The last 15 minutes: the screen stays on (decision 13). */
+export const LAST_MINUTES_MS = 15 * 60_000;
