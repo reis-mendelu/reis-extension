@@ -140,12 +140,13 @@ async function seed(mode: string): Promise<void> {
     registrationSport: { optOut: [], optOutLoaded: true, resolving: null, notFound: null },
   });
   for (const sheet of [{ kind: 'registration' } as MobileSheet, ...m.sheets]) s.pushSheet(sheet);
-  if (mode === 'card')
+  // The card and the 8d warning sit below the fold on a small phone.
+  const focus = { card: 'registration-sport-card', warning: 'sport-credit-warning' }[
+    mode as string
+  ];
+  if (focus)
     setTimeout(
-      () =>
-        document
-          .querySelector('[data-testid="registration-sport-card"]')
-          ?.scrollIntoView({ block: 'center' }),
+      () => document.querySelector(`[data-testid="${focus}"]`)?.scrollIntoView({ block: 'center' }),
       800
     );
 }
