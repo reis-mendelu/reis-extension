@@ -66,6 +66,15 @@ describe('a prerequisite the student is taking now (live send, 9 Dec)', () => {
     expect(prereqInProgress(['Nesplněné prerekvizity: EBC-VWAX.'], [VWA])).toBeNull();
   });
 
+  // IS's reasons are always Czech (registrace.pl is read with lang=cz): match
+  // against the Czech plan, show the name in the app's language (greptile, #864).
+  it('matches the Czech name and shows the one given for display, by code', () => {
+    const reason = 'Nesplněné návaznosti: musí být odstudováno Vývoj webových aplikací';
+    const en = [{ code: 'EBC-VWA', name: 'Web Application Development' }];
+    expect(prereqInProgress([reason], [VWA], en)).toBe('Web Application Development');
+    expect(prereqInProgress([reason], [VWA], [])).toBe('Vývoj webových aplikací');
+  });
+
   it('is null with no reason at all', () => {
     expect(prereqInProgress([], [VWA])).toBeNull();
   });

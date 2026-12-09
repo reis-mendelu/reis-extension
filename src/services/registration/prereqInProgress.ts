@@ -28,7 +28,13 @@ export function takingNow(plan: StudyPlan | null): InProgress[] {
  * 9 Dec: EBC-WAF after Vývoj webových aplikací). Only when every reason names a
  * subject in progress, by name or by code; any other reason keeps IS's words, red.
  */
-export function prereqInProgress(reasons: string[], inProgress: InProgress[]): string | null {
+export function prereqInProgress(
+  reasons: string[],
+  /** From the Czech plan: IS words its reasons in Czech whatever the app's language. */
+  inProgress: InProgress[],
+  /** The same subjects in the app's language, for the name shown; matched by code. */
+  display: InProgress[] = inProgress
+): string | null {
   if (reasons.length === 0) return null;
   const found: string[] = [];
   for (const reason of reasons) {
@@ -37,7 +43,8 @@ export function prereqInProgress(reasons: string[], inProgress: InProgress[]): s
         (s.name.trim() !== '' && norm(reason).includes(norm(s.name))) || hasCode(reason, s.code)
     );
     if (!hit) return null;
-    if (!found.includes(hit.name)) found.push(hit.name);
+    const name = display.find((d) => d.code === hit.code)?.name || hit.name;
+    if (!found.includes(name)) found.push(name);
   }
   return found.join(', ');
 }
