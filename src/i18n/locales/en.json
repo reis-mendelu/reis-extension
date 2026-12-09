@@ -2106,6 +2106,7 @@
       "overLimit": "Full: the limit is {limit} and you are {rank}. Ask for an exception, the guarantor usually raises the limit.",
       "notMet": "IS says the conditions for this subject are not met.",
       "overLimitNoNumbers": "Full: the capacity is taken. Ask for an exception, the guarantor usually raises the limit.",
+      "unknown": "reIS could not check whether IS took the request. Look in IS before sending it again.",
       "request": "Ask for an exception",
       "sheetTitle": "Ask for an exception: {name}",
       "bodyGarant": "The guarantor ({garant}) gets the request by e-mail. They usually raise the limit; it is enough to say you want the subject.",

@@ -84,7 +84,7 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
     openRegistration: () => {
       get().pushSheet({ kind: 'registration' });
-      patch({ exemption: null }); // a žádost sheet left by Back does not come back
+      if (get().registration.exemption?.phase !== 'sending') patch({ exemption: null });
       // Decision 5: a send that did not get in, or one missed while reIS was
       // closed, goes out as soon as Registrace is opened.
       const send = get().registration.send;

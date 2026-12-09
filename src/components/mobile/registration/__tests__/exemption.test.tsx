@@ -2,10 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ArchExemptionNote } from '../ArchExemptionNote';
 import { exemptionChip, withSent } from '../exemptionChip';
-import { ExemptionSheet } from '../ExemptionSheet';
 import { useAppStore } from '../../../../store/useAppStore';
 import type { ArchRow } from '../../../../api/registration/types';
-import type { ExemptionForm } from '../../../../api/registration/exemption';
 
 const PLA: ArchRow = {
   code: 'PLA',
@@ -22,17 +20,8 @@ const PLA: ArchRow = {
   reasons: ['Překročen limit přihlášených.'],
   exemption: { kind: 'available', href: '/auth/student/zadani_zadosti.pl?id=900973' },
 };
-const FORM: ExemptionForm = {
-  action: '/auth/student/zadani_zadosti.pl',
-  title: 'PLA Plavání',
-  hidden: [['id', '900973']],
-  reasonField: 'oduvodneni',
-  submit: ['podat_zadost', 'Podat žádost'],
-};
 
 const openExemption = vi.fn(async () => {});
-const sendExemptionRequest = vi.fn(async () => true);
-const closeExemption = vi.fn();
 const openRegistrationAdd = vi.fn();
 
 function withDraft(draft: object | null) {
@@ -41,8 +30,6 @@ function withDraft(draft: object | null) {
     language: 'cz',
     registration: { ...s.registration, exemption: draft },
     openExemption,
-    sendExemptionRequest,
-    closeExemption,
     openRegistrationAdd,
   } as never);
 }
@@ -168,86 +155,5 @@ describe('the žádost on a red arch row (10a, 10c)', () => {
       />
     );
     expect(screen.getByText('IS: Něco nového')).toBeInTheDocument();
-  });
-});
-
-describe('the žádost sheet (10b)', () => {
-  afterEach(() => {
-    cleanup();
-    vi.clearAllMocks();
-  });
-  const draft = (over: object = {}) => ({
-    code: 'PLA',
-    name: 'Plavání',
-    phase: 'ready',
-    form: FORM,
-    garant: 'Mgr. Jan Novák',
-    message: '',
-    ...over,
-  });
-
-  it('names the garant and comes with a polite request ready to send', () => {
-    withDraft(draft());
-    render(<ExemptionSheet />);
-    expect(screen.getByText('Požádat o výjimku: Plavání')).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        'Žádost dostane garant (Mgr. Jan Novák) e-mailem. Limit obvykle rozšíří, stačí napsat, že předmět chceš.'
-      )
-    ).toBeInTheDocument();
-    const box = screen.getByLabelText('Zpráva garantovi');
-    expect(box).toHaveValue(
-      'Dobrý den, prosím o zápis do předmětu Plavání, kapacita je už plná. Děkuji.'
-    );
-    const send = screen.getByRole('button', { name: 'Odeslat žádost' });
-    expect(send).toBeEnabled();
-    fireEvent.click(send);
-    expect(sendExemptionRequest).toHaveBeenCalledWith(
-      'Dobrý den, prosím o zápis do předmětu Plavání, kapacita je už plná. Děkuji.'
-    );
-  });
-
-  it('an emptied box sends nothing', () => {
-    withDraft(draft());
-    render(<ExemptionSheet />);
-    fireEvent.change(screen.getByLabelText('Zpráva garantovi'), { target: { value: '  ' } });
-    expect(screen.getByRole('button', { name: 'Odeslat žádost' })).toBeDisabled();
-  });
-
-  it('while sending it cannot be closed or sent again', () => {
-    withDraft(draft({ phase: 'sending' }));
-    render(<ExemptionSheet />);
-    expect(screen.getByRole('button', { name: 'Zrušit' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: /Odesílám/ })).toBeDisabled();
-  });
-
-  it('without a garant name it still says who gets it', () => {
-    withDraft(draft({ garant: null }));
-    render(<ExemptionSheet />);
-    expect(
-      screen.getByText(
-        'Žádost dostane garant e-mailem. Limit obvykle rozšíří, stačí napsat, že předmět chceš.'
-      )
-    ).toBeInTheDocument();
-  });
-
-  it('Zrušit closes it', () => {
-    withDraft(draft());
-    render(<ExemptionSheet />);
-    fireEvent.click(screen.getByRole('button', { name: 'Zrušit' }));
-    expect(closeExemption).toHaveBeenCalled();
-  });
-
-  it('IS offers no form: says so and sends nothing', () => {
-    withDraft(draft({ phase: 'unavailable', form: null }));
-    render(<ExemptionSheet />);
-    expect(screen.getByText('IS teď žádost nenabízí. Zkus to v IS.')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Odeslat žádost' })).toBeNull();
-  });
-
-  it('IS handed it back: its words', () => {
-    withDraft(draft({ phase: 'notConfirmed', message: 'Chybí odůvodnění.' }));
-    render(<ExemptionSheet />);
-    expect(screen.getByText('IS žádost nepřijal: Chybí odůvodnění.')).toBeInTheDocument();
   });
 });

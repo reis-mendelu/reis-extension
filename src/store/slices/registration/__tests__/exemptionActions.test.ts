@@ -26,13 +26,24 @@ function io(over: Partial<RegistrationIo> = {}): RegistrationIo {
     add: vi.fn(),
     remove: vi.fn(),
     exemptionForm: vi.fn(async () => form),
-    exemptionSend: vi.fn(async () => ({ kind: 'sent' as const })),
+    exemptionSend: vi.fn(async () => ({ kind: 'unconfirmed' as const })),
     garant: vi.fn(async () => 'Mgr. Jan Novák'),
     ...over,
   } as RegistrationIo;
 }
 
 const state = () => useAppStore.getState().registration.exemption;
+const locked = () => useAppStore.getState().registration.exemptionSent;
+/** IS's page once it lists PLA's žádost. */
+const taken = {
+  ...page,
+  arch: (page.arch ?? []).map((r) =>
+    r.code === 'PLA'
+      ? { ...r, exemption: { kind: 'waiting' as const, label: '', sentOn: null } }
+      : r
+  ),
+};
+const read = (value: typeof page) => vi.fn(async () => ({ value, serverDate: null, midpoint: 0 }));
 
 describe('the žádost o výjimku in the store', () => {
   let track: ReturnType<typeof vi.spyOn>;
@@ -79,58 +90,62 @@ describe('the žádost o výjimku in the store', () => {
     expect(fake.exemptionForm).not.toHaveBeenCalled();
   });
 
-  it('sends, counts it once, closes and reads IS again for the state', async () => {
-    const fake = io();
+  it('IS lists it after the POST: counted once, closed, and locked', async () => {
+    const fake = io({ loadPage: read(taken) });
     useAppStore.setState({ registrationIo: fake });
     await useAppStore.getState().openExemption(pla);
-    const ok = await useAppStore.getState().sendExemptionRequest('Potřebuji ho.');
-    expect(ok).toBe(true);
+    expect(await useAppStore.getState().sendExemptionRequest('Potřebuji ho.')).toBe(true);
     expect(fake.exemptionSend).toHaveBeenCalledWith(form, 'Potřebuji ho.');
+    expect(track).toHaveBeenCalledTimes(1);
     expect(track).toHaveBeenCalledWith('registration_exemption_send');
     expect(state()).toBeNull();
-    expect(fake.loadPage).toHaveBeenCalled();
-    // The fixture still offers it, as a read begun before the POST would: no second send.
-    expect(useAppStore.getState().registration.exemptionSent).toEqual(['PLA']);
+    expect(locked()).toEqual(['PLA']);
+    // A row that still reads 'available' (an older read) cannot open it again.
     await useAppStore.getState().openExemption(pla);
     expect(state()).toBeNull();
     expect(fake.exemptionForm).toHaveBeenCalledTimes(1);
   });
 
-  it('a timeout IS took after all: reads IS, closes, no second send offered', async () => {
-    const taken = {
-      ...page,
-      arch: (page.arch ?? []).map((r) =>
-        r.code === 'PLA'
-          ? { ...r, exemption: { kind: 'waiting' as const, label: '', sentOn: null } }
-          : r
-      ),
-    };
-    const fake = io({
-      exemptionSend: async () => ({ kind: 'failed' }),
-      loadPage: vi.fn(async () => ({ value: taken, serverDate: null, midpoint: 0 })),
-    });
+  it('an answer reIS cannot read is no success: IS still offers it, so it can go again', async () => {
+    useAppStore.setState({ registrationIo: io() });
+    await useAppStore.getState().openExemption(pla);
+    expect(await useAppStore.getState().sendExemptionRequest('x')).toBe(false);
+    expect(state()).toMatchObject({ phase: 'notConfirmed', message: '' });
+    expect(locked()).toEqual([]);
+    expect(track).not.toHaveBeenCalled();
+  });
+
+  it('a timeout IS took after all: the read after the POST says so', async () => {
+    const fake = io({ exemptionSend: async () => ({ kind: 'failed' }), loadPage: read(taken) });
     useAppStore.setState({ registrationIo: fake });
     await useAppStore.getState().openExemption(pla);
     expect(await useAppStore.getState().sendExemptionRequest('x')).toBe(true);
     expect(state()).toBeNull();
-    expect(fake.loadPage).toHaveBeenCalled();
-    expect(track).not.toHaveBeenCalled();
+    expect(locked()).toEqual(['PLA']);
   });
 
-  it('a draft of another subject is not closed by this one’s answer', async () => {
-    let answer: (v: { kind: 'sent' }) => void = () => {};
+  it('a timeout and no read after it: stays locked, never a second e-mail', async () => {
     useAppStore.setState({
-      registrationIo: io({ exemptionSend: () => new Promise((r) => (answer = r)) }),
+      registrationIo: io({
+        exemptionSend: async () => ({ kind: 'failed' }),
+        loadPage: () => Promise.reject(new Error('offline')),
+      }),
     });
     await useAppStore.getState().openExemption(pla);
-    const sending = useAppStore.getState().sendExemptionRequest('x');
-    const r = useAppStore.getState().registration;
+    expect(await useAppStore.getState().sendExemptionRequest('x')).toBe(false);
+    expect(state()).toMatchObject({ phase: 'unknown' });
+    expect(locked()).toEqual(['PLA']);
+    expect(await useAppStore.getState().sendExemptionRequest('x')).toBe(false);
+  });
+
+  it('a failed request IS did not take leaves the text for another try', async () => {
     useAppStore.setState({
-      registration: { ...r, exemption: { ...r.exemption!, code: 'LEZ', phase: 'ready' } },
+      registrationIo: io({ exemptionSend: async () => ({ kind: 'failed' }) }),
     });
-    answer({ kind: 'sent' });
-    await sending;
-    expect(state()).toMatchObject({ code: 'LEZ' });
+    await useAppStore.getState().openExemption(pla);
+    expect(await useAppStore.getState().sendExemptionRequest('x')).toBe(false);
+    expect(state()).toMatchObject({ phase: 'failed', form });
+    expect(locked()).toEqual([]);
   });
 
   it('keeps the sheet with IS’s words when IS hands the form back', async () => {
@@ -142,15 +157,46 @@ describe('the žádost o výjimku in the store', () => {
     await useAppStore.getState().openExemption(pla);
     expect(await useAppStore.getState().sendExemptionRequest('x')).toBe(false);
     expect(state()).toMatchObject({ phase: 'notConfirmed', message: 'Chybí odůvodnění.' });
+    expect(locked()).toEqual([]);
     expect(track).not.toHaveBeenCalled();
   });
 
-  it('a failed request leaves the text for another try', async () => {
+  it('Back mid-send: Registrace reopened keeps the lock and the sending sheet', async () => {
+    let answer: (v: { kind: 'unconfirmed' }) => void = () => {};
+    const fake = io({
+      exemptionSend: vi.fn(() => new Promise((r) => (answer = r))),
+      loadPage: read(taken),
+    });
+    useAppStore.setState({ registrationIo: fake });
+    await useAppStore.getState().openExemption(pla);
+    const sending = useAppStore.getState().sendExemptionRequest('x');
+    expect(locked()).toEqual(['PLA']);
+    useAppStore.getState().openRegistration();
+    expect(state()).toMatchObject({ phase: 'sending' });
+    useAppStore.getState().closeExemption();
+    await useAppStore.getState().openExemption(pla);
+    expect(state()).toBeNull();
+    answer({ kind: 'unconfirmed' });
+    await sending;
+    expect(fake.exemptionSend).toHaveBeenCalledTimes(1);
+  });
+
+  it('a draft of another subject is not closed by this one’s answer', async () => {
+    let answer: (v: { kind: 'unconfirmed' }) => void = () => {};
     useAppStore.setState({
-      registrationIo: io({ exemptionSend: async () => ({ kind: 'failed' }) }),
+      registrationIo: io({
+        exemptionSend: () => new Promise((r) => (answer = r)),
+        loadPage: read(taken),
+      }),
     });
     await useAppStore.getState().openExemption(pla);
-    expect(await useAppStore.getState().sendExemptionRequest('x')).toBe(false);
-    expect(state()).toMatchObject({ phase: 'failed', form });
+    const sending = useAppStore.getState().sendExemptionRequest('x');
+    const r = useAppStore.getState().registration;
+    useAppStore.setState({
+      registration: { ...r, exemption: { ...r.exemption!, code: 'LEZ', phase: 'ready' } },
+    });
+    answer({ kind: 'unconfirmed' });
+    await sending;
+    expect(state()).toMatchObject({ code: 'LEZ' });
   });
 });

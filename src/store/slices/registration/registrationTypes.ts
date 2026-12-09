@@ -55,7 +55,8 @@ export interface RegistrationIo {
 export interface ExemptionDraft {
   code: string;
   name: string;
-  phase: 'loading' | 'ready' | 'unavailable' | 'sending' | 'notConfirmed' | 'failed';
+  /** unknown: the read after the POST failed, so it stays locked (no second e-mail). */
+  phase: 'loading' | 'ready' | 'unavailable' | 'sending' | 'notConfirmed' | 'failed' | 'unknown';
   form: ExemptionForm | null;
   garant: string | null;
   /** IS's red message when it handed the form back. */
@@ -84,7 +85,7 @@ export interface RegistrationState {
   /** An arch row being removed, for the button's busy state. */
   removing: string | null;
   exemption: ExemptionDraft | null;
-  /** Codes whose žádost went in this run; memory only, never stored (decision 4). */
+  /** Codes whose žádost is going or went in this run; memory only, never stored (decision 4). */
   exemptionSent: string[];
 }
 

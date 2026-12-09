@@ -14,13 +14,28 @@ import { useAppStore } from '../src/store/useAppStore';
  * - `zadost-states`: a waiting, an approved and a rejected žádost (10c). IS's
  *   own icons for these are not seen yet: these rows are made up here.
  */
-export const exemptionPage: RegistrationPage = parseRegistrationPage(archHtml);
+const exemptionPage: RegistrationPage = parseRegistrationPage(archHtml);
 const form = parseExemptionForm(formHtml);
+let sentInDev = false;
+
+/** The fixture page; once the harness "sent" the žádost, IS lists PLA as waiting. */
+export function exemptionPageNow(): RegistrationPage {
+  if (!sentInDev) return exemptionPage;
+  const arch = (exemptionPage.arch ?? []).map((r) =>
+    r.code === 'PLA'
+      ? { ...r, exemption: { kind: 'waiting' as const, label: '', sentOn: null } }
+      : r
+  );
+  return { ...exemptionPage, arch };
+}
 
 export const exemptionIo: Pick<RegistrationIo, 'exemptionForm' | 'exemptionSend' | 'garant'> = {
   exemptionForm: async () => form,
-  // The harness never sends: it says IS took it, and the next read is the fixture again.
-  exemptionSend: async () => ({ kind: 'sent' }),
+  // The harness never sends: IS's answer is unconfirmed, and the next read lists it as waiting.
+  exemptionSend: async () => {
+    sentInDev = true;
+    return { kind: 'unconfirmed' };
+  },
   garant: async () => 'Mgr. Jan Novák',
 };
 

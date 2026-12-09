@@ -9,7 +9,7 @@ import type { RegWindow, RegistrationPage } from '../src/api/registration/types'
 import type { RegPick, RegistrationIo } from '../src/store/slices/registration/registrationTypes';
 import { useAppStore } from '../src/store/useAppStore';
 import { isHarnessEnabled } from '../src/utils/harnessEnabled';
-import { exemptionIo, exemptionPage, seedExemption } from './registrationExemptionSeed';
+import { exemptionIo, exemptionPageNow, seedExemption } from './registrationExemptionSeed';
 
 /**
  * Registrace předmětů on the dev webapp, with no IS at all. The harness always
@@ -47,16 +47,16 @@ let opensAt = Date.now() + 120 * MIN;
 /** `unsent` holds the send open, so the seeded state is the one on screen. */
 let hangAdds = false;
 /** The žádost states read the arch with PLA over its limit. */
-let archPage: RegistrationPage = base;
+let archPage: () => RegistrationPage = () => base;
 const timed = <T>(value: T) => ({ value, serverDate: null, midpoint: Date.now() });
 
 const fixtureIo: RegistrationIo = {
   studium: async () => '000000',
-  loadPage: async () => timed(withWindows(archPage, opensAt)),
-  loadPlan: async () => ({ plan, page: withWindows(archPage, opensAt) }),
+  loadPage: async () => timed(withWindows(archPage(), opensAt)),
+  loadPlan: async () => ({ plan, page: withWindows(archPage(), opensAt) }),
   search: async () => ({
     results: parseSearchResults(searchHtml),
-    page: withWindows(archPage, opensAt),
+    page: withWindows(archPage(), opensAt),
   }),
   add: async () => {
     if (hangAdds) await new Promise(() => {});
@@ -86,7 +86,7 @@ async function seed(mode: string): Promise<void> {
   if (mode === 'result' || mode === 'unsent') opensAt = Date.now() - 3 * MIN;
   hangAdds = mode === 'unsent';
   const exemption = mode.startsWith('zadost');
-  archPage = exemption ? exemptionPage : base;
+  archPage = exemption ? exemptionPageNow : () => base;
   if (exemption) opensAt = Date.now() - 3 * MIN;
   s.patchRegistration({
     picks: mode === 'waiting' || mode === 'unsent' ? two : [],

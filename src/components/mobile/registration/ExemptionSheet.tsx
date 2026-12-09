@@ -29,6 +29,8 @@ function ExemptionSheetBody({ draft }: { draft: ExemptionDraft }) {
 
   const { phase } = draft;
   const sending = phase === 'sending';
+  // No form, or a send whose fate IS did not say: nothing more to send from here.
+  const closed = phase === 'unavailable' || phase === 'unknown';
   // Never closed mid-send: a second žádost would e-mail the garant twice.
   const dismiss = () => {
     if (!sending) close();
@@ -56,10 +58,10 @@ function ExemptionSheetBody({ draft }: { draft: ExemptionDraft }) {
             ? t('registration.exemption.bodyGarant', { garant: draft.garant })
             : t('registration.exemption.body')}
         </p>
-        {phase === 'unavailable' ? (
+        {closed ? (
           <>
             <p className="text-sm font-medium text-base-content">
-              {t('registration.exemption.unavailable')}
+              {t(`registration.exemption.${phase === 'unknown' ? 'unknown' : 'unavailable'}`)}
             </p>
             {studium && (
               <a
@@ -99,7 +101,7 @@ function ExemptionSheetBody({ draft }: { draft: ExemptionDraft }) {
           >
             {t('registration.exemption.cancel')}
           </button>
-          {phase !== 'unavailable' && (
+          {!closed && (
             <button
               type="button"
               onClick={() => void send(message)}

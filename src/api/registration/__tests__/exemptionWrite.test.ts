@@ -54,7 +54,7 @@ describe('sendExemption', () => {
 
   it('POSTs exactly the form IS gave: its hidden fields, the reason, the submit', async () => {
     expect(await sendExemption(form, '  Potřebuji plavání kvůli zdravotnímu omezení.  ')).toEqual({
-      kind: 'sent',
+      kind: 'unconfirmed',
     });
     expect(call()?.[0]).toBe('https://is.mendelu.cz/auth/student/zadani_zadosti.pl');
     expect(call()?.[1]?.method).toBe('POST');

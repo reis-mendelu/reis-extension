@@ -10,8 +10,12 @@ import { isErrorMessage, parseExemptionForm, type ExemptionForm } from './exempt
 const FORM_PATH = /^\/auth\/student\/zadani_zadosti\.pl\?/;
 
 export type ExemptionAnswer =
-  /** IS took the POST. Unverified: the caller reads registrace.pl again for the state. */
-  | { kind: 'sent' }
+  /**
+   * IS answered with a page that is not the form. No send was ever captured, so
+   * reIS cannot tell IS's success page from an error page: only a read of
+   * registrace.pl made after the POST says whether the žádost is in.
+   */
+  | { kind: 'unconfirmed' }
   /** IS handed the form back, with its red message if it gave one. */
   | { kind: 'notConfirmed'; message: string }
   | { kind: 'emptyReason' }
@@ -44,7 +48,7 @@ export async function sendExemption(form: ExemptionForm, reason: string): Promis
     });
     const html = await res.text();
     if (parseExemptionForm(html)) return { kind: 'notConfirmed', message: isErrorMessage(html) };
-    return { kind: 'sent' };
+    return { kind: 'unconfirmed' };
   } catch (error) {
     logError('Api.sendExemption', error);
     return { kind: 'failed' };
