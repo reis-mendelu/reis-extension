@@ -107,10 +107,25 @@ describe('registrationSender', () => {
     await vi.advanceTimersByTimeAsync(8_000);
     expect(h.get().send.phase).toBe('unsent');
     expect(h.get().send.unsent).toEqual(['LEZ']);
+    expect(add.mock.calls[0]?.[1]).toEqual(['LEZ:5']);
     await vi.advanceTimersByTimeAsync(10 * 60_000);
     const sent = add.mock.calls.map((c) => c[1]);
     expect(sent.at(-1)).toEqual(['EBC-WGD:5']);
     expect(h.get().picks.map((p) => p.code)).toEqual(['LEZ']);
+  });
+
+  it('sends a pick whose faculty is already open, at once', async () => {
+    const add = vi.fn(async (_c: unknown, values: string[]) =>
+      page(values.map((v) => v.split(':')[0]!))
+    );
+    const h = harness([pick('LEZ', 'CSA')], add);
+    armRegistrationSender(h.host);
+    // On a phone the timer never runs in the same millisecond it was set.
+    vi.setSystemTime(Date.now() + 3);
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(add).toHaveBeenCalledTimes(1);
+    expect(h.get().picks).toEqual([]);
+    expect(h.get().added).toEqual(['LEZ']);
   });
 
   it('keeps the windows it had: the add answer carries none', async () => {

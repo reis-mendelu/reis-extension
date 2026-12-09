@@ -84,8 +84,11 @@ function duePicks(s: RegistrationState): { p: RegPick; at: number }[] {
 
 function fireDue(host: SenderHost, next: number): void {
   if (running) return;
-  const batch = duePicks(host.state())
-    .filter((d) => d.at <= next)
+  const s = host.state();
+  // An open window's time is "now", recomputed later than `next` was taken.
+  const until = Math.max(next, isClock(s.clockOffset));
+  const batch = duePicks(s)
+    .filter((d) => d.at <= until)
     .map((d) => d.p);
   if (batch.length === 0) return armRegistrationSender(host);
   fire(host, batch, next);
