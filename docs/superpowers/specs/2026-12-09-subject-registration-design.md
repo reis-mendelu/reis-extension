@@ -198,6 +198,16 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
 - What "poukázky 100" means and when they are spent.
 - More refusal wordings than "not open yet" and "already added".
 - Whether every faculty's page looks the same (two studies, FRRMS, AF).
+- **A specializace sub-plan in a registrace.pl answer.** The only sub-plan seen there is a
+  zaměření ("Studijní plán: ZBOI Zaměření pro Otevřenou informatiku, prezenční"). reIS
+  shows "Tvá specializace" only when the sub-plan's title says "specializace"; any other
+  title gets no strip, and a specializace sub-plan never opens the zaměření chooser.
+- **A plan comment with a rule, on a student's own page.** The comment block was seen on a
+  real studijni_povinnosti.pl (B-OI: goals and profile, no rule); a rule under "Povinně
+  volitelné předměty:" was seen only on N-DESG's catalogue page.
+- **A whole-plan group with nothing offered this semester.** registrace.pl lists a whole-plan
+  group only when a subject of it is offered now; one with nothing on offer is invisible,
+  even in the last semester, and the Studijní plán's pool has no add ids to offer instead.
 
 ## Claude's calls (from the builder check; reversible, Dominik may veto)
 
@@ -237,6 +247,24 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
     opening Registrace (decision 5).
 12. **MENDELU only** for now: a `registration` school feature in
     `src/utils/schoolProfiles.ts`, so the other UIS schools never read `registrace.pl`.
+13. **A try in flight counts until it answers**: the 5 s stops new tries only; a request that
+    never answers is given up 30 s after it. The screen says "Odesílám" meanwhile.
+14. **The login is checked at T−15 min and T−60 s** (a GET of `registrace.pl`); expired, the
+    screen says "Přihlas se znovu, jinak ve 2:45 nic neodejde".
+15. **Whole-plan groups come from registrace.pl**, which lists each one with a subject on offer
+    this semester; the Studijní plán's pool only says what is done (its rows have no add ids).
+    Each pool group counts for one registrace group only.
+16. **Stacked whole-plan groups are numbered** "Pro celé studium · skupina 1, 2" in IS's order.
+17. **Chip colours:** amber for this semester's group still missing something, red only for a
+    whole-plan group due in the last semester, grey before that; green with a check when met
+    ("v pořádku" when the student's own pick meets it). Colour on the dot, never the words.
+18. **A group met without the student's picks collapses** (with its bar full) behind "Ukázat
+    předměty"; a credit group shows "Hotovo N z M kr., vybráno K kr." under its bar.
+19. **The "IS:" rule goes in the semester's first elective card** (above all cards when there
+    is none), every paragraph under the comment's "Povinně volitelné…" heading, verbatim.
+    The English plan borrows the Czech comment.
+20. **Not in this step:** the in-card search of a large group (5c), the continuing language
+    (6a) and the "v AJ" row tags (7d): each needs data reIS does not have yet.
 
 ## Left to the builder
 

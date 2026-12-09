@@ -9,6 +9,7 @@ import { useRegistrationView } from './useRegistrationView';
 import { useZameraniFilter } from './useZameraniFilter';
 import { RegistrationGroupCard } from './RegistrationGroupCard';
 import { RegistrationSubjectRow } from './RegistrationSubjectRow';
+import { PlanNotes } from './PlanNotes';
 import { SportCard } from './sport/SportCard';
 
 /**
@@ -24,6 +25,9 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState('');
   const { r } = view;
   const missing = view.missing.length;
+  // The comment's rule goes in the semester's elective card (mockup 7d), else above them all.
+  const rules = view.studyPlan?.comment?.elective ?? [];
+  const ruleCard = view.needs?.find((n) => n.group.kind === 'elective' && !n.group.wholePlan);
 
   return (
     <Sheet size="full" variant="screen" onClose={onClose}>
@@ -80,8 +84,17 @@ export function RegistrationAddSheet({ onClose }: { onClose: () => void }) {
                 {r.planLoading ? t('registration.needsLoading') : t('registration.needsFailed')}
               </div>
             )}
+            {view.needs && (
+              <PlanNotes specializace={view.specializace} rules={ruleCard ? [] : rules} />
+            )}
             {view.needs?.map((need) => (
-              <RegistrationGroupCard key={need.index} need={need} zam={zam} />
+              <RegistrationGroupCard
+                key={need.index}
+                need={need}
+                zam={zam}
+                specializace={view.specializace}
+                rules={need === ruleCard ? rules : []}
+              />
             ))}
             <SportCard />
           </div>

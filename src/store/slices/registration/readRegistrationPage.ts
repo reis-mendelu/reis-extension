@@ -21,10 +21,11 @@ export function makeReadPage(
       if (!studium) throw new Error('no studium');
       const readSeq = nextReadSeq();
       const res = await io.loadPage(studium);
-      // On lang=cz the arch is on every signed-in page: none means signed out.
-      // Keep what was read before; Registrace asks to sign in again.
+      // No arch on a signed-in page: an IS error page under load. A real
+      // sign-out never gets here (the transport throws sessionExpired for a page
+      // without logout.pl), so keep what was read before and leave the session be.
       if (res.value.arch === null) {
-        patch({ loading: false, sessionLost: true, error: !get().registration.page });
+        patch({ loading: false, error: !get().registration.page });
         return;
       }
       // The Date header is floored to the second: +500 ms is its expected middle.
