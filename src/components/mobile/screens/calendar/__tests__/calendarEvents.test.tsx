@@ -71,6 +71,14 @@ describe('Den strip', () => {
     });
   });
 
+  // RE-009: opening a day's events from Den teaches what Týden's bubble says.
+  it('opening an event here retires the one-time hint', () => {
+    useAppStore.setState({ eventTapHintSeen: false } as never);
+    render(<DayEventStrip dayIso="2026-12-08" />);
+    fireEvent.click(screen.getByText('Pro Dobro Vánoc'));
+    expect(useAppStore.getState().eventTapHintSeen).toBe(true);
+  });
+
   it('a trip is on each of its days, with no time and never an end', () => {
     setEvents([{ ...trip, time: '07:00' }]);
     render(<DayEventStrip dayIso="2026-12-08" />);

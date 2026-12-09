@@ -27,8 +27,6 @@ export interface DayChipProps {
    * the name, the date and the emoji are one control (WeekDaySlot).
    */
   below?: ReactNode;
-  /** Names the control when the slot adds to it ("Út 8, Akce tento den: 2"). */
-  ariaLabel?: string;
   /**
    * Týden only: the word under a holiday ("svátek"). Its column in the grid is
    * washed red and empty, and that alone did not say why — Dominik on the
@@ -67,7 +65,6 @@ export function DayChip({
   labelForm = 'full',
   measureForms = false,
   below,
-  ariaLabel,
 }: DayChipProps) {
   const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(date);
   const label = weekday.charAt(0).toUpperCase() + weekday.slice(1);
@@ -82,7 +79,6 @@ export function DayChip({
       // Where a spread on the chip lands in Den (usePinchView's dayIsoAt).
       data-day-iso={toIso(date)}
       aria-pressed={isSelected}
-      aria-label={ariaLabel}
       title={holiday ?? undefined}
       onClick={onClick}
       // Týden: its column's min-width, so the chip stays over its column.

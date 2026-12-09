@@ -158,6 +158,8 @@ describe('CalendarScreen — week view', () => {
     fireEvent.click(chip);
     expect(useAppStore.getState().mobileCalendarView).toBe('week');
     expect(useAppStore.getState().mobileSelectedDayIso).not.toBe('2026-10-06');
+    // Út 6 has a lesson but no society event: it opens nothing either.
+    expect(useAppStore.getState().mobileSheets).toEqual([]);
   });
 
   it('the week view is titled with the week the strip shows', () => {

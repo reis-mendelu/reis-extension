@@ -1,5 +1,4 @@
 import { useAppStore } from '../../../../store/useAppStore';
-import { useTranslation } from '../../../../hooks/useTranslation';
 import { useVisibleMapEvents } from '../../../../hooks/useVisibleMapEvents';
 import { eventsOnDay } from '../../../../utils/dayEvents';
 import type { MapEvent } from '../../../../types/events';
@@ -11,8 +10,6 @@ export interface WeekDayEvents {
   first: string | null;
   /** A day with events opens them; a day without has no action at all. */
   openOf: (iso: string) => (() => void) | undefined;
-  /** The control's name on a day with events: "úterý 8. 12., Akce tento den: 2". */
-  labelOf: (iso: string) => string | undefined;
 }
 
 /**
@@ -27,7 +24,6 @@ export interface WeekDayEvents {
  * press. Den and Týden are switched by the button at the bottom alone.
  */
 export function useWeekDayEvents(days: readonly string[]): WeekDayEvents {
-  const { t, language } = useTranslation();
   const visible = useVisibleMapEvents();
   const pushSheet = useAppStore((s) => s.pushSheet);
   const markHintSeen = useAppStore((s) => s.markEventTapHintSeen);
@@ -47,15 +43,6 @@ export function useWeekDayEvents(days: readonly string[]): WeekDayEvents {
             : { kind: 'dayEvents', dayIso: iso }
         );
       };
-    },
-    labelOf: (iso) => {
-      const n = byDay.get(iso)?.length ?? 0;
-      if (n === 0) return undefined;
-      const day = new Date(`${iso}T00:00:00`).toLocaleDateString(
-        language === 'en' ? 'en-US' : 'cs-CZ',
-        { weekday: 'long', day: 'numeric', month: 'numeric' }
-      );
-      return `${day}, ${t('mobile.calendar.eventsOnCount', { n })}`;
     },
   };
 }

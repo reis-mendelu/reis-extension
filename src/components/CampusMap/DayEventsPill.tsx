@@ -1,4 +1,5 @@
 import { eventEmojiSrc } from '../../data/eventEmoji';
+import { useTranslation } from '../../hooks/useTranslation';
 import { EventMoreCount } from './EventMoreCount';
 import type { MapEvent } from '../../types/events';
 
@@ -45,6 +46,7 @@ function EmojiLine({ events, max }: { events: MapEvent[]; max: number }) {
  *  - from 56px two pictures, 18px from 72px (an iPad, the extension).
  */
 export function DayEventsPill({ events, anchorIso }: { events: MapEvent[]; anchorIso?: string }) {
+  const { t } = useTranslation();
   return (
     <span className="@container flex w-full min-w-0 justify-center">
       <span
@@ -59,6 +61,10 @@ export function DayEventsPill({ events, anchorIso }: { events: MapEvent[]; ancho
         <span data-testid="day-events-one" className="flex items-center gap-0.5 @[56px]:hidden">
           <EmojiLine events={events} max={1} />
         </span>
+        {/* What the pictures say, for a screen reader and for speech input:
+            the day's control is named by its own visible text and this, so
+            "Út 8" still names it (WCAG 2.5.3) and no two days share a name. */}
+        <span className="sr-only">{t('mobile.calendar.eventsOnCount', { n: events.length })}</span>
       </span>
     </span>
   );

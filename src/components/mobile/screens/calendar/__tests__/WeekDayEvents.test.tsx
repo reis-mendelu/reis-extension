@@ -83,7 +83,9 @@ describe('Týden: a day with events is one control', () => {
     expect(within(pill).getByTestId('day-events-more-2').textContent).toBe('+1');
     // The name, the date and the pill are one button.
     expect(tue.textContent).toMatch(/Út\s*8/);
-    expect(tue).toHaveAccessibleName(/Akce tento den: 3/);
+    // Its visible "Út 8" names it, then the count (WCAG 2.5.3), never "+2".
+    expect(tue).toHaveAccessibleName(/^Út\s*8.*Akce tento den: 3$/);
+    expect(tue.getAttribute('aria-label')).toBeNull();
   });
 
   it('a chip-style pill with a press state, never primary', () => {
@@ -126,6 +128,7 @@ describe('Týden: a day with events is one control', () => {
     expect(useAppStore.getState().mobileCalendarView).toBe('week');
     expect(useAppStore.getState().mobileSelectedDayIso).not.toBe('2026-12-07');
     expect(mon).toHaveAttribute('aria-disabled', 'true');
+    expect(mon).toHaveAttribute('tabindex', '-1');
     expect(within(mon).queryByTestId('day-events-pill')).toBeNull();
   });
 

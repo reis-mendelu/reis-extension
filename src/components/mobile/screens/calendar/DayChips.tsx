@@ -176,7 +176,6 @@ export function DayChips({
               below={
                 tight ? <WeekDaySlot iso={iso} events={week?.byDay.get(iso) ?? []} /> : undefined
               }
-              ariaLabel={week?.labelOf(iso)}
               labelForm={labelForm}
               measureForms={language === 'en'}
               onClick={view === 'day' ? () => onSelect(iso) : week?.openOf(iso)}

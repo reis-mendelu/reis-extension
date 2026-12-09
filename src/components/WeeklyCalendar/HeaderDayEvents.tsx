@@ -88,13 +88,8 @@ export function HeaderDayEvents({
         data-testid="header-event-day"
         data-day-iso={dayIso}
         onClick={() => (isOpen ? close() : show())}
-        // The date too: the label replaces the button's text, and without it
-        // every day with the same count had the same name (as on the phone,
-        // useWeekDayEvents' labelOf).
-        aria-label={`${new Date(`${dayIso}T00:00:00`).toLocaleDateString(
-          language === 'en' ? 'en-US' : 'cs-CZ',
-          { weekday: 'long', day: 'numeric', month: 'numeric' }
-        )}, ${t('mobile.calendar.eventsOnCount', { n: events.length })}`}
+        // Named by what it shows, the date and the day, and the pill's count
+        // for a screen reader (DayEventsPill): no aria-label over them.
         aria-expanded={isOpen}
         title={t('mobile.calendar.eventsOnCount', { n: events.length })}
         className="group flex h-full w-full flex-col items-center justify-center rounded-md"
