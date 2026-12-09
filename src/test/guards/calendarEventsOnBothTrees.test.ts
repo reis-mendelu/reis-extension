@@ -14,17 +14,24 @@ import { describe, expect, it } from 'vitest';
  *   popover under it (Elijah, 8 December 2026).
  *
  * Both show the list and the card through one body, `DayEventsBody`, so the
- * two cannot drift apart. This pins every half, so none goes by accident.
+ * two cannot drift apart. Since RE-009 the whole day's header is the control
+ * on both, its emoji on one shared pill (`DayEventsPill`), with one shared
+ * one-time bubble (`EventTapHint`). This pins every half, so none goes by accident.
  */
 const read = (p: string) => readFileSync(resolve(process.cwd(), 'src', p), 'utf8');
 
 describe('calendar events placement', () => {
   it.each([
     ['components/mobile/screens/CalendarScreen.tsx', 'DayEventStrip'],
-    ['components/mobile/screens/calendar/WeekBody.tsx', 'WeekEventEmojiRow'],
+    ['components/mobile/screens/calendar/WeekBody.tsx', 'useWeekDayEvents'],
     ['components/WeeklyCalendar/WeeklyCalendarHeader.tsx', 'HeaderDayEvents'],
     ['components/mobile/sheets/DayEventsSheet.tsx', 'DayEventsBody'],
     ['components/WeeklyCalendar/HeaderDayEvents.tsx', 'DayEventsBody'],
+    // RE-009: the same chip-style pill and the same one-time bubble on both.
+    ['components/mobile/screens/calendar/WeekDayEvents.tsx', 'DayEventsPill'],
+    ['components/WeeklyCalendar/HeaderDayEvents.tsx', 'DayEventsPill'],
+    ['components/mobile/screens/calendar/WeekDayEvents.tsx', 'EventTapHint'],
+    ['components/WeeklyCalendar/WeeklyCalendarHeader.tsx', 'EventTapHint'],
   ])('%s shows them (%s)', (file, name) => {
     expect(read(file)).toContain(name);
   });

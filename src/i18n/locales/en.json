@@ -1560,7 +1560,9 @@
       "eventsOn": "Events · {day}",
       "eventsOnCount": "Events this day: {n}",
       "moreEvents": "More events: {n}",
-      "noEventsOnDay": "No events on this day"
+      "noEventsOnDay": "No events on this day",
+      "eventTapHint": "Tap to see the event",
+      "eventTapHintClick": "Click to see the event"
     },
     "exams": {
       "title": "Exams",

@@ -1560,7 +1560,9 @@
       "eventsOn": "Akce · {day}",
       "eventsOnCount": "Akce tento den: {n}",
       "moreEvents": "Další akce: {n}",
-      "noEventsOnDay": "Tento den žádná akce není"
+      "noEventsOnDay": "Tento den žádná akce není",
+      "eventTapHint": "Klepni a uvidíš akci",
+      "eventTapHintClick": "Klikni a uvidíš akci"
     },
     "exams": {
       "title": "Zkoušky",

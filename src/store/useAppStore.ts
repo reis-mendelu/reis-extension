@@ -47,6 +47,7 @@ import { createBulletinSlice } from './slices/createBulletinSlice';
 import { createIsNoticesSlice } from './slices/createIsNoticesSlice';
 import { createViewportSlice } from './slices/createViewportSlice';
 import { createMobileUiSlice } from './slices/createMobileUiSlice';
+import { createEventTapHintSlice } from './slices/createEventTapHintSlice';
 import { createMapSlice } from './slices/createMapSlice';
 import { createSocietiesSlice } from './slices/createSocietiesSlice';
 import { createAdminSlice } from './slices/createAdminSlice';
@@ -124,6 +125,7 @@ export const useAppStore = create<AppState>()(
     ...createIsNoticesSlice(...a),
     ...createViewportSlice(...a),
     ...createMobileUiSlice(...a),
+    ...createEventTapHintSlice(...a),
     ...createMapSlice(...a),
     ...createSocietiesSlice(...a),
     ...createAdminSlice(...a),
