@@ -1,6 +1,7 @@
 import type { ArchRow, RegWindow, RegistrationPage } from './types';
 import { cellText, parseHtml, syllabusId, toInt } from './domText';
 import { facultyOfWorkplace } from './faculties';
+import { archExemptionsOf } from './exemption';
 
 // Parser for /auth/student/registrace.pl (lang=cz only, decision 15). Built
 // from real pages of 8–9 Dec 2026 (__fixtures__). Columns are found by their
@@ -68,9 +69,17 @@ function parseArch(doc: Document): ArchRow[] | null {
       limit: /^\d+$/.test(limitText) ? toInt(limitText) : null,
       rank: /^\d+/.test(rankText) ? toInt(rankText) : null,
       rowId: tr.querySelector('input[name="_mazane_predmety"]')?.getAttribute('value') ?? null,
+      met: null,
+      reasons: [],
+      exemption: null,
     });
   }
-  return rows;
+  // The Stav, IS's reasons and the žádost of each row (exemption.ts), by code.
+  const extra = new Map(archExemptionsOf(doc).map((x) => [x.code, x]));
+  return rows.map((r) => {
+    const x = extra.get(r.code);
+    return x ? { ...r, met: x.met, reasons: x.reasons, exemption: x.exemption } : r;
+  });
 }
 
 export function parseRegistrationPage(html: string): RegistrationPage {

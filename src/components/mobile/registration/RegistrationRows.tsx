@@ -3,6 +3,8 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { registrationUrl } from '../../../api/registration/registration';
 import type { ArchRow } from '../../../api/registration/types';
+import { ArchExemptionNote, ExemptionChip } from './ArchExemptionNote';
+import { exemptionChip, withSent } from './exemptionChip';
 
 const card = 'overflow-hidden rounded-2xl border border-base-300 bg-base-100';
 const rowCls = (i: number) =>
@@ -112,6 +114,7 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
   const { t } = useTranslation();
   const arch = useAppStore((s) => s.registration.page?.arch ?? []);
   const removing = useAppStore((s) => s.registration.removing);
+  const sent = useAppStore((s) => s.registration.exemptionSent);
   const credits = arch.reduce((n, a) => n + a.credits, 0);
   return (
     <section data-testid="registration-registered" className="flex-shrink-0">
@@ -128,23 +131,35 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
             {t('registration.registeredEmpty')}
           </div>
         )}
-        {arch.map((a, i) => {
+        {arch.map((row, i) => {
+          const a = withSent(row, sent);
           const over = a.limit !== null && a.rank !== null && a.rank > a.limit;
+          // IS's red row and the žádost (10a, 10c). A sent one waits on the garant: not red.
+          const red = a.met === false && a.exemption?.kind !== 'waiting' && !a.pending;
+          const chip = exemptionChip(a) !== null;
+          // Approved: the chip says it is in, a place past the limit would contradict it.
+          const rank = a.exemption?.kind === 'approved' ? null : a.rank;
           return (
-            <div key={a.code} className={`${rowCls(i)} flex-wrap`}>
+            <div
+              key={a.code}
+              data-testid="registration-arch-row"
+              className={`${rowCls(i)} flex-wrap ${red ? 'bg-error/10' : ''}`}
+            >
               <div className="min-w-0 flex-1">
                 <div className="line-clamp-2 font-medium text-base-content">{a.name}</div>
                 <div className="text-xs text-base-content/70">
                   {a.code} · {a.faculty} · {t('registration.credits', { count: a.credits })}
                 </div>
-                {(a.rank !== null || a.required) && (
+                {(a.rank !== null || a.required || chip) && (
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-base-content/70">
-                    {a.rank !== null && (
+                    {chip && <ExemptionChip row={a} />}
+                    {rank !== null && (
                       <span className="font-semibold text-base-content">
-                        {t('registration.rank', { rank: a.rank })}
+                        {chip && '· '}
+                        {t('registration.rank', { rank })}
                       </span>
                     )}
-                    {a.rank !== null && a.limit !== null && (
+                    {(rank !== null || chip) && a.limit !== null && (
                       <span>· {t('registration.limit', { limit: a.limit })}</span>
                     )}
                     {a.required && (
@@ -166,10 +181,15 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
                   {t('registration.remove')}
                 </button>
               )}
-              {over && a.limit !== null && (
-                <div className="w-full rounded-lg bg-warning/15 px-2 py-1 text-xs text-base-content">
-                  {t('registration.overLimit', { limit: a.limit })}
-                </div>
+              {a.met === false || a.exemption ? (
+                <ArchExemptionNote row={a} />
+              ) : (
+                over &&
+                a.limit !== null && (
+                  <div className="w-full rounded-lg bg-warning/15 px-2 py-1 text-xs text-base-content">
+                    {t('registration.overLimit', { limit: a.limit })}
+                  </div>
+                )
               )}
             </div>
           );

@@ -1,6 +1,7 @@
 import type { AppState } from '../../types';
 import { logError } from '../../../utils/reportError';
 import type { RegPick, RegistrationState } from './registrationTypes';
+import { nextReadSeq, settleLocks } from './exemptionLocks';
 
 /** The Date header has 1 s resolution: below this the phone's clock is the better one. */
 const CLOCK_TRUST_MS = 1_500;
@@ -18,6 +19,7 @@ export function makeReadPage(
       // Follows the study the app has selected now (Claude's call 5).
       const studium = await io.studium();
       if (!studium) throw new Error('no studium');
+      const readSeq = nextReadSeq();
       const res = await io.loadPage(studium);
       // The Date header is floored to the second: +500 ms is its expected middle.
       const offset = res.serverDate !== null ? res.serverDate + 500 - res.midpoint : 0;
@@ -28,6 +30,8 @@ export function makeReadPage(
       patch({
         page: { ...res.value, predaneObdobi: res.value.predaneObdobi || keep },
         fetchedAt: Date.now(),
+        readSeq,
+        exemptionSent: settleLocks(get().registration.exemptionSent, res.value, readSeq),
         loading: false,
         studium,
         picks,

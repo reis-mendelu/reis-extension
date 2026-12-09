@@ -12,6 +12,7 @@ import { parsePersonProfile } from '@/api/personProfile';
 import { parseRegistrationPage } from '@/api/registration/parsePage';
 import { parsePlanGroups } from '@/api/registration/parsePlan';
 import { parseSearchResults } from '@/api/registration/parseSearch';
+import { parseExemptionForm } from '@/api/registration/exemption';
 import { parseExamData } from '@/utils/parsers/exams';
 import { SIGNUP_BLOCKED_PAGE } from '@/test/fixtures/examsSignupBlockedPage';
 import {
@@ -123,4 +124,13 @@ export const OTHER_CASES: GoldenCase[] = [
   })),
   { name: 'registration.plan', run: (read) => parsePlanGroups(read(`${REG_FX}/plan.html`)) },
   { name: 'registration.search', run: (read) => parseSearchResults(read(`${REG_FX}/search.html`)) },
+  // The žádost o výjimku: a row over its limit, and the form of zadani_zadosti.pl.
+  {
+    name: 'registration.zadost-arch',
+    run: (read) => parseRegistrationPage(read(`${REG_FX}/zadost/arch-over-limit.html`)),
+  },
+  {
+    name: 'registration.zadost-form',
+    run: (read) => parseExemptionForm(read(`${REG_FX}/zadost/form.html`)),
+  },
 ];

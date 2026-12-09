@@ -139,6 +139,12 @@ export const FEATURE_SIGNALS = [
    * the subjects themselves go only to IS.
    */
   'registration_send',
+  /**
+   * reIS sent a žádost o výjimku (exception request) to IS for a registered
+   * subject over its limit. Nothing about which subject, what the student wrote
+   * or what the garant answers; the žádost itself goes only to IS.
+   */
+  'registration_exemption_send',
 ] as const;
 
 /** Each label must also be in the database whitelist (featureSignalWhitelist.test.ts). */
