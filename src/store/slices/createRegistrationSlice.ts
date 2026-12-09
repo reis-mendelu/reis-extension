@@ -84,13 +84,13 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
     openRegistration: () => {
       get().pushSheet({ kind: 'registration' });
+      patch({ exemption: null }); // a žádost sheet left by Back does not come back
       // Decision 5: a send that did not get in, or one missed while reIS was
       // closed, goes out as soon as Registrace is opened.
       const send = get().registration.send;
       if (send.phase !== 'sending' && send.unsent.length > 0)
         patch({ send: { ...get().registration.send, phase: 'idle', unsent: [] } });
-      // The plan POST only while Registrace or Přidat is open (Claude's call 4),
-      // after the fresh read so it carries IS's predane_obdobi.
+      // Plan POST only while Registrace/Přidat is open (call 4), after the read (predane_obdobi).
       void get()
         .loadRegistration({ force: true })
         .then(() => {

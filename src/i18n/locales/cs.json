@@ -2103,12 +2103,14 @@
     "change": "Změnit",
     "done": "Hotovo",
     "exemption": {
-      "overLimit": "Plno, jsi ve frontě: limit je {limit} a jsi {rank}. Posuneš se, když se někdo odhlásí, nebo požádej o výjimku.",
+      "overLimit": "Plno: limit je {limit} a jsi {rank}. Požádej o výjimku, garant limit obvykle rozšíří.",
+      "notMet": "IS hlásí, že podmínky zápisu nejsou splněné.",
+      "overLimitNoNumbers": "Plno: kapacita je obsazená. Požádej o výjimku, garant limit obvykle rozšíří.",
       "request": "Požádat o výjimku",
       "sheetTitle": "Požádat o výjimku: {name}",
-      "bodyGarant": "Žádost dostane garant předmětu ({garant}) e-mailem. Schvaluje jen nutné případy.",
-      "body": "Žádost dostane garant předmětu e-mailem. Schvaluje jen nutné případy.",
-      "reasonLabel": "Proč ho potřebuješ",
+      "bodyGarant": "Žádost dostane garant ({garant}) e-mailem. Limit obvykle rozšíří, stačí napsat, že předmět chceš.",
+      "body": "Žádost dostane garant e-mailem. Limit obvykle rozšíří, stačí napsat, že předmět chceš.",
+      "reasonLabel": "Zpráva garantovi",
       "cancel": "Zrušit",
       "send": "Odeslat žádost",
       "sending": "Odesílám…",
@@ -2125,7 +2127,7 @@
       "rejected": "Garant žádost zamítl. Ve frontě zůstáváš, ale jistější je vybrat jiný a tenhle odebrat.",
       "otherSport": "Vybrat jiný sport",
       "otherSubject": "Vybrat jiný předmět",
-      "reasonPlaceholder": "Stručně, např. proč ti jiný nesedí do rozvrhu."
+      "prefill": "Dobrý den, prosím o zápis do předmětu {name}, kapacita je už plná. Děkuji."
     }
   }
 }

@@ -86,10 +86,8 @@ async function seed(mode: string): Promise<void> {
   if (mode === 'result' || mode === 'unsent') opensAt = Date.now() - 3 * MIN;
   hangAdds = mode === 'unsent';
   const exemption = mode.startsWith('zadost');
-  if (exemption) {
-    archPage = exemptionPage;
-    opensAt = Date.now() - 3 * MIN;
-  }
+  archPage = exemption ? exemptionPage : base;
+  if (exemption) opensAt = Date.now() - 3 * MIN;
   s.patchRegistration({
     picks: mode === 'waiting' || mode === 'unsent' ? two : [],
     picksLoaded: true,

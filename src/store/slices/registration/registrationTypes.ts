@@ -84,6 +84,8 @@ export interface RegistrationState {
   /** An arch row being removed, for the button's busy state. */
   removing: string | null;
   exemption: ExemptionDraft | null;
+  /** Codes whose žádost went in this run; memory only, never stored (decision 4). */
+  exemptionSent: string[];
 }
 
 export interface RegistrationSlice {
@@ -126,4 +128,5 @@ export const initialRegistrationState: RegistrationState = {
   clockOffset: 0,
   removing: null,
   exemption: null,
+  exemptionSent: [],
 };

@@ -2103,12 +2103,14 @@
     "change": "Change",
     "done": "Done",
     "exemption": {
-      "overLimit": "Full, you are in the queue: the limit is {limit} and you are {rank}. You move up when someone leaves, or ask for an exception.",
+      "overLimit": "Full: the limit is {limit} and you are {rank}. Ask for an exception, the guarantor usually raises the limit.",
+      "notMet": "IS says the conditions for this subject are not met.",
+      "overLimitNoNumbers": "Full: the capacity is taken. Ask for an exception, the guarantor usually raises the limit.",
       "request": "Ask for an exception",
       "sheetTitle": "Ask for an exception: {name}",
-      "bodyGarant": "The subject's guarantor ({garant}) gets the request by e-mail. Only necessary cases are approved.",
-      "body": "The subject's guarantor gets the request by e-mail. Only necessary cases are approved.",
-      "reasonLabel": "Why you need it",
+      "bodyGarant": "The guarantor ({garant}) gets the request by e-mail. They usually raise the limit; it is enough to say you want the subject.",
+      "body": "The guarantor gets the request by e-mail. They usually raise the limit; it is enough to say you want the subject.",
+      "reasonLabel": "Message to the guarantor",
       "cancel": "Cancel",
       "send": "Send request",
       "sending": "Sending…",
@@ -2125,7 +2127,7 @@
       "rejected": "The guarantor rejected the request. You stay in the queue, but it is safer to pick another and remove this one.",
       "otherSport": "Pick another sport",
       "otherSubject": "Pick another subject",
-      "reasonPlaceholder": "Briefly, e.g. why another one does not fit your timetable."
+      "prefill": "Dobrý den, prosím o zápis do předmětu {name}, kapacita je už plná. Děkuji."
     }
   }
 }

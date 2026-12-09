@@ -39,6 +39,8 @@ describe('the žádost o výjimku in the store', () => {
   beforeEach(() => {
     track = vi.spyOn(featureUsage, 'trackFeatureSignal').mockResolvedValue(true);
     useAppStore.getState().closeExemption();
+    const r = useAppStore.getState().registration;
+    useAppStore.setState({ registration: { ...r, exemptionSent: [] } });
   });
   afterEach(() => track.mockRestore());
 
@@ -87,6 +89,48 @@ describe('the žádost o výjimku in the store', () => {
     expect(track).toHaveBeenCalledWith('registration_exemption_send');
     expect(state()).toBeNull();
     expect(fake.loadPage).toHaveBeenCalled();
+    // The fixture still offers it, as a read begun before the POST would: no second send.
+    expect(useAppStore.getState().registration.exemptionSent).toEqual(['PLA']);
+    await useAppStore.getState().openExemption(pla);
+    expect(state()).toBeNull();
+    expect(fake.exemptionForm).toHaveBeenCalledTimes(1);
+  });
+
+  it('a timeout IS took after all: reads IS, closes, no second send offered', async () => {
+    const taken = {
+      ...page,
+      arch: page.arch?.map((r) =>
+        r.code === 'PLA'
+          ? { ...r, exemption: { kind: 'waiting' as const, label: '', sentOn: null } }
+          : r
+      ),
+    };
+    const fake = io({
+      exemptionSend: async () => ({ kind: 'failed' }),
+      loadPage: vi.fn(async () => ({ value: taken, serverDate: null, midpoint: 0 })),
+    });
+    useAppStore.setState({ registrationIo: fake });
+    await useAppStore.getState().openExemption(pla);
+    expect(await useAppStore.getState().sendExemptionRequest('x')).toBe(true);
+    expect(state()).toBeNull();
+    expect(fake.loadPage).toHaveBeenCalled();
+    expect(track).not.toHaveBeenCalled();
+  });
+
+  it('a draft of another subject is not closed by this one’s answer', async () => {
+    let answer: (v: { kind: 'sent' }) => void = () => {};
+    useAppStore.setState({
+      registrationIo: io({ exemptionSend: () => new Promise((r) => (answer = r)) }),
+    });
+    await useAppStore.getState().openExemption(pla);
+    const sending = useAppStore.getState().sendExemptionRequest('x');
+    const r = useAppStore.getState().registration;
+    useAppStore.setState({
+      registration: { ...r, exemption: { ...r.exemption!, code: 'LEZ', phase: 'ready' } },
+    });
+    answer({ kind: 'sent' });
+    await sending;
+    expect(state()).toMatchObject({ code: 'LEZ' });
   });
 
   it('keeps the sheet with IS’s words when IS hands the form back', async () => {

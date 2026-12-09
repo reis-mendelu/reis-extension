@@ -4,7 +4,7 @@ import { useAppStore } from '../../../store/useAppStore';
 import { registrationUrl } from '../../../api/registration/registration';
 import type { ArchRow } from '../../../api/registration/types';
 import { ArchExemptionNote, ExemptionChip } from './ArchExemptionNote';
-import { exemptionChip } from './exemptionChip';
+import { exemptionChip, withSent } from './exemptionChip';
 
 const card = 'overflow-hidden rounded-2xl border border-base-300 bg-base-100';
 const rowCls = (i: number) =>
@@ -114,6 +114,7 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
   const { t } = useTranslation();
   const arch = useAppStore((s) => s.registration.page?.arch ?? []);
   const removing = useAppStore((s) => s.registration.removing);
+  const sent = useAppStore((s) => s.registration.exemptionSent);
   const credits = arch.reduce((n, a) => n + a.credits, 0);
   return (
     <section data-testid="registration-registered" className="flex-shrink-0">
@@ -130,10 +131,10 @@ export function RegisteredList({ onRemove }: { onRemove: (row: ArchRow) => void 
             {t('registration.registeredEmpty')}
           </div>
         )}
-        {arch.map((a, i) => {
+        {arch.map((row, i) => {
+          const a = withSent(row, sent);
           const over = a.limit !== null && a.rank !== null && a.rank > a.limit;
-          // IS's red row and the žádost o výjimku (mockup 10a, 10c).
-          // A sent žádost is waiting on the garant, not an error: no red tint then.
+          // IS's red row and the žádost (10a, 10c). A sent one waits on the garant: not red.
           const red = a.met === false && a.exemption?.kind !== 'waiting';
           const chip = exemptionChip(a) !== null;
           // Approved: the chip says it is in, a place past the limit would contradict it.

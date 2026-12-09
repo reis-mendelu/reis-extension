@@ -70,9 +70,11 @@ export function classifyExemption(
   if (sysid === 'zadost-nova' && href) return { kind: 'available', href: studentPath(href) };
   const words = fold(`${sysid} ${label}`);
   const sentOn = /\d{1,2}\.\s?\d{1,2}\.\s?\d{4}/.exec(label)?.[0] ?? null;
+  // Rejected, then waiting, then approved: "čeká na schválení" names approval
+  // but is still waiting. Approved only by its past participle.
   if (/zamit|neschval|neudel/.test(words)) return { kind: 'rejected', label, sentOn };
-  if (/schval|udel/.test(words)) return { kind: 'approved', label, sentOn };
-  if (/ceka|podan|vyriz/.test(words)) return { kind: 'waiting', label, sentOn };
+  if (/ceka|podan|nevyriz|vyrizuje/.test(words)) return { kind: 'waiting', label, sentOn };
+  if (/schvalen|udelen|vyhoven/.test(words)) return { kind: 'approved', label, sentOn };
   return { kind: 'other', label, sysid };
 }
 
@@ -96,8 +98,11 @@ function reasonsByCode(doc: Document): Map<string, string[]> {
     if (attr(stav, 'data-sysid') !== 'stav-nesplneno') continue;
     const code = /\(([^()]+)\)\s*$/.exec(text(cells[head.indexOf('Důvod')]))?.[1];
     if (!code) continue;
-    const items = [...(cells[head.indexOf('Detail')]?.querySelectorAll('li') ?? [])].map(text);
-    out.set(code, [...(out.get(code) ?? []), ...items.filter(Boolean)]);
+    const detail = cells[head.indexOf('Detail')];
+    const items = [...(detail?.querySelectorAll('li') ?? [])].map(text).filter(Boolean);
+    // No list: the cell's own text, so a reason is never lost (decision 1 reads it).
+    if (items.length === 0 && text(detail)) items.push(text(detail));
+    out.set(code, [...(out.get(code) ?? []), ...items]);
   }
   return out;
 }

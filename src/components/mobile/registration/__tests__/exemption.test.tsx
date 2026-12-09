@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { ArchExemptionNote } from '../ArchExemptionNote';
-import { exemptionChip } from '../exemptionChip';
+import { exemptionChip, withSent } from '../exemptionChip';
 import { ExemptionSheet } from '../ExemptionSheet';
 import { useAppStore } from '../../../../store/useAppStore';
 import type { ArchRow } from '../../../../api/registration/types';
@@ -58,7 +58,7 @@ describe('the žádost on a red arch row (10a, 10c)', () => {
     render(<ArchExemptionNote row={PLA} />);
     expect(
       screen.getByText(
-        'Plno, jsi ve frontě: limit je 20 a jsi 25. Posuneš se, když se někdo odhlásí, nebo požádej o výjimku.'
+        'Plno: limit je 20 a jsi 25. Požádej o výjimku, garant limit obvykle rozšíří.'
       )
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Požádat o výjimku' }));
@@ -68,6 +68,32 @@ describe('the žádost on a red arch row (10a, 10c)', () => {
   it('another reason: IS’s words, and no button (decision 1)', () => {
     render(<ArchExemptionNote row={{ ...PLA, reasons: ['Nesplněné prerekvizity: EBC-ALG.'] }} />);
     expect(screen.getByText('IS: Nesplněné prerekvizity: EBC-ALG.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Požádat o výjimku' })).toBeNull();
+  });
+
+  it('over its limit with no numbers in IS: still the way out', () => {
+    render(<ArchExemptionNote row={{ ...PLA, limit: null, rank: null }} />);
+    expect(
+      screen.getByText(
+        'Plno: kapacita je obsazená. Požádej o výjimku, garant limit obvykle rozšíří.'
+      )
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Požádat o výjimku' })).toBeInTheDocument();
+  });
+
+  it('red with no reason and no numbers: never a silent red row', () => {
+    render(<ArchExemptionNote row={{ ...PLA, limit: null, rank: null, reasons: [] }} />);
+    expect(screen.getByText('IS hlásí, že podmínky zápisu nejsou splněné.')).toBeInTheDocument();
+  });
+
+  it('sent in this run but IS still offers it: waiting, no second button', () => {
+    const row = withSent(PLA, ['PLA']);
+    expect(row.exemption?.kind).toBe('waiting');
+    expect(withSent(PLA, ['LEZ'])).toBe(PLA);
+    render(<ArchExemptionNote row={row} />);
+    expect(
+      screen.getByText('Odesláno. Garant odpoví e-mailem, výsledek uvidíš tady.', { exact: false })
+    ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Požádat o výjimku' })).toBeNull();
   });
 
@@ -160,29 +186,48 @@ describe('the žádost sheet (10b)', () => {
     ...over,
   });
 
-  it('names the garant, asks why, and sends only with a reason', () => {
+  it('names the garant and comes with a polite request ready to send', () => {
     withDraft(draft());
     render(<ExemptionSheet />);
     expect(screen.getByText('Požádat o výjimku: Plavání')).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Žádost dostane garant předmětu (Mgr. Jan Novák) e-mailem. Schvaluje jen nutné případy.'
+        'Žádost dostane garant (Mgr. Jan Novák) e-mailem. Limit obvykle rozšíří, stačí napsat, že předmět chceš.'
       )
     ).toBeInTheDocument();
+    const box = screen.getByLabelText('Zpráva garantovi');
+    expect(box).toHaveValue(
+      'Dobrý den, prosím o zápis do předmětu Plavání, kapacita je už plná. Děkuji.'
+    );
     const send = screen.getByRole('button', { name: 'Odeslat žádost' });
-    expect(send).toBeDisabled();
-    fireEvent.change(screen.getByLabelText('Proč ho potřebuješ'), {
-      target: { value: 'Jiný sport mi rozvrh nedovolí.' },
-    });
+    expect(send).toBeEnabled();
     fireEvent.click(send);
-    expect(sendExemptionRequest).toHaveBeenCalledWith('Jiný sport mi rozvrh nedovolí.');
+    expect(sendExemptionRequest).toHaveBeenCalledWith(
+      'Dobrý den, prosím o zápis do předmětu Plavání, kapacita je už plná. Děkuji.'
+    );
+  });
+
+  it('an emptied box sends nothing', () => {
+    withDraft(draft());
+    render(<ExemptionSheet />);
+    fireEvent.change(screen.getByLabelText('Zpráva garantovi'), { target: { value: '  ' } });
+    expect(screen.getByRole('button', { name: 'Odeslat žádost' })).toBeDisabled();
+  });
+
+  it('while sending it cannot be closed or sent again', () => {
+    withDraft(draft({ phase: 'sending' }));
+    render(<ExemptionSheet />);
+    expect(screen.getByRole('button', { name: 'Zrušit' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Odesílám/ })).toBeDisabled();
   });
 
   it('without a garant name it still says who gets it', () => {
     withDraft(draft({ garant: null }));
     render(<ExemptionSheet />);
     expect(
-      screen.getByText('Žádost dostane garant předmětu e-mailem. Schvaluje jen nutné případy.')
+      screen.getByText(
+        'Žádost dostane garant e-mailem. Limit obvykle rozšíří, stačí napsat, že předmět chceš.'
+      )
     ).toBeInTheDocument();
   });
 

@@ -92,6 +92,16 @@ describe('classifyExemption', () => {
       sentOn: '09.12.2026',
     });
   });
+  it('"waiting for approval" is waiting, not approved', () => {
+    for (const label of ['Žádost čeká na schválení', 'Čeká na udělení výjimky', 'Nevyřízeno'])
+      expect(classifyExemption('zadost-x', label, null).kind).toBe('waiting');
+  });
+  it('approved and rejected by their past participles', () => {
+    expect(classifyExemption('zadost-x', 'Žádost schválena', null).kind).toBe('approved');
+    expect(classifyExemption('zadost-x', 'Výjimka udělena', null).kind).toBe('approved');
+    expect(classifyExemption('zadost-x', 'Žádost zamítnuta', null).kind).toBe('rejected');
+    expect(classifyExemption('zadost-x', 'Neschváleno', null).kind).toBe('rejected');
+  });
 });
 
 describe('isOverLimit (decision 1: the button is for the limit case only)', () => {

@@ -78,15 +78,21 @@ export function ArchExemptionNote({ row }: { row: ArchRow }) {
 
   if (row.met !== false) return null;
   if (!isOverLimit(row, row.limit, row.rank))
-    return row.reasons.length ? (
-      <p className={line}>{t('registration.isReason', { reason: row.reasons.join(' ') })}</p>
-    ) : null;
+    return (
+      <p className={line}>
+        {row.reasons.length
+          ? t('registration.isReason', { reason: row.reasons.join(' ') })
+          : t('registration.exemption.notMet')}
+      </p>
+    );
   return (
     <div className="flex w-full flex-col items-start gap-2">
       <p className={line}>
         <CircleAlert size={15} aria-hidden className="mt-0.5 shrink-0 text-[var(--tone-error)]" />
         <span>
-          {t('registration.exemption.overLimit', { limit: row.limit ?? '', rank: row.rank ?? '' })}
+          {row.limit !== null && row.rank !== null
+            ? t('registration.exemption.overLimit', { limit: row.limit, rank: row.rank })
+            : t('registration.exemption.overLimitNoNumbers')}
         </span>
       </p>
       {ex?.kind === 'available' && (

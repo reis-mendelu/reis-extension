@@ -4,24 +4,35 @@ import { SheetHeader } from '../primitives/SheetHeader';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { registrationUrl } from '../../../api/registration/registration';
+import type { ExemptionDraft } from '../../../store/slices/registration/registrationTypes';
 
 /**
- * The žádost o výjimku (mockup 10b): who gets it, one box for why, Zrušit and
- * Odeslat žádost. The form is IS's own, read when the sheet opened (decision 2).
+ * The žádost o výjimku (mockup 10b): who gets it, a message already written,
+ * Zrušit and Odeslat žádost. The form is IS's own, read when the sheet opened
+ * (decision 2). One sheet per subject: the message never carries over.
  */
 export function ExemptionSheet() {
-  const { t } = useTranslation();
   const draft = useAppStore((s) => s.registration.exemption);
+  return draft ? <ExemptionSheetBody key={draft.code} draft={draft} /> : null;
+}
+
+function ExemptionSheetBody({ draft }: { draft: ExemptionDraft }) {
+  const { t } = useTranslation();
   const studium = useAppStore((s) => s.registration.studium);
   const send = useAppStore((s) => s.sendExemptionRequest);
   const close = useAppStore((s) => s.closeExemption);
-  const [reason, setReason] = useState('');
+  // Garants usually just raise the limit: a plain request the student can send as is.
+  const [message, setMessage] = useState(() =>
+    t('registration.exemption.prefill', { name: draft.name })
+  );
   const fieldId = useId();
-  if (!draft) return null;
 
   const { phase } = draft;
   const sending = phase === 'sending';
-  const hasForm = draft.form !== null;
+  // Never closed mid-send: a second žádost would e-mail the garant twice.
+  const dismiss = () => {
+    if (!sending) close();
+  };
   const note =
     phase === 'loading'
       ? t('registration.exemption.loading')
@@ -34,10 +45,10 @@ export function ExemptionSheet() {
           : null;
 
   return (
-    <Sheet size="content" onClose={close} elevated>
+    <Sheet size="content" onClose={dismiss} elevated>
       <SheetHeader
         title={t('registration.exemption.sheetTitle', { name: draft.name })}
-        onClose={close}
+        onClose={dismiss}
       />
       <div data-testid="registration-exemption" className="flex flex-col gap-3 px-4 pb-5">
         <p className="text-sm text-base-content/80">
@@ -68,29 +79,31 @@ export function ExemptionSheet() {
             </label>
             <textarea
               id={fieldId}
-              value={reason}
-              onChange={(e) => setReason(e.target.value)}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
               rows={4}
-              placeholder={t('registration.exemption.reasonPlaceholder')}
               disabled={sending}
               className="textarea textarea-bordered w-full text-base"
             />
           </div>
         )}
-        {note && <p className="text-sm font-medium text-base-content">{note}</p>}
+        <p role="status" className="text-sm font-medium text-base-content empty:hidden">
+          {note}
+        </p>
         <div className="flex gap-2">
           <button
             type="button"
-            onClick={close}
-            className="min-h-11 flex-1 rounded-xl border border-base-300 text-base font-semibold text-base-content/80"
+            onClick={dismiss}
+            disabled={sending}
+            className="min-h-11 flex-1 rounded-xl border border-base-300 text-base font-semibold text-base-content/80 disabled:opacity-50"
           >
             {t('registration.exemption.cancel')}
           </button>
           {phase !== 'unavailable' && (
             <button
               type="button"
-              onClick={() => void send(reason)}
-              disabled={!hasForm || sending || reason.trim() === ''}
+              onClick={() => void send(message)}
+              disabled={draft.form === null || sending || message.trim() === ''}
               className="btn btn-primary min-h-11 flex-1 rounded-xl text-base disabled:opacity-50"
             >
               {t(sending ? 'registration.exemption.sending' : 'registration.exemption.send')}

@@ -11,7 +11,10 @@ type ExemptionActions = Pick<
 /**
  * The žádost o výjimku (mockup 10b): read IS's own form first (decision 2), send
  * it, then read registrace.pl again. reIS keeps nothing of its own about a
- * žádost: what the row says afterwards is what IS says (decision 4).
+ * žádost on the device: what the row says is what IS says (decision 4). The one
+ * thing held, in memory for this run only, is which subjects were just sent
+ * (`exemptionSent`), so a read that started before the POST cannot offer the
+ * button again and e-mail the garant twice.
  */
 export function makeExemptionActions(
   get: () => AppState,
@@ -22,41 +25,70 @@ export function makeExemptionActions(
     const d = draft();
     if (d?.code === code) patch({ exemption: { ...d, ...p } });
   };
+  const markSent = (code: string) => {
+    const sent = get().registration.exemptionSent;
+    if (!sent.includes(code)) patch({ exemptionSent: [...sent, code] });
+    if (draft()?.code === code) patch({ exemption: null });
+  };
+  /** After an unclear answer: did IS take it after all? */
+  const stillOffered = (code: string) =>
+    get().registration.page?.arch?.find((r) => r.code === code)?.exemption?.kind === 'available';
 
   return {
     openExemption: async (row) => {
       if (row.exemption?.kind !== 'available') return;
+      if (get().registration.exemptionSent.includes(row.code)) return;
       const { code, name } = row;
       patch({
         exemption: { code, name, phase: 'loading', form: null, garant: null, message: '' },
       });
       const io = get().registrationIo;
-      const [form, garant] = await Promise.all([
-        io.exemptionForm(row.exemption.href),
-        row.subjectId ? io.garant(row.subjectId).catch(() => null) : Promise.resolve(null),
-      ]);
-      update(code, { form, garant, phase: form ? 'ready' : 'unavailable' });
+      // The garant is a second request (the syllabus): the form does not wait for it.
+      if (row.subjectId)
+        void io
+          .garant(row.subjectId)
+          .then((garant) => update(code, { garant }))
+          .catch(() => {});
+      const form = await io.exemptionForm(row.exemption.href);
+      update(code, { form, phase: form ? 'ready' : 'unavailable' });
     },
 
-    sendExemptionRequest: async (reason) => {
+    sendExemptionRequest: async (text) => {
       const d = draft();
       if (!d?.form || d.phase === 'sending') return false;
-      update(d.code, { phase: 'sending', message: '' });
+      const { code } = d;
+      update(code, { phase: 'sending', message: '' });
       const answer = await get()
-        .registrationIo.exemptionSend(d.form, reason)
+        .registrationIo.exemptionSend(d.form, text)
         .catch((e: unknown) => {
           logError('Registration.sendExemption', e);
           return { kind: 'failed' as const };
         });
       if (answer.kind === 'sent') {
         void trackFeatureSignal('registration_exemption_send');
-        patch({ exemption: null });
+        markSent(code);
         await get().loadRegistration({ force: true });
         return true;
       }
-      if (answer.kind === 'notConfirmed')
-        update(d.code, { phase: 'notConfirmed', message: answer.message });
-      else update(d.code, { phase: answer.kind === 'emptyReason' ? 'ready' : 'failed' });
+      if (answer.kind === 'emptyReason') {
+        update(code, { phase: 'ready' });
+        return false;
+      }
+      // A timeout or an answer page reIS has not seen may hide a žádost IS took:
+      // read IS again before offering another send.
+      if (answer.kind === 'failed' || !answer.message) {
+        await get().loadRegistration({ force: true });
+        if (!stillOffered(code)) {
+          markSent(code);
+          return true;
+        }
+      }
+      update(
+        code,
+        answer.kind === 'notConfirmed'
+          ? { phase: 'notConfirmed', message: answer.message }
+          : { phase: 'failed' }
+      );
       return false;
     },
 
