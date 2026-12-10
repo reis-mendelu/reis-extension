@@ -133,6 +133,36 @@ Claude's call: A. B only if the plain miss label turns out too coarse.
    `npm run privacy:generate`, and expect the line-sensitive policy guard tests to need updating.
    Admin labels go in `featureSignalLabels.ts` + `admin.stats.*` in cs and en.
 
+## Privacy check (Dominik, 2026-12-10: "be sure they don't conflict with privacy and privacy gets updated")
+
+**Against the standing rules** (CLAUDE.md "What reIS still sends", "Error Reporting & Privacy"):
+
+| Rule | How these labels keep it |
+|---|---|
+| Counters carry the install id, the school and one fixed label, nothing else (item 4) | All 16 are `FEATURE_SIGNALS` labels through `trackFeatureSignal`. No argument carries a room, building, event, subject, notification text or time. |
+| Install and event are never joinable (items 4 and 5) | `map_event_opened` and `map_from_event` say *that* an event was opened, never which. `event_map_views` keeps its per-event count with no install id. |
+| Nothing about which subjects leaves for reIS (registration spec, "Counting and privacy") | `registration_added` / `_refused` / `_unsent` say only that a send ended that way, never which subject or how many, nor IS's reason text. |
+| No error transmission (`noStudentDataLeaves.test.ts`) | `map_room_not_on_plan` and `registration_unsent` are fixed labels, not error types or messages. `logError` stays local. |
+| Consent and per-school builds | Inherited: `trackFeatureSignal` asks Firefox's `technicalAndInteraction` toggle first, and the per-school `REIS_SCHOOL=vse` build sends nothing (`writesAllowed`). |
+
+**What a label could reveal, joined with the daily row** (faculty, base programme, platform,
+version: the join the policy already discloses): that an install of, say, PEF B-OI on iOS
+looked up a lesson room, opened an event, tapped an exam reminder or had a refused registration
+on a day. Nothing about where, which or what. The same holds for every counter shipped so far.
+
+**Updated in the same build PR, or CI fails** (`privacyDisclosures.test.ts`, the
+`disclosure-drift` Stop hook):
+
+1. `privacy/disclosures.ts`, entry `feature_counters`: the rewritten sentence and a policy row per
+   group ("Map: how you got there", "Notifications on and tapped", "Registration outcome"), each
+   naming its labels and what is not recorded.
+2. `npm run privacy:generate`, which regenerates the policy table in `docs/privacy-policy-app.md`.
+   `PRIVACY.md` section 2 is updated by hand where it lists counters.
+3. Store labels: no new data type. The entry already declares Apple "Product Interaction" and Play
+   "App interactions" (analytics, linked to the install id, not tracking), and these are the same
+   category. The release's `privacy:publish` and store-form step confirm it, and the published
+   policy gist is updated at that release (memory `privacy-policy-gist`).
+
 ## Pieces
 
 One PR, into `test`: the labels, the migration, the disclosure, the tests. It is small and the
