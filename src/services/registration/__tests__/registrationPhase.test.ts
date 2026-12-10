@@ -111,4 +111,17 @@ describe('registrationPhase (stepper: Výběr → Čekání → Odeslání → V
   it('a pick whose window has closed is not due: no Odeslání without a send (review #872)', () => {
     expect(at({ due: 0, nextPickAt: null, missing: 1 }).phase).toBe('choose');
   });
+
+  it('Upravit výběr from V pořadí goes back to Výběr (rule 11), but never over a send', () => {
+    const queued = { arch: 5, archChosen: 3, missing: 0, opened: true };
+    expect(at({ ...queued, choice: 'editing' }).phase).toBe('choose');
+    expect(at({ ...queued, choice: 'editing', sending: true }).phase).toBe('send');
+    expect(at({ ...queued, choice: 'editing', due: 1 }).phase).toBe('send');
+  });
+
+  it('Hotovo after the opening with something missing still reaches V pořadí (rule 5)', () => {
+    const open = { arch: 3, archChosen: 1, missing: 1, opened: true };
+    expect(at(open).phase).toBe('choose');
+    expect(at({ ...open, choice: 'done' }).phase).toBe('queue');
+  });
 });

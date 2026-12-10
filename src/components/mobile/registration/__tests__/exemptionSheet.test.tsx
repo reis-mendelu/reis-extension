@@ -45,7 +45,9 @@ describe('the žádost sheet (10b)', () => {
   it('names the garant and comes with a polite request ready to send', () => {
     withDraft(draft());
     render(<ExemptionSheet />);
-    expect(screen.getByText('Požádat o výjimku: Plavání')).toBeInTheDocument();
+    // P3c: the action as the title, the subject under it.
+    expect(screen.getByText('Požádat o výjimku')).toBeInTheDocument();
+    expect(screen.getByText('Plavání')).toBeInTheDocument();
     expect(
       screen.getByText(
         'Žádost dostane garant (Mgr. Jan Novák) e-mailem. Limit obvykle rozšíří, stačí napsat, že předmět chceš.'
@@ -135,5 +137,24 @@ describe('the žádost sheet (10b)', () => {
     withDraft(draft({ phase: 'notConfirmed', message: 'Chybí odůvodnění.' }));
     render(<ExemptionSheet />);
     expect(screen.getByText('IS žádost nepřijal: Chybí odůvodnění.')).toBeInTheDocument();
+  });
+
+  it('says the limit IS gave the subject, never a place in the queue (P3c, rule 8)', () => {
+    withDraft(draft());
+    const s = useAppStore.getState();
+    useAppStore.setState({
+      registration: {
+        ...s.registration,
+        page: {
+          windows: [],
+          messages: [],
+          predaneObdobi: '',
+          arch: [{ code: 'PLA', limit: 20, rank: 31 }],
+        },
+      },
+    } as never);
+    render(<ExemptionSheet />);
+    expect(screen.getByText('Za limitem 20, místa jsou plná.')).toBeInTheDocument();
+    expect(screen.queryByText(/31/)).toBeNull();
   });
 });

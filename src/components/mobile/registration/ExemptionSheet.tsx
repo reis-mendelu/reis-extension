@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { AlertTriangle, Send } from 'lucide-react';
 import { useEscapeLayer } from '../../../hooks/ui/useEscapeLayer';
 import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
@@ -23,6 +24,10 @@ function ExemptionSheetBody({ draft }: { draft: ExemptionDraft }) {
   const send = useAppStore((s) => s.sendExemptionRequest);
   const close = useAppStore((s) => s.closeExemption);
   const setMessage = useAppStore((s) => s.setExemptionText);
+  // P3c: the limit the subject is over; never the student's place (rule 8).
+  const limit = useAppStore(
+    (s) => s.registration.page?.arch?.find((a) => a.code === draft.code)?.limit
+  );
   // Garants usually just raise the limit: a plain request the student can send as is.
   const message = draft.text ?? t('registration.exemption.prefill', { name: draft.name });
   const fieldId = useId();
@@ -51,11 +56,18 @@ function ExemptionSheetBody({ draft }: { draft: ExemptionDraft }) {
   return (
     <Sheet size="content" onClose={dismiss} elevated>
       <SheetHeader
-        title={t('registration.exemption.sheetTitle', { name: draft.name })}
+        title={t('registration.exemption.title')}
+        subtitle={draft.name}
         onClose={dismiss}
       />
       <div data-testid="registration-exemption" className="flex flex-col gap-3 px-4 pb-5">
-        <p className="text-sm text-base-content/80">
+        {limit != null && (
+          <p className="flex items-center gap-2 rounded-xl bg-base-200 px-3 py-2.5 text-base text-base-content">
+            <AlertTriangle size={18} className="flex-shrink-0 text-warning" aria-hidden />
+            {t('registration.exemption.limitBox', { limit })}
+          </p>
+        )}
+        <p className="text-base text-base-content">
           {draft.garant
             ? t('registration.exemption.bodyGarant', { garant: draft.garant })
             : t('registration.exemption.body')}
@@ -110,6 +122,7 @@ function ExemptionSheetBody({ draft }: { draft: ExemptionDraft }) {
               disabled={draft.form === null || sending || message.trim() === ''}
               className="btn btn-primary min-h-11 flex-1 rounded-xl text-base disabled:opacity-50"
             >
+              <Send size={18} aria-hidden />
               {t(sending ? 'registration.exemption.sending' : 'registration.exemption.send')}
             </button>
           )}

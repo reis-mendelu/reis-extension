@@ -22,10 +22,8 @@ const PHONE_ONLY = [
   'components/mobile/registration/ArchExemptionNote.tsx',
   'components/mobile/registration/ExemptionSheet.tsx',
   'components/mobile/registration/RegistrationAddSheet.tsx',
-  'components/mobile/registration/RegistrationBanner.tsx',
   'components/mobile/registration/RegistrationGroupCard.tsx',
   'components/mobile/registration/RegistrationRow.tsx',
-  'components/mobile/registration/RegistrationRows.tsx',
   'components/mobile/registration/RegistrationSearch.tsx',
   'components/mobile/registration/RegistrationSheet.tsx',
   'components/mobile/registration/RegistrationSubjectRow.tsx',
@@ -58,12 +56,24 @@ const PHONE_ONLY = [
   'components/mobile/registration/ZameraniCardView.tsx',
   'components/mobile/registration/ZameraniPicker.tsx',
   'components/mobile/registration/pathText.ts',
+  'components/mobile/registration/BarShell.tsx',
+  'components/mobile/registration/PhaseBars.tsx',
+  'components/mobile/registration/PhaseParts.tsx',
+  'components/mobile/registration/QueuePhase.tsx',
+  'components/mobile/registration/ResultDonut.tsx',
+  'components/mobile/registration/ResultPhase.tsx',
+  'components/mobile/registration/ResultTodos.tsx',
+  'components/mobile/registration/RozvrhCard.tsx',
+  'components/mobile/registration/SendingPhase.tsx',
+  'components/mobile/registration/SignedOutBanner.tsx',
+  'components/mobile/registration/SubjectList.tsx',
+  'components/mobile/registration/UnsentPhase.tsx',
 ];
 
 /**
  * Touched by registration work but not phone-only, named so the tree-parity
  * hook sees the decision: SheetHost is the phone's screen host (it renders the
- * two Registrace screens), and requirements.ts, zameraniCards.ts, choosePath.ts, poolGroups.ts, subPlan.ts, prereqInProgress.ts and
+ * two Registrace screens), and requirements.ts, zameraniCards.ts, choosePath.ts, sendResult.ts, archStatus.ts, duePicks.ts, poolGroups.ts, subPlan.ts, prereqInProgress.ts and
  * homeFaculty.ts are shared logic the extension will reuse when its Registrace lands.
  */
 const ALSO_PHONE_REGISTRATION = [
@@ -76,6 +86,9 @@ const ALSO_PHONE_REGISTRATION = [
   'services/registration/homeFaculty.ts',
   'services/registration/zameraniCards.ts',
   'services/registration/choosePath.ts',
+  'services/registration/sendResult.ts',
+  'services/registration/archStatus.ts',
+  'services/registration/duePicks.ts',
 ];
 
 function walk(dir: string, out: string[] = []): string[] {

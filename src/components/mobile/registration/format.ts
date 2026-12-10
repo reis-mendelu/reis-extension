@@ -44,3 +44,16 @@ export function pragueDate(ms: number): string {
   const get = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
   return `${Number(get('day'))}. ${Number(get('month'))}.`;
 }
+
+/** An IS-clock instant as Prague's "2:45:01", for the moment a send finished (P3b). */
+export function pragueClock(ms: number): string {
+  const parts = new Intl.DateTimeFormat('cs-CZ', {
+    timeZone: 'Europe/Prague',
+    hour: 'numeric',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date(ms));
+  const get = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
+  return `${Number(get('hour'))}:${get('minute')}:${get('second')}`;
+}

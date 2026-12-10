@@ -1,7 +1,7 @@
 import pageHtml from '../src/api/registration/__fixtures__/page.html?raw';
+import addHtml from '../src/api/registration/__fixtures__/add-mixed.html?raw';
 import planHtml from '../src/api/registration/__fixtures__/plan.html?raw';
 import searchHtml from '../src/api/registration/__fixtures__/search.html?raw';
-import addHtml from '../src/api/registration/__fixtures__/add-mixed.html?raw';
 import { parseRegistrationPage } from '../src/api/registration/parsePage';
 import { parsePlanGroups } from '../src/api/registration/parsePlan';
 import { parseSearchResults } from '../src/api/registration/parseSearch';
@@ -14,6 +14,7 @@ import { SHAPES, shapeStudyPlan } from './registrationShapes';
 import { seedPrereq } from './registrationPrereqSeed';
 import { zameraniPlan } from './registrationZameraniShape';
 import { seedZamerani } from './registrationZameraniSeed';
+import { PHASE_MODES, phasePage, seedPhase } from './registrationPhaseSeed';
 
 /**
  * Registrace předmětů on the dev webapp, with no IS at all. The harness always
@@ -22,8 +23,8 @@ import { seedZamerani } from './registrationZameraniSeed';
  * - `before`: PEF opens in two hours, nothing picked;
  * - `wait`: PEF opens in two hours, two subjects waiting, Hotovo pressed (Čekání, P2a);
  * - `waiting`: PEF opens in ten minutes, two subjects waiting (the last 15 minutes, P2b);
- * - `result`: open, the send done, one subject refused;
- * - `unsent`: open, the send ran out of time;
+ * - `sending`, `result`, `unsent`, `queue`, `queue-rejected`: Odeslání and
+ *   V pořadí, P3a–P4b (dev/registrationPhaseSeed.ts);
  * - `signedout`: as `waiting`, but the IS login has expired;
  * - `phoneclock`: as `waiting`, but IS sent no Date header (the phone's clock);
  * - `zadost`, `zadost-sheet`, `zadost-states`: the žádost o výjimku
@@ -144,13 +145,16 @@ async function seed(mode: string): Promise<void> {
     mode === 'wait' || mode === 'waiting' || mode === 'signedout' || mode === 'phoneclock';
   if (waits) opensAt = Date.now() + (mode === 'wait' ? 132 : 10) * MIN;
   noDate = mode === 'phoneclock';
-  if (mode === 'result' || mode === 'unsent') opensAt = Date.now() - 3 * MIN;
-  hangAdds = mode === 'unsent';
+  const phase = PHASE_MODES.includes(mode);
   const exemption = mode.startsWith('zadost');
-  archPage = exemption ? () => exemptionPageNow(mode) : () => base;
-  if (exemption) opensAt = Date.now() - 3 * MIN;
+  if (phase || exemption) opensAt = Date.now() - 3 * MIN;
+  hangAdds = mode === 'unsent' || mode === 'sending';
+  archPage = exemption ? () => exemptionPageNow(mode) : phase ? () => phasePage(mode) : () => base;
+  // V pořadí: a plan the arch already meets (IS's compulsory subjects).
+  if (mode.startsWith('queue') && plan)
+    plan = { ...plan, groups: plan.groups.filter((g) => g.kind === 'required') };
   s.patchRegistration({
-    picks: waits || mode === 'unsent' || mode === 'noplan' ? two : [],
+    picks: waits || mode === 'unsent' || mode === 'sending' || mode === 'noplan' ? two : [],
     picksLoaded: true,
     choice: mode === 'wait' ? 'done' : null,
   });
@@ -163,31 +167,7 @@ async function seed(mode: string): Promise<void> {
   }
   if (exemption) await seedExemption(mode);
   if (mode === 'prereq') seedPrereq();
-  if (mode === 'result') {
-    const page = withWindows(parseRegistrationPage(addHtml), opensAt);
-    s.patchRegistration({
-      page: { ...page, messages: [] },
-      added: ['Webová grafika a design'],
-      refused: [
-        {
-          code: 'EBC-ALG',
-          name: 'Algoritmizace',
-          reason: 'Předmět nelze zapsat, nesplněné prerekvizity.',
-        },
-      ],
-    });
-  }
-  if (mode === 'unsent') {
-    s.patchRegistration({
-      send: {
-        phase: 'unsent',
-        attempt: 13,
-        startedAt: null,
-        codes: [],
-        unsent: two.map((x) => x.code),
-      },
-    });
-  }
+  if (phase) seedPhase(mode, two);
 }
 
 if (isHarnessEnabled(import.meta.env)) {

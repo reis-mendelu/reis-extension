@@ -44,8 +44,9 @@ describe('the žádost on a red arch row (10a, 10c)', () => {
   it('over its limit: the queue, the way out, and the button', () => {
     render(<ArchExemptionNote row={PLA} />);
     expect(
+      // Rule 8: the limit, never the student's place in the queue.
       screen.getByText(
-        'Plno: limit je 20 a jsi 25. Požádej o výjimku, garant limit obvykle rozšíří.'
+        'Za limitem 20: místa jsou plná. Požádej o výjimku, garant limit obvykle rozšíří.'
       )
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Požádat o výjimku' }));

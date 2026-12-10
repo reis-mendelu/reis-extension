@@ -106,7 +106,9 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
   const start = host.state();
   const codes = batch.map((p) => p.code);
   let lastPage: RegistrationPage | null = null;
-  host.patch({ send: { ...start.send, phase: 'sending', attempt: 0, startedAt: null, codes } });
+  host.patch({
+    send: { ...start.send, phase: 'sending', attempt: 0, startedAt: null, codes, done: [] },
+  });
   host.onSend?.();
   running = runSend(
     batch.map((p) => ({
@@ -152,6 +154,13 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
           send: {
             ...send,
             attempt: p.attempt,
+            // Only grows during a send: what IS took stays taken.
+            done: [
+              ...new Set([
+                ...(send.done ?? []),
+                ...Object.keys(p.settled).filter((c) => p.settled[c]?.kind === 'done'),
+              ]),
+            ],
             startedAt: send.startedAt ?? isClock(host.state().clockOffset),
           },
         });

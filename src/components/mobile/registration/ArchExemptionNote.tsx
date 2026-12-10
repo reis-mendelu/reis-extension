@@ -110,8 +110,8 @@ export function ArchExemptionNote({
       <p className={line}>
         <CircleAlert size={15} aria-hidden className="mt-0.5 shrink-0 text-[var(--tone-error)]" />
         <span>
-          {row.limit !== null && row.rank !== null
-            ? t('registration.exemption.overLimit', { limit: row.limit, rank: row.rank })
+          {row.limit !== null
+            ? t('registration.exemption.overLimit', { limit: row.limit })
             : t('registration.exemption.overLimitNoNumbers')}
         </span>
       </p>
