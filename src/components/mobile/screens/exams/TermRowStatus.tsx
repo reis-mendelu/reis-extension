@@ -3,7 +3,7 @@ import { useTranslation } from '../../../../hooks/useTranslation';
 import { formatOpensAtBare } from '../../../../utils/mobile/examOpening';
 import { parseRegistrationStart } from '../../../../utils/termUtils';
 import { isJustOpened } from '../../../../utils/exams/registrationOpening';
-import { isTermBlocked } from '../../../../utils/exams/blockReasons';
+import { isTermBlocked, type BlockReason } from '../../../../utils/exams/blockReasons';
 import { TermBlockedStatus } from './TermBlockedStatus';
 
 export interface TermRowStatusProps {
@@ -14,8 +14,8 @@ export interface TermRowStatusProps {
   isRegHere: boolean;
   isProcessing: boolean;
   onRegister: (section: ExamSection, termId: string) => void;
-  /** The card states the reason once for all its terms: the row adds nothing. */
-  reasonInBox?: boolean;
+  /** What the card already says once for all its terms: the row adds only the rest. */
+  boxedReasons?: BlockReason[];
 }
 
 /**
@@ -30,7 +30,7 @@ export function TermRowStatus({
   isRegHere,
   isProcessing,
   onRegister,
-  reasonInBox = false,
+  boxedReasons,
 }: TermRowStatusProps) {
   const { t } = useTranslation();
   const isFull = term.full || !!(term.capacity && term.capacity.occupied >= term.capacity.total);
@@ -60,11 +60,9 @@ export function TermRowStatus({
       {t('mobile.exams.closed')}
     </span>
   ) : isTermBlocked(term, now, section) ? (
-    // IS will not take this student here: its reasons, or nothing when the
-    // card already says them once for every term (BlockReasonBox).
-    reasonInBox ? null : (
-      <TermBlockedStatus term={term} section={section} />
-    )
+    // IS will not take this student here: its reasons, minus those the card
+    // already says once for every term (BlockReasonBox).
+    <TermBlockedStatus term={term} section={section} boxed={boxedReasons} />
   ) : isFull ? (
     <span className="flex-shrink-0 text-sm font-semibold text-base-content/60">
       {t('mobile.exams.full')}

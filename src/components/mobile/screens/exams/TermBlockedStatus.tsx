@@ -1,6 +1,10 @@
 import type { ExamSection, ExamTerm } from '../../../../types/exams';
 import { useTranslation } from '../../../../hooks/useTranslation';
-import { termBlockReasons } from '../../../../utils/exams/blockReasons';
+import {
+  reasonsBeyond,
+  termBlockReasons,
+  type BlockReason,
+} from '../../../../utils/exams/blockReasons';
 import { shortBlockReason } from '../../../../utils/exams/blockReasonText';
 
 /**
@@ -11,9 +15,20 @@ import { shortBlockReason } from '../../../../utils/exams/blockReasonText';
  * "Už máš jiný termín" stays text: the switch (Přehodit) needs IS's sign-up
  * link on the target, and a blocked term has none.
  */
-export function TermBlockedStatus({ term, section }: { term: ExamTerm; section: ExamSection }) {
+export function TermBlockedStatus({
+  term,
+  section,
+  boxed,
+}: {
+  term: ExamTerm;
+  section: ExamSection;
+  /** Reasons the card says once for every term (BlockReasonBox): not repeated here. */
+  boxed?: BlockReason[];
+}) {
   const { t } = useTranslation();
-  const reasons = termBlockReasons(term, section);
+  const reasons = reasonsBeyond(termBlockReasons(term, section), boxed ?? []);
+  // The card's box already says everything that stops this term.
+  if (boxed?.length && reasons.length === 0) return null;
   // A sentence reIS does not know goes on its own line under the row
   // (TermUnknownReasons): in this slot it squeezed the date at 320px.
   const known = reasons.filter((r) => r.kind !== 'unknown');
@@ -59,8 +74,18 @@ export function TermBlockedStatus({ term, section }: { term: ExamTerm; section: 
 }
 
 /** IS's sentences reIS has no short form for, word for word, under the row. */
-export function TermUnknownReasons({ term, section }: { term: ExamTerm; section: ExamSection }) {
-  const unknown = termBlockReasons(term, section).filter((r) => r.kind === 'unknown');
+export function TermUnknownReasons({
+  term,
+  section,
+  boxed,
+}: {
+  term: ExamTerm;
+  section: ExamSection;
+  boxed?: BlockReason[];
+}) {
+  const unknown = reasonsBeyond(termBlockReasons(term, section), boxed ?? []).filter(
+    (r) => r.kind === 'unknown'
+  );
   if (unknown.length === 0) return null;
   return (
     <p data-testid="term-unknown-reason" className="text-2sm text-base-content/70">
