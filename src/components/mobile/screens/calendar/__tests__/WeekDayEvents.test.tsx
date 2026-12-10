@@ -123,6 +123,10 @@ describe('Týden: a day with events is one control', () => {
       dayIso: '2026-12-10',
       eventId: 'trip',
     });
+    // A day under the run is still its own hint anchor (Den's bubble).
+    expect(
+      chip('2026-12-11').querySelector('[data-event-hint-anchor="2026-12-11"]')
+    ).not.toBeNull();
     // A day under the run keeps its count for a screen reader.
     expect(chip('2026-12-11')).toHaveAccessibleName(/^Pá\s*11.*Akce tento den: 1$/);
   });
