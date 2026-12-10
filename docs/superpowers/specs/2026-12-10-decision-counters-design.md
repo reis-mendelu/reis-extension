@@ -145,6 +145,22 @@ Claude's call: A. B only if the plain miss label turns out too coarse.
 | No error transmission (`noStudentDataLeaves.test.ts`) | `map_room_not_on_plan` and `registration_unsent` are fixed labels, not error types or messages. `logError` stays local. |
 | Consent and per-school builds | Inherited: `trackFeatureSignal` asks Firefox's `technicalAndInteraction` toggle first, and the per-school `REIS_SCHOOL=vse` build sends nothing (`writesAllowed`). |
 
+**Two policy sentences these labels contradict, so the build PR rewrites them** (checked against
+`docs/privacy-policy-app.md` on `test`, 2026-12-10):
+
+1. **Registration, "We never see which subjects, how many, or what IS answered"** (the
+   `registration_send` row). `registration_added` / `_refused` / `_unsent` do tell, coarsely, what
+   IS answered. The row is **not released yet** (main is 5.8.1 and has no registration row), so
+   nothing already published is broken. New wording: "We see only whether a send ended with a
+   subject added, refused or left unanswered, never which subjects, how many, or IS's reason."
+   Claude's call, Dominik to confirm in this PR. The alternative that keeps the old sentence
+   word for word is to drop those three labels and keep only `screen_registration` and
+   `registration_send_late`, which loses the outcome.
+2. **Notifications, "nothing is sent anywhere to show them"** (iOS/Android section). Still true:
+   nothing is sent to *show* a notification. But a reader would take it to mean notifications
+   are not counted at all. Add: "Whether notifications are switched on, and a tap on one (exam
+   reminder, Novinky or deadline, never which one), are counted as feature counters, see above."
+
 **What a label could reveal, joined with the daily row** (faculty, base programme, platform,
 version: the join the policy already discloses): that an install of, say, PEF B-OI on iOS
 looked up a lesson room, opened an event, tapped an exam reminder or had a refused registration
