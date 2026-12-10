@@ -213,7 +213,27 @@
       "registerBody": "Sure you want to register for this exam?",
       "unregisterBody": "Sure you want to unregister from this exam?"
     },
-    "attemptLegend": "Exam term types"
+    "attemptLegend": "Exam term types",
+    "blockReason": {
+      "short": {
+        "noCredit": "No credit yet",
+        "otherTerm": "You have another term",
+        "full": "Full",
+        "attempts": "Wrong attempt type",
+        "notYetOpen": "opens {date}"
+      },
+      "long": {
+        "noCredit": "You don't have the credit (zápočet) yet. You can sign up once your teacher records it in IS.",
+        "otherTerm": "You already have another term of this kind. Leave it to sign up for this one.",
+        "full": "Full, every seat is taken.",
+        "attempts": "Wrong attempt type: this term isn't for the attempt you're on.",
+        "notYetOpen": "Registration opens {date}."
+      },
+      "allTermsTwo": "Applies to both terms.",
+      "allTermsFew": "Applies to all {count} terms.",
+      "allTermsOther": "Applies to all {count} terms.",
+      "allTermsOne": "Applies to {count} term."
+    }
   },
   "feedback": {
     "title": "Report Bug / Idea",

@@ -1,0 +1,370 @@
+{
+  "_comment": "IS's reasons a term cannot be taken (exam block reasons). EBC-PS: all six terms 'Nemáš zápočet' (one box); EBC-DBS: mixed reasons per row; EBC-OS: one reason unread (Proč?) and one sentence reIS does not know. Synthetic.",
+  "exams": [
+    {
+      "version": 1,
+      "id": "EBC-VWA",
+      "code": "EBC-VWA",
+      "name": "Vývoj webových aplikací",
+      "nameCs": "Vývoj webových aplikací",
+      "nameEn": "Web development",
+      "sections": [
+        {
+          "id": "fx-vwa",
+          "name": "Obhajoba práce",
+          "nameCs": "Obhajoba práce",
+          "nameEn": "Defence",
+          "type": "exam",
+          "status": "registered",
+          "registeredTerm": {
+            "id": "fx-vwa-1",
+            "dayOffset": 0,
+            "time": "11:00",
+            "room": "Q08 (ČP)",
+            "roomCs": "Q08 (ČP)"
+          },
+          "terms": [
+            {
+              "id": "fx-vwa-1",
+              "dayOffset": 0,
+              "time": "11:00",
+              "room": "Q08 (ČP)",
+              "capacity": {
+                "occupied": 14,
+                "total": 14,
+                "raw": "14/14"
+              },
+              "full": true,
+              "attemptTypes": [
+                "regular"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "EBC-PS",
+      "code": "EBC-PS",
+      "name": "Počítačové sítě",
+      "nameCs": "Počítačové sítě",
+      "nameEn": "Computer networks",
+      "sections": [
+        {
+          "id": "fx-ps-zk",
+          "name": "Zkouška",
+          "nameCs": "Zkouška",
+          "nameEn": "exam",
+          "type": "exam",
+          "status": "open",
+          "terms": [
+            {
+              "id": "fx-ps-1",
+              "dayOffset": 28,
+              "time": "18:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 0,
+                "total": 73,
+                "raw": "0/73"
+              },
+              "full": false,
+              "attemptTypes": [
+                "regular"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 27,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-ps-1;zobraz_duvod=1;lang=cz",
+              "blockReasons": [
+                "Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit."
+              ],
+              "blockReasonsAt": 1765360000000
+            },
+            {
+              "id": "fx-ps-2",
+              "dayOffset": 28,
+              "time": "19:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 0,
+                "total": 75,
+                "raw": "0/75"
+              },
+              "full": false,
+              "attemptTypes": [
+                "regular"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 27,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-ps-2;zobraz_duvod=1;lang=cz",
+              "blockReasons": [
+                "Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit."
+              ],
+              "blockReasonsAt": 1765360000000
+            },
+            {
+              "id": "fx-ps-3",
+              "dayOffset": 35,
+              "time": "17:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 0,
+                "total": 75,
+                "raw": "0/75"
+              },
+              "full": false,
+              "attemptTypes": [
+                "regular"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 34,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-ps-3;zobraz_duvod=1;lang=cz",
+              "blockReasons": [
+                "Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit."
+              ],
+              "blockReasonsAt": 1765360000000
+            },
+            {
+              "id": "fx-ps-4",
+              "dayOffset": 35,
+              "time": "18:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 0,
+                "total": 75,
+                "raw": "0/75"
+              },
+              "full": false,
+              "attemptTypes": [
+                "regular",
+                "retake1"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 34,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-ps-4;zobraz_duvod=1;lang=cz",
+              "blockReasons": [
+                "Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit."
+              ],
+              "blockReasonsAt": 1765360000000
+            },
+            {
+              "id": "fx-ps-5",
+              "dayOffset": 42,
+              "time": "17:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 0,
+                "total": 75,
+                "raw": "0/75"
+              },
+              "full": false,
+              "attemptTypes": [
+                "regular"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 41,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-ps-5;zobraz_duvod=1;lang=cz",
+              "blockReasons": [
+                "Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit."
+              ],
+              "blockReasonsAt": 1765360000000
+            },
+            {
+              "id": "fx-ps-6",
+              "dayOffset": 42,
+              "time": "18:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 0,
+                "total": 75,
+                "raw": "0/75"
+              },
+              "full": false,
+              "attemptTypes": [
+                "regular"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 41,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-ps-6;zobraz_duvod=1;lang=cz",
+              "blockReasons": [
+                "Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit."
+              ],
+              "blockReasonsAt": 1765360000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "EBC-DBS",
+      "code": "EBC-DBS",
+      "name": "Databázové systémy",
+      "nameCs": "Databázové systémy",
+      "nameEn": "Database systems",
+      "sections": [
+        {
+          "id": "fx-dbs-zk",
+          "name": "Zkouška",
+          "nameCs": "Zkouška",
+          "nameEn": "exam",
+          "type": "exam",
+          "status": "open",
+          "terms": [
+            {
+              "id": "fx-dbs-1",
+              "dayOffset": 21,
+              "time": "09:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 10,
+                "total": 40,
+                "raw": "10/40"
+              },
+              "full": false,
+              "attemptTypes": [
+                "regular"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 20,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-dbs-1;zobraz_duvod=1;lang=cz",
+              "blockReasons": [
+                "Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit."
+              ],
+              "blockReasonsAt": 1765360000000
+            },
+            {
+              "id": "fx-dbs-2",
+              "dayOffset": 23,
+              "time": "09:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 12,
+                "total": 40,
+                "raw": "12/40"
+              },
+              "full": false,
+              "attemptTypes": [
+                "retake1"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 22,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-dbs-2;zobraz_duvod=1;lang=cz",
+              "blockReasons": [
+                "Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit.",
+                "Nevyhovující typ termínu z důvodu nevhodného nebo vyčerpaného počtu pokusů."
+              ],
+              "blockReasonsAt": 1765360000000
+            },
+            {
+              "id": "fx-dbs-3",
+              "dayOffset": 30,
+              "time": "10:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 40,
+                "total": 40,
+                "raw": "40/40"
+              },
+              "full": true,
+              "attemptTypes": [
+                "regular"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 29,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-dbs-3;zobraz_duvod=1;lang=cz",
+              "blockReasons": [
+                "Existuje přihlášení na termín stejného druhu, ze kterého se lze odhlásit.",
+                "Tento termín je již obsazený."
+              ],
+              "blockReasonsAt": 1765360000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "id": "EBC-OS",
+      "code": "EBC-OS",
+      "name": "Operační systémy",
+      "nameCs": "Operační systémy",
+      "nameEn": "Operating systems",
+      "sections": [
+        {
+          "id": "fx-os-zk",
+          "name": "Zkouška",
+          "nameCs": "Zkouška",
+          "nameEn": "exam",
+          "type": "exam",
+          "status": "open",
+          "terms": [
+            {
+              "id": "fx-os-1",
+              "dayOffset": 25,
+              "time": "13:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 5,
+                "total": 30,
+                "raw": "5/30"
+              },
+              "full": false,
+              "attemptTypes": [
+                "regular"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 24,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-os-1;zobraz_duvod=1;lang=cz"
+            },
+            {
+              "id": "fx-os-2",
+              "dayOffset": 26,
+              "time": "13:00",
+              "room": "Q01",
+              "teacher": "Ing. Jan Novák, Ph.D.",
+              "capacity": {
+                "occupied": 8,
+                "total": 30,
+                "raw": "8/30"
+              },
+              "full": false,
+              "attemptTypes": [
+                "regular"
+              ],
+              "canRegisterNow": false,
+              "regStartDayOffset": -10,
+              "regEndDayOffset": 25,
+              "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-os-2;zobraz_duvod=1;lang=cz",
+              "blockReasons": [
+                "Termín je vyhrazen pro studenty jiného oboru."
+              ],
+              "blockReasonsAt": 1765360000000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

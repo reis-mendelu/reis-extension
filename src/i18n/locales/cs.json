@@ -263,7 +263,27 @@
       "registerBody": "Fakt se chceš přihlásit na tenhle termín?",
       "unregisterBody": "Fakt se chceš odhlásit z téhle zkoušky?"
     },
-    "attemptLegend": "Typy termínů"
+    "attemptLegend": "Typy termínů",
+    "blockReason": {
+      "short": {
+        "noCredit": "Nemáš zápočet",
+        "otherTerm": "Už máš jiný termín",
+        "full": "Plno",
+        "attempts": "Jiný typ pokusu",
+        "notYetOpen": "otevírá se {date}"
+      },
+      "long": {
+        "noCredit": "Nemáš zápočet. Přihlásit se půjde, až ti ho vyučující zapíše do IS.",
+        "otherTerm": "Už máš jiný termín stejného druhu. Na tenhle se přihlásíš, až se z toho odhlásíš.",
+        "full": "Plno, všechna místa jsou obsazená.",
+        "attempts": "Jiný typ pokusu: termín není pro pokus, který teď máš.",
+        "notYetOpen": "Přihlašování se otevře {date}."
+      },
+      "allTermsTwo": "Platí pro oba termíny.",
+      "allTermsFew": "Platí pro všechny {count} termíny.",
+      "allTermsOther": "Platí pro všech {count} termínů.",
+      "allTermsOne": "Platí pro {count} termín."
+    }
   },
   "feedback": {
     "title": "Nahlásit chybu / Nápad",

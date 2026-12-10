@@ -8,6 +8,9 @@ import { TermRow } from './TermRow';
 import { bookableFirst } from '../../../ExamPanel/utils';
 import { AttemptBadgeLegend } from './AttemptBadgeLegend';
 import { SectionMore } from './SectionMore';
+import { BlockReasonBox } from './BlockReasonBox';
+import { isSectionBlocked, sharedSectionReasons } from '../../../../utils/exams/blockReasons';
+import { shortBlockReasons } from '../../../../utils/exams/blockReasonText';
 
 export interface OpenCardProps {
   row: OpenExam;
@@ -41,12 +44,28 @@ export function OpenCard({
   const { t, language } = useTranslation();
   const state = getSectionState(row.section, now);
   const openCount = state.type === 'open' ? state.openCount : 0;
+  // Nothing here can be taken: IS's reason where the free-seat count would be,
+  // and said once at the top when every term shares it.
+  const blocked = isSectionBlocked(row.section, now);
+  const shared = blocked ? sharedSectionReasons(row.section, now) : null;
+  // A sentence reIS does not know is too long for the one-line slot: the box says it.
+  const sayable = shared?.every((r) => r.kind !== 'unknown') ? shared : null;
+  // Without one shared reason the group's own title ("Nelze se přihlásit")
+  // already says it; the rows say theirs.
+  const primaryMeta = blocked
+    ? sayable
+      ? shortBlockReasons(t, sayable)
+      : ''
+    : openCount > 0
+      ? `${openCount} ${t('exams.available')}`
+      : '';
   return (
     <ExamRowCard
       title={row.subjectName}
       subtitle={row.sectionName}
       accent={accent}
-      primaryMeta={openCount > 0 ? `${openCount} ${t('exams.available')}` : ''}
+      primaryMeta={primaryMeta}
+      primaryTone={blocked ? 'muted' : 'accent'}
       secondaryMeta={t(
         `mobile.exams.termCount${pluralSuffix(language, row.section.terms.length)}`,
         {
@@ -58,6 +77,7 @@ export function OpenCard({
     >
       {/* One "Více" for the card; the rows open nothing and say inline until
           when they take registrations, as under a registered card. */}
+      {shared && <BlockReasonBox reasons={shared} termCount={row.section.terms.length} />}
       <SectionMore section={row.section} />
       {bookableFirst(row.section.terms).map((term) => (
         <TermRow
@@ -68,6 +88,7 @@ export function OpenCard({
           now={now}
           isProcessing={isProcessing}
           onRegister={onRegister}
+          reasonInBox={!!shared}
         />
       ))}
       <AttemptBadgeLegend terms={row.section.terms} />

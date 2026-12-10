@@ -5,6 +5,7 @@ import type { ExamSection } from '../../../../types/exams';
 import { ExamGroup } from './ExamGroup';
 import { OpenCard } from './OpenCard';
 import { NotYetOpenCard } from './NotYetOpenCard';
+import { isSectionBlocked } from '../../../../utils/exams/blockReasons';
 
 export interface SignupGroupProps {
   rows: OpenExam[];
@@ -55,8 +56,7 @@ export function SignupGroup({
         const state = getSectionState(row.section, now);
         if (state.type === 'opening')
           return <NotYetOpenCard key={id} {...common} opensAt={state.earliest} />;
-        const blocked =
-          row.section.terms.length > 0 && row.section.terms.every((term) => term.cannotRegister);
+        const blocked = isSectionBlocked(row.section, now);
         return <OpenCard key={id} {...common} accent={blocked ? 'neutral' : 'info'} />;
       })}
     </ExamGroup>

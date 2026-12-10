@@ -1,0 +1,96 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, cleanup, within } from '@testing-library/react';
+import { OpenCard } from '../../components/mobile/screens/exams/OpenCard';
+import { TermTile } from '../../components/TermTile';
+import { useAppStore } from '../../store/useAppStore';
+import type { ExamSection, ExamTerm } from '../../types/exams';
+
+vi.mock('../../hooks/data/useWatchdog', () => ({
+  useWatchdog: () => ({ armed: false, firing: false, feedback: null, errorMessage: null, toggle: vi.fn() }),
+}));
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() } }));
+
+/**
+ * IS's reason why a term cannot be taken ("Nemáš zápočet") is shown on both
+ * trees (Dominik, 2026-12-10): the phone/iPad exam card and the extension's
+ * term tile. Either half dropped leaves that platform's student opening IS.
+ */
+const NOW = new Date(2026, 11, 10, 12, 0);
+const NO_CREDIT = 'Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit.';
+const ATTEMPTS = 'Nevyhovující typ termínu z důvodu nevhodného nebo vyčerpaného počtu pokusů.';
+
+const term = (id: string, over: Partial<ExamTerm> = {}): ExamTerm => ({
+  id,
+  date: '07.01.2027',
+  time: '18:00',
+  capacity: { occupied: 0, total: 73, raw: '0/73' },
+  registrationStart: '01.12.2026 09:00',
+  registrationEnd: '06.01.2027 20:00',
+  canRegisterNow: false,
+  blockReasonUrl: `https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=${id};zobraz_duvod=1`,
+  blockReasons: [NO_CREDIT],
+  blockReasonsAt: NOW.getTime(),
+  ...over,
+});
+
+const section = (terms: ExamTerm[]): ExamSection => ({
+  id: 'EBC-PS-zk',
+  name: 'Zkouška',
+  type: 'exam',
+  status: 'open',
+  terms,
+});
+
+const phone = (s: ExamSection) =>
+  render(
+    <OpenCard
+      row={{ section: s, subjectName: 'Počítačové sítě', sectionName: 'Zkouška' } as never}
+      now={NOW}
+      expanded
+      onToggle={vi.fn()}
+      isProcessing={false}
+      onRegister={vi.fn()}
+      accent="neutral"
+    />
+  );
+
+describe('IS\'s reason is shown on both trees', () => {
+  beforeEach(() => useAppStore.setState({ now: NOW, language: 'cz' }));
+  afterEach(cleanup);
+
+  it('phone: the reason where the seat count goes, once in a box, and no "Proč?"', () => {
+    phone(section([term('1'), term('2'), term('3')]));
+    expect(screen.getByText('Nemáš zápočet')).toBeTruthy();
+    const box = screen.getByTestId('block-reason-box');
+    expect(within(box).getByText(/Přihlásit se půjde, až ti ho vyučující zapíše do IS\./)).toBeTruthy();
+    expect(within(box).getByText('Platí pro všechny 3 termíny.')).toBeTruthy();
+    expect(screen.queryByText('Proč?')).toBeNull();
+    expect(screen.queryAllByTestId('term-block-reason')).toHaveLength(0);
+  });
+
+  it('phone: mixed reasons go on each row instead', () => {
+    phone(section([term('1'), term('2', { blockReasons: [NO_CREDIT, ATTEMPTS] })]));
+    expect(screen.queryByTestId('block-reason-box')).toBeNull();
+    expect(screen.getAllByTestId('term-block-reason')).toHaveLength(2);
+    expect(screen.getByText('Jiný typ pokusu')).toBeTruthy();
+  });
+
+  it('phone: a reason reIS could not read keeps IS\'s link', () => {
+    phone(section([term('1', { blockReasons: undefined, blockReasonsAt: undefined })]));
+    expect(screen.getByText('Proč?')).toBeTruthy();
+  });
+
+  it('extension: the tile says the reason instead of only linking to it', () => {
+    const t = term('1');
+    render(<TermTile term={t} section={section([t])} onSelect={vi.fn()} />);
+    expect(screen.getAllByText('Nemáš zápočet').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Proč nedostupný?')).toBeNull();
+  });
+
+  it('extension: a table_2 term with an unread reason says it cannot be taken, not UZAVŘENO', () => {
+    const t = term('1', { blockReasons: undefined, blockReasonsAt: undefined });
+    render(<TermTile term={t} section={section([t])} onSelect={vi.fn()} />);
+    expect(screen.getAllByText('NELZE SE PŘIHLÁSIT').length).toBeGreaterThan(0);
+    expect(screen.queryByText('UZAVŘENO')).toBeNull();
+  });
+});
