@@ -6,6 +6,8 @@ import type { SpolekNotification } from '../../../services/spolky/types';
 
 const DAY = 86_400_000;
 const NOW = new Date(2026, 11, 10, 15, 0).getTime();
+/** The society feed first answered long ago: posts in these tests arrive by now. */
+const SEEDED = NOW - 60 * DAY;
 
 const alert = (over: Partial<DeadlineAlert> = {}): FeedSource => ({
   kind: 'alert',
@@ -32,29 +34,29 @@ const post = (id: string, createdAt: string): FeedSource => ({
 describe('recordHistory', () => {
   it('a row arrives when reIS first shows it, and keeps that arrival', () => {
     const seed = { key: 'n:old', firstSeenAt: NOW - DAY, source: post('old', '2026-12-09') };
-    const first = recordHistory([seed as never], [alert()], NOW, false)!;
+    const first = recordHistory([seed as never], [alert()], NOW, SEEDED)!;
     expect(first.find((e) => e.key === 'a:zaznamnik-1')?.firstSeenAt).toBe(NOW);
-    const later = recordHistory(first, [alert()], NOW + 3_600_000, false);
+    const later = recordHistory(first, [alert()], NOW + 3_600_000, SEEDED);
     expect(later).toBeNull();
   });
 
   it('the very first recording dates society posts by publication, not by now', () => {
-    const h = recordHistory([], [post('p1', '2026-12-08T10:00:00Z'), alert()], NOW, true)!;
+    const h = recordHistory([], [post('p1', '2026-12-08T10:00:00Z'), alert()], NOW, null)!;
     expect(h.find((e) => e.key === 'n:p1')?.firstSeenAt).toBe(Date.parse('2026-12-08T10:00:00Z'));
     expect(h.find((e) => e.key === 'a:zaznamnik-1')?.firstSeenAt).toBe(NOW);
   });
 
   it('forgets what arrived more than 30 days ago', () => {
-    const old = recordHistory([], [alert({ id: 'x' })], NOW - 31 * DAY, false)!;
-    const h = recordHistory(old, [alert()], NOW, false)!;
+    const old = recordHistory([], [alert({ id: 'x' })], NOW - 31 * DAY, SEEDED)!;
+    const h = recordHistory(old, [alert()], NOW, SEEDED)!;
     expect(h.map((e) => e.key)).toEqual(['a:zaznamnik-1']);
   });
 
   it('a "Nový termín" row under a new id continues the one it was, keeping its arrival', () => {
     const terms = (id: string, parts: string[]) =>
       alert({ id, type: 'exam-new-term', parts, title: 'Mikroekonomie' });
-    const h1 = recordHistory([], [terms('exam-new-a|b', ['a', 'b'])], NOW - DAY, false)!;
-    const h2 = recordHistory(h1, [terms('exam-new-b', ['b'])], NOW, false)!;
+    const h1 = recordHistory([], [terms('exam-new-a|b', ['a', 'b'])], NOW - DAY, SEEDED)!;
+    const h2 = recordHistory(h1, [terms('exam-new-b', ['b'])], NOW, SEEDED)!;
     expect(h2).toHaveLength(1);
     expect(h2[0]).toMatchObject({ key: 'a:exam-new-b', firstSeenAt: NOW - DAY });
   });
@@ -71,7 +73,7 @@ describe('recordHistory', () => {
       ],
       [alert({ id: 'odev-1', type: 'assignment', deadline, hoursUntil: 5 })],
       NOW,
-      false
+      SEEDED
     )!;
     const stored = h.find((e) => e.key === 'a:odev-1')!.source;
     expect(stored.kind === 'alert' && stored.alert.deadline).toBe(deadline.toISOString());
@@ -87,23 +89,24 @@ describe('recordHistory', () => {
     expect(MetaSchema.safeParse(stored).success).toBe(true);
   });
 
-  // Whether posts are still being seeded is the caller's to say: read off the
-  // rows, an IS row recorded first, an empty first feed or expired posts would
-  // each answer it wrongly.
-  it('dates a post by publication only while seeding, whatever the history holds', () => {
-    const isOnly = recordHistory([], [alert()], NOW, true)!;
+  // A post published before the society feed first answered on this device is
+  // dated by publication whenever it first reaches the list: an IS row
+  // recorded first, or preferences that let it in only later, change nothing.
+  it('dates a post by publication when it was published before the feed first answered', () => {
+    const at = Date.parse('2026-12-01T10:00:00Z');
     const p = post('p', '2026-12-01T10:00:00Z');
-    const seeding = recordHistory(isOnly, [alert(), p], NOW + 60_000, true)!;
-    expect(seeding.find((e) => e.key === 'n:p')?.firstSeenAt).toBe(
-      Date.parse('2026-12-01T10:00:00Z')
-    );
-    const after = recordHistory([], [p], NOW, false)!;
-    expect(after.find((e) => e.key === 'n:p')?.firstSeenAt).toBe(NOW);
+    const isOnly = recordHistory([], [alert()], NOW, null)!;
+    const before = recordHistory(isOnly, [alert(), p], NOW + 60_000, null)!;
+    expect(before.find((e) => e.key === 'n:p')?.firstSeenAt).toBe(at);
+    const letInLater = recordHistory([], [p], NOW, at + DAY)!;
+    expect(letInLater.find((e) => e.key === 'n:p')?.firstSeenAt).toBe(at);
+    const publishedAfter = recordHistory([], [p], NOW, at - DAY)!;
+    expect(publishedAfter.find((e) => e.key === 'n:p')?.firstSeenAt).toBe(NOW);
   });
 
   it('a row still live keeps its arrival past 30 days', () => {
     const old = { key: 'a:zaznamnik-1', firstSeenAt: NOW - 40 * DAY, source: toStored(alert()) };
-    const next = recordHistory([old], [alert(), post('x', '2026-12-10')], NOW, false)!;
+    const next = recordHistory([old], [alert(), post('x', '2026-12-10')], NOW, SEEDED)!;
     expect(next.find((e) => e.key === 'a:zaznamnik-1')?.firstSeenAt).toBe(NOW - 40 * DAY);
   });
 });

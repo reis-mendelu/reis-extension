@@ -92,18 +92,19 @@ function continues(prev: StoredSource, next: FeedSource): boolean {
  * keep their arrival and take the latest text, and anything older than 30 days
  * goes. Null when nothing changed, so the caller writes to disk only then.
  *
- * While `seeding` (the society feed has not yet loaded once on this device),
- * a society post is dated by its publication rather than by now, so the list
- * does not start as one block of rows that all "arrived" this minute. The
- * caller decides it, not the history: an IS row or notice recorded before a
- * slow feed lands, an empty first feed, or posts that have since expired would
- * each give the wrong answer if read off the rows.
+ * A society post published before `seededAt` (when the society feed first
+ * answered on this device; null until it has) is dated by its publication,
+ * not by now, so the list does not start as one block of rows that all
+ * "arrived" this minute. A moment rather than a flag, and the caller's rather
+ * than read off the rows: an IS row recorded first, an empty first feed,
+ * expired posts, or a post the student's preferences let in only later would
+ * each give the wrong answer otherwise.
  */
 export function recordHistory(
   prev: HistoryEntry[],
   live: FeedSource[],
   now: number,
-  seeding: boolean
+  seededAt: number | null
 ): HistoryEntry[] | null {
   const byKey = new Map(prev.map((e) => [e.key, e]));
   let changed = false;
@@ -123,7 +124,9 @@ export function recordHistory(
     const published = s.kind === 'notification' ? Date.parse(s.notification.createdAt) : NaN;
     const firstSeenAt =
       predecessor?.firstSeenAt ??
-      (seeding && Number.isFinite(published) ? Math.min(published, now) : now);
+      (Number.isFinite(published) && (seededAt === null || published <= seededAt)
+        ? Math.min(published, now)
+        : now);
     byKey.set(key, { key, firstSeenAt, source: stored });
     changed = true;
   }

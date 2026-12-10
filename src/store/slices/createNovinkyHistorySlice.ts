@@ -39,10 +39,10 @@ export const createNovinkyHistorySlice: AppSlice<NovinkyHistorySlice> = (set, ge
   // A write that failed is retried at the next recording, even one that
   // changes nothing: memory moved on, and without this the disk never would.
   let unsaved = false;
-  // Has the society feed answered once on this device? Kept apart from the
-  // rows (meta.novinky_posts_seeded), which cannot tell an empty first feed
-  // or expired posts from a feed that never loaded.
-  let seeded = false;
+  // When the society feed first answered on this device (null: not yet). Kept
+  // apart from the rows (meta.novinky_posts_seeded), which cannot tell an
+  // empty first feed or expired posts from a feed that never loaded.
+  let seededAt: number | null = null;
   let seededUnsaved = false;
   return {
     novinkyHistory: [],
@@ -61,21 +61,21 @@ export const createNovinkyHistorySlice: AppSlice<NovinkyHistorySlice> = (set, ge
         // the saved history. Stay off; the next launch reads it again.
         return;
       }
-      seeded = flag === true;
+      seededAt = typeof flag === 'number' ? flag : null;
       set({ novinkyHistory: isHistory(stored) ? stored : [], novinkyHistoryReady: true });
     },
 
     recordNovinkyHistory: (live, postsLoaded) => {
       if (!get().novinkyHistoryReady) return;
-      const next = recordHistory(get().novinkyHistory, live, get().now.getTime(), !seeded);
+      const next = recordHistory(get().novinkyHistory, live, get().now.getTime(), seededAt);
       if (next) set({ novinkyHistory: next });
-      if (postsLoaded && !seeded) {
-        seeded = true;
+      if (postsLoaded && seededAt === null) {
+        seededAt = get().now.getTime();
         seededUnsaved = true;
       }
       if (seededUnsaved) {
         seededUnsaved = false;
-        IndexedDBService.set('meta', SEEDED_KEY, true).catch(() => {
+        IndexedDBService.set('meta', SEEDED_KEY, seededAt).catch(() => {
           seededUnsaved = true;
         });
       }

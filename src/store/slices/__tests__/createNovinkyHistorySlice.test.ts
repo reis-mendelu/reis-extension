@@ -69,13 +69,13 @@ describe('Novinky history', () => {
   // Posts are dated by publication until the society feed first answers on
   // this device, an empty answer included, and never again after it.
   describe('first society-feed load', () => {
-    const post = (id: string) => ({
+    const post = (id: string, createdAt = '2026-12-01T10:00:00Z') => ({
       kind: 'notification' as const,
       notification: {
         id,
         title: id,
         body: '',
-        createdAt: '2026-12-01T10:00:00Z',
+        createdAt,
         expiresAt: '2026-12-31',
         priority: 'normal',
       } as never,
@@ -100,16 +100,27 @@ describe('Novinky history', () => {
       expect(arrival('n:a')).toBe(PUBLISHED);
     });
 
-    it('an empty first feed ends it, and remembers that on the device', async () => {
+    // The list is filtered by the student's saved preferences, which can load
+    // after the feed: a post let in late was still published before it.
+    it('a post let in after the first feed is dated by publication if it was published before', async () => {
+      await hydrate(undefined);
+      useAppStore.getState().recordNovinkyHistory(live, true);
+      useAppStore.getState().recordNovinkyHistory([...live, post('d')], true);
+      expect(arrival('n:d')).toBe(PUBLISHED);
+    });
+
+    it('an empty first feed ends it, and remembers when on the device', async () => {
       const set = await hydrate(undefined);
       useAppStore.getState().recordNovinkyHistory(live, true);
-      expect(set).toHaveBeenCalledWith('meta', 'novinky_posts_seeded', true);
-      useAppStore.getState().recordNovinkyHistory([...live, post('b')], true);
+      expect(set).toHaveBeenCalledWith('meta', 'novinky_posts_seeded', now());
+      useAppStore
+        .getState()
+        .recordNovinkyHistory([...live, post('b', '2026-12-11T12:00:00Z')], true);
       expect(arrival('n:b')).toBe(now());
     });
 
-    it('a device that has seen the feed before dates new posts by now', async () => {
-      await hydrate(true);
+    it('a device that has seen the feed before dates newer posts by now', async () => {
+      await hydrate(Date.parse('2026-11-20T00:00:00Z'));
       useAppStore.getState().recordNovinkyHistory([post('c')], true);
       expect(arrival('n:c')).toBe(now());
     });
