@@ -48,7 +48,7 @@ Claude's call: A. B only if the plain miss label turns out too coarse.
 | `map_from_person` | a teacher's office is shown on the map | `PersonSheet` (phone); the extension's equivalent if one exists, else pinned phone-only |
 | `map_from_event` | an event is opened on the map from outside it | a Novinky row (`useOpenNotification`, both trees), a society notification tap (`novinkyTaps.ts`), the calendar's day events (`DayEventsSheet`) |
 | `map_room_searched` | the map's own search lands on a room | `MapScreen` search handler (phone), `RoomSearch` (extension): the `roomRef` / `placedRoom` branches |
-| `map_event_opened` | an event is opened on the map, from anywhere, pins included | next to the existing `trackMapEventView` calls (`EventLayer`, `MapEventsSection`, `useEventSteps`) |
+| `map_event_opened` | an event is opened on the map, from anywhere, pins included | next to the existing `trackMapEventView` calls (`EventLayer`, `MapEventsSection`, `useEventSteps`) **and** at the three `map_from_event` sites; never in `focusEventById` itself, which the admin console's list also calls. One tap reaching two sites still counts once: the session latch dedupes the label |
 | `map_room_not_on_plan` | a lesson's room resolves to a building or campus only, or to nothing | `focusRoomByCode` in `createMapSlice.ts`: the `lookupRoomPlace` branch and the unknown branch, not for online rooms (`isNonPhysicalRoom`) |
 
 - The label goes at the **entry**, not in `focusRoomByCode`, which room search inside the map
@@ -64,9 +64,13 @@ Claude's call: A. B only if the plain miss label turns out too coarse.
   map for events" can only be guessed from event totals.
 - `map_dwell_3s` stays as the total. Entry labels count taps, even ones that leave in under
   3 s. That is wanted: a pin tapped and left at once is still a student who needed the room.
-- Reading: `map_from_lesson` ÷ `map_dwell_3s` installs per day says how much of the map is
-  finding rooms. `map_room_not_on_plan` ÷ `map_from_lesson` is the miss rate students actually
-  hit, which the 95% goal is about.
+- Reading (every number here is **installs per day**, not taps or sessions): the denominator is
+  the distinct installs with any map label that day (`map_dwell_3s` or any `map_*` above),
+  computed as a union in SQL, so a short lesson visit that never reached 3 s is still in it and no
+  share can pass 100%. `map_room_not_on_plan` ÷ `map_from_lesson` is the share of **installs
+  that hit at least one missing room**, not a per-lookup miss rate. The 95% room-coverage figure
+  stays measured from the timetable export; this label only says whether students actually run
+  into the gaps.
 
 ### 2. Notifications: on, and tapped (phone/iPad only)
 
@@ -77,7 +81,10 @@ Claude's call: A. B only if the plain miss label turns out too coarse.
 | `notification_tapped_novinky` | a Novinky notification is tapped | same |
 | `notification_tapped_deadline` | a deadline reminder (box, registration) is tapped | same |
 
-- `notifications_granted` is a **state**, counted once per session-day, so
+- `notifications_granted` is a **state**, counted once per **calendar day**. The session latch in
+  `featureUsage.ts` is keyed by signal and school, not date, so an app left alive overnight would
+  never count day two. This label gets a date-aware latch (`signal@school@YYYY-MM-DD`, local date),
+  an option on `trackFeatureSignal`, not a change for the other labels. So
   "installs with notifications on" ÷ "native installs active that day" is the share. It runs at
   launch and resume, which already happens.
 - Taps that cold-start the app: `trackFeatureSignal` needs the platform (install id), the
@@ -102,8 +109,8 @@ Claude's call: A. B only if the plain miss label turns out too coarse.
 | `screen_registration` | Registrace is opened | `openRegistration` (`createRegistrationSlice.ts`) |
 | `registration_added` | a send ended with at least one subject in IS | `sendOutcome` result: `added.length > 0` |
 | `registration_refused` | a send ended with at least one subject refused | `refused` grew in this send |
-| `registration_unsent` | a send ended with subjects IS did not answer for (Zkusit znovu) | `send.phase === 'unsent'` |
-| `registration_send_late` | a send went out more than 2 min after its window opened | the sender, from the batch's `opensAt` against IS's clock (`clockOffset`) |
+| `registration_unsent` | **this** send left a pick IS did not answer and did not defer (Zkusit znovu) | `sendOutcome`: the `unsent.push` branch for a pick in this send's `result.results`; never from `send.phase`, which also carries leftovers from earlier sends |
+| `registration_send_late` | a pick chosen **before** its window opened went out more than 2 min after the window's start | the sender: the faculty window's own `start` (`RegWindow.start` via `isTime`) on IS's clock (`clockOffset`), never `pickOpensAt`, which returns "now" for an open window. Unknown start, or a pick added after the opening (Přidat "odejde hned"): not counted. The pick needs the time it was chosen; add it to `RegPick` if it is not stored |
 
 - With the existing `registration_send`, this gives: opened → sent → added / refused / unsent,
   and how many sends went late because reIS was not open at the opening (decision 5, call 11).
@@ -195,9 +202,14 @@ fire another's label).
 
 ## After a month, read
 
-- `map_from_lesson` + `map_room_searched` (navigation) against `map_from_event` +
-  `map_event_opened` (events): what is the map for?
-- `map_room_not_on_plan` ÷ `map_from_lesson`: is the 95% goal the right next investment?
+All in installs per day. Labels are never summed: one install can carry several.
+
+- What is the map for? Distinct installs with `map_from_lesson` **or** `map_room_searched`
+  (navigation) against distinct installs with `map_from_event` **or** `map_event_opened`
+  (events), each a union in SQL, plus the overlap (installs with both), and each label on its own.
+- `map_room_not_on_plan` ÷ `map_from_lesson`: how many lesson-lookup installs hit a gap. Is the
+  95% goal the right next investment?
 - `notifications_granted` ÷ native actives, and taps per kind: do reminders reach anyone?
 - After January's opening: `screen_registration` → `registration_send` → added / refused /
-  unsent, and the share of `registration_send_late`.
+  unsent, and the share of sending installs with a late send. These count installs, not sends:
+  an install that sends ten times and is late once is one sending install and one late install.
