@@ -287,7 +287,7 @@ export const FLOWS: Flow[] = [
       ],
       [
         'Notifications on and tapped (mobile app)',
-        "the app starts or you return to it while the phone's notifications for reIS are switched on, or you tap one of reIS's notifications, once per app session for each label; stored as one row per install per day",
+        "the app starts or you return to it while the phone's notifications for reIS are switched on (counted once a day), or you tap one of reIS's notifications (once per app session for each kind); stored as one row per install per day",
         'the random install identifier, the school and one fixed label (`notifications_granted`, `notification_tapped_exam`, `notification_tapped_novinky`, `notification_tapped_deadline`). We count the kind of notification (an exam reminder, Novinky or a deadline), never which one, its text, or when it arrived or was tapped',
       ],
     ],
