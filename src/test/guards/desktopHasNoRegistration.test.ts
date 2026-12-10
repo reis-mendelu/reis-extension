@@ -28,6 +28,7 @@ const PHONE_ONLY = [
   'components/mobile/registration/RegistrationSheet.tsx',
   'components/mobile/registration/RegistrationSubjectRow.tsx',
   'components/mobile/registration/RemoveArchSheet.tsx',
+  'components/mobile/registration/SubjectFacts.tsx',
   'components/mobile/registration/exemptionChip.ts',
   'components/mobile/registration/format.ts',
   'components/mobile/registration/needText.ts',

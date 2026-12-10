@@ -92,6 +92,8 @@ export function parsePlanGroups(html: string): PlanGroups {
         name: cellText(at('Předmět')),
         faculty: cellText(at('Fak.')) || null,
         credits: toInt(cellText(at('Kr.'))),
+        language: cellText(at('Jaz.')) || null,
+        place: cellText(at('Místo výuky')) || null,
       };
       current.subjects.push(subject);
     }

@@ -2324,6 +2324,7 @@
     "zamCardSubOther": "{count} subjects this semester · {credits} cr.",
     "zamNothingNow": "nothing of it this semester",
     "zamPassed": "passed",
+    "taughtInEnglish": "In English",
     "zamLater": "Later, in semester {semesters}: {names}",
     "zamLaterJoin": " and ",
     "zamMobilitySub": "counts as 1 specialisation · after the stay",

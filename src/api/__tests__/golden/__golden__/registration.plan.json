@@ -14,7 +14,9 @@
             "code": "EBC-FJP",
             "name": "Formální jazyky a překladače",
             "faculty": "PEF",
-            "credits": 5
+            "credits": 5,
+            "language": "cz",
+            "place": "Brno"
           },
           {
             "subjectId": "166916",
@@ -22,7 +24,9 @@
             "code": "EBC-ST",
             "name": "Statistika",
             "faculty": "PEF",
-            "credits": 6
+            "credits": 6,
+            "language": "cz",
+            "place": "Brno"
           }
         ],
         "placeholderRows": 0
@@ -49,7 +53,9 @@
             "code": "EBC-EKM",
             "name": "Ekonometrie 1",
             "faculty": "PEF",
-            "credits": 6
+            "credits": 6,
+            "language": "cz",
+            "place": "Brno"
           }
         ],
         "placeholderRows": 0
@@ -67,7 +73,9 @@
             "code": "EBC-WAF",
             "name": "Architektura webových aplikací",
             "faculty": "PEF",
-            "credits": 5
+            "credits": 5,
+            "language": "cz",
+            "place": "Brno"
           },
           {
             "subjectId": "167345",
@@ -75,7 +83,9 @@
             "code": "EBC-AR",
             "name": "Automatizace a řízení",
             "faculty": "PEF",
-            "credits": 5
+            "credits": 5,
+            "language": "cz",
+            "place": "Brno"
           },
           {
             "subjectId": "166922",
@@ -83,7 +93,9 @@
             "code": "EBC-EKON",
             "name": "Ekonomie",
             "faculty": "PEF",
-            "credits": 6
+            "credits": 6,
+            "language": "cz",
+            "place": "Brno"
           },
           {
             "subjectId": "167343",
@@ -91,7 +103,9 @@
             "code": "EBC-PIS",
             "name": "Právo informačních systémů",
             "faculty": "PEF",
-            "credits": 5
+            "credits": 5,
+            "language": "cz",
+            "place": "Brno"
           },
           {
             "subjectId": "167344",
@@ -99,7 +113,9 @@
             "code": "EBC-VIL",
             "name": "Virtuální instrumentace v LabVIEW",
             "faculty": "PEF",
-            "credits": 5
+            "credits": 5,
+            "language": "cz",
+            "place": "Brno"
           },
           {
             "subjectId": "167347",
@@ -107,7 +123,9 @@
             "code": "EBC-VA1",
             "name": "Vývoj aplikací pro Android 1",
             "faculty": "PEF",
-            "credits": 5
+            "credits": 5,
+            "language": "cz",
+            "place": "Brno"
           },
           {
             "subjectId": "167346",
@@ -115,7 +133,9 @@
             "code": "EBC-VI1",
             "name": "Vývoj aplikací pro iOS 1",
             "faculty": "PEF",
-            "credits": 5
+            "credits": 5,
+            "language": "cz",
+            "place": "Brno"
           },
           {
             "subjectId": "167349",
@@ -123,7 +143,9 @@
             "code": "EBC-WGD",
             "name": "Webová grafika a design",
             "faculty": "PEF",
-            "credits": 5
+            "credits": 5,
+            "language": "cz",
+            "place": "Brno"
           }
         ],
         "placeholderRows": 0
