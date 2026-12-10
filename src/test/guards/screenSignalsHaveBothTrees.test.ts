@@ -16,9 +16,8 @@ import { FEATURE_SIGNALS } from '../../api/featureUsage';
  * - The map has no `screen_map`: `map_dwell_3s` (`hooks/useMapDwell`, mounted
  *   by both map surfaces) already answers "opened the map", with a three-second
  *   floor that drops a tab passed through, and history back to September.
- * - The phone's Den menu card (`MenuCard`) is not `screen_menu`: it sits under
- *   every day, so it would count the calendar a second time. Only an opened
- *   menu counts — the sheet on the phone, the chef-hat popover in the extension.
+ * - Only an opened menu counts as `screen_menu` — the sheet behind the chef hat
+ *   on the phone, the chef-hat popover in the extension — never the hat itself.
  * - ISIC and Knihovna are phone-only BY DECISION (`desktopHasNoIskam.test.ts`,
  *   `desktopHasNoLibraryBooking.test.ts` say why), so their `extension` list is
  *   empty on purpose and the admin share is a phone share. Pinned below.
@@ -177,8 +176,8 @@ describe('screen counters fire on both trees', () => {
     expect(read('components/CampusMap/CampusMapView.tsx')).toContain('useMapDwell()');
   });
 
-  it('the Den menu card stays uncounted', () => {
-    expect(read('components/mobile/screens/calendar/MenuCard.tsx')).not.toContain(
+  it('the chef hat stays uncounted: only the opened menu is screen_menu', () => {
+    expect(read('components/mobile/screens/calendar/WeekMenuButton.tsx')).not.toContain(
       'useScreenSignal'
     );
   });

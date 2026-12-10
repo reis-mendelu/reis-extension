@@ -48,7 +48,6 @@ const MOBILE_ONLY = [
   'src/components/mobile/sheets/IskamBalanceRow.tsx',
   'src/components/mobile/sheets/IskamTopUpForm.tsx',
   'src/components/mobile/sheets/MenuSheet.tsx',
-  'src/components/mobile/screens/calendar/MenuCard.tsx',
   'src/components/mobile/screens/calendar/WeekMenuButton.tsx',
   'src/components/mobile/screens/profile/IskamProfileRow.tsx',
   'src/components/mobile/sheets/IskamSheet.tsx',
@@ -61,8 +60,7 @@ const ALLOWED_IMPORTERS = new Set([
   'src/components/mobile/sheets/IskamClaims.tsx',
   'src/components/mobile/sheets/IskamTopUpForm.tsx',
   'src/components/mobile/sheets/MenuSheet.tsx',
-  'src/components/mobile/screens/calendar/MenuCard.tsx',
-  // Týden's chef hat opens the same menza sheet and starts the same balance
+  // The chef hat (Den and Týden) opens the menza sheet and starts the balance
   // check from its tap (spec 2026-10-30).
   'src/components/mobile/screens/calendar/WeekMenuButton.tsx',
   // The profile's way in (Task List, 2026-11-07: few found it in Jídelníček).

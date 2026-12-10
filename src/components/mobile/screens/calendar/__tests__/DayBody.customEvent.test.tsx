@@ -5,7 +5,6 @@ import { useAppStore } from '../../../../../store/useAppStore';
 import { customEventToLesson } from '../../../../../utils/customEventLesson';
 
 vi.mock('../RecentFilesStrip', () => ({ RecentFilesStrip: () => <div /> }));
-vi.mock('../MenuCard', () => ({ MenuCard: () => <div /> }));
 
 /**
  * What a custom event's row does when it is tapped.

@@ -9,7 +9,7 @@ import { DayChip } from './DayChip';
 import { useChipLabelForm } from './useChipLabelForm';
 import { WEEK_ROW_VARS } from './weekLayout';
 import { WeekDaySlot, WeekEventHint } from './WeekDayEvents';
-import type { WeekDayEvents } from './useWeekDayEvents';
+import { useWeekDayEvents, type WeekDayEvents } from './useWeekDayEvents';
 
 export interface DayChipsProps {
   selectedIso: string;
@@ -65,11 +65,16 @@ export function DayChips({
   const todayIso = toIso(useAppStore((s) => s.now));
   const eventDays = useEventStartDays();
   const days = weekDays(selectedIso, lessonDates, todayIso, eventDays);
-  // A Týden week with events on a shown day: each chip carries its day's tag
-  // (or a holiday's word) under its name, 2px down (WeekDaySlot), and loses
-  // the slot it has otherwise. A week with none has no row of tags at all
-  // (Dominik, 10. 12.: no room spent on nothing).
-  const tight = view === 'week' && !!week?.any;
+  // Den shows the week's tags too, the same ones as Týden (Dominik, 10. 12.:
+  // "it fits over the day"), so the row says which other days have something
+  // before one is tapped. A tap there still selects the day; the strip under
+  // the row names the selected day's event.
+  const denWeek = useWeekDayEvents(days.map(toIso));
+  const shown = view === 'week' ? week : denWeek;
+  // A week with events on a shown day: each chip carries its day's tag under
+  // its name, 2px down (WeekDaySlot). A week with none has no row of tags at
+  // all (Dominik, 10. 12.: no room spent on nothing).
+  const tight = !!shown?.any;
 
   const elementRef = useRef<HTMLDivElement>(null);
   // English only: "Mon 21" is 37px on a 320pt phone and 45 on a 390, where a
@@ -178,7 +183,7 @@ export function DayChips({
               tight={tight}
               below={
                 tight ? (
-                  <WeekDaySlot iso={iso} slot={week?.chips.get(iso) ?? { kind: 'none' }} />
+                  <WeekDaySlot iso={iso} slot={shown?.chips.get(iso) ?? { kind: 'none' }} />
                 ) : undefined
               }
               labelForm={labelForm}

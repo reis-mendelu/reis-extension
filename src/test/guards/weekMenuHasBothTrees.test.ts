@@ -48,9 +48,12 @@ describe('the week view reaches the menu on both trees', () => {
     expect(read('components/mobile/screens/calendar/WeekMenuButton.tsx')).toContain('<ChefHat');
   });
 
-  // PR #618 review: the hat is Týden's way in; Den's card must stay.
-  it('Den still carries the menu card under the day', () => {
-    expect(read('components/mobile/screens/calendar/DayBody.tsx')).toContain('<MenuCard');
+  // Since #878 the hat is in Den's header too, so the card under the day
+  // showed the same menu twice (Dominik, 10 Dec 2026): the hat is the one way
+  // in, in both views.
+  it('Den has no second menu card under the day', () => {
+    expect(read('components/mobile/screens/calendar/DayBody.tsx')).not.toContain('MenuCard');
+    expect(() => read('components/mobile/screens/calendar/MenuCard.tsx')).toThrow();
   });
 
   it('the extension week keeps a chef hat per day', () => {

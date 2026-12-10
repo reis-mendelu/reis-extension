@@ -51,7 +51,7 @@ export function IskamBalanceRow() {
             {t('iskam.unavailable')}
           </button>
         ) : (
-          // Label over amount, as MenuCard stacks title over summary: on one
+          // Label over amount, as the calendar cards stack title over summary: on one
           // line, 320px cut the label to "ISIC · …" and lost which account.
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="truncate text-2sm text-base-content/70">{t('iskam.label')}</span>

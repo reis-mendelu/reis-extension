@@ -32,7 +32,7 @@ export function RecentFilesStrip() {
   if (recent.length === 0) return null;
 
   return (
-    // Same card as MenuCard: a hairline on the base-200 backdrop, because a
+    // A hairline on the base-200 backdrop, because a
     // base-100 surface alone is invisible there in the light theme.
     <div data-testid="recent-files" className="mt-3 flex-shrink-0 px-4">
       <div className="rounded-2xl border border-base-content/10 bg-base-100 pb-1">

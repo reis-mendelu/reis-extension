@@ -173,13 +173,15 @@ export function DayChip({
           data-testid="day-chip-lessons"
           className="mx-auto mt-0.5 block h-1 w-1 rounded-full bg-base-content/40"
         />
-      ) : tight ? (
+      ) : tight && !showDot ? (
         below
       ) : (
         // Keeps every chip the same height, so the row does not jitter
         // as the week changes.
         <span className="mx-auto mt-0.5 block h-1 w-1" />
       )}
+      {/* Den: the tag goes under the dot, which still says "lessons". */}
+      {tight && showDot && below}
     </button>
   );
 }

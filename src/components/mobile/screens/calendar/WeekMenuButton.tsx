@@ -50,8 +50,9 @@ export function WeekMenuButton({ days, todayIso }: { days: string[]; todayIso: s
       type="button"
       onClick={() => {
         pushSheet({ kind: 'menu', dayIso, week: days });
-        // The ISIC balance at the top of the sheet is checked from the tap, as
-        // MenuCard does in Den — without it Týden's sheet had no ISIC row.
+        // The ISIC balance at the top of the sheet is checked from the tap
+        // (CLAUDE.md: no useEffect fetching) — without it the sheet has no
+        // ISIC row.
         void useIskamStore.getState().check();
       }}
       aria-label={t('menu.title')}
