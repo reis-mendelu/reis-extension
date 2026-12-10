@@ -187,6 +187,11 @@ export const FEATURE_SIGNALS = [
   'registration_unsent',
   /** A send went out more than 2 minutes after the window of a subject waiting for it opened: reIS was closed or asleep. */
   'registration_send_late',
+  /**
+   * A subject's practice test opened in IS (2026-12-10): the extension's
+   * záznamník chip and the phone's subject sheet row. Never which test or subject.
+   */
+  'practice_test_opened',
 ] as const;
 
 /** Each label must also be in the database whitelist (featureSignalWhitelist.test.ts). */
