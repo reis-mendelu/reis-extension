@@ -79,7 +79,7 @@ second the faculty opens, while reIS is open.
 | 22 | **The credit rides with the sport.** The first sport picked in a semester that can carry the credit (any but Posilovna) adds Sport – kredit (KRED) with it, or Sport – Kredit 2 (KRED2) once KRED is done; one row "1 kr. s kreditem" with one line naming the credit subject and a "Bez kreditu" link. A Posilovna picked first leaves the credit for the next eligible sport. Other sports that semester read "0 kr."; after both credits, every sport reads "0 kr.". Posilovna never carries the credit. At most 2 credits per study, one per semester. The sport is sent before its credit, in its own POST, and the credit only once the sport is in the arch (IS requires a sport registered at the same time); this is the one exception to call 3. | Dominik 2026-12-09 ("let's go with that", mockup row 8) |
 | 23 | A sport that can carry the credit (not Posilovna) registered **without** it while one is still available (for example straight in IS) shows a warning in Registrace with "Přidat kredit": without it the student gets 0 kr. for the sport. | Dominik 2026-12-09 (mockup 8d) |
 | 24 | **Never promise a reminder or a wake-up.** Notifications can come hours late (one reached a friend 3 h late). Čekání's biggest element is the opening time card: "V tu chvíli musíš mít reIS otevřený. Na upozornění nespoléhej, může přijít pozdě." A locked phone does not count as open: "Odemčený telefon, reIS na obrazovce." And: "Když to nestihneš, otevři reIS hned potom, odešle výběr sám (nebo přidej v IS)" (decision 5, call 11). No copy says that sending first puts you at the top ("Pořadí" below). | Dominik 2026-12-10 (rule 1) |
-| 25 | **There is always a way to search for and add any subject.** "Přidat jiný předmět" on every Výběr screen, "Přidat jiný předmět · odejde hned" on the result and V pořadí screens. When reIS cannot read the plan groups, P1e: the message, Zkusit znovu, Plán v IS, the picks so far and the search. The layout never blocks a pick. | Dominik 2026-12-10 (rule 2) |
+| 25 | **There is always a way to search for and add any subject.** "Přidat jiný předmět" on every Výběr screen, "Přidat jiný předmět · odejde hned" on the result and V pořadí screens. When reIS cannot read the plan groups, P1e: the message, Zkusit znovu, Plán v IS, the picks so far and "Přidat jiný předmět". The layout never blocks a pick. **One search field only (bug 6, 2026-12-10):** it lives on the Přidat screen (Navíc), on top; every other screen has a button that opens it. | Dominik 2026-12-10 (rule 2); one search Dominik 2026-12-10 |
 | 26 | **Zaměření are only a picker.** Students sign up for subjects, not for a zaměření. A card lists only the subjects offered this semester; later semesters go on one grey line ("Další v 5. a 6. semestru: …"). A subject already in IS or passed shows "✓ už v IS" / "✓ splněno" and counts toward the card. *Changed by the truthful-registrace PR (2026-12-10):* a tap on a card **only selects it**; it adds nothing and deselecting removes nothing. Subjects are added with their own Přidat, or with "Přidat zbývající N" on a chosen card. A subject already in IS stays unless removed explicitly (decision 8). No Změnit. reIS counts no zaměření. | Dominik 2026-12-10 (rule 3); a tap never adds, Dominik 2026-12-10 |
 | 27 | ~~Unticking one subject of a zaměření: the card says "neúplné" and the count drops.~~ *Dropped 2026-12-10 (truthful registrace):* reIS no longer counts zaměření, so there is no "neúplné". What is missing is IS's own "chybí N" for the group (decision 31). | Dominik 2026-12-10 (rule 4); dropped with decision 31 |
 | 28 | **Hotovo while a requirement is missing warns but does not block.** | Dominik 2026-12-10 (rule 5) |
@@ -339,7 +339,8 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
 32. **A zaměření card's line** is "N předměty v tomto semestru · X kr." for every card; a
     passed subject says "splněno" on its row (the mockup's per-card sentence, "Ekonomii máš
     splněnou · přidáme jen Právo IS", is left out: one pattern reads faster).
-33. **P1e** keeps the search on the screen itself ("Přidat předmět: název nebo kód") and lists
+33. **P1e** has the "Přidat jiný předmět" button, like every Výběr screen (*since bug 6: no field of
+    its own*), and lists
     "Tvůj výběr": a waiting pick has its ×, a subject in IS its × through the removal confirm,
     a compulsory one none. The bar says how many go out and when.
 34. **Group screens** keep their subjects' Přidat/Odebrat and "Přidat zbývající N"; their
@@ -396,6 +397,9 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
 50. **A refused subject's group is described only from IS's number:** "Bez něj ti chybí: …"
     when IS says the group still lacks it, "Nepovinný, nic ti kvůli němu nechybí" only when
     IS says the group is met, otherwise nothing.
+51. **A pick belongs to its period** (IS's "LS 2026/2027" of its faculty's window): a read
+    whose windows list none of that period drops it, so a pick left over from one semester is
+    never sent in the next. Picks saved before this carry no period and stay.
 
 ## Left to the builder
 

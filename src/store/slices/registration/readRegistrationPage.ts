@@ -32,8 +32,15 @@ export function makeReadPage(
       const offset = res.serverDate !== null ? res.serverDate + 500 - res.midpoint : 0;
       const prev = get().registration;
       const keep = prev.studium === studium ? (prev.page?.predaneObdobi ?? '') : '';
-      // Picks belong to the study they were made in: never send them in another.
-      const picks = prev.picks.filter((p) => !p.studium || p.studium === studium);
+      // Picks belong to the study and the period they were made in: never send
+      // them in another. A pick goes only once no window IS lists is of its period;
+      // with no window listed yet, all stay.
+      const periods = new Set(res.value.windows.map((w) => w.period));
+      const picks = prev.picks.filter(
+        (p) =>
+          (!p.studium || p.studium === studium) &&
+          (!p.period || periods.size === 0 || periods.has(p.period))
+      );
       patch({
         page: { ...res.value, predaneObdobi: res.value.predaneObdobi || keep },
         fetchedAt: Date.now(),
