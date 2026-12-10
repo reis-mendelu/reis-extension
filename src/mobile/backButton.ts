@@ -10,6 +10,9 @@ export interface BackPressState {
    */
   tab?: MobileTab;
   goToCalendar?(): void;
+  /** On the map: one step back through its events (`mapEventsBack`). True
+   *  when it stepped, false when the map had nothing open. */
+  mapBack?(): boolean;
   /** The critical-update pop-up (components/mobile/CriticalUpdateDialog) sits
    *  above every sheet and tab, outside the stack, so back closes it first. */
   criticalPopupOpen?: boolean;
@@ -23,7 +26,7 @@ export type BackPressResult = 'popped' | 'exit';
  * The stack genuinely nests (Student → person, Subjects → drawer → confirm), so
  * one press pops exactly one level.
  *
- * Innermost surface first: sheet → tab → exit. Calendar is the start
+ * Innermost surface first: sheet → the map's event card or Akce panel → tab → exit. Calendar is the start
  * destination, which is how Android expects a bottom nav to behave — back from
  * Zkoušky/Předměty/Mapa/Student returns there, and only calendar quits.
  *
@@ -35,6 +38,7 @@ export function handleBackPress({
   popSheet,
   tab,
   goToCalendar,
+  mapBack,
   criticalPopupOpen,
   closeCriticalPopup,
 }: BackPressState): BackPressResult {
@@ -49,6 +53,9 @@ export function handleBackPress({
     popSheet();
     return 'popped';
   }
+  // An event open on the map closes before the map does. Without this, back
+  // from an event card left the map for Kalendář (map walkthrough).
+  if (tab === 'map' && mapBack?.()) return 'popped';
   if (tab && tab !== 'calendar' && goToCalendar) {
     goToCalendar();
     return 'popped';

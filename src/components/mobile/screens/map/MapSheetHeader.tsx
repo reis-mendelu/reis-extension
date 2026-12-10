@@ -37,7 +37,7 @@ export function MapSheetHeader({
   const title = (
     <span className="font-display text-lg font-bold tracking-tight text-base-content">
       {/* "Mapa", where Back leads: the events are a page of their own on a
-          phone now (MapEventsScreen), so the sheet's list is gone and Back from
+          phone now (MapEventCard, MapEventsPanel), so the sheet's list is gone and Back from
           a card returns to the bare map. */}
       {heading ?? t('map.title')}
     </span>

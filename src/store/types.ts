@@ -623,9 +623,12 @@ export interface MobileUiSlice {
   /** Whether the tablet rail is showing. A rail has exactly two states — the
    *  sheet's three detents are a phone answer to a phone problem. */
   mapRailOpen: boolean;
-  /** Phone only: the full-screen events overview over the map (RE-002). The
-   *  phone has no events sheet; an event selected anywhere also shows here. */
+  /** Phone only: the Akce panel over the map (the list, and an event opened
+   *  from it). An event picked anywhere else shows as a card instead. */
   mapEventsOpen: boolean;
+  /** Phone only: the event card was tapped open into the panel, so Back
+   *  returns to the card, not to the list. */
+  mapEventExpanded: boolean;
   /** Dev-only forced phone/desktop branch. null = defer to viewport. */
   devPhoneOverride: boolean | null;
   /**
@@ -671,6 +674,10 @@ export interface MobileUiSlice {
   setMapRailWidth: (px: number) => void;
   setMapRailOpen: (open: boolean) => void;
   setMapEventsOpen: (open: boolean) => void;
+  setMapEventExpanded: (expanded: boolean) => void;
+  /** One step back through the map's events (detail → list or card, list →
+   *  map, card → map). False when there was nothing to step back from. */
+  mapEventsBack: () => boolean;
   setDevPhoneOverride: (value: boolean | null) => void;
 }
 

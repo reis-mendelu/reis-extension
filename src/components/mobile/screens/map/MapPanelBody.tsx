@@ -1,4 +1,5 @@
 import { EventDetailCard } from '../../../CampusMap/EventDetailCard';
+import { EventStepper } from '../../../CampusMap/EventStepper';
 import { SocietyPinCard } from '../../../CampusMap/SocietyPinCard';
 import { SportPlaceCard } from '../../../CampusMap/SportPlaceCard';
 import { MapEventsSection } from '../../../CampusMap/MapEventsSection';
@@ -19,7 +20,7 @@ export interface MapPanelBodyProps {
   /** The rail frames its own content, so the card inside it renders flush. */
   flush?: boolean;
   /** The events list under nothing selected. The rail only: the phone shows
-   *  its events on a page of their own (MapEventsScreen). */
+   *  its events in a panel of their own (MapEventsPanel). */
   events?: boolean;
 }
 
@@ -51,6 +52,8 @@ export function MapPanelBody({
     return (
       <div className={flush ? 'px-5' : 'px-4'}>
         <EventDetailCard event={selectedEvent} flush={flush} />
+        {/* The next event without the list (map walkthrough). */}
+        <EventStepper className="mt-2" />
       </div>
     );
   }

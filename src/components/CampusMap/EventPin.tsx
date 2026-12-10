@@ -3,6 +3,11 @@ import { parseEventDate } from './eventHelpers';
 import { CATEGORY_COLOR } from '../../data/eventCategories';
 import { eventEmojiSrc } from '../../data/eventEmoji';
 
+/** The chosen pin's face, and how far its tip reaches below the face's centre
+ *  (half the diagonal of the rotated square that makes the tip). */
+const PIN_SELECTED_PX = 42;
+const PIN_TIP_PX = Math.round((PIN_SELECTED_PX / 2) * Math.SQRT2);
+
 interface EventPinProps {
   group: VenueGroup;
   x: number; // centre screen x (container px) = exact coordinate
@@ -13,6 +18,8 @@ interface EventPinProps {
   floorLevel?: number | null;
   /** "3. floor", worded for the title and bubble: the badge alone is just a numeral. */
   floorLabel?: string;
+  /** Another event is open: this pin steps back so the chosen one leads. */
+  dimmed?: boolean;
   locale: string;
   onSelect: (id: string) => void;
 }
@@ -21,7 +28,8 @@ interface EventPinProps {
 // and a soft lift shadow, carrying ONE real full-colour emoji (a bundled Twemoji
 // SVG). The colour comes from the emoji itself, not a tint or coloured disc — and
 // there is NO society ring/outline (society shows in the side list + hover bubble
-// instead). No tail; the circle centres on the venue. No badges or always-on
+// instead). No tail at rest; the circle centres on the venue (a chosen one
+// becomes a pin with a tip, below). No badges or always-on
 // label; the count/title only surface on hover. (x, y) is a Leaflet LAYER point:
 // the button centres there, and `leaflet-zoom-animated` lets that transform
 // transition with the basemap during a zoom.
@@ -33,6 +41,7 @@ export function EventPin({
   otherFloor = false,
   floorLevel = null,
   floorLabel,
+  dimmed = false,
   locale,
   onSelect,
 }: EventPinProps) {
@@ -49,28 +58,69 @@ export function EventPin({
     <button
       type="button"
       className="group pointer-events-auto absolute left-0 top-0 flex items-center justify-center leaflet-zoom-animated"
-      style={{ transform: `translate(${x}px, ${y}px) translate(-50%, -50%)` }}
+      // Chosen, the face lifts by the tip's length so the tip, not the face's
+      // centre, stands on the coordinate; and it draws above its neighbours.
+      style={{
+        transform: `translate(${x}px, ${y}px) translate(-50%, -50%)${
+          selected ? ` translateY(-${PIN_TIP_PX}px)` : ''
+        }`,
+        zIndex: selected ? 1 : undefined,
+      }}
       title={floorLabel ? `${lead.title} · ${floorLabel}` : lead.title}
       aria-label={floorLabel ? `${lead.title} · ${floorLabel}` : undefined}
       data-other-floor={otherFloor ? 'true' : undefined}
       onClick={() => onSelect(lead.id)}
     >
-      {/* White circle, lean border + lift shadow, real colour emoji inside. */}
+      {/* White circle, lean border + lift shadow, real colour emoji inside.
+          Chosen, it becomes a bigger map pin whose tip stands on the venue
+          (option A, Dominik, 10 December 2026): a coloured ring round the
+          circle read as an add-on, not as the place. The shape is a rotated
+          layer of its own so the emoji and the hover bubble stay upright. */}
       <span
-        className="relative flex items-center justify-center rounded-full bg-white transition-transform group-hover:scale-110"
+        className={`relative flex items-center justify-center ${
+          selected ? '' : 'rounded-full bg-white transition-transform group-hover:scale-110'
+        }`}
         style={{
-          width: 30,
-          height: 30,
+          width: selected ? PIN_SELECTED_PX : 30,
+          height: selected ? PIN_SELECTED_PX : 30,
           // A pin for a room on another floor is the same event, held back: it is
           // not where the plan under it says it is, and the badge says which floor.
-          opacity: otherFloor ? 0.55 : 1,
-          border: '1px solid rgba(0,0,0,0.12)',
-          boxShadow: selected
-            ? `0 0 0 2px ${color}, 0 1px 5px rgba(0,0,0,.3)`
-            : '0 1px 4px rgba(0,0,0,.28)',
+          // Another event's pin steps back too while one is open (`dimmed`).
+          opacity: (otherFloor ? 0.55 : 1) * (dimmed ? 0.6 : 1),
+          ...(selected
+            ? {}
+            : { border: '1px solid rgba(0,0,0,0.12)', boxShadow: '0 1px 4px rgba(0,0,0,.28)' }),
         }}
       >
-        <img src={emojiSrc} alt="" width={18} height={18} draggable={false} />
+        {selected && (
+          <>
+            <span
+              aria-hidden="true"
+              data-testid="event-pin-marker"
+              className="absolute inset-0 bg-white"
+              style={{
+                borderRadius: '50% 50% 50% 0',
+                transform: 'rotate(-45deg)',
+                border: '1px solid rgba(0,0,0,0.08)',
+                boxShadow: '-2px 6px 12px rgba(0,0,0,.28)',
+              }}
+            />
+            {/* Its shadow on the ground, under the tip. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 h-[5px] w-[14px] -translate-x-1/2 rounded-full bg-black/25 blur-[1px]"
+              style={{ top: PIN_SELECTED_PX / 2 + PIN_TIP_PX - 2 }}
+            />
+          </>
+        )}
+        <img
+          src={emojiSrc}
+          alt=""
+          width={selected ? 24 : 18}
+          height={selected ? 24 : 18}
+          draggable={false}
+          className="relative"
+        />
         {otherFloor && (
           <span
             aria-hidden="true"

@@ -2,6 +2,18 @@ import type L from 'leaflet';
 import { sheetClearancePanPx } from '../../utils/mapSheetClearance';
 
 /**
+ * Whatever covers the bottom of the phone's map: the sheet, or the event card
+ * and the Akce panel (`data-map-cover`). The highest one if several are up.
+ */
+function mapCover(): Element | null {
+  const covers = [...document.querySelectorAll('[data-testid="map-sheet"], [data-map-cover]')];
+  if (covers.length < 2) return covers[0] ?? null;
+  return covers.reduce((a, b) =>
+    b.getBoundingClientRect().top < a.getBoundingClientRect().top ? b : a
+  );
+}
+
+/**
  * On a phone, move a just-focused pin out from behind the map sheet.
  *
  * The phone's `railOffsetPx`: Leaflet centres on its whole container, and the
@@ -27,7 +39,16 @@ import { sheetClearancePanPx } from '../../utils/mapSheetClearance';
 export function panPinClearOfSheet(
   map: L.Map,
   pin: L.LatLngExpression,
-  { afterMs = 0, onlyIfCovered = false }: { afterMs?: number; onlyIfCovered?: boolean } = {}
+  {
+    afterMs = 0,
+    onlyIfCovered = false,
+    stillWanted = () => true,
+  }: {
+    afterMs?: number;
+    onlyIfCovered?: boolean;
+    /** Asked when the pan runs: false (another pin was tapped meanwhile) skips it. */
+    stillWanted?: () => boolean;
+  } = {}
 ): void {
   // Two frames is long enough for the map to be torn down under us — switching
   // to the map tab mounts it, and a remount replaces the instance — and a
@@ -40,8 +61,8 @@ export function panPinClearOfSheet(
   map.once('unload', onUnload);
   const run = () => {
     map.off('unload', onUnload);
-    if (removed) return;
-    const sheet = document.querySelector('[data-testid="map-sheet"]');
+    if (removed || !stillWanted()) return;
+    const sheet = mapCover();
     if (!sheet) return;
     const container = map.getContainer();
     const origin = container.getBoundingClientRect().top;
@@ -80,7 +101,7 @@ export function fitAboveSheet(
   setTimeout(() => {
     map.off('unload', onUnload);
     if (removed || !stillWanted()) return;
-    const sheet = document.querySelector('[data-testid="map-sheet"]');
+    const sheet = mapCover();
     const container = map.getContainer();
     const origin = container.getBoundingClientRect().top;
     const search = container.parentElement?.querySelector('label');

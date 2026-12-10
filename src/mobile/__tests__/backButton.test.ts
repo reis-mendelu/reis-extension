@@ -111,4 +111,28 @@ describe('handleBackPress', () => {
     const popSheet = vi.fn();
     expect(handleBackPress({ sheetCount: 0, popSheet })).toBe('exit');
   });
+
+  // Map walkthrough, 9 December 2026: back from an event card left the map
+  // for Kalendář. The map's own layers unwind first.
+  it('steps back through the map before leaving it', () => {
+    const goToCalendar = vi.fn();
+    const mapBack = vi.fn(() => true);
+    expect(
+      handleBackPress({ sheetCount: 0, popSheet: vi.fn(), tab: 'map', goToCalendar, mapBack })
+    ).toBe('popped');
+    expect(mapBack).toHaveBeenCalledOnce();
+    expect(goToCalendar).not.toHaveBeenCalled();
+  });
+
+  it('leaves the map for Kalendář once nothing is open on it', () => {
+    const goToCalendar = vi.fn();
+    handleBackPress({
+      sheetCount: 0,
+      popSheet: vi.fn(),
+      tab: 'map',
+      goToCalendar,
+      mapBack: () => false,
+    });
+    expect(goToCalendar).toHaveBeenCalledOnce();
+  });
 });

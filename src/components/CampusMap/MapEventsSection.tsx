@@ -67,7 +67,7 @@ export function MapEventsSection({ fill = false }: { fill?: boolean } = {}) {
   const nextHref = next ? directOf(next)?.href : undefined;
 
   return (
-    // `fill`: the phone's full-screen page (MapEventsScreen) scrolls itself.
+    // `fill`: the phone's Akce panel (MapEventsPanel) scrolls it.
     <div className={`flex flex-col ${fill ? '' : 'max-h-[60vh]'}`}>
       <div className="overflow-y-auto">
         {!next ? (

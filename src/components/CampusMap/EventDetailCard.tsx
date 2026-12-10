@@ -28,10 +28,14 @@ import type { MapEvent } from '../../types/events';
 export function EventDetailCard({
   event,
   flush = false,
+  compact = false,
   onShowMap,
 }: {
   event: MapEvent;
   flush?: boolean;
+  /** The phone's card over the map: no poster and two lines of the society's
+   *  words, so the map stays in view. Tapping it opens the whole event. */
+  compact?: boolean;
   /** Off the map (the calendar's day list): bring the map up for a campus venue. */
   onShowMap?: () => void;
 }) {
@@ -50,7 +54,13 @@ export function EventDetailCard({
   return (
     <div className={flush ? '' : 'overflow-hidden rounded-lg border border-base-300 bg-base-100'}>
       {/* The society's poster leads the card when it has one (RE-007, m7). */}
-      <EventPoster event={event} alt={t('map.posterAlt', { title: event.title })} inPanel={flush} />
+      {!compact && (
+        <EventPoster
+          event={event}
+          alt={t('map.posterAlt', { title: event.title })}
+          inPanel={flush}
+        />
+      )}
       <div className="space-y-3 p-3">
         {/* identity: avatar + title + host, and the ⋯ whose menu wraps below */}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -72,7 +82,11 @@ export function EventDetailCard({
         {/* The society's own words, when it wrote any. pre-line keeps the
             line breaks it typed without letting them widen the card. */}
         {event.description && (
-          <p className="whitespace-pre-line break-words text-sm text-base-content/80">
+          <p
+            className={`whitespace-pre-line break-words text-sm text-base-content/80 ${
+              compact ? 'line-clamp-2' : ''
+            }`}
+          >
             {event.description}
           </p>
         )}
