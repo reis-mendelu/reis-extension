@@ -84,6 +84,8 @@ describe('school profiles in the build', () => {
     'components/SearchBar/useSearch.ts': ['facultySearchScope'],
     'components/SubjectFileDrawer/useSubjectFileDrawerState.ts': ['successRates', 'successRates'],
     'components/Feedback/reportPrefill.ts': ['reports'],
+    // A subject's practice tests, on both trees (ZaznamnikLine, PracticeTestRows).
+    'components/SubjectsPanel/practiceTests.ts': ['practiceTests'],
   };
 
   it.each(Object.entries(GATES))('%s gates each MENDELU-only part', (file, features) => {

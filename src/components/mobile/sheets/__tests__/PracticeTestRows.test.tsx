@@ -11,7 +11,8 @@ vi.mock('../../../../api/featureUsage', async (orig) => ({
 
 import { PracticeTestRows } from '../PracticeTestRows';
 
-const URL = 'https://is.mendelu.cz/auth/elis/student/seznam_osnov.pl?studium=1;obdobi=2;osnova=3;lang=cz';
+const URL =
+  'https://is.mendelu.cz/auth/elis/student/seznam_osnov.pl?studium=1;obdobi=2;osnova=3;lang=cz';
 const test = (over: Partial<CvicnyTest> = {}): CvicnyTest => ({
   courseId: '164062',
   courseNameCs: 'Odborná terminologie v AJ: IS/ICT',
