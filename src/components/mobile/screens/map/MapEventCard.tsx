@@ -6,8 +6,10 @@ import { useEventSteps } from '../../../CampusMap/useEventSteps';
 import { EVENT_SWIPE_SETTLE_MS, useEventSwipe } from './useEventSwipe';
 import type { MapEvent } from '../../../../types/events';
 
-/** The width of one place in the strip: a card is 48px narrower than the
- *  screen and 10px from the next, so the next one's edge shows. */
+/** One place in the strip, as a share of the track: a card is 48px narrower
+ *  than the track and 10px from the next, so 38px of the next one shows. The
+ *  track carries no padding of its own, so 100% here and the cards' 100% are
+ *  the same width. */
 const PLACE = '(100% - 38px)';
 
 /**
@@ -31,7 +33,12 @@ export function MapEventCard() {
   const setExpanded = useAppStore((s) => s.setMapEventExpanded);
   const { index, total, neighbour, go } = useEventSteps();
   const stripRef = useRef<HTMLDivElement>(null);
-  const { dx, slid, settling, handlers } = useEventSwipe(stripRef, (step) => !!neighbour(step), go);
+  const { dx, slid, settling, handlers } = useEventSwipe(
+    stripRef,
+    event && !inPanel ? event.id : null,
+    (step) => !!neighbour(step),
+    go
+  );
   if (!event || inPanel) return null;
   const moving = dx !== 0 || slid !== 0;
 
@@ -67,10 +74,10 @@ export function MapEventCard() {
       <div
         ref={stripRef}
         {...handlers}
-        className="pointer-events-auto touch-pan-y overflow-hidden py-3"
+        className="pointer-events-auto touch-pan-y overflow-hidden py-3 pl-4"
       >
         <div
-          className="flex gap-[10px] pl-4"
+          className="flex gap-[10px]"
           style={{
             transform: moving ? `translateX(calc(${-(1 + slid)} * ${PLACE} + ${dx}px))` : undefined,
             transition: settling ? `transform ${EVENT_SWIPE_SETTLE_MS}ms ease-out` : 'none',
@@ -85,7 +92,7 @@ export function MapEventCard() {
                 // whole card is drawn only while a finger is moving the strip.
                 <div
                   aria-hidden="true"
-                  className="w-[22px] flex-none rounded-l-2xl border border-r-0 border-base-300 bg-base-100 shadow-drawer"
+                  className="w-[38px] flex-none rounded-l-2xl border border-r-0 border-base-300 bg-base-100 shadow-drawer"
                 />
               )}
         </div>

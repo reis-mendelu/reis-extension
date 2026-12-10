@@ -52,6 +52,10 @@ export function MapEventsPanel() {
   }, [selection]);
 
   const panelRef = useRef<HTMLDivElement>(null);
+  // The drag is the header's: the pointer is captured there, so its own
+  // handlers see the move and the release (captured on the panel, they went
+  // to an element with no handlers and the drag never ended).
+  const headerRef = useRef<HTMLDivElement>(null);
   const setOffset = (px: number | null) => {
     const panel = panelRef.current;
     if (!panel) return;
@@ -59,7 +63,7 @@ export function MapEventsPanel() {
     else panel.style.transform = `translateY(${px}px)`;
   };
   const { handlers: dragHandlers } = useSheetDrag({
-    panelRef,
+    panelRef: headerRef,
     absorbs: (dy) => dy > 0,
     onMove: (dy) => setOffset(dy),
     onEnd: (dy, velocity) => {
@@ -70,13 +74,18 @@ export function MapEventsPanel() {
   });
 
   const detailRef = useRef<HTMLDivElement>(null);
-  const swipe = useEventSwipe(detailRef, (step) => !!neighbour(step), go);
+  const showingDetail = !!event && (listOpen || expanded);
+  const swipe = useEventSwipe(
+    detailRef,
+    showingDetail ? event.id : null,
+    (step) => !!neighbour(step),
+    go
+  );
 
   // The list keeps its place while an event is open over it: Back returns to
   // the row the student came from, not to the top (map walkthrough).
   const listRef = useRef<HTMLDivElement>(null);
   const listScroll = useRef(0);
-  const showingDetail = !!event && (listOpen || expanded);
   useLayoutEffect(() => {
     if (!showingDetail && listRef.current) listRef.current.scrollTop = listScroll.current;
   }, [showingDetail]);
@@ -103,7 +112,7 @@ export function MapEventsPanel() {
           showingDetail ? 'top-[38%]' : 'top-[24%]'
         }`}
       >
-        <div {...dragHandlers} className="flex-shrink-0 touch-none">
+        <div ref={headerRef} {...dragHandlers} className="flex-shrink-0 touch-none">
           <span className="mx-auto mb-1 mt-2 block h-1 w-9 rounded-full bg-base-300" />
           <div className="flex items-center gap-2 px-4 pb-2 pt-1">
             {showingDetail ? (

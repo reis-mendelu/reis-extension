@@ -39,7 +39,16 @@ function mapCover(): Element | null {
 export function panPinClearOfSheet(
   map: L.Map,
   pin: L.LatLngExpression,
-  { afterMs = 0, onlyIfCovered = false }: { afterMs?: number; onlyIfCovered?: boolean } = {}
+  {
+    afterMs = 0,
+    onlyIfCovered = false,
+    stillWanted = () => true,
+  }: {
+    afterMs?: number;
+    onlyIfCovered?: boolean;
+    /** Asked when the pan runs: false (another pin was tapped meanwhile) skips it. */
+    stillWanted?: () => boolean;
+  } = {}
 ): void {
   // Two frames is long enough for the map to be torn down under us — switching
   // to the map tab mounts it, and a remount replaces the instance — and a
@@ -52,7 +61,7 @@ export function panPinClearOfSheet(
   map.once('unload', onUnload);
   const run = () => {
     map.off('unload', onUnload);
-    if (removed) return;
+    if (removed || !stillWanted()) return;
     const sheet = mapCover();
     if (!sheet) return;
     const container = map.getContainer();

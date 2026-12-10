@@ -97,6 +97,15 @@ describe('the Akce button over the phone map', () => {
     expect(screen.queryByTestId('map-events-panel')).not.toBeInTheDocument();
   });
 
+  // Review on #874: with a card open, the button opened that event instead.
+  it('opens the list even with an event card open', () => {
+    renderMap();
+    act(() => useAppStore.getState().focusEventById('evt-city', {}));
+    fireEvent.click(screen.getByTestId('map-events-button'));
+    expect(screen.getByRole('heading', { name: 'Akce' })).toBeInTheDocument();
+    expect(selectedId()).toBeNull();
+  });
+
   it('closes on a tap on the map above it', () => {
     renderMap();
     fireEvent.click(screen.getByTestId('map-events-button'));

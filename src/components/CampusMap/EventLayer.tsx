@@ -103,6 +103,11 @@ export function EventLayer() {
       panPinClearOfSheet(map, map.layerPointToLatLng([x, y]), {
         afterMs: 340,
         onlyIfCovered: true,
+        // A second pin tapped within the delay: this pan is for the first.
+        stillWanted: () => {
+          const sel = useAppStore.getState().mapSelection;
+          return sel?.kind === 'event' && sel.event.id === id;
+        },
       });
   };
   const draftSociety = useSociety(assocId);

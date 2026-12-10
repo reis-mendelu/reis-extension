@@ -10,14 +10,16 @@ import type { MapEvent, Society } from '../../types/events';
 /**
  * The events one can step through from an open event, in the list's order
  * (soonest first). A row whose tap goes straight to a link opens no card
- * (eventDirectLink), so it is not a step either.
+ * (eventDirectLink), so it is not a step either, unless it is the one open:
+ * a venue's card opens such an event too, and it must still find its place.
  */
 export function steppableEvents(
   events: MapEvent[],
-  societies: Record<string, Society>
+  societies: Record<string, Society>,
+  openId: string | null = null
 ): MapEvent[] {
   return sortByDate(events).filter(
-    (e) => !eventDirectLink(e, resolveSociety(societies, e.societyId))
+    (e) => e.id === openId || !eventDirectLink(e, resolveSociety(societies, e.societyId))
   );
 }
 
@@ -37,7 +39,10 @@ export function useEventSteps() {
     s.mapSelection?.kind === 'event' ? s.mapSelection.event.id : null
   );
   const focusEvent = useAppStore((s) => s.focusEventById);
-  const order = useMemo(() => steppableEvents(events, societies), [events, societies]);
+  const order = useMemo(
+    () => steppableEvents(events, societies, selectedId),
+    [events, societies, selectedId]
+  );
   const index = selectedId === null ? -1 : order.findIndex((e) => e.id === selectedId);
 
   const neighbour = (step: -1 | 1): MapEvent | null =>

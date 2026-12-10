@@ -11,13 +11,20 @@ import { weekSections } from '../../../CampusMap/eventHelpers';
 export function MapEventsButton() {
   const { t } = useTranslation();
   const events = useMapEvents();
-  const open = useAppStore((s) => s.setMapEventsOpen);
+  // The list, always: an event card left open would otherwise open the panel
+  // on that event, and the list was one Back away.
+  const open = () => {
+    const s = useAppStore.getState();
+    if (s.mapSelection?.kind === 'event') s.clearMapSelection();
+    s.setMapEventExpanded(false);
+    s.setMapEventsOpen(true);
+  };
   const count = weekSections(events).find((s) => s.key === 'thisWeek')?.events.length ?? 0;
   return (
     <button
       type="button"
       data-testid="map-events-button"
-      onClick={() => open(true)}
+      onClick={open}
       aria-label={t('mobile.map.eventsOpen', { count })}
       className="absolute right-4 top-[calc(5rem_+_var(--safe-top,0px))] z-[1000] flex h-11 items-center gap-2 rounded-2xl border border-base-content/10 bg-base-100 pl-2.5 pr-3.5 text-[14px] font-bold text-base-content shadow-drawer"
     >

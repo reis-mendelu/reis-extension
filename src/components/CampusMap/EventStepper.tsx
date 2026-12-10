@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useEventSteps } from './useEventSteps';
@@ -11,14 +12,31 @@ import { useEventSteps } from './useEventSteps';
 export function EventStepper({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
   const { index, total, neighbour, go } = useEventSteps();
+  const rowRef = useRef<HTMLDivElement>(null);
   if (index < 0 || total < 2) return null;
+  // The next event starts at its top: the rail and the extension's panel keep
+  // their scroll across events, and these buttons sit at the foot of a long one.
+  const step = (to: -1 | 1) => {
+    let p = rowRef.current?.parentElement ?? null;
+    for (; p; p = p.parentElement) {
+      if (p.scrollTop > 0) {
+        p.scrollTop = 0;
+        break;
+      }
+    }
+    go(to);
+  };
   const prev = neighbour(-1);
   const next = neighbour(1);
   return (
-    <div data-testid="event-stepper" className={`flex items-center justify-between ${className}`}>
+    <div
+      ref={rowRef}
+      data-testid="event-stepper"
+      className={`flex items-center justify-between ${className}`}
+    >
       <button
         type="button"
-        onClick={() => go(-1)}
+        onClick={() => step(-1)}
         disabled={!prev}
         aria-label={prev ? t('map.eventPrevNamed', { title: prev.title }) : t('map.eventPrev')}
         className="btn btn-ghost btn-sm min-h-11 gap-0.5 px-2 font-medium text-base-content/70"
@@ -31,7 +49,7 @@ export function EventStepper({ className = '' }: { className?: string }) {
       </span>
       <button
         type="button"
-        onClick={() => go(1)}
+        onClick={() => step(1)}
         disabled={!next}
         aria-label={next ? t('map.eventNextNamed', { title: next.title }) : t('map.eventNext')}
         className="btn btn-ghost btn-sm min-h-11 gap-0.5 px-2 font-medium text-base-content/70"

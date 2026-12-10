@@ -1,4 +1,4 @@
-import { useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { useSwipeSteps } from '../../primitives/useSwipeSteps';
 
 /** How long a swiped card takes to slide into place before the next one takes over. */
@@ -15,6 +15,8 @@ export const EVENT_SWIPE_SETTLE_MS = 200;
  */
 export function useEventSwipe(
   elementRef: RefObject<HTMLElement | null>,
+  /** The open event (null when none, or when this surface is not showing it). */
+  openId: string | null,
   canStep: (step: -1 | 1) => boolean,
   go: (step: -1 | 1) => void
 ) {
@@ -22,6 +24,19 @@ export function useEventSwipe(
   const [slid, setSlid] = useState<-1 | 0 | 1>(0);
   const [settling, setSettling] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // A slide still settling when the event changes some other way (Back, a
+  // pin, the panel closing) is called off: stepping from an event that is no
+  // longer open would reopen its neighbour.
+  useEffect(() => {
+    return () => {
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = null;
+      setSlid(0);
+      setDx(0);
+      setSettling(false);
+    };
+  }, [openId]);
 
   const rest = () => {
     setSettling(true);
@@ -40,6 +55,7 @@ export function useEventSwipe(
       setSlid(step);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => {
+        timer.current = null;
         // Swapped without animation: the neighbour is already where the open
         // card now stands.
         setSettling(false);
