@@ -18,7 +18,7 @@ export function parseBlockReasonPage(doc: Document): string[] | null {
   const labels = doc.querySelectorAll('td b');
   for (let i = 0; i < labels.length; i++) {
     const label = labels[i];
-    const text = (label?.textContent ?? '').replace(/ /g, ' ').trim();
+    const text = (label?.textContent ?? '').replace(/\u00a0/g, ' ').trim();
     if (text !== 'Důvod:' && text !== 'Reason:') continue;
 
     const table = label?.closest('table');

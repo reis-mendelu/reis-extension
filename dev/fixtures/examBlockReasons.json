@@ -35,9 +35,7 @@
                 "raw": "14/14"
               },
               "full": true,
-              "attemptTypes": [
-                "regular"
-              ]
+              "attemptTypes": ["regular"]
             }
           ]
         }
@@ -71,9 +69,7 @@
                 "raw": "0/73"
               },
               "full": false,
-              "attemptTypes": [
-                "regular"
-              ],
+              "attemptTypes": ["regular"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 27,
@@ -95,9 +91,7 @@
                 "raw": "0/75"
               },
               "full": false,
-              "attemptTypes": [
-                "regular"
-              ],
+              "attemptTypes": ["regular"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 27,
@@ -119,9 +113,7 @@
                 "raw": "0/75"
               },
               "full": false,
-              "attemptTypes": [
-                "regular"
-              ],
+              "attemptTypes": ["regular"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 34,
@@ -143,10 +135,7 @@
                 "raw": "0/75"
               },
               "full": false,
-              "attemptTypes": [
-                "regular",
-                "retake1"
-              ],
+              "attemptTypes": ["regular", "retake1"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 34,
@@ -168,9 +157,7 @@
                 "raw": "0/75"
               },
               "full": false,
-              "attemptTypes": [
-                "regular"
-              ],
+              "attemptTypes": ["regular"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 41,
@@ -192,9 +179,7 @@
                 "raw": "0/75"
               },
               "full": false,
-              "attemptTypes": [
-                "regular"
-              ],
+              "attemptTypes": ["regular"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 41,
@@ -236,9 +221,7 @@
                 "raw": "10/40"
               },
               "full": false,
-              "attemptTypes": [
-                "regular"
-              ],
+              "attemptTypes": ["regular"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 20,
@@ -260,9 +243,7 @@
                 "raw": "12/40"
               },
               "full": false,
-              "attemptTypes": [
-                "retake1"
-              ],
+              "attemptTypes": ["retake1"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 22,
@@ -285,9 +266,7 @@
                 "raw": "40/40"
               },
               "full": true,
-              "attemptTypes": [
-                "regular"
-              ],
+              "attemptTypes": ["regular"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 29,
@@ -330,9 +309,7 @@
                 "raw": "5/30"
               },
               "full": false,
-              "attemptTypes": [
-                "regular"
-              ],
+              "attemptTypes": ["regular"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 24,
@@ -350,16 +327,12 @@
                 "raw": "8/30"
               },
               "full": false,
-              "attemptTypes": [
-                "regular"
-              ],
+              "attemptTypes": ["regular"],
               "canRegisterNow": false,
               "regStartDayOffset": -10,
               "regEndDayOffset": 25,
               "blockReasonUrl": "https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=fx-os-2;zobraz_duvod=1;lang=cz",
-              "blockReasons": [
-                "Termín je vyhrazen pro studenty jiného oboru."
-              ],
+              "blockReasons": ["Termín je vyhrazen pro studenty jiného oboru."],
               "blockReasonsAt": 1765360000000
             }
           ]

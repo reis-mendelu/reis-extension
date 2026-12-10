@@ -114,7 +114,10 @@ describe('sections — "Nelze se přihlásit" and the one shared sentence', () =
   });
 
   it('one bookable term keeps the section open', () => {
-    const s = section([term({ id: 'a', blockReasons: [NO_CREDIT] }), term({ id: 'b', canRegisterNow: true })]);
+    const s = section([
+      term({ id: 'a', blockReasons: [NO_CREDIT] }),
+      term({ id: 'b', canRegisterNow: true }),
+    ]);
     expect(isSectionBlocked(s, NOW)).toBe(false);
   });
 

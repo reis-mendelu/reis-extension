@@ -368,12 +368,7 @@ export async function syncAllData() {
     // write the old study's data into the cleared cache.
     const enrichedExams =
       exams.status === 'fulfilled' && exams.value.length > 0
-        ? await enrichExams(
-            exams.value,
-            cachedExams(),
-            studium ?? '',
-            userParams?.obdobi ?? ''
-          )
+        ? await enrichExams(exams.value, cachedExams(), studium ?? '', userParams?.obdobi ?? '')
         : null;
 
     if (live())

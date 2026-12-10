@@ -137,8 +137,8 @@ export function TermRow({
                   blocked
                     ? 'text-base-content/60'
                     : seats && seats.free > 0
-                    ? 'text-[var(--tone-success)]'
-                    : 'text-[var(--tone-error)]'
+                      ? 'text-[var(--tone-success)]'
+                      : 'text-[var(--tone-error)]'
                 }`}
               >
                 {subline}

@@ -10,7 +10,8 @@ import type { ExamSubject, ExamTerm } from '../../../types/exams';
 const fetchMock = vi.mocked(fetchBlockReasons);
 const NOW = new Date(2026, 11, 10, 12, 0).getTime();
 const NO_CREDIT = 'Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit.';
-const url = (id: string) => `https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=${id};zobraz_duvod=1;lang=cz`;
+const url = (id: string) =>
+  `https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=${id};zobraz_duvod=1;lang=cz`;
 
 const blocked = (id: string, over: Partial<ExamTerm> = {}): ExamTerm => ({
   id,
@@ -39,7 +40,7 @@ describe('enrichExamsWithBlockReasons', () => {
     fetchMock.mockResolvedValue([NO_CREDIT]);
   });
 
-  it('reads IS\'s reason for a term with a reason link and no sign-up, and keeps when', async () => {
+  it("reads IS's reason for a term with a reason link and no sign-up, and keeps when", async () => {
     const out = await enrichExamsWithBlockReasons(exams(blocked('1')), [], NOW);
     expect(fetchMock).toHaveBeenCalledWith(url('1'));
     expect(termsOf(out)[0]).toMatchObject({ blockReasons: [NO_CREDIT], blockReasonsAt: NOW });
@@ -55,7 +56,9 @@ describe('enrichExamsWithBlockReasons', () => {
   });
 
   it('does not ask again within 24 h: the reason comes from the cache', async () => {
-    const cached = exams(blocked('1', { blockReasons: [NO_CREDIT], blockReasonsAt: NOW - 3_600_000 }));
+    const cached = exams(
+      blocked('1', { blockReasons: [NO_CREDIT], blockReasonsAt: NOW - 3_600_000 })
+    );
     const out = await enrichExamsWithBlockReasons(exams(blocked('1')), cached, NOW);
     expect(fetchMock).not.toHaveBeenCalled();
     expect(termsOf(out)[0]!.blockReasons).toEqual([NO_CREDIT]);

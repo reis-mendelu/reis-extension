@@ -35,7 +35,11 @@ function cachedReasons(exams: ExamSubject[], nowMs: number): Map<string, Reasons
   for (const subject of exams)
     for (const section of subject.sections)
       for (const t of section.terms)
-        if (t.blockReasons?.length && t.blockReasonsAt && nowMs - t.blockReasonsAt < BLOCK_REASON_TTL_MS)
+        if (
+          t.blockReasons?.length &&
+          t.blockReasonsAt &&
+          nowMs - t.blockReasonsAt < BLOCK_REASON_TTL_MS
+        )
           map.set(t.id, { reasons: t.blockReasons, at: t.blockReasonsAt });
   return map;
 }

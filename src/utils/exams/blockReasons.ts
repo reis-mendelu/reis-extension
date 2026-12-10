@@ -12,12 +12,7 @@ import { isJustOpened } from './registrationOpening';
  * words it.
  */
 export type BlockReasonKind =
-  | 'noCredit'
-  | 'otherTerm'
-  | 'full'
-  | 'notYetOpen'
-  | 'attempts'
-  | 'unknown';
+  'noCredit' | 'otherTerm' | 'full' | 'notYetOpen' | 'attempts' | 'unknown';
 
 export interface BlockReason {
   kind: BlockReasonKind;
@@ -102,7 +97,8 @@ export function isSectionBlocked(section: ExamSection, now: Date): boolean {
 export function sharedSectionReasons(section: ExamSection, now: Date): BlockReason[] | null {
   if (!isSectionBlocked(section, now)) return null;
   const sets = section.terms.map((t) => termBlockReasons(t, section));
-  const key = (rs: BlockReason[]) => rs.map((r) => (r.kind === 'unknown' ? r.text : r.kind)).join('|');
+  const key = (rs: BlockReason[]) =>
+    rs.map((r) => (r.kind === 'unknown' ? r.text : r.kind)).join('|');
   const first = sets[0];
   if (!first?.length) return null;
   return sets.every((rs) => rs.length > 0 && key(rs) === key(first)) ? first : null;

@@ -6,7 +6,13 @@ import { useAppStore } from '../../store/useAppStore';
 import type { ExamSection, ExamTerm } from '../../types/exams';
 
 vi.mock('../../hooks/data/useWatchdog', () => ({
-  useWatchdog: () => ({ armed: false, firing: false, feedback: null, errorMessage: null, toggle: vi.fn() }),
+  useWatchdog: () => ({
+    armed: false,
+    firing: false,
+    feedback: null,
+    errorMessage: null,
+    toggle: vi.fn(),
+  }),
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() } }));
 
@@ -54,7 +60,7 @@ const phone = (s: ExamSection) =>
     />
   );
 
-describe('IS\'s reason is shown on both trees', () => {
+describe("IS's reason is shown on both trees", () => {
   beforeEach(() => useAppStore.setState({ now: NOW, language: 'cz' }));
   afterEach(cleanup);
 
@@ -62,7 +68,9 @@ describe('IS\'s reason is shown on both trees', () => {
     phone(section([term('1'), term('2'), term('3')]));
     expect(screen.getByText('Nemáš zápočet')).toBeTruthy();
     const box = screen.getByTestId('block-reason-box');
-    expect(within(box).getByText(/Přihlásit se půjde, až ti ho vyučující zapíše do IS\./)).toBeTruthy();
+    expect(
+      within(box).getByText(/Přihlásit se půjde, až ti ho vyučující zapíše do IS\./)
+    ).toBeTruthy();
     expect(within(box).getByText('Platí pro všechny 3 termíny.')).toBeTruthy();
     expect(screen.queryByText('Proč?')).toBeNull();
     expect(screen.queryAllByTestId('term-block-reason')).toHaveLength(0);
@@ -75,7 +83,7 @@ describe('IS\'s reason is shown on both trees', () => {
     expect(screen.getByText('Jiný typ pokusu')).toBeTruthy();
   });
 
-  it('phone: a reason reIS could not read keeps IS\'s link', () => {
+  it("phone: a reason reIS could not read keeps IS's link", () => {
     phone(section([term('1', { blockReasons: undefined, blockReasonsAt: undefined })]));
     expect(screen.getByText('Proč?')).toBeTruthy();
   });

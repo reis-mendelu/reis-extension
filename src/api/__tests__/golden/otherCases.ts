@@ -15,6 +15,8 @@ import { parseSearchResults } from '@/api/registration/parseSearch';
 import { parseExemptionForm } from '@/api/registration/exemption';
 import { parseExamData } from '@/utils/parsers/exams';
 import { SIGNUP_BLOCKED_PAGE } from '@/test/fixtures/examsSignupBlockedPage';
+import { parseBlockReasonPage } from '@/utils/parsers/exams/blockReasonParser';
+import * as REASON_PAGES from '@/test/fixtures/examBlockReasonPages';
 import {
   STUDENT_PROFILE_HTML_EN,
   TEACHER_PROFILE_HTML_EN,
@@ -97,6 +99,15 @@ export const OTHER_CASES: GoldenCase[] = [
     run: () => {
       recordRead('src/test/fixtures/examsSignupBlockedPage.ts');
       return parseExamData(SIGNUP_BLOCKED_PAGE, 'cz');
+    },
+  },
+  {
+    name: 'blockReason.examBlockReasonPages',
+    run: () => {
+      recordRead('src/test/fixtures/examBlockReasonPages.ts');
+      return Object.fromEntries(
+        Object.entries(REASON_PAGES).map(([k, html]) => [k, parseBlockReasonPage(doc(html))])
+      );
     },
   },
   {
