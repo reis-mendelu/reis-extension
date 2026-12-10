@@ -8,8 +8,9 @@ import { describe, expect, it } from 'vitest';
  * with more (Google Calendar's way, Dominik 10. 12.); a click or tap opens the
  * day's list and from it the card; nothing among the hours.
  *
- * - phone and iPad: the Den strip above the agenda and the Týden tags under
- *   the day chips, opening a sheet over the calendar;
+ * - phone and iPad: the tags under the day chips, in Den and in Týden (Den's
+ *   strip above the agenda said it twice and went, Dominik 10. 12.), opening
+ *   a sheet over the calendar;
  * - extension: the tags under each day's name in the week header, opening a
  *   popover under it (Elijah, 8 December 2026).
  *
@@ -25,7 +26,7 @@ const read = (p: string) => readFileSync(resolve(process.cwd(), 'src', p), 'utf8
 
 describe('calendar events placement', () => {
   it.each([
-    ['components/mobile/screens/CalendarScreen.tsx', 'DayEventStrip'],
+    ['components/mobile/screens/calendar/DayChips.tsx', 'useWeekDayEvents(days.map(toIso))'],
     ['components/mobile/screens/calendar/WeekBody.tsx', 'useWeekDayEvents'],
     ['components/WeeklyCalendar/WeeklyCalendarHeader.tsx', 'HeaderDayEvents'],
     ['components/mobile/sheets/DayEventsSheet.tsx', 'DayEventsBody'],

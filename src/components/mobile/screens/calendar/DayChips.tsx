@@ -66,10 +66,16 @@ export function DayChips({
   const eventDays = useEventStartDays();
   const days = weekDays(selectedIso, lessonDates, todayIso, eventDays);
   // Den shows the week's tags too, the same ones as Týden (Dominik, 10. 12.:
-  // "it fits over the day"), so the row says which other days have something
-  // before one is tapped. A tap there still selects the day; the strip under
-  // the row names the selected day's event.
+  // "it fits over the day"), and they replace the strip Den had above the
+  // hours, which said the same thing twice. A tap selects a day; a tap on the
+  // selected day opens its event, or its list when there are more.
   const denWeek = useWeekDayEvents(days.map(toIso));
+  const denOpen = (iso: string) => (iso === selectedIso ? denWeek.openOf(iso) : undefined);
+  // Den's one-time bubble points at the selected day, the one a tap opens.
+  const denHint: WeekDayEvents = {
+    ...denWeek,
+    first: (denWeek.byDay.get(selectedIso)?.length ?? 0) > 0 ? selectedIso : null,
+  };
   const shown = view === 'week' ? week : denWeek;
   // A week with events on a shown day: each chip carries its day's tag under
   // its name, 2px down (WeekDaySlot). A week with none has no row of tags at
@@ -188,7 +194,7 @@ export function DayChips({
               }
               labelForm={labelForm}
               measureForms={language === 'en'}
-              onClick={view === 'day' ? () => onSelect(iso) : week?.openOf(iso)}
+              onClick={view === 'day' ? (denOpen(iso) ?? (() => onSelect(iso))) : week?.openOf(iso)}
               minWidth={columnMinWidths?.[iso]}
             />
           );
@@ -203,6 +209,7 @@ export function DayChips({
         <ChevronRight size={22} />
       </button>
       {view === 'week' && week && <WeekEventHint week={week} />}
+      {view === 'day' && <WeekEventHint week={denHint} />}
     </div>
   );
 }
