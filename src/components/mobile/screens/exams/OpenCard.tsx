@@ -88,7 +88,7 @@ export function OpenCard({
           now={now}
           isProcessing={isProcessing}
           onRegister={onRegister}
-          reasonInBox={!!shared}
+          boxedReasons={shared ?? undefined}
         />
       ))}
       <AttemptBadgeLegend terms={row.section.terms} />

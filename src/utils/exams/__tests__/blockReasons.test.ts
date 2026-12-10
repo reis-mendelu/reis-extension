@@ -5,6 +5,7 @@ import {
   isSectionBlocked,
   blockReasonsOutdated,
   sharedSectionReasons,
+  reasonsBeyond,
   termBlockReasons,
 } from '../blockReasons';
 import type { ExamSection, ExamTerm } from '../../../types/exams';
@@ -147,21 +148,41 @@ describe('sections — "Nelze se přihlásit" and the one shared sentence', () =
     expect(sharedSectionReasons(s, NOW)?.map((r) => r.kind)).toEqual(['noCredit']);
   });
 
-  it('mixed reasons → none shared, each row says its own', () => {
+  it('a reason every term has is said once, even when some terms add another', () => {
     const s = section([
       term({ id: 'a', blockReasons: [NO_CREDIT] }),
       term({ id: 'b', blockReasons: [NO_CREDIT, ATTEMPTS] }),
     ]);
+    expect(sharedSectionReasons(s, NOW)?.map((r) => r.kind)).toEqual(['noCredit']);
+  });
+
+  it('only what is left after the shared reason stays on the row', () => {
+    const s = section([
+      term({ id: 'a', blockReasons: [NO_CREDIT] }),
+      term({ id: 'b', blockReasons: [NO_CREDIT, ATTEMPTS] }),
+    ]);
+    const shared = sharedSectionReasons(s, NOW) ?? [];
+    expect(reasonsBeyond(termBlockReasons(s.terms[0]!, s), shared)).toEqual([]);
+    expect(reasonsBeyond(termBlockReasons(s.terms[1]!, s), shared).map((r) => r.kind)).toEqual([
+      'attempts',
+    ]);
+  });
+
+  it('no reason common to every term → none shared, each row says its own', () => {
+    const s = section([
+      term({ id: 'a', blockReasons: [NO_CREDIT] }),
+      term({ id: 'b', blockReasons: [ATTEMPTS] }),
+    ]);
     expect(sharedSectionReasons(s, NOW)).toBeNull();
   });
 
-  it('"not open yet" on different dates → none shared', () => {
+  it('"not open yet" on different dates is not shared; the common zápočet is', () => {
     const later = NOT_YET.replace('11. 12. 2026 09:00', '18. 12. 2026 09:00');
     const s = section([
       term({ id: 'a', blockReasons: [NO_CREDIT, NOT_YET] }),
       term({ id: 'b', blockReasons: [NO_CREDIT, later] }),
     ]);
-    expect(sharedSectionReasons(s, NOW)).toBeNull();
+    expect(sharedSectionReasons(s, NOW)?.map((r) => r.kind)).toEqual(['noCredit']);
   });
 
   it('a term whose reason reIS could not read → none shared', () => {

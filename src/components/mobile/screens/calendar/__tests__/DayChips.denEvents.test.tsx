@@ -7,8 +7,9 @@ import type { MapEvent } from '../../../../../types/events';
 /**
  * Den carries the same tags under the days as Týden (Dominik, 10. 12.: "it
  * fits over the day"), so the row says which days have something before one
- * is tapped. In Den a tap selects a day, a tap on the selected day opens its
- * event, and the lesson dot stays. They replaced Den's strip above the hours.
+ * is tapped. In Den a tap on a tag opens its event and moves to its day, a tap
+ * elsewhere on a day selects it, a tap on the selected day opens its event,
+ * and the lesson dot stays. They replaced Den's strip above the hours.
  */
 const svarak = {
   id: 'svarak',
@@ -63,6 +64,17 @@ describe('DayChips in Den: the week’s event tags', () => {
     render(<DayChips selectedIso="2026-12-15" onSelect={onSelect} lessonDates={new Set()} />);
     fireEvent.click(day(15));
     expect(onSelect).not.toHaveBeenCalled();
+    expect(useAppStore.getState().mobileSheets).toEqual([
+      { kind: 'dayEvents', dayIso: '2026-12-15', eventId: 'svarak' },
+    ]);
+  });
+
+  it('a tap on the tag of another day opens its event and moves to that day', () => {
+    // Dominik, 10. 12.: tapping Svařák from Monday first only switched the day.
+    const onSelect = vi.fn();
+    render(<DayChips selectedIso="2026-12-14" onSelect={onSelect} lessonDates={new Set()} />);
+    fireEvent.click(within(day(15)).getByTestId('day-event-chip'));
+    expect(onSelect).toHaveBeenCalledWith('2026-12-15');
     expect(useAppStore.getState().mobileSheets).toEqual([
       { kind: 'dayEvents', dayIso: '2026-12-15', eventId: 'svarak' },
     ]);
