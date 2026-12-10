@@ -12,10 +12,10 @@ import { useAppStore } from '../../../../store/useAppStore';
  * kept the same shape: `return <XSkeleton />` and `return <ScreenError />`
  * BEFORE rendering `ScreenHeader`, which owns the shared actions. So on a slow
  * first sync, or after a failed fetch, two of the four tabs still had no route
- * to the vývěska, search or notifications — the very hole the header was moved
+ * to search or notifications — the very hole the header was moved
  * into `ScreenHeader` to make impossible. Caught in review on this PR.
  */
-const ACTIONS = ['Rozbalit vývěsku', 'Hledat', 'Oznámení'];
+const ACTIONS = ['Hledat', 'Oznámení'];
 
 const LOADING = {
   isSyncing: true,

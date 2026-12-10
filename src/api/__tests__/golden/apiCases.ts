@@ -1,5 +1,4 @@
 import { parseAttendance } from '@/api/attendance';
-import { parseBulletinHtml } from '@/api/bulletin';
 import { parseClassmatesPage } from '@/api/classmates';
 import { fetchCvicneTests } from '@/api/cvicneTests';
 import { parseServerFiles } from '@/api/documents/parser';
@@ -108,10 +107,6 @@ export const API_CASES: GoldenCase[] = [
       };
     },
   },
-  ...each(['vyveska', 'vyveska-single.cz', 'vyveska-single.en'], (stem) => ({
-    name: `bulletin.${stem}`,
-    run: (read) => parseBulletinHtml(read(`${API_FX}/${stem}.html`)),
-  })),
   ...each(
     [
       'zasadky-prod.cz',

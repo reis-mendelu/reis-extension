@@ -1,3 +1,4 @@
+import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -22,8 +23,9 @@ import { FEATURE_SIGNALS } from '../../api/featureUsage';
  * - ISIC and Knihovna are phone-only BY DECISION (`desktopHasNoIskam.test.ts`,
  *   `desktopHasNoLibraryBooking.test.ts` say why), so their `extension` list is
  *   empty on purpose and the admin share is a phone share. Pinned below.
- * - Vývěska (`bulletin`, IS posts behind the pin) and Novinky (`notifications`,
- *   the feed behind the bell) are two surfaces with two labels.
+ * - Vývěska (`screen_bulletin`) was removed on 10 Dec 2026. The label stays in
+ *   the client list because the database whitelist must equal it and older
+ *   builds still send it; nothing in this build does (RETIRED below).
  */
 const read = (p: string) => readFileSync(resolve(process.cwd(), 'src', p), 'utf8');
 
@@ -50,10 +52,6 @@ const SCREENS: Record<string, { phone: string[]; extension: string[] }> = {
       'components/SearchBar/PeopleSearchPopover.tsx',
       'components/SearchBar/index.tsx',
     ],
-  },
-  screen_bulletin: {
-    phone: ['components/mobile/sheets/BulletinSheet.tsx'],
-    extension: ['components/Bulletin/BulletinBanner.tsx'],
   },
   screen_notifications: {
     phone: ['components/mobile/sheets/NotificationsSheet.tsx'],
@@ -116,6 +114,9 @@ const PHONE_ONLY: Record<string, string> = {
  */
 const OUTSIDE_TREES = ['screen_popup'];
 
+/** Labels of removed screens: still accepted from older builds, sent by none here. */
+const RETIRED = ['screen_bulletin'];
+
 describe('screen counters fire on both trees', () => {
   it('an empty extension list is only for a phone-only surface with a recorded decision', () => {
     const empty = Object.entries(SCREENS)
@@ -130,7 +131,7 @@ describe('screen counters fire on both trees', () => {
 
   it('every screen_* label the client sends is pinned here', () => {
     const sent = FEATURE_SIGNALS.filter(
-      (s) => s.startsWith('screen_') && !OUTSIDE_TREES.includes(s)
+      (s) => s.startsWith('screen_') && !OUTSIDE_TREES.includes(s) && !RETIRED.includes(s)
     ).sort();
     expect(Object.keys(SCREENS).sort()).toEqual(sent);
   });
@@ -143,12 +144,11 @@ describe('screen counters fire on both trees', () => {
     }
   }
 
-  // These three stay mounted while closed, so without their open flag the
-  // extension's search and vývěska would read close to 100 %.
+  // These stay mounted while closed, so without their open flag the
+  // extension's search would read close to 100 %.
   it.each([
     ['components/SearchBar/MobileSearchOverlay.tsx', "useScreenSignal('screen_search', isOpen)"],
     ['components/SearchBar/index.tsx', "useScreenSignal('screen_search', isOpen)"],
-    ['components/Bulletin/BulletinBanner.tsx', "useScreenSignal('screen_bulletin', expanded)"],
     ['components/Internships/InternshipsMenu.tsx', "useScreenSignal('screen_internships', shown)"],
     // The drawer stays mounted while closed.
     [
@@ -169,6 +169,15 @@ describe('screen counters fire on both trees', () => {
     ['components/AppMain.tsx', '<StudyPlanPage'],
   ])('%s renders StudyPlanPage', (file, tag) => {
     expect(read(file)).toContain(tag);
+  });
+
+  it('a retired label is sent from nowhere in this build', () => {
+    for (const label of RETIRED) {
+      const hits = execSync(`grep -rln "useScreenSignal('${label}'" src || true`, {
+        encoding: 'utf8',
+      }).trim();
+      expect(hits, label).toBe('');
+    }
   });
 
   it('the map keeps map_dwell_3s on both trees instead', () => {

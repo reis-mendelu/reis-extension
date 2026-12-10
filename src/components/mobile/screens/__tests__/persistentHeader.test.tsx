@@ -27,7 +27,7 @@ import { useAppStore } from '../../../../store/useAppStore';
 
 // Three, not four: the profile became a bottom-nav tab, so the avatar left the
 // header — see ProfileScreen.test.tsx.
-const ACTIONS = ['Rozbalit vývěsku', 'Hledat', 'Oznámení'];
+const ACTIONS = ['Hledat', 'Oznámení'];
 
 const SYNC_DONE = {
   isSyncing: false,
@@ -57,17 +57,17 @@ describe('the persistent header', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it('renders all three actions on the calendar', () => {
+  it('renders both actions on the calendar', () => {
     render(<CalendarScreen />);
     for (const label of ACTIONS) expect(screen.getByLabelText(label)).toBeInTheDocument();
   });
 
-  it('renders all three actions on exams', () => {
+  it('renders both actions on exams', () => {
     render(<ExamsScreen />);
     for (const label of ACTIONS) expect(screen.getByLabelText(label)).toBeInTheDocument();
   });
 
-  it('renders all three actions on subjects', () => {
+  it('renders both actions on subjects', () => {
     render(<SubjectsScreen />);
     for (const label of ACTIONS) expect(screen.getByLabelText(label)).toBeInTheDocument();
   });
@@ -84,14 +84,13 @@ describe('the persistent header', () => {
     expect(useAppStore.getState().mobileSheets).toEqual([{ kind: 'search' }]);
   });
 
-  it('puts search next to the vývěska pin, in that order', () => {
-    // "a search icon in the header (next to pin)" — the pin is the anchor, so
-    // search reads as a sibling of it rather than being tacked on after the
-    // avatar.
+  it('puts search before notifications, in that order', () => {
+    // The vývěska pin used to be the anchor (removed 10 Dec 2026); search
+    // still comes first and the bell last.
     render(<CalendarScreen />);
-    const pin = screen.getByLabelText('Rozbalit vývěsku');
     const search = screen.getByLabelText('Hledat');
-    expect(pin.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const bell = screen.getByLabelText('Oznámení');
+    expect(search.compareDocumentPosition(bell) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   /**
@@ -103,7 +102,7 @@ describe('the persistent header', () => {
    * being a dropdown, it just opens a new page (same as on desktop)". It is a
    * NavRow at the bottom of the loaded body now, so it is reachable only once
    * there is a plan to open, which is the trade the move makes: during a first
-   * sync the header still carries the vývěska, search and notifications, and
+   * sync the header still carries search and notifications, and
    * nothing else claims to.
    */
   it('does not keep a study plan button in the header', () => {

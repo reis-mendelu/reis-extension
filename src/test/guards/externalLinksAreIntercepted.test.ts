@@ -49,9 +49,9 @@ describe('external links are intercepted', () => {
   });
 
   it('installs it at module scope, not inside a component', () => {
-    // The anchors it covers live in portals mounted outside the React tree
-    // (MobileBulletinOverlay portals to document.body), and one of them is the
-    // first thing a student can tap. A listener attached from an effect deep in
+    // The anchors it covers can live in portals mounted outside the React tree
+    // (sheets portal to document.body), and some are among the first things a
+    // student can tap. A listener attached from an effect deep in
     // the tree would miss whatever mounts before it.
     //
     // Indentation is the check, because it is the thing that distinguishes the

@@ -96,10 +96,9 @@ describe('CalendarScreen', () => {
     expect(screen.queryByLabelText('Profil')).not.toBeInTheDocument();
   });
 
-  it('gives the three header buttons accessible names', () => {
+  it('gives the header buttons accessible names', () => {
     useAppStore.setState({ schedule: { data: [], status: 'success' } as never });
     render(<CalendarScreen />);
-    expect(screen.getByLabelText('Rozbalit vývěsku')).toBeInTheDocument();
     expect(screen.getByLabelText('Hledat')).toBeInTheDocument();
     expect(screen.getByLabelText('Oznámení')).toBeInTheDocument();
   });

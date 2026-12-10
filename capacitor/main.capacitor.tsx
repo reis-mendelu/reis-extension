@@ -92,8 +92,6 @@ void CapApp.addListener('backButton', () => {
   const result = handleBackPress({
     sheetCount: s.mobileSheets.length,
     popSheet: s.popSheet,
-    bulletinOpen: s.bulletinExpanded,
-    closeBulletin: () => void s.setBulletinExpanded(false),
     tab: s.mobileTab,
     goToCalendar: () => s.setMobileTab('calendar'),
     mapBack: s.mapEventsBack,

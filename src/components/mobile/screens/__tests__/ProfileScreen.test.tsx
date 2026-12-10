@@ -114,8 +114,7 @@ describe('the profile tab', () => {
     } as never);
     render(<CalendarScreen />);
     expect(screen.queryByLabelText('Profil')).not.toBeInTheDocument();
-    // The other three stay.
-    expect(screen.getByLabelText('Rozbalit vývěsku')).toBeInTheDocument();
+    // The other two stay.
     expect(screen.getByLabelText('Hledat')).toBeInTheDocument();
     expect(screen.getByLabelText('Oznámení')).toBeInTheDocument();
   });

@@ -15,7 +15,7 @@
  * - successRates, similarSubjects: reis-data, scraped from MENDELU only;
  * - internships: bundled MENDELU partners, which match any faculty called "PEF";
  * - facultySearchScope: the workplace ids are MENDELU's;
- * - bulletin (Vývěska), teamsOutlook: not general enough to keep (Dominik, 2026-11-13);
+ * - teamsOutlook: not general enough to keep (Dominik, 2026-11-13);
  * - novinky, partners, adminConsole, impersonation: Supabase rows that are
  *   MENDELU's content (spec 2026-12-01, Q9);
  * - eduroam (MENDELU's RADIUS server), welcome (its eduroam set-up),
@@ -40,7 +40,6 @@ export const ALL_FEATURES = [
   'similarSubjects',
   'internships',
   'facultySearchScope',
-  'bulletin',
   'teamsOutlook',
   'novinky',
   'reports',

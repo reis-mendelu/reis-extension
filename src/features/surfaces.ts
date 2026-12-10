@@ -42,7 +42,6 @@ export const PHONE_SHEET_CAPABILITY = {
   venue: 'venueAppChooser',
   search: 'search',
   notifications: 'notifications',
-  bulletin: 'bulletin',
   internships: 'internships',
   hideLesson: 'hideLesson',
   libraryBook: 'libraryBooking',

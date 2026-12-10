@@ -51,8 +51,8 @@ describe('SheetHost', () => {
   });
 
   /**
-   * `bulletin` rather than `studyPlan`, which in turn replaced
-   * `subjectDrawer`: both of those present as SCREENS now (Sheet
+   * `internships` rather than `bulletin` (removed), `studyPlan` or
+   * `subjectDrawer`: the last two present as SCREENS now (Sheet
    * variant="screen") and deliberately render no backdrop, so neither can
    * stand in for "a sheet with a backdrop" any more. The behaviour under test —
    * one backdrop click pops exactly one level — is unchanged, and the stand-in
@@ -60,7 +60,7 @@ describe('SheetHost', () => {
    */
   it('pops exactly one sheet when a backdrop is clicked', () => {
     useAppStore.setState({
-      mobileSheets: [{ kind: 'bulletin' }, { kind: 'bulletin' }],
+      mobileSheets: [{ kind: 'internships' }, { kind: 'internships' }],
     } as never);
     render(<SheetHost />);
 
