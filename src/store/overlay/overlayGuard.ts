@@ -19,6 +19,7 @@ export const OVERLAY_KEYS = [
   'gradeHistory',
   'cvicneTests',
   'odevzdavarny',
+  'unfinishedSubjects',
 ] as const satisfies readonly (keyof AppState)[];
 
 /**

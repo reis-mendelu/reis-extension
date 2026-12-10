@@ -65,6 +65,8 @@ describe('overlayGuard', () => {
         'studyPlanDual',
         'studyStats',
         'subjects',
+        // IS's Neukončené předměty: an impersonation must not show the admin's own.
+        'unfinishedSubjects',
       ].sort()
     );
   });

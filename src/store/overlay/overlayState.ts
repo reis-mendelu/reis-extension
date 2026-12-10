@@ -28,5 +28,6 @@ function blankRest() {
     gradeHistory: null,
     cvicneTests: [],
     odevzdavarny: [],
+    unfinishedSubjects: [],
   };
 }
