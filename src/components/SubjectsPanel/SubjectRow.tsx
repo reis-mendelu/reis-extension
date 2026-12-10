@@ -7,6 +7,7 @@ import { useTimeline } from '@/hooks/useTimeline';
 import { useSpeculativeHover } from '@/hooks/data/useSpeculativeHover';
 import { useCourseGrade } from '@/hooks/data/useCourseGrade';
 import { gradeBadge } from '@/utils/gradeLookup';
+import { repeatEnrolment, unresolvedFailAttempt } from '@/utils/subjectAttempt';
 import { useAppStore } from '@/store/useAppStore';
 import { isZameraniCode } from './utils';
 import { resolvePredmetId } from './resolvePredmetId';
@@ -77,9 +78,8 @@ export function SubjectRow({
   const badge = gradeBadge(grade);
   // A failing grade on a still-enrolled subject is unresolved, not a dead end — surface
   // which attempt this was (fact from IS, not a computed "attempts remaining" guess).
-  const isUnresolvedFail =
-    badge?.kind === 'letter' && !badge.passed && subject.isEnrolled && !subject.isFulfilled;
-  const attemptNumber = isUnresolvedFail ? (grade?.attempt ?? null) : null;
+  const attemptNumber = unresolvedFailAttempt(subject, grade);
+  const repeat = repeatEnrolment(subject);
   const badgeEl = badge ? (
     <span className="flex items-baseline gap-1 shrink-0">
       <span
@@ -279,13 +279,13 @@ export function SubjectRow({
         ) : subject.isFulfilled ? (
           <CheckCircle2 className="w-4 h-4 text-success/50 shrink-0" />
         ) : null}
-        {subject.enrollmentCount >= 2 && !subject.isFulfilled && (
+        {repeat != null && (
           <span
             className="badge badge-sm badge-error gap-1 shrink-0"
-            title={t('subjects.repeatWarning')}
+            title={t('subjects.repeatWarning', { n: repeat })}
           >
             <AlertTriangle className="w-3 h-3" />
-            {subject.enrollmentCount}x
+            {repeat}x
           </span>
         )}
         {!hideStatus &&

@@ -648,7 +648,7 @@
     "wholePlan": "Entire plan",
     "subjectCount": "subjects",
     "creditsTitle": "Credits",
-    "repeatWarning": "2nd enrollment",
+    "repeatWarning": "Enrollment {n}",
     "gpa": "GPA",
     "enrolledCreditsLabel": "cr. enrolled",
     "failRateLabel": "avg. fail rate",
