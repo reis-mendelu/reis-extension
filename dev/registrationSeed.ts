@@ -18,7 +18,8 @@ import { seedPrereq } from './registrationPrereqSeed';
  * answers registration from the anonymised fixtures (so a dev run can never
  * send anything to the real IS), and `?registration=` seeds one state:
  * - `before`: PEF opens in two hours, nothing picked;
- * - `waiting`: PEF opens in ten minutes, two subjects waiting;
+ * - `wait`: PEF opens in two hours, two subjects waiting, Hotovo pressed (Čekání, P2a);
+ * - `waiting`: PEF opens in ten minutes, two subjects waiting (the last 15 minutes, P2b);
  * - `result`: open, the send done, one subject refused;
  * - `unsent`: open, the send ran out of time;
  * - `signedout`: as `waiting`, but the IS login has expired;
@@ -125,8 +126,9 @@ async function seed(mode: string): Promise<void> {
     .map((x) => pick(x.code))
     .filter((x): x is RegPick => !!x);
   if (mode === 'before') opensAt = Date.now() + 120 * MIN;
-  const waits = mode === 'waiting' || mode === 'signedout' || mode === 'phoneclock';
-  if (waits) opensAt = Date.now() + 10 * MIN;
+  const waits =
+    mode === 'wait' || mode === 'waiting' || mode === 'signedout' || mode === 'phoneclock';
+  if (waits) opensAt = Date.now() + (mode === 'wait' ? 132 : 10) * MIN;
   noDate = mode === 'phoneclock';
   if (mode === 'result' || mode === 'unsent') opensAt = Date.now() - 3 * MIN;
   hangAdds = mode === 'unsent';
@@ -136,6 +138,7 @@ async function seed(mode: string): Promise<void> {
   s.patchRegistration({
     picks: waits || mode === 'unsent' ? two : [],
     picksLoaded: true,
+    choice: mode === 'wait' ? 'done' : null,
   });
   s.openRegistration();
   await new Promise((r) => setTimeout(r, 800));

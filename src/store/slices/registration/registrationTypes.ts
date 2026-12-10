@@ -3,6 +3,7 @@ import type { RegistrationContext, Timed } from '../../../api/registration/regis
 import type { ArchRow } from '../../../api/registration/types';
 import type { ExemptionForm } from '../../../api/registration/exemption';
 import type { ExemptionAnswer } from '../../../api/registration/exemptionWrite';
+import type { RegChoice } from '../../../services/registration/registrationPhase';
 
 /** A subject waiting in "Čeká na odeslání". Lives on the device (Claude's call 6). */
 export interface RegPick extends RegSubject {
@@ -110,6 +111,10 @@ export interface RegistrationState {
   exemptionSent: ExemptionLock[];
   /** The order number of the read behind `page` (`exemptionLocks.ts`). */
   readSeq: number | null;
+  /** Hotovo / Upravit výběr, for the stepper (`registrationPhase.ts`). Memory only. */
+  choice: RegChoice;
+  /** When `choice` was set, on IS's clock (memory only). */
+  choiceAt: number | null;
 }
 
 export interface RegistrationSlice {
@@ -162,4 +167,6 @@ export const initialRegistrationState: RegistrationState = {
   exemption: null,
   exemptionSent: [],
   readSeq: null,
+  choice: null,
+  choiceAt: null,
 };

@@ -44,6 +44,11 @@ const PHONE_ONLY = [
   'components/mobile/registration/GroupProgress.tsx',
   'components/mobile/registration/PlanNotes.tsx',
   'components/mobile/registration/usePrereqInProgress.ts',
+  'components/mobile/registration/LastMinutes.tsx',
+  'components/mobile/registration/RegistrationBar.tsx',
+  'components/mobile/registration/RegistrationStepper.tsx',
+  'components/mobile/registration/WaitPhase.tsx',
+  'components/mobile/registration/WaitingPicksCard.tsx',
 ];
 
 /**
@@ -58,6 +63,7 @@ const ALSO_PHONE_REGISTRATION = [
   'services/registration/poolGroups.ts',
   'services/registration/subPlan.ts',
   'services/registration/prereqInProgress.ts',
+  'services/registration/registrationPhase.ts',
   'services/registration/homeFaculty.ts',
 ];
 
