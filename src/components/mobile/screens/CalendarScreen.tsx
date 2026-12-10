@@ -55,11 +55,6 @@ export function CalendarScreen() {
   const triggerScheduleRefresh = useAppStore((s) => s.triggerScheduleRefresh);
   const screenRef = useRef<HTMLDivElement>(null);
 
-  // The vývěska is no longer mounted here. It was a portal owned by this one
-  // screen while the button that opens it ships with every screen's header, so
-  // it opened from the calendar tab and nowhere else; it is a sheet in the
-  // shared stack now — see sheets/BulletinSheet.
-  //
   // The date and the header's four actions come from the selected day and the
   // store, never from the fetch, so they are knowable in every state below —
   // and the header is the ONLY way into search, settings, notifications and

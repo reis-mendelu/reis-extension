@@ -48,7 +48,8 @@ export const FEATURE_SIGNALS = [
   'screen_menu',
   /** A search surface opened. */
   'screen_search',
-  /** Vývěska: the IS posts behind the pin. Not Novinky. */
+  /** Vývěska, removed 10 Dec 2026. Kept: the database whitelist must equal
+   *  this list, older builds still send it and the console shows its history. */
   'screen_bulletin',
   /** Novinky: the feed behind the bell. */
   'screen_notifications',

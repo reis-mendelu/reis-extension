@@ -1,5 +1,4 @@
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
-import { BulletinBanner } from './Bulletin/BulletinBanner';
 import { InternshipsMenu } from './Internships/InternshipsMenu';
 import { useState, useMemo, useEffect, useRef } from 'react';
 import { MobileSearchOverlay } from './SearchBar/MobileSearchOverlay';
@@ -133,12 +132,11 @@ export function AppHeader({
             </div>
           )}
 
-          {/* Vývěska, then Stáže beside it (only for a field with a partner
-              programme). The row stretches; the pills keep their width. */}
+          {/* Stáže (only for a field with a partner programme). The row
+              stretches; the pill keeps its width. */}
           {currentView === 'calendar' ? (
             <div className="flex min-w-0 flex-1 items-center">
-              {/* Vývěska and the bundled MENDELU partners: not for another school. */}
-              {currentSchool.has('bulletin') && <BulletinBanner inline />}
+              {/* The bundled MENDELU partners: not for another school. */}
               {currentSchool.has('internships') && <InternshipsMenu />}
             </div>
           ) : (

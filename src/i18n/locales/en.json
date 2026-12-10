@@ -1026,15 +1026,6 @@
   "teachingWeek": {
     "label": "week {current}"
   },
-  "bulletin": {
-    "title": "Bulletin Board",
-    "empty": "No new posts",
-    "showAll": "Show all",
-    "expand": "Expand bulletin board",
-    "collapse": "Collapse bulletin board",
-    "loading": "Loading…",
-    "error": "Failed to load"
-  },
   "internships": {
     "title": "Internships",
     "close": "Close internships"

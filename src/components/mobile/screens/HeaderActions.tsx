@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Bell, BriefcaseBusiness, Pin, Search } from 'lucide-react';
+import { Bell, BriefcaseBusiness, Search } from 'lucide-react';
 import { useAppStore } from '../../../store/useAppStore';
 import { useNotificationFeed } from '../../../hooks/useNotificationFeed';
 import { useDeadlineAlerts } from '../../../hooks/useDeadlineAlerts';
@@ -34,8 +34,6 @@ import { visibleSupportRow } from '../../../utils/supportRowVisible';
 export function HeaderActions({ leading }: { leading?: ReactNode }) {
   const { t } = useTranslation();
   const pushSheet = useAppStore((s) => s.pushSheet);
-  const bulletinHydrated = useAppStore((s) => s.bulletinHydrated);
-  const loadBulletinIfStale = useAppStore((s) => s.loadBulletinIfStale);
   const { notifications, readIds } = useNotificationFeed();
   const { unseenCount } = useDeadlineAlerts();
   const questions = useQuestions();
@@ -63,15 +61,6 @@ export function HeaderActions({ leading }: { leading?: ReactNode }) {
     (appUpdateUnseen ? 1 : 0) +
     (supportRowUnseen ? 1 : 0);
 
-  const openBulletin = () => {
-    // pushSheet, not the old `bulletinExpanded` flag: that flag was only read
-    // by a portal mounted inside CalendarScreen, so on the other four tabs this
-    // button set it and nothing appeared. The stack is rendered once for the
-    // whole app by SheetHost.
-    pushSheet({ kind: 'bulletin' });
-    if (bulletinHydrated) void loadBulletinIfStale();
-  };
-
   // Four 40px targets plus three gaps spend 184px of a 320px viewport, and with
   // the screen's own 40px of padding that left the title 96px — "Zkoušky"
   // rendered as "Zkou…". The cluster tightens below 360px, the same breakpoint
@@ -80,19 +69,9 @@ export function HeaderActions({ leading }: { leading?: ReactNode }) {
   return (
     <div className="flex flex-shrink-0 items-center gap-2 max-[359px]:gap-1">
       {leading}
-      {/* Vývěska joins the other two header actions. As a lone pill between
-          the alerts and the day chips it read as misplaced and cost a row
-          of vertical space for one tap target. */}
-      <button
-        type="button"
-        onClick={openBulletin}
-        aria-label={t('bulletin.expand')}
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-base-300 bg-base-100 max-[359px]:h-9 max-[359px]:w-9"
-      >
-        <Pin size={18} className="text-[var(--tone-primary)]" />
-      </button>
-      {/* Stáže sits beside the vývěska and exists only for a student whose
-          field has a partner programme — most students keep three buttons. */}
+      {/* Vývěska was removed (Dominik, 10 Dec 2026: 410 of ~4,000 installs
+          opened it in 30 days, 25 came back on three days or more).
+          Stáže exists only for a student whose field has a partner programme. */}
       {hasInternships && (
         <button
           type="button"

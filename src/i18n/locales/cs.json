@@ -1026,15 +1026,6 @@
   "teachingWeek": {
     "label": "{current}. týden"
   },
-  "bulletin": {
-    "title": "Vývěska",
-    "empty": "Žádné nové příspěvky",
-    "showAll": "Zobrazit vše",
-    "expand": "Rozbalit vývěsku",
-    "collapse": "Sbalit vývěsku",
-    "loading": "Načítání…",
-    "error": "Nepodařilo se načíst"
-  },
   "internships": {
     "title": "Stáže",
     "close": "Zavřít stáže"
