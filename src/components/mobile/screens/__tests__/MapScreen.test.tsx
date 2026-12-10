@@ -455,8 +455,8 @@ describe('MapScreen safe-area inset', () => {
 
   it('renders no screen header, unlike every other tab', () => {
     render(<MapScreen />);
-    expect(screen.queryByLabelText('Rozbalit vývěsku')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Hledat')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Oznámení')).not.toBeInTheDocument();
   });
 });
 

@@ -8,7 +8,7 @@ import { NavRow } from '../../primitives/NavRow';
  * The profile's way into the ISIC balance and Dobít — the same row the
  * jídelníček sheet shows, in a sheet of its own (`IskamSheet`).
  *
- * The check starts from this tap, as MenuCard's does: never from opening the
+ * The check starts from this tap, as the chef hat's does: never from opening the
  * profile, which would ask WebISKAM on every visit. So the row cannot show the
  * balance itself — the store keeps it only while a sheet is open — and says
  * what is inside instead. Hidden where WebISKAM cannot be reached (the

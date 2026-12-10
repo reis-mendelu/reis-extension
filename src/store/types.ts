@@ -18,7 +18,6 @@ import type { CvicnyTest } from '../api/cvicneTests';
 import type { Odevzdavarna } from '../api/odevzdavarny';
 import type { SyncStatus } from '../services/sync';
 import type { ErasmusCountryData, ErasmusConfig, University } from '../types/erasmus';
-import type { BulletinPost } from '../types/bulletin';
 import type { OutletMenu, PizzeriaMenu } from '../types/menuTypes';
 import type { PageCategory } from '../data/pages/types';
 import type { SpolekNotification } from '../services/spolky/types';
@@ -475,18 +474,6 @@ export interface NotificationSlice {
   loadNotificationState: () => Promise<void>;
 }
 
-export interface BulletinSlice {
-  bulletinPosts: BulletinPost[];
-  bulletinFetchedAt: number | null;
-  bulletinExpanded: boolean;
-  bulletinLoading: boolean;
-  bulletinError: boolean;
-  bulletinHydrated: boolean;
-  hydrateBulletin: () => Promise<void>;
-  setBulletinExpanded: (expanded: boolean) => Promise<void>;
-  loadBulletinIfStale: () => Promise<void>;
-}
-
 export interface ViewportSlice {
   isTouch: boolean;
   isNarrow: boolean;
@@ -585,7 +572,6 @@ export type MobileSheet =
   // The noticeboard. A sheet rather than the portal it used to be, mounted
   // inside CalendarScreen while its button shipped on every screen's header —
   // so it opened from one tab out of five.
-  | { kind: 'bulletin' }
   // Stáže: the programmes of the student's partners. Its button sits beside the
   // vývěska's and only exists when there is a programme to show.
   | { kind: 'internships' }
@@ -855,7 +841,6 @@ export type AppState = ScheduleSlice &
   import('./slices/createSocietyPinsSlice').SocietyPinsSlice &
   import('./slices/createSportPlacesSlice').SportPlacesSlice &
   import('./slices/createSklubMenuSlice').SklubMenuSlice &
-  BulletinSlice &
   import('./slices/createIsNoticesSlice').IsNoticesSlice &
   import('./slices/createSocietyPrefsSlice').SocietyPrefsSlice &
   ViewportSlice &

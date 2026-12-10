@@ -38,7 +38,6 @@ export const CAPABILITIES = {
   isPages: { desktop: 'present', mobile: 'present' },
   search: { desktop: 'present', mobile: 'present' },
   notifications: { desktop: 'present', mobile: 'present' },
-  bulletin: { desktop: 'present', mobile: 'present' },
   menu: { desktop: 'present', mobile: 'present' },
   /** Desktop: ClassmatePersonDrawer and PersonHoverCard. */
   person: { desktop: 'present', mobile: 'present' },

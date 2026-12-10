@@ -26,8 +26,8 @@ import { useAppStore } from '@/store/useAppStore';
 // was true of every external link in the app — the vývěska posts, its
 // show-all button, and the notification links alike.
 //
-// Not in an effect: MobileBulletinOverlay portals to document.body, outside the
-// React tree, and its links are among the first things a student can tap.
+// Not in an effect: links rendered before any React effect runs must already
+// be handled.
 installExternalLinkHandler();
 
 // Keeps recent console warnings and errors in memory for the report form, which

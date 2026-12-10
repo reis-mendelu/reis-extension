@@ -31,10 +31,9 @@ describe('WeekMenuButton', () => {
     } as never);
   });
 
-  // The ISIC balance sits at the top of the same sheet. Den's MenuCard starts
-  // its check on the tap; the hat must too, or Týden's sheet has no ISIC row —
-  // Dominik on the Pixel, 2026-10-30.
-  it('starts the ISIC balance check when tapped, as the menu card does', () => {
+  // The ISIC balance sits at the top of the sheet. The hat starts its check on
+  // the tap, or the sheet has no ISIC row — Dominik on the Pixel, 2026-10-30.
+  it('starts the ISIC balance check when tapped', () => {
     const check = vi.fn(async () => {});
     useIskamStore.setState({ check });
     render(<WeekMenuButton days={WEEK} todayIso="2026-10-07" />);

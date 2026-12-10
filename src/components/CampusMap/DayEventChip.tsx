@@ -11,7 +11,7 @@ import type { MapEvent } from '../../types/events';
  * multi-day event alone on its days runs across them (`span`, from
  * `weekEventChips`).
  *
- * The look is Den's strip (DayEventStrip), so the day and the week say "a
+ * The look was Den's old strip, so the day and the week say "a
  * society event" the same way. The title is clipped, not ellipsised: in a
  * phone's 55px column an ellipsis costs one of the three letters that fit.
  *

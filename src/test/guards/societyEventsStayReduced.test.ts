@@ -80,7 +80,6 @@ describe('society events stay reduced', () => {
     expect(readers).toEqual([
       'src/components/WeeklyCalendar/HeaderDayEvents.tsx',
       'src/components/WeeklyCalendar/WeeklyCalendarHeader.tsx',
-      'src/components/mobile/screens/calendar/DayEventStrip.tsx',
       'src/components/mobile/screens/calendar/useWeekDayEvents.ts',
     ]);
   });
@@ -88,7 +87,6 @@ describe('society events stay reduced', () => {
   it('a society event never becomes a lesson or a custom event in the calendar', () => {
     const files = [
       'src/utils/dayEvents.ts',
-      'src/components/mobile/screens/calendar/DayEventStrip.tsx',
       'src/components/mobile/screens/calendar/useWeekDayEvents.ts',
       'src/components/mobile/sheets/DayEventsSheet.tsx',
       'src/components/CampusMap/DayEventsBody.tsx',

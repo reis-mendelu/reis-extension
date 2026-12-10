@@ -14,8 +14,8 @@ describe('useScreenSignal', () => {
   beforeEach(() => vi.mocked(trackFeatureSignal).mockClear());
 
   it('counts the screen when it mounts', () => {
-    renderHook(() => useScreenSignal('screen_bulletin'));
-    expect(trackFeatureSignal).toHaveBeenCalledWith('screen_bulletin');
+    renderHook(() => useScreenSignal('screen_menu'));
+    expect(trackFeatureSignal).toHaveBeenCalledWith('screen_menu');
   });
 
   // A surface that is mounted but closed (the extension's search overlay, the

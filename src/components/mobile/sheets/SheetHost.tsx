@@ -8,7 +8,6 @@ import { EduroamSheet } from './EduroamSheet';
 import { DocsSheet } from './DocsSheet';
 import { SettingsSheet } from './SettingsSheet';
 import { SearchSheet } from './SearchSheet';
-import { BulletinSheet } from './BulletinSheet';
 import { InternshipsSheet } from './InternshipsSheet';
 import { MenuSheet } from './MenuSheet';
 import { IskamSheet } from './IskamSheet';
@@ -69,8 +68,6 @@ export function SheetHost() {
             return <DocsSheet key={index} onClose={popSheet} />;
           case 'settings':
             return <SettingsSheet key={index} onClose={popSheet} />;
-          case 'bulletin':
-            return <BulletinSheet key={index} onClose={popSheet} />;
           case 'internships':
             return <InternshipsSheet key={index} onClose={popSheet} />;
           case 'venue':

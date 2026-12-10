@@ -34,8 +34,6 @@ export function firstPages(base: string, p: StudyIds): Page[] {
     ['certifikat', `${base}/auth/wifi/certifikat.pl?_m=177`],
     // A person's page (personProfile.ts, people search); the student's own.
     ['clovek', `${base}/auth/lide/clovek.pl?id=${p.studentId}`],
-    // Vývěska's new posts (api/bulletin.ts).
-    ['vyveska', `${base}/auth/vyveska/nove_prispevky.pl?zalozka=2`],
     // IS's own notices (isNotices.ts) are tiles on the home page.
     ['index', `${base}/auth/index.pl`],
     ['odevzdavarny', `${base}/auth/student/odevzdavarny.pl?studium=${s};obdobi=${o}`],

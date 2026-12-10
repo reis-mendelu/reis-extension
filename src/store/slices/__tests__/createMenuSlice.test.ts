@@ -83,7 +83,7 @@ describe('createMenuSlice — the store owns the request guard', () => {
   // life of the store — not a remount, and not a language switch. Now that the
   // store's own language handler does the asking, a failed attempt recovers at
   // the next switch. There is no interaction to hang a retry off instead: both
-  // MenuCard and the ChefHat render nothing at all when there is no menu.
+  // The ChefHat renders nothing at all when there is no menu.
   it('retries after a failed attempt', async () => {
     vi.mocked(apiFetchMenu).mockRejectedValueOnce(new Error('SKM down'));
     await useAppStore.getState().fetchMenu();

@@ -6,7 +6,7 @@ import { useAppStore } from '../../../../store/useAppStore';
 /**
  * The header outlives the schedule fetch.
  *
- * Settings, notifications and the vývěska all hang off the calendar header's
+ * Settings and notifications hang off the calendar header's
  * three buttons, and the screen used to `return <CalendarSkeleton />` BEFORE
  * rendering that header — so for the whole of a first sync (minutes, on a real
  * crawl) there was no way to reach any of them. Reported as "it should be
@@ -47,7 +47,6 @@ describe('CalendarScreen header', () => {
     expect(screen.getByTestId('calendar-skeleton')).toBeInTheDocument();
     expect(screen.getByLabelText('Hledat')).toBeInTheDocument();
     expect(screen.getByLabelText('Oznámení')).toBeInTheDocument();
-    expect(screen.getByLabelText('Rozbalit vývěsku')).toBeInTheDocument();
   });
 
   it('shows the selected day in the header while the schedule is loading', () => {
@@ -79,12 +78,12 @@ describe('CalendarScreen header', () => {
     } as never);
     render(<CalendarScreen />);
     const hat = screen.getByRole('button', { name: 'Jídelníček' });
-    expect(hat.nextElementSibling).toBe(screen.getByLabelText('Rozbalit vývěsku'));
+    expect(hat.parentElement?.firstElementChild).toBe(hat);
   });
 
   it('opens search from the loading screen', () => {
     // Settings is a bottom-nav tab now, so the header's own destinations are
-    // the vývěska, search and notifications.
+    // search and notifications.
     render(<CalendarScreen />);
     fireEvent.click(screen.getByLabelText('Hledat'));
     expect(useAppStore.getState().mobileSheets).toEqual([{ kind: 'search' }]);
@@ -116,7 +115,6 @@ describe('CalendarScreen header', () => {
     expect(screen.getByTestId('calendar-error')).toBeInTheDocument();
     expect(screen.getByLabelText('Hledat')).toBeInTheDocument();
     expect(screen.getByLabelText('Oznámení')).toBeInTheDocument();
-    expect(screen.getByLabelText('Rozbalit vývěsku')).toBeInTheDocument();
   });
 
   it('keeps the header actions reachable before the handshake lands', () => {

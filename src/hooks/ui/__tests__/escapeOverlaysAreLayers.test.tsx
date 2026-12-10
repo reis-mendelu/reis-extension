@@ -2,9 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, fireEvent, cleanup } from '@testing-library/react';
 import { useEscapeLayer } from '../useEscapeLayer';
 import { useAppStore } from '../../../store/useAppStore';
-import { MobileBulletinOverlay } from '../../../components/Bulletin/MobileBulletinOverlay';
 import { CustomEventModal } from '../../../components/CustomEventModal';
-import { BulletinBanner } from '../../../components/Bulletin/BulletinBanner';
 
 /** What the overlay opens over — a drawer, a sheet or a panel: a layer under it. */
 function Under({ onClose }: { onClose: () => void }) {
@@ -27,19 +25,6 @@ describe('overlays with their own Escape are layers', () => {
   });
   afterEach(cleanup);
 
-  it('MobileBulletinOverlay: the overlay closes, what is under it stays', () => {
-    const onClose = vi.fn();
-    render(
-      <>
-        <Under onClose={under} />
-        <MobileBulletinOverlay isOpen onClose={onClose} posts={[]} loading={false} error={false} />
-      </>
-    );
-    escape();
-    expect(onClose).toHaveBeenCalledTimes(1);
-    expect(under).not.toHaveBeenCalled();
-  });
-
   it('CustomEventModal: the editor closes, what is under it stays', () => {
     const onClose = vi.fn();
     render(
@@ -55,30 +40,6 @@ describe('overlays with their own Escape are layers', () => {
     );
     escape();
     expect(onClose).toHaveBeenCalledTimes(1);
-    expect(under).not.toHaveBeenCalled();
-  });
-
-  it('BulletinBanner: the open dropdown closes, what is under it stays', () => {
-    useAppStore.setState({
-      isNarrow: false,
-      bulletinPosts: [],
-      bulletinExpanded: true,
-      bulletinLoading: false,
-      bulletinError: false,
-      bulletinHydrated: true,
-      setBulletinExpanded: async (val: boolean) => {
-        useAppStore.setState({ bulletinExpanded: val });
-      },
-      loadBulletinIfStale: async () => {},
-    } as never);
-    render(
-      <>
-        <Under onClose={under} />
-        <BulletinBanner inline />
-      </>
-    );
-    escape();
-    expect(useAppStore.getState().bulletinExpanded).toBe(false);
     expect(under).not.toHaveBeenCalled();
   });
 });
