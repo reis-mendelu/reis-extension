@@ -24,11 +24,26 @@ export function gradeForCourse(
 }
 
 export type GradeBadge =
-  { kind: 'letter'; text: string; passed: boolean } | { kind: 'credited' } | { kind: 'completed' };
+  | { kind: 'letter'; text: string; passed: boolean }
+  | { kind: 'credited' }
+  | { kind: 'completed' }
+  /** A letterless result IS words as a failure; `of` its completion kind, if it says one. */
+  | { kind: 'failed'; of: 'zap' | 'zak' | null };
+
+/**
+ * IS's positive words negated: "nezapočteno", "neúspěšně absolvován",
+ * "neabsolvováno", "neukončeno". No such text is in any fixture, snapshot or
+ * dev data; "Nezapočteno" is UIS's own word (the grading scale in the VŠE
+ * syllabus fixture), the rest is the "ne" prefix on the words IS does print
+ * ("započteno (zap)", "úspěšně absolvován (zak)"). Not `\b`: it stops at
+ * diacritics.
+ */
+const NEGATED = /(^|[\s(])ne(započt|úspěšn|absolvov|ukonč)/;
 
 /**
  * Maps a grade to a small badge. Graded exams show the A–F letter; no-letter
- * completions map to a word: zápočet -> credited, zakončení -> completed.
+ * completions map to a word: zápočet -> credited, zakončení -> completed, and
+ * a negated one -> failed, checked first so "nezapočteno (zap)" is never a ZAP.
  * (The live grade page has no reliable examType column, so we read the
  * completion kind from the parenthesised suffix of gradeText, e.g. "(zap)".)
  */
@@ -38,7 +53,35 @@ export function gradeBadge(grade: CourseGrade | null): GradeBadge | null {
     return { kind: 'letter', text: grade.gradeLetter, passed: grade.gradeLetter !== 'F' };
   }
   const t = grade.gradeText.toLowerCase();
-  if (t.includes('(zap)')) return { kind: 'credited' };
-  if (t.includes('(zak)')) return { kind: 'completed' };
+  const of = t.includes('(zap)') ? 'zap' : t.includes('(zak)') ? 'zak' : null;
+  if (NEGATED.test(t)) return { kind: 'failed', of };
+  if (of === 'zap') return { kind: 'credited' };
+  if (of === 'zak') return { kind: 'completed' };
   return null;
+}
+
+/** Whether a badge is a failure: an F, or a negated zápočet/zakončení. */
+export function isFailedBadge(badge: GradeBadge | null): boolean {
+  return badge?.kind === 'failed' || (badge?.kind === 'letter' && !badge.passed);
+}
+
+/**
+ * The badge's text: the letter, ZAP/ZAK, NEZAP/NEZAK, or IS's own word for a
+ * failure that names no kind. One function, so both trees say the same thing.
+ */
+export function badgeText(badge: GradeBadge, gradeText: string, t: (key: string) => string) {
+  switch (badge.kind) {
+    case 'letter':
+      return badge.text;
+    case 'credited':
+      return t('subjects.grade.credited');
+    case 'completed':
+      return t('subjects.grade.completed');
+    case 'failed':
+      return badge.of === 'zap'
+        ? t('subjects.grade.notCredited')
+        : badge.of === 'zak'
+          ? t('subjects.grade.notCompleted')
+          : gradeText.trim();
+  }
 }

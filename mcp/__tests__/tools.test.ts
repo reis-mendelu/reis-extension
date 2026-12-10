@@ -149,6 +149,13 @@ describe('TOOLS', () => {
       expect(String(row?.submissionNote)).toMatch(/confirm/i);
     });
 
+    it('says files in a closed box were never confirmed, without asking to confirm', async () => {
+      const [row] = await run([box({ section: 'closed', isOpen: false, fileCount: 1 })]);
+      expect(row).toMatchObject({ submission: 'uploaded_not_confirmed' });
+      expect(String(row?.submissionNote)).toMatch(/closed/i);
+      expect(String(row?.submissionNote)).not.toMatch(/must open the box in IS and confirm/);
+    });
+
     it('calls only a box in the submitted section handed in', async () => {
       const [row] = await run([box({ section: 'submitted', fileCount: 1 })]);
       expect(row).toMatchObject({ submission: 'handed_in' });

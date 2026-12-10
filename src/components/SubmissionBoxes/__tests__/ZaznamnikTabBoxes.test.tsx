@@ -75,6 +75,24 @@ describe('ZaznamnikTab — odevzdávárny', () => {
     expect(within(closed).getByText(/nic$/)).toBeTruthy();
   });
 
+  it('says a closed box with unconfirmed files was not handed in, not "Odevzdáno"', () => {
+    useAppStore.setState({
+      odevzdavarny: [
+        box({
+          name: 'Úloha 2',
+          deadline: '01.10.2026 21:00',
+          fileCount: 1,
+          section: 'closed',
+          isOpen: false,
+          odevzdavarnaId: '7',
+        }),
+      ],
+    } as never);
+    render(<ZaznamnikTab courseCode="EBC-PJ" />);
+    const closed = screen.getByTestId('submission-boxes-closed');
+    expect(within(closed).getByText(/Nepotvrzeno · 1 soubor/)).toBeTruthy();
+  });
+
   it('shows the boxes even when the subject has no assessment records yet', () => {
     useAppStore.setState({ zaznamnik: {} } as never);
     render(<ZaznamnikTab courseCode="EBC-PJ" />);

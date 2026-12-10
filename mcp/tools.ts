@@ -18,13 +18,19 @@ import { scheduleRows, defaultRange, compactStudyPlan } from './shape';
 const UNCONFIRMED_NOTE =
   'Files are uploaded but the submission is NOT confirmed in IS, so the teacher does not see it as handed in. The student must open the box in IS and confirm it.';
 
+const CLOSED_UNCONFIRMED_NOTE =
+  'Files were uploaded but the submission was never confirmed in IS, and the box is now closed: IS does not count it as handed in.';
+
 /** Spell out the two-step IS submission so a model cannot read an upload as a hand-in. */
 function submissionOf(box: Odevzdavarna) {
   switch (boxState(box)) {
     case 'confirmed':
       return { submission: 'handed_in' };
     case 'unconfirmed':
-      return { submission: 'uploaded_not_confirmed', submissionNote: UNCONFIRMED_NOTE };
+      return {
+        submission: 'uploaded_not_confirmed',
+        submissionNote: box.isOpen === false ? CLOSED_UNCONFIRMED_NOTE : UNCONFIRMED_NOTE,
+      };
     case 'empty':
       return { submission: 'nothing_uploaded' };
   }

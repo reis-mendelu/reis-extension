@@ -48,6 +48,20 @@ describe('Tvé předměty (P4a, P4b)', () => {
       />
     );
 
+  it('a row whose IS state reIS cannot read gets no "✓ v IS"', () => {
+    render(
+      <SubjectList
+        title="Tvé předměty"
+        rows={[row('ZZZ', 'Neznámý stav', { met: null })]}
+        onRemove={vi.fn()}
+        groupOf={() => null}
+      />
+    );
+    const unknown = screen.getByTestId('registration-arch-row');
+    expect(within(unknown).queryByText('v IS')).toBeNull();
+    expect(within(unknown).getByRole('button', { name: 'Odebrat' })).toBeInTheDocument();
+  });
+
   it('never shows a place in the queue (rule 8)', () => {
     show();
     expect(screen.queryByText(/52|12\./)).toBeNull();

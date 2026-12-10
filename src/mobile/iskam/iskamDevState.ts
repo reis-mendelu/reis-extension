@@ -1,7 +1,7 @@
 import type { IskamState } from './iskamTypes';
 
 /**
- * `?iskam=balance|claim|claim-short|claim-paid|added|unseen|signed-out|checking|unavailable` on the dev webapp, and
+ * `?iskam=balance|claim|claim-short|claim-paid|claims-unreadable|added|unseen|signed-out|checking|unavailable` on the dev webapp, and
  * nothing anywhere else — `import.meta.env.DEV` strips it from every shipped
  * build, like `?eduroam=` in eduroamNative. The row is Capacitor-gated, so
  * without this verify-ui could only ever report it absent.
@@ -9,7 +9,11 @@ import type { IskamState } from './iskamTypes';
 export function devForcedState(): Partial<IskamState> | null {
   if (!import.meta.env.DEV || typeof window === 'undefined') return null;
   const v = new URLSearchParams(window.location.search).get('iskam');
-  if (v === 'balance') return { status: 'balance', balance: { amount: 2825.58 } };
+  // claims: [] = nothing owed; null would be "could not be read".
+  if (v === 'balance') return { status: 'balance', balance: { amount: 2825.58 }, claims: [] };
+  if (v === 'claims-unreadable') {
+    return { status: 'balance', balance: { amount: 2825.58 }, claims: null };
+  }
   if (v === 'claim' || v === 'claim-short') {
     const claims = [
       {
@@ -32,10 +36,11 @@ export function devForcedState(): Partial<IskamState> | null {
   // After a top-up: credited, or not showing yet.
   if (v === 'added') {
     const lastTopUp = { kind: 'added', amount: 250 } as const;
-    return { status: 'balance', balance: { amount: 3075.58 }, lastTopUp };
+    return { status: 'balance', balance: { amount: 3075.58 }, claims: [], lastTopUp };
   }
   if (v === 'unseen') {
-    return { status: 'balance', balance: { amount: 2825.58 }, lastTopUp: { kind: 'unseen' } };
+    const lastTopUp = { kind: 'unseen' } as const;
+    return { status: 'balance', balance: { amount: 2825.58 }, claims: [], lastTopUp };
   }
   if (v === 'signed-out' || v === 'checking' || v === 'unavailable') {
     return { status: v, balance: null };
