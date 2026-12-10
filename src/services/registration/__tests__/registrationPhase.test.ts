@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  LAST_MINUTES_MS,
-  registrationPhase,
-  type PhaseInput,
-} from '../registrationPhase';
+import { LAST_MINUTES_MS, registrationPhase, type PhaseInput } from '../registrationPhase';
 
 const NOW = 1_000_000_000;
 const HOUR = 3_600_000;
@@ -84,9 +80,7 @@ describe('registrationPhase (stepper: Výběr → Čekání → Odeslání → V
   });
 
   it('back to Výběr after a send when a requirement is still missing', () => {
-    expect(at({ added: 1, arch: 3, archChosen: 1, missing: 1, opened: true }).phase).toBe(
-      'choose'
-    );
+    expect(at({ added: 1, arch: 3, archChosen: 1, missing: 1, opened: true }).phase).toBe('choose');
   });
 
   it('a compulsory-only plan is V pořadí once the window is open', () => {

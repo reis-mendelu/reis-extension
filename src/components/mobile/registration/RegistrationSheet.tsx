@@ -64,7 +64,12 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
           >
             <RegistrationStepper phase={phase.phase} warn={r.send.phase === 'unsent'} />
             {waiting && signedOut && (
-              <RegistrationBanner banner={banner} now={now} studium={r.studium} screenHeld={false} />
+              <RegistrationBanner
+                banner={banner}
+                now={now}
+                studium={r.studium}
+                screenHeld={false}
+              />
             )}
             {waiting && phase.lastMinutes && (
               <LastMinutes
