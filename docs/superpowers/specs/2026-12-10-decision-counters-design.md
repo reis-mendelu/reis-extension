@@ -1,0 +1,157 @@
+# Counters for three open decisions (2026-12-10)
+
+## Why
+
+Three decisions are open, and the counters reIS keeps cannot settle any of them:
+
+1. **What the map is for.** `map_dwell_3s` says a device looked at the map for 3 s. It does not
+   say how the student got there. The weekday shape (Mon–Wed ~1,100 sessions a day, Saturday 260)
+   points to "finding my room", but that is a guess. The answer decides whether map work goes
+   to navigation (room coverage, floors) or to events (Signal, Dominik and Tonda, 2026-12-08).
+2. **Whether system notifications work.** Novinky counts views and clicks inside the app. The
+   lock-screen notifications (#720, #722, #628) have no counter at all. Nobody can say how many
+   installs have them on, or whether anyone taps an exam reminder.
+3. **How registration goes in January.** Only `registration_send` and
+   `registration_exemption_send` exist. Without the funnel, the first real round cannot be read
+   afterwards, and a number nobody counted at launch cannot be recovered (CLAUDE.md, "Count
+   what you ship").
+
+## Goals, non-goals
+
+- **Goal:** each decision gets one or two numbers that answer it, read next to the daily active
+  installs per platform.
+- **Non-goal:** an admin dashboard for them. The labels show in the existing stats panel through
+  `featureSignalLabels.ts`; nothing else in the console changes.
+- **Anti-goal:** anything that tells which student, which room, which event or which subject.
+  Every counter here is the existing install-level label (install id + school + fixed label),
+  latched once per app session, one row per install per day (`docs/feature-counters.md`). No
+  new table, no new identifier, no join beyond the one the policy already discloses.
+
+## Approaches considered
+
+| | What | Trade-off |
+|---|---|---|
+| **A (chosen)** | New labels in `FEATURE_SIGNALS`, nothing else | Same pipe, same disclosure shape, one migration. Answers "how many installs did X today", not "how many times". |
+| B | A rollup table with no install id (like `event_map_views`), e.g. misses per building | Gives per-building demand, but a new table, RPC and disclosure for a number the timetable export already gives (73.5% of lessons open a room, per building in memory `map-room-coverage-goal-95`). |
+| C | Event logs with timestamps (delivery delay, tap delay) | Would measure the friend's 3-hour delay, but it is behavioural data per install. Out by the privacy rules. |
+
+Claude's call: A. B only if the plain miss label turns out too coarse.
+
+## The labels (16)
+
+### 1. Map: how the student got there (both trees)
+
+| Label | Fired when | Call site (today's code) |
+|---|---|---|
+| `map_from_lesson` | a lesson's room is shown on the map | `useShowLessonOnMap` (phone: agenda pin, "Trasa →", week sheet); `CourseMeta` room button (extension) |
+| `map_from_tab` | the student opens the map itself | phone tab bar → `setMobileTab('map')` from the bar only; extension `Sidebar` map item |
+| `map_from_person` | a teacher's office is shown on the map | `PersonSheet` (phone); the extension's equivalent if one exists, else pinned phone-only |
+| `map_from_event` | an event is opened on the map from outside it | a Novinky row (`useOpenNotification`, both trees), a society notification tap (`novinkyTaps.ts`), the calendar's day events (`DayEventsSheet`) |
+| `map_room_searched` | the map's own search lands on a room | `MapScreen` search handler (phone), `RoomSearch` (extension): the `roomRef` / `placedRoom` branches |
+| `map_event_opened` | an event is opened on the map, from anywhere, pins included | next to the existing `trackMapEventView` calls (`EventLayer`, `MapEventsSection`, `useEventSteps`) |
+| `map_room_not_on_plan` | a lesson's room resolves to a building or campus only, or to nothing | `focusRoomByCode` in `createMapSlice.ts`: the `lookupRoomPlace` branch and the unknown branch, not for online rooms (`isNonPhysicalRoom`) |
+
+- The label goes at the **entry**, not in `focusRoomByCode`, which room search inside the map
+  also calls. `map_room_not_on_plan` is the exception: it is about the lookup, so it lives
+  there, but only when the call came from a lesson. Pass the origin as an argument; don't
+  re-derive it.
+- `map_from_tab` alone mixes "opened the map to find a room" with "opened it to look at
+  events". `map_room_searched` and `map_event_opened` split it.
+- **`map_event_opened` and the no-join rule (Claude's call, Dominik to confirm).** It says
+  *that* an install opened an event on the map that day, never *which*. The per-event count
+  stays in `event_map_views`, which carries no install id, so the two still cannot be joined
+  (CLAUDE.md, "What reIS still sends", items 4 and 5). Without it, "how many students use the
+  map for events" can only be guessed from event totals.
+- `map_dwell_3s` stays as the total. Entry labels count taps, even ones that leave in under
+  3 s. That is wanted: a pin tapped and left at once is still a student who needed the room.
+- Reading: `map_from_lesson` ÷ `map_dwell_3s` installs per day says how much of the map is
+  finding rooms. `map_room_not_on_plan` ÷ `map_from_lesson` is the miss rate students actually
+  hit, which the 95% goal is about.
+
+### 2. Notifications: on, and tapped (phone/iPad only)
+
+| Label | Fired when | Call site |
+|---|---|---|
+| `notifications_granted` | the system says notifications are on | `refreshNotificationStatus` (`src/mobile/notificationPermission.ts`), status `granted` |
+| `notification_tapped_exam` | an exam reminder is tapped | `installNotificationTaps` (`src/mobile/notificationTaps.ts`), by `extra.kind` |
+| `notification_tapped_novinky` | a Novinky notification is tapped | same |
+| `notification_tapped_deadline` | a deadline reminder (box, registration) is tapped | same |
+
+- `notifications_granted` is a **state**, counted once per session-day, so
+  "installs with notifications on" ÷ "native installs active that day" is the share. It runs at
+  launch and resume, which already happens.
+- Taps that cold-start the app: `trackFeatureSignal` needs the platform (install id), the
+  school and the Supabase client, not the store. `capacitor/startApp.ts` imports
+  `installCapacitorPlatform` first (line 5) and installs the tap listener later (line 136), so
+  the platform exists when a retained cold-start tap is delivered. The builder adds a test
+  that a tap delivered at listener install still counts, so a reorder cannot drop these silently.
+- iOS provisional authorisation is not used in the code today (no `provisional` anywhere in
+  `src/mobile`), so `granted` means banners can show. If provisional is added later, it needs its
+  own label, because provisional notifications go quietly to Notification Center.
+- **Not counted, by design:** when a notification was delivered, and how late. The OS does not
+  tell the app about delivery, and a timestamp per install is approach C. The 3-hour report
+  stays a device test.
+- Phone-only: the extension is bell-only (Chrome's `notifications` permission would switch it
+  off at update, memory `notification-model-decided`). Pin all four in `PHONE_ONLY` of
+  `screenSignalsHaveBothTrees.test.ts` with that reason.
+
+### 3. Registration: the funnel (phone/iPad only, like registration itself)
+
+| Label | Fired when | Call site |
+|---|---|---|
+| `screen_registration` | Registrace is opened | `openRegistration` (`createRegistrationSlice.ts`) |
+| `registration_added` | a send ended with at least one subject in IS | `sendOutcome` result: `added.length > 0` |
+| `registration_refused` | a send ended with at least one subject refused | `refused` grew in this send |
+| `registration_unsent` | a send ended with subjects IS did not answer for (Zkusit znovu) | `send.phase === 'unsent'` |
+| `registration_send_late` | a send went out more than 2 min after its window opened | the sender, from the batch's `opensAt` against IS's clock (`clockOffset`) |
+
+- With the existing `registration_send`, this gives: opened → sent → added / refused / unsent,
+  and how many sends went late because reIS was not open at the opening (decision 5, call 11).
+  Late sends are what the "keep reIS open" copy is about.
+- 2 min is Claude's call: the sender fires within seconds of an opening when reIS is open, so
+  anything past 2 min is a reIS that was closed or asleep. Reversible.
+- Fire from the slice where the outcome is applied, not from components, so the Přidat
+  "odejde hned" path counts the same way.
+- Phone-only by the existing decision (`desktopHasNoRegistration*.test.ts`); pin in `PHONE_ONLY`
+  with that guard as the reason. When the extension gets registration (spec piece 5), the
+  labels move into shared code with it.
+- **Which round it can capture.** PEF's first wave was 2026-12-09 (the first live send, 02:45),
+  so this release cannot catch it. Whether other faculties' windows or a later change round are
+  still ahead this semester is **not checked** (it needs a read of IS's windows table in
+  Dominik's own session). Realistically, the first round these labels see is the next
+  registration after the release reaches the stores. Ship it in the next release anyway, and
+  apply the migration first (an unknown label is dropped silently).
+
+## What every label still needs (from `docs/feature-counters.md`)
+
+1. `FEATURE_SIGNALS` entry with a one-line comment.
+2. One migration widening the whitelist in the function **and** the column check, additive only.
+3. Both trees or a `PHONE_ONLY` pin (above).
+4. `privacy/disclosures.ts`: **rewrite** the `feature_counters` sentence, don't just bump the
+   number (38 → 54). It counts by category ("twenty-four feature uses … fourteen screens"), and
+   `notifications_granted` is neither a use nor a screen. Add policy rows, run
+   `npm run privacy:generate`, and expect the line-sensitive policy guard tests to need updating.
+   Admin labels go in `featureSignalLabels.ts` + `admin.stats.*` in cs and en.
+
+## Pieces
+
+One PR, into `test`: the labels, the migration, the disclosure, the tests. It is small and the
+three groups share every file listed above, so splitting it would only make the migrations
+conflict. Test-first: each call site gets a test that the label fires once on its path and not
+on its neighbour's (room search must not fire `map_from_lesson`; a tap of one kind must not
+fire another's label).
+
+## Left to the builder
+
+- Whether the extension has a person → map path (if not, `map_from_person` is pinned phone-only).
+- The exact `extra.kind` values, from `examReminders.ts`, `novinkyPost.ts`, `deadlineReminders.ts`.
+- How the origin reaches `focusRoomByCode` (an optional argument is the expected shape).
+
+## After a month, read
+
+- `map_from_lesson` + `map_room_searched` (navigation) against `map_from_event` +
+  `map_event_opened` (events): what is the map for?
+- `map_room_not_on_plan` ÷ `map_from_lesson`: is the 95% goal the right next investment?
+- `notifications_granted` ÷ native actives, and taps per kind: do reminders reach anyone?
+- After January's opening: `screen_registration` → `registration_send` → added / refused /
+  unsent, and the share of `registration_send_late`.
