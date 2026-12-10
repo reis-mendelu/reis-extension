@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 import { CHIP_LABEL_FORMS, type ChipLabelForm } from './useChipLabelForm';
 import { DayChipLine } from './DayChipLine';
 import { getCzechHoliday } from '../../../../utils/holidays';
@@ -21,7 +21,7 @@ export interface DayChipProps {
    * Selects the day in Den; in Týden it opens the day's events (RE-009).
    * Absent = a label, with no press: a Týden day without events.
    */
-  onClick?: () => void;
+  onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
   /**
    * Týden with event rows: the day's pill or holiday word, inside the chip, so
    * the name, the date and the emoji are one control (WeekDaySlot).

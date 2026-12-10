@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type MouseEvent } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from '../../../../hooks/useTranslation';
 import { useAppStore } from '../../../../store/useAppStore';
@@ -67,10 +67,17 @@ export function DayChips({
   const days = weekDays(selectedIso, lessonDates, todayIso, eventDays);
   // Den shows the week's tags too, the same ones as Týden (Dominik, 10. 12.:
   // "it fits over the day"), and they replace the strip Den had above the
-  // hours, which said the same thing twice. A tap selects a day; a tap on the
-  // selected day opens its event, or its list when there are more.
+  // hours, which said the same thing twice. A tap on a tag opens its event and
+  // moves to its day at once (Dominik, 10. 12.: tapping Svařák from Monday
+  // first only switched the day). A tap elsewhere on a day selects it, and on
+  // the selected day, where the whole chip is the bigger target, opens it.
   const denWeek = useWeekDayEvents(days.map(toIso));
-  const denOpen = (iso: string) => (iso === selectedIso ? denWeek.openOf(iso) : undefined);
+  const denClick = (iso: string) => (e: MouseEvent<HTMLButtonElement>) => {
+    const onTag = !!(e.target as Element | null)?.closest?.('[data-testid="day-event-chip"]');
+    const open = denWeek.openOf(iso);
+    if (iso !== selectedIso) onSelect(iso);
+    if (open && (onTag || iso === selectedIso)) open();
+  };
   // Den's one-time bubble points at the selected day, the one a tap opens.
   const denHint: WeekDayEvents = {
     ...denWeek,
@@ -194,7 +201,7 @@ export function DayChips({
               }
               labelForm={labelForm}
               measureForms={language === 'en'}
-              onClick={view === 'day' ? (denOpen(iso) ?? (() => onSelect(iso))) : week?.openOf(iso)}
+              onClick={view === 'day' ? denClick(iso) : week?.openOf(iso)}
               minWidth={columnMinWidths?.[iso]}
             />
           );
