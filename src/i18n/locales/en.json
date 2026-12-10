@@ -630,6 +630,10 @@
     "notNow": "Not now"
   },
   "subjects": {
+    "unfinished": {
+      "title": "Unfinished subjects",
+      "hint": "IS offers them for enrolment again."
+    },
     "title": "My Subjects",
     "credits": "credits",
     "creditsShort": "cr.",
@@ -1403,6 +1407,7 @@
       "signalRegistrationAdded": "Send with a subject added",
       "signalRegistrationRefused": "Send with a subject refused",
       "signalRegistrationUnsent": "Send IS did not answer",
+      "signalPracticeTestOpened": "Practice test opened",
       "signalRegistrationSendLate": "Send over 2 min after opening",
       "signalShare": "{pct}% of daily installs",
       "signalShareHint": "An average day over 30 days: of the installs that opened reIS that day, how many also opened this. The calendar is the phone’s start screen, so it is near 100% there.",

@@ -8,6 +8,8 @@ import { fetchFilesFromFolder } from '../api/documents';
 import { fetchDualLanguageStudyPlan } from '../api/studyPlan';
 import { fetchStudyStats } from '../api/studyStats';
 import { fetchStudyComparison } from '../api/studyComparison';
+import { fetchUnfinished } from '../api/registration/fetchUnfinished';
+import { currentSchool } from '../utils/school';
 import { fetchSyllabus, SYLLABUS_FETCH_FAILED } from '../api/syllabus';
 import { syncZaznamnik } from '../services/sync/syncZaznamnik';
 import { syncCvicneTests } from '../services/sync/syncCvicneTests';
@@ -231,6 +233,18 @@ export async function syncAllData() {
         })
       : Promise.resolve(null);
 
+    // IS's Neukončené předměty (registrace.pl, a GET), where the school has
+    // registration, as the phone's daily read of the same page.
+    const unfinishedPromise =
+      studium && currentSchool.has('registration')
+        ? ttlGated('unfinished', TTL.DAILY, !!cachedData.unfinishedSubjects, () =>
+            fetchUnfinished(studium)
+          ).then((list) => {
+            if (list && live()) cachedData = { ...cachedData, unfinishedSubjects: list };
+            return list;
+          })
+        : Promise.resolve(null);
+
     const odevzdavarnyPromise =
       studium && userParams?.obdobi
         ? syncOdevzdavarny(studium, userParams.obdobi, pages.onUnreadable('odevzdavarny')).then(
@@ -307,6 +321,7 @@ export async function syncAllData() {
       odevzdavarnyResult,
       pastSubjects,
       studyComparison,
+      unfinished,
     ] = await Promise.allSettled([
       schedulePromise,
       examsPromise,
@@ -317,6 +332,7 @@ export async function syncAllData() {
       odevzdavarnyPromise,
       pastSubjectsPromise,
       studyComparisonPromise,
+      unfinishedPromise,
     ]);
 
     // allSettled means an outage still completes normally, so without this the
@@ -403,6 +419,10 @@ export async function syncAllData() {
           studyComparison.status === 'fulfilled' && studyComparison.value
             ? studyComparison.value
             : cachedData.studyComparison,
+        unfinishedSubjects:
+          unfinished.status === 'fulfilled' && unfinished.value
+            ? unfinished.value
+            : cachedData.unfinishedSubjects,
         cvicneTests:
           cvicneTests.status === 'fulfilled' && cvicneTests.value?.tests?.length
             ? cvicneTests.value.tests

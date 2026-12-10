@@ -1,3 +1,4 @@
+import type { UnfinishedSubject } from './parseUnfinished';
 import type { ExemptionState } from './exemption';
 
 /** One faculty's registration window, from registrace.pl's two window tables. */
@@ -46,6 +47,8 @@ export interface RegistrationPage {
   messages: string[];
   /** The hidden predane_obdobi IS hands back (empty on a bare GET). */
   predaneObdobi: string;
+  /** IS's Neukončené předměty, read on the GET only (parseUnfinished.ts). */
+  unfinished?: UnfinishedSubject[];
 }
 
 /** A subject that can be added: from the plan or from a search. */

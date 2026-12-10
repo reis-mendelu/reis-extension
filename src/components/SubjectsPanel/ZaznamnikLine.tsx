@@ -3,7 +3,8 @@ import { useAppStore } from '@/store/useAppStore';
 import { useTranslation } from '@/hooks/useTranslation';
 import { parseRegistrationStart } from '@/utils/termUtils';
 import { useMemo } from 'react';
-import { schoolOrigin } from '../../utils/school';
+import { trackFeatureSignal } from '@/api/featureUsage';
+import { accessiblePracticeTests, practiceTestsListUrl } from './practiceTests';
 
 interface ZaznamnikLineProps {
   courseCode: string;
@@ -30,10 +31,10 @@ export function ZaznamnikLine({ courseCode, subjectId, className }: ZaznamnikLin
   const allTests = useAppStore((s) => s.cvicneTests);
   const allAssignments = useAppStore((s) => s.odevzdavarny);
 
-  const accessibleTests = useMemo(() => {
-    if (!subjectId || !allTests) return [];
-    return allTests.filter((t) => t.courseId === subjectId && t.status === 'accessible');
-  }, [subjectId, allTests]);
+  const accessibleTests = useMemo(
+    () => accessiblePracticeTests(allTests, subjectId),
+    [subjectId, allTests]
+  );
   const accessibleCount = accessibleTests.length;
 
   const upcomingDeadlines = useMemo(() => {
@@ -88,11 +89,18 @@ export function ZaznamnikLine({ courseCode, subjectId, className }: ZaznamnikLin
           href={
             accessibleCount === 1
               ? accessibleTests[0].url
-              : `${schoolOrigin()}/auth/student/seznam_osnov.pl?studium=${studium};lang=${lang}`
+              : practiceTestsListUrl(studium ?? '', lang)
           }
           target="_blank"
           rel="noopener noreferrer"
-          onClick={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            // The primary click here, a middle-click below (docs/feature-counters.md).
+            void trackFeatureSignal('practice_test_opened');
+          }}
+          onAuxClick={(e) => {
+            if (e.button === 1) void trackFeatureSignal('practice_test_opened');
+          }}
           className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium shrink-0 transition-colors bg-primary/10 text-primary hover:bg-primary/20 border border-primary/25"
         >
           <PenLine size={9} className="shrink-0" />

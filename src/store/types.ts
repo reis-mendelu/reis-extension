@@ -833,6 +833,7 @@ export type AppState = ScheduleSlice &
   PulseSlice &
   NotificationSlice &
   import('./slices/createSystemNotificationsSlice').SystemNotificationsSlice &
+  import('./slices/createUnfinishedSlice').UnfinishedSlice &
   import('./slices/createQuestionsSlice').QuestionsSlice &
   import('./slices/createStudyAidsSlice').StudyAidsSlice &
   import('./slices/createRegistrationSlice').RegistrationSlice &

@@ -1,3 +1,4 @@
+import type { UnfinishedSubject } from '../../api/registration/parseUnfinished';
 import type { DualLanguageStudyPlan, StudyStats, StudyComparison } from '../studyPlan';
 import type { SubjectZaznamnik } from '../zaznamnik';
 
@@ -74,6 +75,8 @@ export interface SyncedData {
   studyPlan?: DualLanguageStudyPlan;
   studyStats?: StudyStats;
   studyComparison?: StudyComparison;
+  /** IS's Neukončené předměty (registrace.pl); absent where the school has no registration. */
+  unfinishedSubjects?: UnfinishedSubject[];
   notes?: Record<string, Record<string, { note: string; fileName: string }>>;
   /** The study the per-study data in this update belongs to (see chooseStudy). */
   studium?: string;

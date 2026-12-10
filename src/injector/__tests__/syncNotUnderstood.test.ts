@@ -30,6 +30,8 @@ vi.mock('../../api/pastSubjects', () => ({
 vi.mock('../../api/studyStats', () => ({ fetchStudyStats: async () => null }));
 vi.mock('../../api/studyComparison', () => ({ fetchStudyComparison: async () => null }));
 vi.mock('../../services/sync/syncCvicneTests', () => ({ syncCvicneTests: async () => null }));
+// IS's Neukončené předměty: no IS here (syncUnfinished.test.ts covers it).
+vi.mock('../../api/registration/fetchUnfinished', () => ({ fetchUnfinished: async () => [] }));
 vi.mock('../../services/sync/syncOdevzdavarny', () => ({
   syncOdevzdavarny: () => api.odevzdavarny(),
 }));

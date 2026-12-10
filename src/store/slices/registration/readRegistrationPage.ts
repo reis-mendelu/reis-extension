@@ -56,6 +56,8 @@ export function makeReadPage(
         sessionLost: false,
       });
       if (picks.length !== prev.picks.length) persistPicks(picks);
+      // Předměty's card: what IS lists now, so a subject re-enrolled drops off.
+      if (res.value.unfinished) get().setUnfinishedSubjects(res.value.unfinished);
     } catch (e) {
       logError('Registration.load', e);
       const expired = (e as { sessionExpired?: boolean } | null)?.sessionExpired === true;

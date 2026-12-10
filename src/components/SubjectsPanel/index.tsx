@@ -6,6 +6,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { SubjectsPanelHeader } from './SubjectsPanelHeader';
 import { SubjectsPanelSkeleton } from './SubjectsPanelSkeleton';
 import { StudyAidsLink } from './StudyAidsLink';
+import { UnfinishedSubjectsCard } from './UnfinishedSubjectsCard';
 import { EnrolledNowSection } from './EnrolledNowSection';
 import { StudyAveragesSection } from './StudyAveragesSection';
 import { useSubjectsData } from './useSubjectsData';
@@ -111,6 +112,7 @@ export function SubjectsPanel({
             onOpenSubject={onOpenSubject}
             onSearchSubject={onSearchSubject}
           />
+          <UnfinishedSubjectsCard className="mt-3" />
           {/* The phone shows the link whatever the plan; so does this branch. */}
           <StudyAidsLink className="mt-3" />
           {boxesSummary('mt-3 max-w-xl mx-auto')}
@@ -141,6 +143,8 @@ export function SubjectsPanel({
           onOpenSubject={onOpenSubject}
           onSearchSubject={onSearchSubject}
         />
+        {/* IS's Neukončené předměty, as on the phone; nothing while IS lists none. */}
+        <UnfinishedSubjectsCard className="mt-3" />
         <StudyAidsLink className="mt-3" />
         {/* An open box spans the width, like Aktuálně zapsáno above it; the
             average and the plan split the row under it into equal halves.

@@ -57,4 +57,5 @@ export const SIGNAL_LABEL_KEY: Record<FeatureSignal, string> = {
   registration_refused: 'signalRegistrationRefused',
   registration_unsent: 'signalRegistrationUnsent',
   registration_send_late: 'signalRegistrationSendLate',
+  practice_test_opened: 'signalPracticeTestOpened',
 };

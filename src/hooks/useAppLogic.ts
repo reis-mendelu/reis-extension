@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import type { UnfinishedSubject } from '../api/registration/parseUnfinished';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { getSmartWeekRange } from '../utils/calendar';
 import { IndexedDBService } from '../services/storage';
@@ -55,6 +56,7 @@ interface SyncedData {
   studyStats?: unknown;
   studyComparison?: unknown;
   cvicneTests?: any[];
+  unfinishedSubjects?: UnfinishedSubject[];
   odevzdavarny?: any[];
   lastSync?: number;
   isSyncing?: boolean;
@@ -270,6 +272,9 @@ export function useAppLogic() {
             useAppStore.getState().setCvicneTests(r.cvicneTests);
           }
         }
+        // IS's Neukončené předměty; [] is IS's answer too (enrolled again).
+        if (Array.isArray(r.unfinishedSubjects))
+          useAppStore.getState().setUnfinishedSubjects(r.unfinishedSubjects);
         // Array.isArray, not .length: [] is a real answer ("no boxes") — see
         // useAppLogic.emptyOdevzdavarny.test.ts. A missing key changes nothing.
         if (Array.isArray(r.odevzdavarny)) {
