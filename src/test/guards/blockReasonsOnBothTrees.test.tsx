@@ -76,11 +76,20 @@ describe("IS's reason is shown on both trees", () => {
     expect(screen.queryAllByTestId('term-block-reason')).toHaveLength(0);
   });
 
-  it('phone: mixed reasons go on each row instead', () => {
+  it('phone: the common zápočet is said once; only the extra reason stays on its row', () => {
     phone(section([term('1'), term('2', { blockReasons: [NO_CREDIT, ATTEMPTS] })]));
+    const box = screen.getByTestId('block-reason-box');
+    expect(within(box).getByText(/vyučující zapíše do IS/)).toBeTruthy();
+    const rows = screen.getAllByTestId('term-block-reason');
+    expect(rows).toHaveLength(1);
+    expect(within(rows[0]!).getByText('Jiný typ pokusu')).toBeTruthy();
+    expect(within(rows[0]!).queryByText('Nemáš zápočet')).toBeNull();
+  });
+
+  it('phone: with no reason common to every term, each row says its own', () => {
+    phone(section([term('1'), term('2', { blockReasons: [ATTEMPTS] })]));
     expect(screen.queryByTestId('block-reason-box')).toBeNull();
     expect(screen.getAllByTestId('term-block-reason')).toHaveLength(2);
-    expect(screen.getByText('Jiný typ pokusu')).toBeTruthy();
   });
 
   it("phone: a reason reIS could not read keeps IS's link", () => {

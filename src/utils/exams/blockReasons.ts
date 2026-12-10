@@ -106,16 +106,28 @@ export function isSectionBlocked(section: ExamSection, now: Date): boolean {
   return section.terms.length > 0 && section.terms.every((t) => isTermBlocked(t, now, section));
 }
 
+/** Two reasons are the same when they say the same thing; a dated or unknown one by its words. */
+const reasonKey = (r: BlockReason) =>
+  r.kind === 'unknown' || r.kind === 'notYetOpen' ? r.text : r.kind;
+
 /**
- * The reasons every term of a blocked section shares, said once for the
- * section; null when they differ or one of them could not be read.
+ * The reasons every term of a blocked section has, said once for the section
+ * ("Nemáš zápočet" on all six, even when two of them add "Jiný typ pokusu");
+ * null when no reason is common to all, or one term's could not be read.
  */
 export function sharedSectionReasons(section: ExamSection, now: Date): BlockReason[] | null {
   if (!isSectionBlocked(section, now)) return null;
   const sets = section.terms.map((t) => termBlockReasons(t, section));
-  const key = (rs: BlockReason[]) =>
-    rs.map((r) => (r.kind === 'unknown' || r.kind === 'notYetOpen' ? r.text : r.kind)).join('|');
-  const first = sets[0];
-  if (!first?.length) return null;
-  return sets.every((rs) => rs.length > 0 && key(rs) === key(first)) ? first : null;
+  if (sets.some((rs) => rs.length === 0)) return null;
+  const [first = [], ...rest] = sets;
+  const shared = first.filter((r) =>
+    rest.every((rs) => rs.some((o) => reasonKey(o) === reasonKey(r)))
+  );
+  return shared.length > 0 ? shared : null;
+}
+
+/** A term's reasons minus those the card already says once for every term. */
+export function reasonsBeyond(reasons: BlockReason[], shared: BlockReason[]): BlockReason[] {
+  const said = new Set(shared.map(reasonKey));
+  return reasons.filter((r) => !said.has(reasonKey(r)));
 }

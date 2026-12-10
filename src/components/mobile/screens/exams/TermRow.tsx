@@ -16,7 +16,7 @@ import { MoreChip } from './MoreChip';
 import { TermDetails } from './TermDetails';
 import { TermRowStatus } from './TermRowStatus';
 import { TermUnknownReasons } from './TermBlockedStatus';
-import { isTermBlocked } from '../../../../utils/exams/blockReasons';
+import { isTermBlocked, type BlockReason } from '../../../../utils/exams/blockReasons';
 import { SummaryShell } from './SummaryShell';
 
 export interface TermRowProps {
@@ -29,8 +29,8 @@ export interface TermRowProps {
   onRegister: (section: ExamSection, termId: string) => void;
   /** False under a registered card, whose own "Více" already holds the details. */
   showDetails?: boolean;
-  /** The card states IS's reason once for all its terms (BlockReasonBox). */
-  reasonInBox?: boolean;
+  /** What the card says once for all its terms (BlockReasonBox): the row adds only the rest. */
+  boxedReasons?: BlockReason[];
 }
 
 /**
@@ -50,7 +50,7 @@ export function TermRow({
   isProcessing,
   onRegister,
   showDetails = true,
-  reasonInBox = false,
+  boxedReasons,
 }: TermRowProps) {
   const { t, language } = useTranslation();
   const { armed, firing, feedback, errorMessage, toggle } = useWatchdog(term);
@@ -175,7 +175,7 @@ export function TermRow({
           isRegHere={isRegHere}
           isProcessing={isProcessing}
           onRegister={onRegister}
-          reasonInBox={reasonInBox}
+          boxedReasons={boxedReasons}
         />
 
         {term.watchdogUrl && (
@@ -201,7 +201,7 @@ export function TermRow({
           </button>
         )}
       </div>
-      {blocked && !reasonInBox && <TermUnknownReasons term={term} section={section} />}
+      {blocked && <TermUnknownReasons term={term} section={section} boxed={boxedReasons} />}
       {showDetails && open && (
         <TermDetails term={term} section={section} isRegHere={isRegHere} now={now} />
       )}
