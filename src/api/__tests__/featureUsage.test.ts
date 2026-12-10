@@ -144,6 +144,37 @@ describe('featureUsage', () => {
     expect(rpc).toHaveBeenCalledTimes(1);
   });
 
+  // notifications_granted is a state counted once per calendar day (spec
+  // 2026-12-10): an app alive overnight must count day two, the rest keep the
+  // session latch.
+  describe('the per-day latch', () => {
+    afterEach(() => vi.useRealTimers());
+    const sends = (label: string) =>
+      rpc.mock.calls.filter(([, a]) => (a as { p_feature: string }).p_feature === label).length;
+
+    it('counts once a day, and again after local midnight in the same session', async () => {
+      rpc.mockClear();
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 11, 10, 23, 50));
+      await trackFeatureSignal('notifications_granted', undefined, { perDay: true });
+      await trackFeatureSignal('notifications_granted', undefined, { perDay: true });
+      expect(sends('notifications_granted')).toBe(1);
+      vi.setSystemTime(new Date(2026, 11, 11, 0, 10));
+      await trackFeatureSignal('notifications_granted', undefined, { perDay: true });
+      expect(sends('notifications_granted')).toBe(2);
+    });
+
+    it('leaves a session-latched label at once per session over midnight', async () => {
+      rpc.mockClear();
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 11, 10, 23, 50));
+      await trackFeatureSignal('map_dwell_3s');
+      vi.setSystemTime(new Date(2026, 11, 11, 0, 10));
+      await trackFeatureSignal('map_dwell_3s');
+      expect(sends('map_dwell_3s')).toBe(1);
+    });
+  });
+
   it('keeps the three signals independent of one another', async () => {
     await trackFeatureSignal('map_dwell_3s');
     await trackFeatureSignal('eduroam_wifi_configured');

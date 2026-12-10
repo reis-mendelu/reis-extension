@@ -44,8 +44,10 @@ export async function refreshNotificationStatus(): Promise<SystemNotificationSta
     const status = toStatus(display);
     useAppStore.getState().setSystemNotifications(status);
     // A state, not an action (spec 2026-12-10): installs with notifications on,
-    // read against the day's native installs. Once per app session, like any label.
-    if (status === 'granted') void trackFeatureSignal('notifications_granted');
+    // read against the day's native installs. Once per CALENDAR day, so an app
+    // left alive overnight counts day two too.
+    if (status === 'granted')
+      void trackFeatureSignal('notifications_granted', undefined, { perDay: true });
     return status;
   } catch (err) {
     logError('Mobile.refreshNotificationStatus', err);

@@ -14,16 +14,12 @@ export type SendOutcomeSignal =
 export const LATE_MS = 2 * 60_000;
 
 /**
- * When the window a pick waits for opened, on IS's clock: IS's own "od …" for
- * it, else its faculty's window, open or not. Null when reIS cannot tell.
+ * When the pick's faculty window opened, on IS's clock: the window's own
+ * `start`, open or not. Null when reIS cannot tell (no faculty, no window).
  * Not `pickOpensAt`, which answers "now" for an open window: the send is due
- * now, but the window opened when it opened.
+ * now, but the window opened when it opened (spec 2026-12-10).
  */
 function openedAt(p: RegPick, windows: RegWindow[]): number | null {
-  if (p.openAt) {
-    const at = isTime(p.openAt);
-    if (at !== null) return at;
-  }
   const own = windows.find((w) => w.faculty !== null && w.faculty === p.faculty);
   return own ? isTime(own.start) : null;
 }
@@ -54,8 +50,8 @@ export function sendOutcomeSignals(
   if (after.added.length > 0) signals.push('registration_added');
   if (before.picks.some((p) => result.results[p.code]?.kind === 'refused'))
     signals.push('registration_refused');
-  // Only what THIS send left unanswered: an older unsent pick stays listed too.
-  if (after.send.unsent.some((c) => !before.send.unsent.includes(c)))
-    signals.push('registration_unsent');
+  // Only a pick of THIS send that IS left unanswered (sendOutcome's unsent
+  // branch): `send.unsent` and `send.phase` also carry earlier sends' leftovers.
+  if (after.send.unsent.some((c) => c in result.results)) signals.push('registration_unsent');
   return signals;
 }

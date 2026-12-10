@@ -207,6 +207,9 @@ describe('notification permission', () => {
   ])('counts notifications_granted for %s: %i', async (display, times) => {
     ln.checkPermissions.mockResolvedValue({ display });
     await refreshNotificationStatus();
-    expect(track.mock.calls.filter(([s]) => s === 'notifications_granted')).toHaveLength(times);
+    const calls = track.mock.calls.filter(([s]) => s === 'notifications_granted');
+    expect(calls).toHaveLength(times);
+    // Latched per calendar day, not per session (featureUsage.test.ts).
+    for (const c of calls) expect(c[2]).toEqual({ perDay: true });
   });
 });

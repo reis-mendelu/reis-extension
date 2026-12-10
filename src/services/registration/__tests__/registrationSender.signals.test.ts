@@ -174,4 +174,36 @@ describe('registration send counters', () => {
     await vi.advanceTimersByTimeAsync(2_000);
     expect(h.onSend).toHaveBeenLastCalledWith({ late: false });
   });
+
+  it('does not report unsent for an older pick still left over from an earlier send', async () => {
+    vi.setSystemTime(PEF_AT + MIN);
+    const h = harness([pick('LEZ', 0), pick('EBC-WGD', 0)], allIn, true);
+    // LEZ was left unanswered by an earlier send; this send takes EBC-WGD only.
+    h.host.patch({ send: { ...h.get().send, phase: 'unsent', unsent: ['LEZ'] } });
+    armRegistrationSender(h.host);
+    vi.setSystemTime(Date.now() + 3);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(h.get().send.phase).toBe('unsent');
+    expect(h.onOutcome).toHaveBeenCalledWith(['registration_added']);
+  });
+
+  it("measures late from the faculty window's own start, not IS's per-subject time", async () => {
+    vi.setSystemTime(PEF_AT + 10 * MIN);
+    // IS once said "od" a later time for this pick; the window opened at 02:45.
+    const p = { ...pick('EBC-WGD', PEF_AT - 60 * MIN), openAt: '09.12.2026 02:54' };
+    const h = harness([p], allIn, true);
+    armRegistrationSender(h.host);
+    vi.setSystemTime(Date.now() + 3);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(h.onSend).toHaveBeenCalledWith({ late: true });
+  });
+
+  it('does not call a pick of an unknown faculty late', async () => {
+    vi.setSystemTime(PEF_AT + 10 * MIN);
+    const h = harness([{ ...pick('XYZ', PEF_AT - 60 * MIN), faculty: null }], allIn, true);
+    armRegistrationSender(h.host);
+    vi.setSystemTime(Date.now() + 3);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(h.onSend).toHaveBeenCalledWith({ late: false });
+  });
 });

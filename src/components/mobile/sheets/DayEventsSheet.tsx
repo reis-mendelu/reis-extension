@@ -38,9 +38,10 @@ export function DayEventsSheet({
   // A campus venue on the card: leave the calendar for the map, as a lesson's
   // pin does (useShowLessonOnMap).
   const showMap = () => {
-    // An event's venue shown on the map from the calendar (spec 2026-12-10).
-    // Not `map_event_opened`: the map shows the venue, not the event's card.
+    // An event brought up on the map from the calendar (spec 2026-12-10). The
+    // session latch keeps a tap that reaches two sites one count.
     void trackFeatureSignal('map_from_event');
+    void trackFeatureSignal('map_event_opened');
     onClose();
     setMobileTab('map');
   };

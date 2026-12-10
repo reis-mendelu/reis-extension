@@ -138,6 +138,7 @@ export function HeaderDayEvents({
               onShowMap={() => {
                 // The extension's twin of the phone's DayEventsSheet (spec 2026-12-10).
                 void trackFeatureSignal('map_from_event');
+                void trackFeatureSignal('map_event_opened');
                 close();
                 onShowMap?.();
               }}

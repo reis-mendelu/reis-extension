@@ -219,6 +219,12 @@ function writesAllowed(school: School = currentSchool): boolean {
 const sentSignals = new Set<string>();
 const viewedEvents = new Set<string>();
 
+/** YYYY-MM-DD in the device's own time zone: the day a student lives in. */
+function localDate(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 /** Test-only: drop the once-per-session latches. */
 export function __resetFeatureSignalsForTests(): void {
   sentSignals.clear();
@@ -247,10 +253,19 @@ export async function trackFeatureSignal(
    * is MENDELU there (utils/installSchoolMendelu.ts) whatever school the count
    * is about.
    */
-  school: School = currentSchool
+  school: School = currentSchool,
+  /**
+   * `perDay`: latch per calendar day (local date) instead of per app session,
+   * for a STATE counted once a day (`notifications_granted`, spec 2026-12-10):
+   * an app left alive overnight must count day two. Other labels keep the
+   * session latch.
+   */
+  opts?: { perDay?: boolean }
 ): Promise<boolean> {
   if (!writesAllowed(school)) return true;
-  const latch = `${signal}@${school.id}`;
+  const latch = opts?.perDay
+    ? `${signal}@${school.id}@${localDate(new Date())}`
+    : `${signal}@${school.id}`;
   if (sentSignals.has(latch)) return true;
   sentSignals.add(latch);
   // Latched before the await so two concurrent calls cannot both send; released

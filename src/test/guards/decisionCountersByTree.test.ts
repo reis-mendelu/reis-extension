@@ -58,7 +58,11 @@ const CALLS: Record<string, Sites> = {
     phone: ['components/mobile/screens/MapScreen.tsx'],
     extension: ['components/CampusMap/RoomSearch.tsx'],
   },
-  map_event_opened: { phone: [...EVENT_MAP, 'mobile/novinkyTaps.ts'], extension: EVENT_MAP },
+  // Also at every map_from_event site (spec update f30c0085), never in focusEventById.
+  map_event_opened: {
+    phone: [...EVENT_MAP, 'mobile/novinkyTaps.ts', 'components/mobile/sheets/DayEventsSheet.tsx'],
+    extension: [...EVENT_MAP, 'components/WeeklyCalendar/HeaderDayEvents.tsx'],
+  },
   map_room_not_on_plan: {
     phone: ['store/slices/createMapSlice.ts'],
     extension: ['store/slices/createMapSlice.ts'],
@@ -154,6 +158,8 @@ describe('decision counters by tree', () => {
   it('the map slice counts only the lesson miss, and only for a lesson', () => {
     const slice = read('store/slices/createMapSlice.ts');
     expect(slice).not.toMatch(/trackFeatureSignal\(\s*'map_from_/);
+    // focusEventById is also the admin console list's: never counted there.
+    expect(slice).not.toContain("'map_event_opened'");
     expect(slice).toContain("opts?.from === 'lesson'");
   });
 
