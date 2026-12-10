@@ -20,6 +20,7 @@ import { openBooking } from '../map/library/openLibrary';
  */
 export function useOpenWeekLesson(): (lesson: BlockLesson) => void {
   const pushSheet = useAppStore((s) => s.pushSheet);
+  const markHintSeen = useAppStore((s) => s.markHintSeen);
   const showOnMap = useShowLessonOnMap();
   const { language } = useTranslation();
   return (lesson) => {
@@ -32,6 +33,8 @@ export function useOpenWeekLesson(): (lesson: BlockLesson) => void {
       if (lessonPlace(lesson, language).onMap) showOnMap(lesson);
       return;
     }
+    // What the one-time lesson bubble says, done: it goes for good.
+    markHintSeen('calendar_event_click');
     pushSheet({ ...subjectSheetFor(lesson), weekLesson: lesson });
   };
 }

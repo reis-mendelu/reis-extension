@@ -1,0 +1,119 @@
+{
+  "result": {
+    "windows": [
+      {
+        "workplace": "Zahradnická fakulta",
+        "faculty": "ZF",
+        "period": "LS 2026/2027",
+        "start": "08.12.2026 22:45",
+        "end": "20.12.2026 23:59",
+        "open": true
+      },
+      {
+        "workplace": "Rektorát",
+        "faculty": "RE",
+        "period": "LS 2026/2027",
+        "start": "07.12.2026 00:00",
+        "end": "20.12.2026 23:59",
+        "open": true
+      },
+      {
+        "workplace": "Centrum sportovních aktivit",
+        "faculty": "CSA",
+        "period": "LS 2026/2027",
+        "start": "07.12.2026 00:00",
+        "end": "20.12.2026 23:59",
+        "open": true
+      },
+      {
+        "workplace": "Agronomická fakulta",
+        "faculty": "AF",
+        "period": "LS 2026/2027",
+        "start": "08.12.2026 21:45",
+        "end": "20.12.2026 23:59",
+        "open": true
+      },
+      {
+        "workplace": "Fakulta regionálního rozvoje a mezinárodních studií",
+        "faculty": "FRRMS",
+        "period": "LS 2026/2027",
+        "start": "08.12.2026 23:45",
+        "end": "20.12.2026 23:59",
+        "open": false
+      },
+      {
+        "workplace": "Institut celoživotního vzdělávání",
+        "faculty": "ICV",
+        "period": "LS 2026/2027",
+        "start": "09.12.2026 00:45",
+        "end": "20.12.2026 23:59",
+        "open": false
+      },
+      {
+        "workplace": "Lesnická a dřevařská fakulta",
+        "faculty": "LDF",
+        "period": "LS 2026/2027",
+        "start": "09.12.2026 01:45",
+        "end": "20.12.2026 23:59",
+        "open": false
+      },
+      {
+        "workplace": "Provozně ekonomická fakulta",
+        "faculty": "PEF",
+        "period": "LS 2026/2027",
+        "start": "09.12.2026 02:45",
+        "end": "20.12.2026 23:59",
+        "open": false
+      }
+    ],
+    "arch": [
+      {
+        "code": "EBC-FJP",
+        "name": "Formální jazyky a překladače",
+        "subjectId": "167307",
+        "faculty": "PEF",
+        "required": true,
+        "credits": 5,
+        "insertedAt": "05.12.2026 20:54:50",
+        "limit": null,
+        "rank": 82,
+        "rowId": null,
+        "met": true,
+        "reasons": [],
+        "exemption": null
+      },
+      {
+        "code": "LEZ",
+        "name": "Sportovní lezení",
+        "subjectId": "169307",
+        "faculty": "CSA",
+        "required": false,
+        "credits": 0,
+        "insertedAt": "07.12.2026 00:00:23",
+        "limit": 66,
+        "rank": 1,
+        "rowId": "3255972",
+        "met": true,
+        "reasons": [],
+        "exemption": null
+      },
+      {
+        "code": "EBC-ST",
+        "name": "Statistika",
+        "subjectId": "166916",
+        "faculty": "PEF",
+        "required": true,
+        "credits": 6,
+        "insertedAt": "05.12.2026 20:54:50",
+        "limit": null,
+        "rank": 234,
+        "rowId": null,
+        "met": true,
+        "reasons": [],
+        "exemption": null
+      }
+    ],
+    "messages": [],
+    "predaneObdobi": ""
+  }
+}

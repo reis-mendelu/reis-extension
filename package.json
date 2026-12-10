@@ -98,6 +98,7 @@
     "@reis/capacitor-eduroam": "file:native/capacitor-eduroam",
     "@reis/capacitor-mac-save": "file:native/capacitor-mac-save",
     "@reis/capacitor-pdf-ink": "file:native/capacitor-pdf-ink",
+    "@reis/capacitor-screen-awake": "file:native/capacitor-screen-awake",
     "@reis/capacitor-secure-store": "file:native/capacitor-secure-store",
     "@supabase/supabase-js": "^2.119.2",
     "clsx": "^2.1.1",

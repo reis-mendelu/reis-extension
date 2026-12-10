@@ -3,6 +3,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
 import { landmarkGroupLabels, placeTitle, roomLabel } from './mapHelpers';
 import { EventDetailCard } from './EventDetailCard';
+import { EventStepper } from './EventStepper';
 import { SocietyPinCard } from './SocietyPinCard';
 import { SportPlaceCard } from './SportPlaceCard';
 import landmarksJson from '../../data/map/landmarks.json';
@@ -29,7 +30,14 @@ export function DetailPanel() {
   const openBuilding = useAppStore((s) => s.setMapBuilding);
   if (!sel) return null;
 
-  if (sel.kind === 'event') return <EventDetailCard event={sel.event} />;
+  // ‹ › under the card: the next event without going back to the side list.
+  if (sel.kind === 'event')
+    return (
+      <>
+        <EventDetailCard event={sel.event} />
+        <EventStepper className="mt-1 rounded-lg border border-base-300 bg-base-100 px-1" />
+      </>
+    );
 
   if (sel.kind === 'societyPin') return <SocietyPinCard pin={sel.pin} />;
 

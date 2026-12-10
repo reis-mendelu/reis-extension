@@ -202,8 +202,11 @@ export async function fetchViaCapacitor(
     throw sessionExpired('Authenticated request returned an unauthenticated page', token);
   }
 
+  // IS's Date header rides along: subject registration sets its clock from it
+  // (a plain fetch HEAD for the clock is blocked by CORS in the app).
+  const date = readHeader(res.headers, 'date');
   return new Response(body, {
     status: res.status,
-    headers: new Headers({ 'Content-Type': contentType }),
+    headers: new Headers({ 'Content-Type': contentType, ...(date ? { Date: date } : {}) }),
   });
 }

@@ -3,7 +3,8 @@ import { dropPastEvents, dropBeyondNovinkyWindow } from '../../services/spolky/s
 import type { SpolekNotification } from '../../services/spolky/types';
 import type { AppState } from '../../store/types';
 import { localTodayIso } from '../../components/CampusMap/eventWindow';
-import { canSee, isReisOwn, type Viewer } from '../eventAudience';
+import { isReisOwn, type Viewer } from '../eventAudience';
+import { inNovinky, societyPrefFor, type SocietyPrefs } from '../societyPrefs';
 import { viewerOf } from '../../hooks/useViewer';
 import { isNoticeRows, pragueMinuteIso } from '../isNoticeRows';
 
@@ -15,6 +16,8 @@ export interface FeedInputs {
   allNotifications: AppState['notifications']['data'];
   societies: AppState['societies'];
   viewer: Viewer;
+  /** The student's per-society choices: "Jen kalendář" and "Skryto" keep a society out (RE-010). */
+  societyPrefs: SocietyPrefs;
   todayIso: string;
   nowMinute: string;
   isNotices: AppState['isNotices'];
@@ -27,6 +30,7 @@ export const feedInputsOf = (s: AppState): FeedInputs => ({
   allNotifications: s.notifications.data,
   societies: s.societies,
   viewer: viewerOf(s),
+  societyPrefs: s.societyPrefs,
   todayIso: localTodayIso(s.now),
   nowMinute: pragueMinuteIso(s.now),
   isNotices: s.isNotices,
@@ -38,8 +42,8 @@ export const feedInputsOf = (s: AppState): FeedInputs => ({
  * Novinky's society and MENDELU rows, on both trees, and the phone's system
  * notifications for them (src/mobile/novinkyNotifications): one list.
  *
- * Three questions: is the student in this event's audience (utils/eventAudience
- * — no follow list), has the event already happened, and is it within the
+ * Three questions: is this event's society one of the student's, by audience
+ * or by their own choice (utils/societyPrefs, RE-010), has the event already happened, and is it within the
  * Novinky week? The list can come from `notifications_cache` in IndexedDB,
  * which is never re-examined, so without the second question a past event
  * stays in the feed. The week also holds back what the console lists as
@@ -49,6 +53,7 @@ export function buildFeed({
   allNotifications,
   societies,
   viewer,
+  societyPrefs,
   todayIso,
   nowMinute,
   isNotices,
@@ -64,10 +69,13 @@ export function buildFeed({
         ...allNotifications.filter(
           (n) =>
             isReisRow(n) ||
-            canSee(
-              { societyId: n.associationId ?? '', subscribersOnly: n.subscribersOnly },
-              societies,
-              viewer
+            inNovinky(
+              societyPrefFor(
+                { societyId: n.associationId ?? '', subscribersOnly: n.subscribersOnly },
+                societies,
+                viewer,
+                societyPrefs
+              )
             )
         ),
       ],

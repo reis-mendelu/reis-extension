@@ -60,6 +60,9 @@ describe('society events stay reduced', () => {
   // The one exception to "no timetable block" (RE-006, amended 2026-12-06): Den's
   // strip above the agenda and Týden's emoji under the day chips, and since
   // 2026-12-08 the extension's emoji under each day in its week header, nothing else.
+  // RE-009 (2026-12-08) made the whole day the control that opens those events
+  // (useWeekDayEvents, replacing WeekEventEmojiRow); what it shows is still the
+  // emoji and a count, and no event is drawn among the hours.
   // Any other calendar file reading the events is a block among the hours on its
   // way back, and so is a society event turned into a lesson or a custom event.
   it('the calendar shows events only in the Den strip and the week emoji rows', () => {
@@ -78,7 +81,7 @@ describe('society events stay reduced', () => {
       'src/components/WeeklyCalendar/HeaderDayEvents.tsx',
       'src/components/WeeklyCalendar/WeeklyCalendarHeader.tsx',
       'src/components/mobile/screens/calendar/DayEventStrip.tsx',
-      'src/components/mobile/screens/calendar/WeekEventEmojiRow.tsx',
+      'src/components/mobile/screens/calendar/useWeekDayEvents.ts',
     ]);
   });
 
@@ -86,7 +89,7 @@ describe('society events stay reduced', () => {
     const files = [
       'src/utils/dayEvents.ts',
       'src/components/mobile/screens/calendar/DayEventStrip.tsx',
-      'src/components/mobile/screens/calendar/WeekEventEmojiRow.tsx',
+      'src/components/mobile/screens/calendar/useWeekDayEvents.ts',
       'src/components/mobile/sheets/DayEventsSheet.tsx',
       'src/components/CampusMap/DayEventsBody.tsx',
       'src/components/WeeklyCalendar/HeaderDayEvents.tsx',
@@ -100,9 +103,33 @@ describe('society events stay reduced', () => {
     ).toBe('');
   });
 
+  // The old follow (5.1.1–5.3.0) is gone. Its successor (RE-010, and adding a
+  // society: Dominik 2026-12-09) is a per-society choice, Vše / Jen kalendář /
+  // Skryto, reached only through an event card's quiet ⋯ and Nastavení
+  // (utils/societyPrefs). It changes what the calendar and Novinky show, never
+  // the map, and it is kept on the device: no reminder, no count, nothing sent.
   it('no follow store', () => {
     expect(
       grep('reis_subscribed_associations|toggleFollow|useSpolkySettings|createFollowSlice')
+    ).toBe('');
+  });
+
+  it('the per-society choice never reaches the map or Supabase', () => {
+    expect(
+      grep('societyPrefs|societyPrefFor|inMyCalendar', [
+        'src/utils/societyPrefs.ts',
+        'src/store',
+        'src/hooks/useVisibleMapEvents.ts',
+        'src/hooks/useNotificationFeed.ts',
+        'src/hooks/useSettingsSocieties.ts',
+        'src/utils/novinky/buildFeed.ts',
+        'src/components/CampusMap/SocietyEventMenu.tsx',
+        'src/components/mobile/screens/profile/SocietyCalendarRows.tsx',
+        'src/components/Sidebar/Profile/SocietyCalendarSection.tsx',
+        // Tests set the choice up; the locales name its strings.
+        '*__tests__*',
+        'src/i18n',
+      ])
     ).toBe('');
   });
 });

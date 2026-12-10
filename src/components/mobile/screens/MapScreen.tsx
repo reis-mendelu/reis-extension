@@ -17,9 +17,12 @@ import type { MapSelection } from '../../../types/campusMap';
 import { FloorSwitcher } from './map/FloorSwitcher';
 import { MapSheet } from './map/MapSheet';
 import { MapRail } from './map/MapRail';
-import { MapEventsButton, MapEventsScreen } from './map/MapEventsScreen';
+import { MapEventsButton } from './map/MapEventsButton';
+import { MapEventCard } from './map/MapEventCard';
+import { MapEventsPanel } from './map/MapEventsPanel';
 import { useWideViewport } from '../../../hooks/ui/useWideViewport';
 import { useMapDwell } from '../../../hooks/useMapDwell';
+import { trackFeatureSignal } from '../../../api/featureUsage';
 
 function resultLabel(m: MapSelection): string {
   if (m.kind === 'poi') return m.poi.name;
@@ -70,6 +73,9 @@ export function MapScreen() {
   const bookable = canBookLibrary() && !isDemoMode();
   const showLibrary = bookable && isLibraryQuery(query);
   const selectResult = (m: MapSelection) => {
+    // The map's own search landed on a room (spec 2026-12-10); a library room too.
+    if (m.kind === 'roomRef' || m.kind === 'placedRoom')
+      void trackFeatureSignal('map_room_searched');
     const libraryRoom = bookable ? libraryRoomOf(m) : null;
     if (libraryRoom !== null) openLibrary(libraryRoom);
     else if (m.kind === 'poi') focusPoiById(m.poi.id);
@@ -178,12 +184,14 @@ export function MapScreen() {
       {isRail ? (
         <MapRail />
       ) : (
-        // The phone: the events are a page over the map behind a button, not
-        // the sheet (RE-002). The sheet stays for rooms, pins and the library.
+        // The phone: an event is a card over the map and the list a tall panel
+        // over it, never the sheet and never a page that hides the map. The
+        // sheet stays for rooms, pins and the library.
         <>
           <MapEventsButton />
           <MapSheet />
-          <MapEventsScreen />
+          <MapEventCard />
+          <MapEventsPanel />
         </>
       )}
     </div>

@@ -8,6 +8,7 @@ import { parseIsNoticesHtml } from '@/api/isNotices';
 import { parsePersonProfile } from '@/api/personProfile';
 import { parseMendeluProfileResult } from '@/api/search/peopleParserProfile';
 import { parseStudyPlanDOM } from '@/api/studyPlan';
+import { parsePlanComment } from '@/api/studyPlanComment';
 import { parseTermDurationPage } from '@/api/termDuration';
 import { isTermDetailPage, parseExamClassmatesPage, parseTermNotePage } from '@/api/terminyInfo';
 import { parsePhPage, parseVtPage } from '@/api/zaznamnik';
@@ -91,6 +92,10 @@ export const API_CASES: GoldenCase[] = [
         ),
     })
   ),
+  ...each(['boi', 'ndesg'], (stem) => ({
+    name: `studyPlanComment.${stem}`,
+    run: (read) => parsePlanComment(doc(read(`${API_FX}/study-plan-comment.${stem}.cz.html`))),
+  })),
   {
     name: 'termDetail.terminy-info-duration',
     run: (read) => {

@@ -2,6 +2,8 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 
 const { openExternal } = vi.hoisted(() => ({ openExternal: vi.fn() }));
 vi.mock('../openExternal', () => ({ openExternal }));
+const track = vi.hoisted(() => vi.fn());
+vi.mock('../../api/featureUsage', () => ({ trackFeatureSignal: track }));
 
 import { useAppStore } from '../../store/useAppStore';
 import { openNovinkyFromNotification } from '../novinkyTaps';
@@ -17,6 +19,7 @@ const tap = (extra: Record<string, unknown>) =>
 describe('tapping a society notification', () => {
   beforeEach(() => {
     openExternal.mockReset();
+    track.mockClear();
     useAppStore.setState({
       mobileSheets: [],
       mobileTab: 'calendar',
@@ -32,6 +35,8 @@ describe('tapping a society notification', () => {
     expect(s.mobileTab).toBe('map');
     expect(s.mapSelection).toMatchObject({ kind: 'event', event: { id: EVENT.id } });
     expect(s.mobileSheets).toEqual([]);
+    // An event opened on the map from outside it (spec 2026-12-10), never which.
+    expect(track.mock.calls.map(([x]) => x)).toEqual(['map_from_event', 'map_event_opened']);
   });
 
   it('waits for the map feed when it has not loaded yet', async () => {
@@ -48,6 +53,8 @@ describe('tapping a society notification', () => {
     await tap({ eventId: 'gone' });
     expect(useAppStore.getState().mobileSheets.at(-1)).toMatchObject({ kind: 'notifications' });
     expect(useAppStore.getState().mapSelection).toBeNull();
+    // Nothing reached the map, so nothing is counted as opened there.
+    expect(track).not.toHaveBeenCalled();
   });
 
   it('a batch: Novinky', async () => {

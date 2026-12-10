@@ -1,5 +1,5 @@
 import { CalendarOff, ChevronDown, ChevronRight } from 'lucide-react';
-import { useVisibleMapEvents } from '../../hooks/useVisibleMapEvents';
+import { useMapEvents } from '../../hooks/useMapEvents';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
 import { dayGroups, sortByDate, weekSections } from './eventHelpers';
@@ -14,7 +14,7 @@ import {
 } from './eventWhen';
 import { eventDirectLink } from './eventLinks';
 import { resolveSociety } from '../../utils/societies/resolveSociety';
-import { trackMapEventView } from '../../api/featureUsage';
+import { trackFeatureSignal, trackMapEventView } from '../../api/featureUsage';
 import type { MapEvent } from '../../types/events';
 
 // The events tab body shared by the desktop MapSidePanel and the mobile map
@@ -39,9 +39,9 @@ import type { MapEvent } from '../../types/events';
 // and each row starts with its time.
 export function MapEventsSection({ fill = false }: { fill?: boolean } = {}) {
   // This panel only ever renders on the student map — the admin console has its
-  // own list — so the public feed is the only source, filtered to what this
-  // student should be shown (a society can mark an event for its followers).
-  const events = useVisibleMapEvents();
+  // own list — so the public feed is the only source, every society's
+  // (RE-008, useMapEvents).
+  const events = useMapEvents();
   const selection = useAppStore((s) => s.mapSelection);
   const focusEvent = useAppStore((s) => s.focusEventById);
   const laterExpanded = useAppStore((s) => s.mapLaterExpanded);
@@ -62,12 +62,13 @@ export function MapEventsSection({ fill = false }: { fill?: boolean } = {}) {
     // MapSidePanel, mobile Akce tab), so a row opened here is a map view
     // exactly like a pin.
     void trackMapEventView(e.id);
+    void trackFeatureSignal('map_event_opened');
     focusEvent(e.id, { fly: true });
   };
   const nextHref = next ? directOf(next)?.href : undefined;
 
   return (
-    // `fill`: the phone's full-screen page (MapEventsScreen) scrolls itself.
+    // `fill`: the phone's Akce panel (MapEventsPanel) scrolls it.
     <div className={`flex flex-col ${fill ? '' : 'max-h-[60vh]'}`}>
       <div className="overflow-y-auto">
         {!next ? (

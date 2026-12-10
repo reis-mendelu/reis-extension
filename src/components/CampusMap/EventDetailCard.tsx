@@ -7,12 +7,14 @@ import { AddToCalendarButton } from './AddToCalendarButton';
 import { EventVenueLine } from './EventVenueLine';
 import { EventPoster } from './EventImage';
 import { eventDetailsLink } from './eventLinks';
+import { SocietyEventMenu } from './SocietyEventMenu';
 import type { MapEvent } from '../../types/events';
 
 // Bottom-left detail body for a selected event — a read-only preview shown to
 // students and societies alike: a small society avatar + title + host, then the
-// facts (when / where) and More info. Nothing social: no follow, no
-// RSVP, no count (spec 2026-10-08 — an event to go to, shown quietly). A society edits/deletes its own events from the "Moje akce" panel, so
+// facts (when / where) and More info. Nothing social: no RSVP, no count (spec
+// 2026-10-08 — an event to go to, shown quietly). The one choice is the quiet ⋯
+// beside the host (SocietyEventMenu, RE-010): add or hide the society. A society edits/deletes its own events from the "Moje akce" panel, so
 // this card carries no authoring controls (keeps management in one place).
 /**
  * `flush` drops the card's own frame.
@@ -26,10 +28,14 @@ import type { MapEvent } from '../../types/events';
 export function EventDetailCard({
   event,
   flush = false,
+  compact = false,
   onShowMap,
 }: {
   event: MapEvent;
   flush?: boolean;
+  /** The phone's card over the map: no poster and two lines of the society's
+   *  words, so the map stays in view. Tapping it opens the whole event. */
+  compact?: boolean;
   /** Off the map (the calendar's day list): bring the map up for a campus venue. */
   onShowMap?: () => void;
 }) {
@@ -48,10 +54,16 @@ export function EventDetailCard({
   return (
     <div className={flush ? '' : 'overflow-hidden rounded-lg border border-base-300 bg-base-100'}>
       {/* The society's poster leads the card when it has one (RE-007, m7). */}
-      <EventPoster event={event} alt={t('map.posterAlt', { title: event.title })} inPanel={flush} />
+      {!compact && (
+        <EventPoster
+          event={event}
+          alt={t('map.posterAlt', { title: event.title })}
+          inPanel={flush}
+        />
+      )}
       <div className="space-y-3 p-3">
-        {/* identity: avatar + title + host */}
-        <div className="flex items-center gap-3">
+        {/* identity: avatar + title + host, and the ⋯ whose menu wraps below */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <SocietyLogo
             society={soc}
             className="h-11 w-11 rounded-xl ring-1 ring-base-300 text-sm"
@@ -64,12 +76,17 @@ export function EventDetailCard({
               {t('map.hostedBy')} {soc.name}
             </span>
           </div>
+          <SocietyEventMenu society={soc} />
         </div>
 
         {/* The society's own words, when it wrote any. pre-line keeps the
             line breaks it typed without letting them widen the card. */}
         {event.description && (
-          <p className="whitespace-pre-line break-words text-sm text-base-content/80">
+          <p
+            className={`whitespace-pre-line break-words text-sm text-base-content/80 ${
+              compact ? 'line-clamp-2' : ''
+            }`}
+          >
             {event.description}
           </p>
         )}

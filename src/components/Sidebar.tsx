@@ -5,6 +5,7 @@ import { NavItem } from './Sidebar/NavItem';
 import { BottomActions } from './Sidebar/BottomActions';
 import { useMenuItems } from '../hooks/ui/useMenuItems';
 import type { MenuItem } from './menuConfig';
+import { trackFeatureSignal } from '../api/featureUsage';
 
 interface SidebarProps {
   currentView: AppView;
@@ -73,8 +74,11 @@ export const Sidebar = ({ currentView, onViewChange, onOpenSubject, items }: Sid
                 else if (item.id === 'exams') onViewChange('exams');
                 else if (item.id === 'subjects') onViewChange('subjects');
                 else if (item.id === 'erasmus') onViewChange('erasmus');
-                else if (item.id === 'map') onViewChange('map');
-                else if (item.id === 'oldIs') onViewChange('oldIs');
+                else if (item.id === 'map') {
+                  // The map opened from its own item (spec 2026-12-10).
+                  void trackFeatureSignal('map_from_tab');
+                  onViewChange('map');
+                } else if (item.id === 'oldIs') onViewChange('oldIs');
                 else if (item.href) window.open(item.href, '_blank');
               }}
               onViewChange={onViewChange}

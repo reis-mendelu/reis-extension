@@ -24,7 +24,6 @@ describe('WeekBody — the week view counter', () => {
         nowNext={null}
         onRoute={() => {}}
         onSelectDay={() => {}}
-        onOpenDay={() => {}}
         pullSurfaceRef={createRef()}
       />
     );

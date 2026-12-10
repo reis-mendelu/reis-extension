@@ -55,8 +55,8 @@ export function MapSheet() {
   const clearMapSelection = useAppStore((s) => s.clearMapSelection);
   const { t } = useTranslation();
   const directions = useRoomDirections();
-  // No event here: on a phone an event opens a page of its own over the map
-  // (MapEventsScreen, RE-002), and the sheet is only for the rest.
+  // No event here: on a phone an event has a card and a panel of its own over
+  // the map (MapEventCard, MapEventsPanel), and the sheet is only for the rest.
   // A society pin likewise.
   const selectedSocietyPin = selection?.kind === 'societyPin' ? selection.pin : null;
   // A Sportera place likewise.
@@ -200,7 +200,7 @@ export function MapSheet() {
   // AT peek, above the row, and the fixed band has no room for both.
   const hugContent = (!!selectedCard && expanded) || routePickerOpen || routeStatus !== 'idle';
 
-  // With the events gone (MapEventsScreen), a sheet with nothing selected and
+  // With the events gone (MapEventCard, MapEventsPanel), a sheet with nothing selected and
   // no room, directions or route would be an empty band over the map: so there
   // is none. The map owns the screen until something gives the sheet a job.
   const hasContent =

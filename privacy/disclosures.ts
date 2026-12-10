@@ -179,7 +179,7 @@ export const FLOWS: Flow[] = [
   },
   {
     id: 'feature_counters',
-    what: "Thirty-seven feature counters on the random install id and the school label, one whitelisted label each: twenty-three feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, an IS page sent from a screen reIS could not read, a school's IS pages sent from Profil, and reIS sending the subjects you picked to IS's subject registration) and fourteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase).",
+    what: "Fifty-four feature counters on the random install id and the school label, one whitelisted label each. Thirty-four feature uses (taps and actions, among them a tap on a partner programme card or its open position in Stáže, on the new-version row in Novinky, on a study-aids link under Předměty, on the project-data line of an open odevzdávárna, the mobile app asking your phone for its store-rating dialog, opening IS or switching reIS on at another school from the extension's toolbar popup, an IS page sent from a screen reIS could not read, a school's IS pages sent from Profil, reIS sending the subjects you picked to IS's subject registration, reIS sending your exception request for a full subject to IS, how you reached the campus map (from a lesson, its own tab, a teacher's office, an event outside the map, or its search for a room), opening an event on the map, a lesson's room the map has no floor plan for, and a tap on one of the mobile app's notifications by its kind). Four outcomes of a registration send in the mobile app (a subject added, one refused, one left unanswered, a send that went out more than two minutes after registration opened). One setting: that the mobile app's notifications are switched on. Fifteen screens opened (one of them the mobile app's Podpořit reIS sheet, counted as an open and never as a purchase). None of them says which room, building, person, event, subject or notification, what you searched for, or the time of day.",
     when: 'background',
     identifier: 'install_id',
     files: ['src/api/featureUsage.ts'],
@@ -217,8 +217,8 @@ export const FLOWS: Flow[] = [
       ],
       [
         'Screen opened',
-        'when the calendar, Zkoušky, Předměty, Studijní plán, Jídelníček, search, Vývěska, Novinky, Doklady, ISIC, the library card on the map, Stáže or the Podpořit reIS sheet (mobile app) is shown, once per app session (again only if a send fails); stored as one row per install, per screen, per day',
-        'the random install identifier, the school and one fixed label naming the screen (`screen_calendar`, `screen_subjects`, `screen_menu`, `screen_search`, `screen_bulletin`, `screen_notifications`, `screen_internships`, `screen_exams`, `screen_study_plan`, `screen_documents`, `screen_isic`, `screen_library`, `screen_support`) — nothing about what was on it, whether you bought anything, what you searched for or how long you stayed',
+        'when the calendar, Zkoušky, Předměty, Studijní plán, Jídelníček, search, Vývěska, Novinky, Doklady, ISIC, the library card on the map, Stáže, the Podpořit reIS sheet or Registrace (mobile app) is shown, once per app session (again only if a send fails); stored as one row per install, per screen, per day',
+        'the random install identifier, the school and one fixed label naming the screen (`screen_calendar`, `screen_subjects`, `screen_menu`, `screen_search`, `screen_bulletin`, `screen_notifications`, `screen_internships`, `screen_exams`, `screen_study_plan`, `screen_documents`, `screen_isic`, `screen_library`, `screen_support`, `screen_registration`) — nothing about what was on it, whether you bought anything, what you searched for or how long you stayed',
       ],
       [
         'Venue opened',
@@ -273,7 +273,27 @@ export const FLOWS: Flow[] = [
       [
         'Subjects sent to registration',
         "reIS sends the subjects you picked to IS's subject registration when your faculty's registration in IS opens (or, if reIS was closed then, when you next open Registrace), once per app session; stored as one row per install per day",
-        'the random install identifier, the school and the fixed `registration_send` label. We never see which subjects, how many, or what IS answered',
+        "the random install identifier, the school and the fixed `registration_send` label. We see only whether a send ended with a subject added, refused or left unanswered, never which subjects, how many, or IS's reason",
+      ],
+      [
+        'Exception request sent',
+        'you send IS a request for an exception on a full subject from reIS (IS e-mails it to the subject guarantor); counted once per app session and stored as one row per install per day',
+        'the random install identifier, the school and the fixed `registration_exemption_send` label. We never see which subject, what you wrote, or what the guarantor answers',
+      ],
+      [
+        'Registration outcome (mobile app)',
+        'a send of your picked subjects to IS ends with a subject added, one refused or one IS did not answer, or goes out more than two minutes after your registration opened because reIS was closed or asleep then, once per app session for each label; stored as one row per install per day',
+        "the random install identifier, the school and one fixed label (`registration_added`, `registration_refused`, `registration_unsent`, `registration_send_late`). We see only whether a send ended with a subject added, refused or left unanswered, never which subjects, how many, or IS's reason, and of a late send only that it was late, never when",
+      ],
+      [
+        'Map: how you got there',
+        "you bring up the campus map from a lesson's room, from its own tab, from a teacher's office (mobile app), from an event outside the map (a Novinky row, a notification, the calendar's events of a day) or with its search for a room; you open an event on the map; or a lesson's room you show there has no floor plan on the map. Once per app session for each label; stored as one row per install per day",
+        'the random install identifier, the school and one fixed label (`map_from_lesson`, `map_from_tab`, `map_from_person`, `map_from_event`, `map_room_searched`, `map_event_opened`, `map_room_not_on_plan`). We never see which room, building, person or event, or what you searched for. `map_event_opened` says that you opened an event, never which: the per-event map count carries no identifier at all, and the two are kept apart',
+      ],
+      [
+        'Notifications on and tapped (mobile app)',
+        "the app starts or you return to it while the phone's notifications for reIS are switched on (counted once a day), or you tap one of reIS's notifications (once per app session for each kind); stored as one row per install per day",
+        'the random install identifier, the school and one fixed label (`notifications_granted`, `notification_tapped_exam`, `notification_tapped_novinky`, `notification_tapped_deadline`). We count the kind of notification (an exam reminder, Novinky or a deadline), never which one, its text, or when it arrived or was tapped',
       ],
     ],
     stores: {

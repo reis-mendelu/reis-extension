@@ -4,10 +4,10 @@ import { BottomNav } from '../BottomNav';
 import { useAppStore } from '../../../../store/useAppStore';
 
 /**
- * The phone's events page is a full screen with its own way out, and the
- * floating pill over it hid "Do kalendáře" and "Více informací" at the foot of
- * an event (Elijah, 6 December 2026). The iPad has no such page — its rail
- * sits beside the map — so its nav stays.
+ * The phone's Akce panel has its own way out, and the floating pill over it
+ * hid "Do kalendáře" and "Více informací" at the foot of an event (Elijah, 6
+ * December 2026). The card over the map is not the panel: the nav stays for
+ * it. The iPad has no panel — its rail sits beside the map — so its nav stays.
  */
 const EVENT = { kind: 'event', event: { id: 'e1', title: 'Kvíz' } };
 const nav = () => screen.queryByRole('navigation');
@@ -30,11 +30,12 @@ beforeEach(() => {
     keyboardOpen: false,
     mapEventsOpen: false,
     mapSelection: null,
+    mapEventExpanded: false,
   } as never);
 });
 afterEach(() => vi.restoreAllMocks());
 
-describe('BottomNav over the phone events page', () => {
+describe('BottomNav over the phone Akce panel', () => {
   it('shows over the bare map', () => {
     render(<BottomNav />);
     expect(nav()).toBeInTheDocument();
@@ -46,8 +47,14 @@ describe('BottomNav over the phone events page', () => {
     expect(nav()).not.toBeInTheDocument();
   });
 
-  it('steps aside for an event', () => {
+  it('stays for an event card over the map', () => {
     useAppStore.setState({ mapSelection: EVENT } as never);
+    render(<BottomNav />);
+    expect(nav()).toBeInTheDocument();
+  });
+
+  it('steps aside for an event card tapped open into the panel', () => {
+    useAppStore.setState({ mapSelection: EVENT, mapEventExpanded: true } as never);
     render(<BottomNav />);
     expect(nav()).not.toBeInTheDocument();
   });

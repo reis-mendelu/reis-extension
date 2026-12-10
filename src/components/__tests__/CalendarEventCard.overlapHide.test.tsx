@@ -3,9 +3,6 @@ import { render, screen } from '@testing-library/react';
 import type { LessonWithRow } from '../../types/calendarTypes';
 
 vi.mock('../../hooks/useTimeline', () => ({ useTimeline: () => null }));
-vi.mock('../../hooks/ui/useHintStatus', () => ({
-  useHintStatus: () => ({ isSeen: true, markSeen: vi.fn() }),
-}));
 vi.mock('../../hooks/ui/useCourseName', () => ({ useCourseName: (_c?: string, n?: string) => n }));
 
 import { CalendarEventCard } from '../CalendarEventCard';

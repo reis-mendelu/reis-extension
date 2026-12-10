@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { useVisibleMapEvents } from '../../hooks/useVisibleMapEvents';
+import { useMapEvents } from '../../hooks/useMapEvents';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
 import { groupEventsByVenue, parseEventDate } from './eventHelpers';
@@ -13,7 +13,10 @@ import { EventPin } from './EventPin';
 import { DraftPin } from './DraftPin';
 import { useSociety } from '../../hooks/useSociety';
 import { isSoonEvent, localTodayIso } from './eventWindow';
-import { trackMapEventView } from '../../api/featureUsage';
+import { trackFeatureSignal, trackMapEventView } from '../../api/featureUsage';
+import { usePhoneViewport } from '../../hooks/ui/usePhoneViewport';
+import { getMapInstance } from './mapInstance';
+import { panPinClearOfSheet } from './sheetClearance';
 
 const ROOM_INDEX = roomsIndexJson as RoomIndexEntry[];
 
@@ -36,9 +39,9 @@ export function EventLayer() {
   // console's map draws the active society's own events (all of them, whatever
   // their date — the student pins keep to the soon horizon).
   const authoring = useAppStore((s) => s.adminConsoleOpen);
-  // The student's own view of the public feed: a society can mark an event for
-  // its followers only, and this is where that is honoured.
-  const publicEvents = useVisibleMapEvents();
+  // Every society's events (RE-008: the map is for discovering them);
+  // useMapEvents says what still hides one.
+  const publicEvents = useMapEvents();
   const societyEvents = useAppStore((s) => s.societyMapEvents);
   const selection = useAppStore((s) => s.mapSelection);
   const selectedId = selection?.kind === 'event' ? selection.event.id : null;
@@ -87,11 +90,29 @@ export function EventLayer() {
   // it. Tracked here rather than inside `focusEventById`, because that action
   // is also how a Novinky feed click and the admin console's own list open an
   // event — both of which would arrive as map views.
-  const selectEvent = (id: string) => {
-    if (!authoring) void trackMapEventView(id);
+  const isPhone = usePhoneViewport();
+  const selectEvent = (id: string, x: number, y: number) => {
+    if (!authoring) {
+      void trackMapEventView(id);
+      // THAT this install opened an event, never which (spec 2026-12-10).
+      void trackFeatureSignal('map_event_opened');
+    }
     // In a floor view the tap selects in place; the overview call is unchanged.
     if (activeBuildingId === null) focusEvent(id);
     else focusEvent(id, { keepBuilding: true });
+    // On a phone the event's card rises over the bottom of the map, so a pin
+    // tapped down there would end up under it: moved clear, as a sport pin is.
+    const map = getMapInstance();
+    if (isPhone && !authoring && map)
+      panPinClearOfSheet(map, map.layerPointToLatLng([x, y]), {
+        afterMs: 340,
+        onlyIfCovered: true,
+        // A second pin tapped within the delay: this pan is for the first.
+        stillWanted: () => {
+          const sel = useAppStore.getState().mapSelection;
+          return sel?.kind === 'event' && sel.event.id === id;
+        },
+      });
   };
   const draftSociety = useSociety(assocId);
   const draftColor = draftSociety?.color ?? '#0046a0';
@@ -134,6 +155,7 @@ export function EventLayer() {
           x={p.x}
           y={p.y}
           selected={p.group.events.some((e) => e.id === selectedId)}
+          dimmed={selectedId !== null && !p.group.events.some((e) => e.id === selectedId)}
           otherFloor={p.group.otherFloor}
           floorLevel={p.group.floorLevel}
           floorLabel={
@@ -142,7 +164,7 @@ export function EventLayer() {
               : undefined
           }
           locale={language === 'en' ? 'en-US' : 'cs-CZ'}
-          onSelect={selectEvent}
+          onSelect={(id) => selectEvent(id, p.x, p.y)}
         />
       ))}
       {shownDraft && (

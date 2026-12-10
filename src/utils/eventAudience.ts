@@ -94,6 +94,30 @@ export function canSee(
   return viewer.facultyKey === audience;
 }
 
+/**
+ * Who sees an event ON THE MAP (RE-008, Elijah 8 Dec): every society's. The
+ * map is where a student discovers societies, so neither a society's faculty
+ * nor its "for our own students" flag hides an event there; those still
+ * decide the calendar and Novinky (`canSee`). Before this, the map read
+ * `canSee` too, and since #803 a student saw their own faculty's events and
+ * MENDELU's only (2 of 10 upcoming in December 2026).
+ *
+ * What stays: a partner reaches its audience only (spec 2026-10-09, a company,
+ * not a society), an exchange student sees ESN and reIS only (decision
+ * 2026-10-29), and a restricted event of a society we cannot name stays
+ * hidden rather than guessed.
+ */
+export function canSeeOnMap(
+  event: { societyId: string; subscribersOnly?: boolean },
+  societies: Record<string, Society>,
+  viewer: Viewer
+): boolean {
+  const society = societies[event.societyId];
+  if (viewer.exchange) return event.societyId === ESN || isReisOwn(event.societyId);
+  if (society && isPartner(society)) return matchesAudience(society.audience, viewer);
+  return !!society || !event.subscribersOnly || isReisOwn(event.societyId);
+}
+
 export function visibleToStudent<T extends { societyId: string; subscribersOnly?: boolean }>(
   events: T[],
   societies: Record<string, Society>,

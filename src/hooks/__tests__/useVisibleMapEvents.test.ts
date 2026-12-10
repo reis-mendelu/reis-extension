@@ -7,8 +7,10 @@ import { MOCK_MAP_EVENTS } from '../../components/CampusMap/__tests__/fixtures/m
 import type { MapEvent } from '../../types/events';
 
 /**
- * The seam behind every map surface (pins, the Akce list, the peek band), so
- * one assertion here holds for all three, on both trees.
+ * The calendar's seam (Den's strip, Týden's emoji, the extension's week
+ * header), so one assertion here holds for all of them, on both trees. Since
+ * RE-008 it shows "my societies": ESN's public events reach a Czech student
+ * once they add ESN, and a society they hid is gone (RE-010).
  */
 const at = (societyId: string, subscribersOnly: boolean, id: string): MapEvent => ({
   ...MOCK_MAP_EVENTS[0]!,
@@ -35,18 +37,24 @@ describe('useVisibleMapEvents', () => {
       userProgramme: 'B-OI',
       isErasmus: false,
       impersonation: null,
+      societyPrefs: {},
     });
   });
 
-  it('a regular student sees what they always did', () => {
-    expect(ids()).toEqual(['esn-public', 'supef-public', 'ey', 'reis']);
+  it('a regular student sees their faculty, their partner and reIS', () => {
+    expect(ids()).toEqual(['supef-public', 'ey', 'reis']);
+  });
+
+  it('a society they add joins the calendar, restricted events too; one they hide leaves', () => {
+    useAppStore.setState({ societyPrefs: { au_frrms: 'calendar', esn: 'all', supef: 'hidden' } });
+    expect(ids()).toEqual(['esn-public', 'esn-erasmus', 'frrms-public', 'ey', 'reis']);
   });
 
   // A faculty society's events follow the faculty, so switching to another
   // study changes the map (reported 2026-11-28).
   it("follows the faculty: an FRRMS student sees AU FRRMS's events and not SU PEF's", () => {
     useAppStore.setState({ userFaculty: 'FRRMS', userProgramme: 'B-ER' });
-    expect(ids()).toEqual(['esn-public', 'frrms-public', 'reis']);
+    expect(ids()).toEqual(['frrms-public', 'reis']);
   });
 
   it("an exchange student (Z-EXC) sees ESN only, and reIS's own", () => {

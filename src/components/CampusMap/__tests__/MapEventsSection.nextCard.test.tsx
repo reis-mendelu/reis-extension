@@ -9,7 +9,10 @@ import { MOCK_MAP_EVENTS } from './fixtures/mockMapEvents';
 import type { MapEvent } from '../../../types/events';
 import { trackMapEventView } from '../../../api/featureUsage';
 
-vi.mock('../../../api/featureUsage', () => ({ trackMapEventView: vi.fn() }));
+vi.mock('../../../api/featureUsage', () => ({
+  trackMapEventView: vi.fn(),
+  trackFeatureSignal: vi.fn(),
+}));
 
 // RE-002, mockup m3: the soonest event leads as a big "Nejbližší" card, and
 // the rest are grouped by day with the time in front.

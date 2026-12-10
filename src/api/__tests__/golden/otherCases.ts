@@ -9,6 +9,10 @@ import {
   parseRozvrhRows,
 } from '@/api/impersonation/timetableForm';
 import { parsePersonProfile } from '@/api/personProfile';
+import { parseRegistrationPage } from '@/api/registration/parsePage';
+import { parsePlanGroups } from '@/api/registration/parsePlan';
+import { parseSearchResults } from '@/api/registration/parseSearch';
+import { parseExemptionForm } from '@/api/registration/exemption';
 import { parseExamData } from '@/utils/parsers/exams';
 import { SIGNUP_BLOCKED_PAGE } from '@/test/fixtures/examsSignupBlockedPage';
 import {
@@ -20,6 +24,7 @@ import { IMP_FX, doc, read as recordRead, type GoldenCase } from './goldenCase';
 
 const each = <T>(items: T[], make: (item: T) => GoldenCase): GoldenCase[] => items.map(make);
 const YEARS = [1, 2, 3, 4, 5, 6];
+const REG_FX = 'src/api/registration/__fixtures__';
 
 /**
  * The persona (impersonation) pages under src/api/impersonation/__tests__/fixtures,
@@ -110,5 +115,22 @@ export const OTHER_CASES: GoldenCase[] = [
         student: parsePersonProfile(STUDENT_PROFILE_HTML_EN, 900349),
       };
     },
+  },
+  // Registrace předmětů (registrace.pl): the bare page, the add answers, the
+  // plan and search POST answers, and the English page with no arch.
+  ...each(['page', 'add-mixed', 'add-again', 'english-no-arch'], (stem) => ({
+    name: `registration.${stem}`,
+    run: (read) => parseRegistrationPage(read(`${REG_FX}/${stem}.html`)),
+  })),
+  { name: 'registration.plan', run: (read) => parsePlanGroups(read(`${REG_FX}/plan.html`)) },
+  { name: 'registration.search', run: (read) => parseSearchResults(read(`${REG_FX}/search.html`)) },
+  // The žádost o výjimku: a row over its limit, and the form of zadani_zadosti.pl.
+  {
+    name: 'registration.zadost-arch',
+    run: (read) => parseRegistrationPage(read(`${REG_FX}/zadost/arch-over-limit.html`)),
+  },
+  {
+    name: 'registration.zadost-form',
+    run: (read) => parseExemptionForm(read(`${REG_FX}/zadost/form.html`)),
   },
 ];

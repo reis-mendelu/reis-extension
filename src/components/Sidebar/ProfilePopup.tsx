@@ -15,6 +15,7 @@ import { useUserParams } from '../../hooks/useUserParams';
 import { User, Mail, Hash } from 'lucide-react';
 import { logout } from '../../api/proxyClient';
 import { HiddenItemsSection } from './Profile/HiddenItemsSection';
+import { SocietyCalendarSection } from './Profile/SocietyCalendarSection';
 import { RateReisLink } from './Profile/RateReisLink';
 import { HelpLink } from './Profile/HelpLink';
 import { ContactLink } from './Profile/ContactLink';
@@ -121,6 +122,7 @@ export function ProfilePopup({ isOpen, onClose }: { isOpen: boolean; onClose?: (
             />
           </label>
           <HiddenItemsSection />
+          <SocietyCalendarSection />
 
           {/* eduroam lives here rather than under Student: it configures THIS
               machine, which is a setting, not a page of the study agenda.

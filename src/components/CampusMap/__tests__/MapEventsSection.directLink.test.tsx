@@ -9,7 +9,10 @@ import { MOCK_MAP_EVENTS } from './fixtures/mockMapEvents';
 import type { MapEvent } from '../../../types/events';
 import { trackMapEventView } from '../../../api/featureUsage';
 
-vi.mock('../../../api/featureUsage', () => ({ trackMapEventView: vi.fn() }));
+vi.mock('../../../api/featureUsage', () => ({
+  trackMapEventView: vi.fn(),
+  trackFeatureSignal: vi.fn(),
+}));
 
 // An event imported from a semester list has a title and a date and nothing
 // else, so its card repeated the row around one button. The row IS that button.

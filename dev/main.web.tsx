@@ -49,6 +49,10 @@ import './menuSeed';
 import './sklubMenuSeed';
 // Podpořit reIS behind `?support=stub`. See supportStub.ts.
 import './supportStub';
+// Registrace předmětů answers from fixtures, never IS. See registrationSeed.ts.
+import './registrationSeed';
+// Sport in Registrace: CSA codes answered from made-up rows. See registrationSportSeed.ts.
+import './registrationSportSeed';
 
 // Last, and deliberately after the app: signs the harness in as a real society
 // / reIS-admin account when credentials are configured, so the admin console

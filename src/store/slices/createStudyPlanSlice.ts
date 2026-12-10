@@ -4,12 +4,15 @@ import { isDualLanguageStudyPlan } from '../../types/studyPlan';
 import type { StudyStats, StudyComparison } from '../../types/studyPlan';
 import type { GradeHistory } from '../../types/documents';
 
+const ZAMERANI_PICKS_KEY = 'subjects_zamerani_picks';
+
 export const createStudyPlanSlice: AppSlice<StudyPlanSlice> = (set, get) => ({
   studyPlanDual: null,
   studyPlanLoaded: false,
   studyStats: null,
   studyComparison: null,
   gradeHistory: null,
+  zameraniPicks: null,
   fetchStudyPlan: async () => {
     try {
       const stored = await IndexedDBService.get('study_plan', 'current');
@@ -74,4 +77,17 @@ export const createStudyPlanSlice: AppSlice<StudyPlanSlice> = (set, get) => ({
     }
   },
   setGradeHistory: (g) => set({ gradeHistory: g }),
+  loadZameraniPicks: async () => {
+    const stored = await IndexedDBService.get('meta', ZAMERANI_PICKS_KEY).catch(() => null);
+    // A toggle made while the read was out wins over the stored value.
+    if (get().zameraniPicks === null) {
+      set({ zameraniPicks: Array.isArray(stored) ? (stored as string[]) : [] });
+    }
+  },
+  toggleZameraniPick: (name) => {
+    const prev = get().zameraniPicks ?? [];
+    const next = prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name];
+    set({ zameraniPicks: next });
+    IndexedDBService.set('meta', ZAMERANI_PICKS_KEY, next).catch(() => {});
+  },
 });

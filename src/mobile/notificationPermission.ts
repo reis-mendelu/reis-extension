@@ -5,6 +5,7 @@ import type { SystemNotificationStatus } from '../store/slices/createSystemNotif
 import { logError } from '../utils/reportError';
 import { launchInSystemBrowser } from './openInBrowser';
 import { isMacApp, openOnMac } from './macSave';
+import { trackFeatureSignal } from '../api/featureUsage';
 
 /**
  * System Settings › Notifications on a Mac running the iPad app. The `.extension`
@@ -42,6 +43,11 @@ export async function refreshNotificationStatus(): Promise<SystemNotificationSta
     const { display } = await LocalNotifications.checkPermissions();
     const status = toStatus(display);
     useAppStore.getState().setSystemNotifications(status);
+    // A state, not an action (spec 2026-12-10): installs with notifications on,
+    // read against the day's native installs. Once per CALENDAR day, so an app
+    // left alive overnight counts day two too.
+    if (status === 'granted')
+      void trackFeatureSignal('notifications_granted', undefined, { perDay: true });
     return status;
   } catch (err) {
     logError('Mobile.refreshNotificationStatus', err);

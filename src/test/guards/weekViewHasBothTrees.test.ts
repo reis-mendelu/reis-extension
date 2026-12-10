@@ -116,7 +116,7 @@ describe('week view on both trees', () => {
 
   it("the subject opened from a block names that lesson's room on both trees", () => {
     expect(read('components/SubjectFileDrawer/Header/CourseMeta.tsx')).toContain(
-      'focusRoomByCode(lesson.room)'
+      "focusRoomByCode(lesson.room, { from: 'lesson' })"
     );
     expect(read('components/mobile/screens/calendar/useOpenWeekLesson.ts')).toContain(
       'weekLesson: lesson'

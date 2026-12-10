@@ -1,0 +1,136 @@
+{
+  "result": {
+    "semester": 4,
+    "groups": [
+      {
+        "title": "Skupina předmětů povinných",
+        "kind": "required",
+        "wholePlan": false,
+        "subPlan": false,
+        "subjects": [
+          {
+            "subjectId": "167307",
+            "addValue": "167307:5",
+            "code": "EBC-FJP",
+            "name": "Formální jazyky a překladače",
+            "faculty": "PEF",
+            "credits": 5
+          },
+          {
+            "subjectId": "166916",
+            "addValue": "166916:5",
+            "code": "EBC-ST",
+            "name": "Statistika",
+            "faculty": "PEF",
+            "credits": 6
+          }
+        ],
+        "placeholderRows": 0
+      },
+      {
+        "title": "Skupina předmětů povinně volitelných (min. 2 př.)",
+        "kind": "elective",
+        "minCount": 2,
+        "wholePlan": false,
+        "subPlan": false,
+        "subjects": [],
+        "placeholderRows": 5
+      },
+      {
+        "title": "Skupina předmětů povinně volitelných (min. 1 př.) za celé studium",
+        "kind": "elective",
+        "minCount": 1,
+        "wholePlan": true,
+        "subPlan": false,
+        "subjects": [
+          {
+            "subjectId": "164114",
+            "addValue": "164114:5",
+            "code": "EBC-EKM",
+            "name": "Ekonometrie 1",
+            "faculty": "PEF",
+            "credits": 6
+          }
+        ],
+        "placeholderRows": 0
+      },
+      {
+        "title": "Skupina předmětů povinně volitelných (min. 4 př.)",
+        "kind": "elective",
+        "minCount": 4,
+        "wholePlan": false,
+        "subPlan": true,
+        "subjects": [
+          {
+            "subjectId": "167348",
+            "addValue": "167348:5",
+            "code": "EBC-WAF",
+            "name": "Architektura webových aplikací",
+            "faculty": "PEF",
+            "credits": 5
+          },
+          {
+            "subjectId": "167345",
+            "addValue": "167345:5",
+            "code": "EBC-AR",
+            "name": "Automatizace a řízení",
+            "faculty": "PEF",
+            "credits": 5
+          },
+          {
+            "subjectId": "166922",
+            "addValue": "166922:5",
+            "code": "EBC-EKON",
+            "name": "Ekonomie",
+            "faculty": "PEF",
+            "credits": 6
+          },
+          {
+            "subjectId": "167343",
+            "addValue": "167343:5",
+            "code": "EBC-PIS",
+            "name": "Právo informačních systémů",
+            "faculty": "PEF",
+            "credits": 5
+          },
+          {
+            "subjectId": "167344",
+            "addValue": "167344:5",
+            "code": "EBC-VIL",
+            "name": "Virtuální instrumentace v LabVIEW",
+            "faculty": "PEF",
+            "credits": 5
+          },
+          {
+            "subjectId": "167347",
+            "addValue": "167347:5",
+            "code": "EBC-VA1",
+            "name": "Vývoj aplikací pro Android 1",
+            "faculty": "PEF",
+            "credits": 5
+          },
+          {
+            "subjectId": "167346",
+            "addValue": "167346:5",
+            "code": "EBC-VI1",
+            "name": "Vývoj aplikací pro iOS 1",
+            "faculty": "PEF",
+            "credits": 5
+          },
+          {
+            "subjectId": "167349",
+            "addValue": "167349:5",
+            "code": "EBC-WGD",
+            "name": "Webová grafika a design",
+            "faculty": "PEF",
+            "credits": 5
+          }
+        ],
+        "placeholderRows": 0
+      }
+    ],
+    "subPlans": [
+      "ZBOI Zaměření pro Otevřenou informatiku"
+    ]
+  }
+}

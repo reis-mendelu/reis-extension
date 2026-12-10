@@ -10,6 +10,9 @@ vi.mock('../../../../mobile/teamsLink', () => ({ openTeamsChat }));
 const usePersonPhoto = vi.hoisted(() => vi.fn(() => null as string | null));
 vi.mock('../../../../hooks/data/usePersonPhoto', () => ({ usePersonPhoto }));
 
+const track = vi.hoisted(() => vi.fn());
+vi.mock('../../../../api/featureUsage', () => ({ trackFeatureSignal: track }));
+
 const PHOTO = 'data:image/jpeg;base64,AAAA';
 
 const taughtLesson: BlockLesson = {
@@ -176,7 +179,11 @@ describe('PersonSheet', () => {
     fireEvent.click(screen.getByLabelText('Ukázat Q01 na mapě'));
 
     expect(setMobileTab).toHaveBeenCalledWith('map');
+    // No lesson origin: a teacher's office is not a lesson's miss.
     expect(focusRoomByCode).toHaveBeenCalledWith('BA39N1009');
+    // Counted as a person's way in (spec 2026-12-10), never as a lesson's.
+    expect(track).toHaveBeenCalledWith('map_from_person');
+    expect(track).not.toHaveBeenCalledWith('map_from_lesson');
   });
 
   it("makes the name a link to the person's own IS page, as the subject sheet does", () => {

@@ -89,7 +89,7 @@ export function toMapEvent(row: SpolkyEventRow, societies: Record<string, Societ
     emoji: row.emoji ?? null,
     // Null on a row written before the column existed, and on anything the
     // select happens not to return: open, which is what those rows have always
-    // been. `visibleToStudent` is the only thing that reads this.
+    // been. The audience rule (`canSee`) is the only thing that reads this.
     subscribersOnly: row.subscribers_only ?? false,
     createdAt: row.created_at ?? null,
     kind: postKind(row.kind),

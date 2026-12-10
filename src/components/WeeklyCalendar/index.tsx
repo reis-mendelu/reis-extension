@@ -1,18 +1,18 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { CalendarHint } from '../CalendarHint';
 import { SubjectFileDrawer } from '../SubjectFileDrawer';
 import { useAppStore } from '../../store/useAppStore';
 import { HOURS } from './utils';
 import { useCalendarData } from './useCalendarData';
-import { findHintTarget } from './hintTarget';
+import { hintLessons } from '../hints/hintLesson';
+import { LessonTapHint } from '../hints/LessonTapHint';
+import { useLessonTapHint } from '../hints/useLessonTapHint';
 import { WeeklyCalendarHeader } from './WeeklyCalendarHeader';
 import { WeeklyCalendarGrid } from './WeeklyCalendarGrid';
 import { CurrentTimeIndicator } from './CurrentTimeIndicator';
 import { WeeklyCalendarDay } from './WeeklyCalendarDay';
 import { DailyView } from './DailyView';
 import { CustomEventModal } from '../CustomEventModal';
-import { useHintStatus } from '../../hooks/ui/useHintStatus';
 import { useIsMobile } from '../../hooks/ui/useIsMobile';
 import { useTranslation } from '../../hooks/useTranslation';
 import type { BlockLesson, CalendarCustomEvent } from '../../types/calendarTypes';
@@ -64,7 +64,7 @@ export function WeeklyCalendar({
   // And never over anything the week does show (an exam, an own event).
   const unreadable = scheduleUnreadable && noLessonsAtAll && visibleScheduleData.length === 0;
   const [selected, setSelected] = useState<BlockLesson | null>(null);
-  const { isSeen, markSeen } = useHintStatus('calendar_event_click');
+  const markHintSeen = useAppStore((s) => s.markHintSeen);
 
   const [pendingCreate, setPendingCreate] = useState<{
     date: string;
@@ -83,12 +83,11 @@ export function WeeklyCalendar({
   // Show skeletons if either data is loading (initial) or language is still being determined
   const showSkeleton = dataLoading || isLanguageLoading;
 
-  const targetEventPosition = useMemo(
-    () =>
-      showSkeleton || isSeen
-        ? null
-        : findHintTarget(lessonsByDay, todayIndex, visibleDayCount, new Date()),
-    [lessonsByDay, todayIndex, visibleDayCount, showSkeleton, isSeen]
+  // The one-time lesson bubble (RE-009 variant A), before the event one in
+  // the header. It replaced the old pulsing dot (CalendarHint), which said the
+  // same on hover only, and keeps its flag.
+  const lessonHint = useLessonTapHint(
+    showSkeleton ? [] : hintLessons(lessonsByDay, todayIndex, visibleDayCount, new Date())
   );
 
   const handleEventClick = (lesson: BlockLesson, anchor?: { x: number; y: number }) => {
@@ -101,7 +100,7 @@ export function WeeklyCalendar({
       return;
     }
     setSelected(lesson);
-    if (!isSeen) markSeen();
+    markHintSeen('calendar_event_click');
   };
 
   if (isMobile) {
@@ -180,6 +179,7 @@ export function WeeklyCalendar({
         holidaysByDay={holidaysByDay}
         dayCount={visibleDayCount}
         onShowMap={onShowMap}
+        eventHintWaits={lessonHint.pending}
       />
       <div className="flex-1 overflow-hidden">
         <div className="flex h-full">
@@ -198,11 +198,13 @@ export function WeeklyCalendar({
             ))}
           </div>
           <div className="flex-1 relative flex">
-            <CalendarHint
-              show={!isSeen}
-              eventPosition={targetEventPosition || undefined}
-              onDismiss={markSeen}
-            />
+            {lessonHint.anchorKeys.length > 0 && (
+              <LessonTapHint
+                anchorKeys={lessonHint.anchorKeys}
+                pointer="click"
+                onDismiss={lessonHint.dismiss}
+              />
+            )}
             <WeeklyCalendarGrid dayCount={visibleDayCount} />
             <CurrentTimeIndicator todayIndex={todayIndex} dayCount={visibleDayCount} />
             {!showSkeleton && unreadable && (

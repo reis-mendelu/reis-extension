@@ -1,5 +1,6 @@
 import { useState, useRef, useMemo } from 'react';
 import { CalendarEventCard } from '../CalendarEventCard';
+import { lessonHintKey } from '../hints/hintLesson';
 import { organizeLessons, styleFromMinutes } from './utils';
 import type { BlockLesson, DateInfo } from '../../types/calendarTypes';
 import { useTranslation } from '../../hooks/useTranslation';
@@ -150,6 +151,8 @@ export function WeeklyCalendarDay({
           return (
             <div
               key={lesson.id}
+              // What the one-time lesson bubble points at and keeps clear of.
+              data-lesson-block={lessonHintKey(lesson)}
               className="absolute"
               style={{
                 ...style,

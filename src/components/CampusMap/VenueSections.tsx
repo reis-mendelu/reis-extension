@@ -1,7 +1,7 @@
 import { ChevronRight, Utensils } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
-import { useVisibleMapEvents } from '../../hooks/useVisibleMapEvents';
+import { useMapEvents } from '../../hooks/useMapEvents';
 import { pragueClock, venueStatus } from '../../utils/venues/venueStatus';
 import { formatPrice } from '../../utils/venues/venueText';
 import { sortByDate } from './eventHelpers';
@@ -86,7 +86,7 @@ export function VenueEvents({ societyId }: { societyId: string }) {
   const locale = language === 'en' ? 'en-GB' : 'cs-CZ';
   const now = useAppStore((s) => s.now);
   const focusEvent = useAppStore((s) => s.focusEventById);
-  const all = useVisibleMapEvents();
+  const all = useMapEvents();
   const events = sortByDate(
     all.filter((e) => e.societyId === societyId && !isFinishedEvent(e, now))
   ).slice(0, 3);

@@ -269,6 +269,14 @@ export interface StudyPlanSlice {
   setStudyComparison: (c: StudyComparison) => void;
   loadGradeHistory: () => Promise<void>;
   setGradeHistory: (g: GradeHistory) => void;
+  /**
+   * The zaměření the student picked (normalised names), shared by Studijní plán
+   * and Registrace so a pick in one shows in the other at once. Null until read
+   * from IndexedDB (`subjects_zamerani_picks`; IS does not record it).
+   */
+  zameraniPicks: string[] | null;
+  loadZameraniPicks: () => Promise<void>;
+  toggleZameraniPick: (normalizedName: string) => void;
 }
 
 export interface ErasmusStudentInfo {
@@ -532,6 +540,13 @@ export type MobileSheet =
       weekLesson?: BlockLesson;
     }
   | { kind: 'studyPlan' }
+  /** Registrace předmětů and its Přidat screen (phone and iPad, v1). */
+  | { kind: 'registration' }
+  /** A requirement group's screen (`group`: its index in IS's plan), or Navíc's search. */
+  | { kind: 'registrationAdd'; group?: number }
+  /** Přidat's Sport card and one sport's detail (decisions 21–23). */
+  | { kind: 'registrationSport' }
+  | { kind: 'registrationSportDetail'; code: string }
   | { kind: 'person'; personId: string; personName?: string }
   // Pushed ON TOP of a person sheet, so back closes the photo and leaves the
   // person open. `name` rides along for the alt text — the photo sheet has no
@@ -608,9 +623,12 @@ export interface MobileUiSlice {
   /** Whether the tablet rail is showing. A rail has exactly two states — the
    *  sheet's three detents are a phone answer to a phone problem. */
   mapRailOpen: boolean;
-  /** Phone only: the full-screen events overview over the map (RE-002). The
-   *  phone has no events sheet; an event selected anywhere also shows here. */
+  /** Phone only: the Akce panel over the map (the list, and an event opened
+   *  from it). An event picked anywhere else shows as a card instead. */
   mapEventsOpen: boolean;
+  /** Phone only: the event card was tapped open into the panel, so Back
+   *  returns to the card, not to the list. */
+  mapEventExpanded: boolean;
   /** Dev-only forced phone/desktop branch. null = defer to viewport. */
   devPhoneOverride: boolean | null;
   /**
@@ -656,6 +674,10 @@ export interface MobileUiSlice {
   setMapRailWidth: (px: number) => void;
   setMapRailOpen: (open: boolean) => void;
   setMapEventsOpen: (open: boolean) => void;
+  setMapEventExpanded: (expanded: boolean) => void;
+  /** One step back through the map's events (detail → list or card, list →
+   *  map, card → map). False when there was nothing to step back from. */
+  mapEventsBack: () => boolean;
   setDevPhoneOverride: (value: boolean | null) => void;
 }
 
@@ -681,7 +703,11 @@ export interface MapSlice {
   selectMapLibrary: (featureId?: number) => void;
   selectMapPoi: (poi: PoiProperties, coord: [number, number]) => void;
   setMapSearchQuery: (q: string) => void;
-  focusRoomByCode: (code: string) => void;
+  /**
+   * `from: 'lesson'` when a timetable lesson asked: only then does a room with
+   * no floor plan count as `map_room_not_on_plan`.
+   */
+  focusRoomByCode: (code: string, opts?: { from?: 'lesson' }) => void;
   focusPoiById: (id: number) => void;
   focusLandmarkById: (id: number) => void;
   /** Fly to an off-campus MENDELU site (arboretum, Lednice, Žabčice, Křtiny). */
@@ -823,14 +849,18 @@ export type AppState = ScheduleSlice &
   import('./slices/createSystemNotificationsSlice').SystemNotificationsSlice &
   import('./slices/createQuestionsSlice').QuestionsSlice &
   import('./slices/createStudyAidsSlice').StudyAidsSlice &
+  import('./slices/createRegistrationSlice').RegistrationSlice &
+  import('./slices/createRegistrationSportSlice').RegistrationSportSlice &
   import('./slices/createAdminStudyAidsSlice').AdminStudyAidsSlice &
   import('./slices/createSocietyPinsSlice').SocietyPinsSlice &
   import('./slices/createSportPlacesSlice').SportPlacesSlice &
   import('./slices/createSklubMenuSlice').SklubMenuSlice &
   BulletinSlice &
   import('./slices/createIsNoticesSlice').IsNoticesSlice &
+  import('./slices/createSocietyPrefsSlice').SocietyPrefsSlice &
   ViewportSlice &
   MobileUiSlice &
+  import('./slices/createHintsSlice').HintsSlice &
   import('./slices/createSearchSlice').SearchSlice &
   import('./slices/createRecentPdfsSlice').RecentPdfsSlice &
   import('./slices/createPdfPositionsSlice').PdfPositionsSlice &
