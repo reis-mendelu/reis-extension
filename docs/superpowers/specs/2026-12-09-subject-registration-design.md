@@ -345,6 +345,40 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
 35. **Sport (P1d)** gets the stepper, "Chceš sport?" with when a pick goes out (CSA's own
     window), and "Přidat jiný předmět"; its rules, picks and places are unchanged.
 
+36. **Upravit výběr works after the opening too** (rule 11): from V pořadí it reopens Výběr,
+    and whatever is added goes out at once. Hotovo ends that edit. After the opening, Hotovo
+    with something still missing goes to V pořadí, which lists the missing group as a to-do
+    (rule 5).
+37. **P3a's line is generic:** "Posíláme tvůj výběr do IS." on the first attempt, "IS ještě
+    nevzal všechno. Zkoušíme znovu sami." after it. The mockup's "U dvou IS hlásí, že ještě
+    neotevřel" would need the scheduler to report why each try failed, and it is not widened
+    for one sentence. A row says "v IS" as soon as IS takes that subject in this send.
+38. **P3b is about this send only.** Its donut counts what got in plus what IS refused. The
+    to-dos are numbered in this order:
+    1. subjects over the limit (Požádat o výjimku);
+    2. refusals, with IS's reason verbatim, "Nepovinný, nic ti kvůli němu nechybí" or
+       "Bez něj ti chybí: …", and the buttons Vybrat jiný (opens that subject's group) and
+       Zahodit;
+    3. groups still missing (Doplnit, or Vybrat zaměření).
+
+    "Odesláno ve 2:45:01" is when the send finished, on IS's clock. It is kept in memory only.
+39. **Rule 8 in the copy:** the over-limit line and the removal confirm no longer name a place
+    in the queue. `registrationShowsNoQueuePlace.test.ts` fails on any registration string that
+    takes `{rank}`.
+40. **V pořadí's top card** names the one thing left, in this order: a refused žádost, then a
+    subject over the limit, then a žádost waiting for the garant. The title is "Jsi v pořadí"
+    when nothing needs the student, otherwise "N věci k dořešení". Rows needing the student
+    come first.
+41. **Only a refused žádost gets buttons on its row:** Vybrat jiný opens that subject's group,
+    and Odebrat goes through the removal confirm. Removing any other subject happens in Výběr,
+    reached by Upravit výběr (the mockup shows no Odebrat on other rows).
+42. **The sport credit** shows as "+1 kr." on a sport that is in IS, not as a row of its own.
+    The Rozvrh card names no month.
+43. **P3c:** the title is the action, with the subject's name under it. The box gives the limit
+    from IS's arch row. The body keeps the existing text ("Žádost dostane garant (…) e-mailem").
+44. **P3d's bar:** "2 předměty čekají", "nebo dokonči v IS" and Zkusit znovu. The screen
+    explains, the bar acts.
+
 ## Left to the builder
 
 Component and file names, the store shape, how the sender is scheduled inside the app,

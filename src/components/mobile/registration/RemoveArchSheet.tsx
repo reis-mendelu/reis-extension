@@ -23,11 +23,7 @@ export function RemoveArchSheet({ row, onClose }: { row: ArchRow; onClose: () =>
     <Sheet size="content" onClose={onClose} elevated>
       <SheetHeader title={t('registration.removeTitle', { name: row.name })} onClose={onClose} />
       <div data-testid="registration-remove-confirm" className="flex flex-col gap-3 px-4 pb-5">
-        <p className="text-sm text-base-content/80">
-          {row.rank !== null
-            ? t('registration.removeBody', { rank: row.rank })
-            : t('registration.removeBodyNoRank')}
-        </p>
+        <p className="text-sm text-base-content/80">{t('registration.removeBody')}</p>
         {failed && (
           <p className="text-sm font-medium text-base-content">{t('registration.removeFailed')}</p>
         )}

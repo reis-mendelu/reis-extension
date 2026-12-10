@@ -5,9 +5,12 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import type { ArchRow } from '../../../api/registration/types';
 import { useRegistrationView } from './useRegistrationView';
-import { RegistrationBanner } from './RegistrationBanner';
+import { SignedOutBanner } from './SignedOutBanner';
 import { ChoosePhase } from './ChoosePhase';
-import { RefusedList, RegisteredList, WaitingList } from './RegistrationRows';
+import { SendingPhase } from './SendingPhase';
+import { UnsentPhase } from './UnsentPhase';
+import { ResultPhase } from './ResultPhase';
+import { QueuePhase } from './QueuePhase';
 import { RemoveArchSheet } from './RemoveArchSheet';
 import { ExemptionSheet } from './ExemptionSheet';
 import { SportCreditWarning } from './sport/SportCreditWarning';
@@ -51,7 +54,6 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
       : t('registration.subtitle', { period, end });
   const waiting = phase.phase === 'wait' && nextPickAt !== null;
   const choosing = phase.phase === 'choose';
-  const signedOut = banner.kind === 'signedOut';
 
   return (
     <Sheet size="full" variant="screen" onClose={onClose}>
@@ -65,14 +67,7 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
             <div className="mx-auto w-full max-w-2xl">
               <RegistrationStepper phase={phase.phase} warn={r.send.phase === 'unsent'} />
             </div>
-            {(waiting || choosing) && signedOut && (
-              <RegistrationBanner
-                banner={banner}
-                now={now}
-                studium={r.studium}
-                screenHeld={false}
-              />
-            )}
+            {banner.kind === 'signedOut' && <SignedOutBanner at={banner.at} />}
             {waiting && phase.lastMinutes && (
               <LastMinutes
                 at={nextPickAt}
@@ -89,18 +84,18 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
                 <SportCreditWarning />
               </>
             )}
-            {!waiting && !choosing && (
+            {phase.phase === 'send' &&
+              (r.send.phase === 'sending' ? (
+                <SendingPhase view={view} />
+              ) : r.send.phase === 'unsent' ? (
+                <UnsentPhase now={now} />
+              ) : (
+                <ResultPhase view={view} onRemoveArch={setRemoving} />
+              ))}
+            {phase.phase === 'queue' && (
               <>
-                <RegistrationBanner
-                  banner={banner}
-                  now={now}
-                  studium={r.studium}
-                  screenHeld={screenHeld}
-                />
-                <RefusedList />
-                <WaitingList />
+                <QueuePhase view={view} onRemoveArch={setRemoving} />
                 <SportCreditWarning />
-                <RegisteredList onRemove={setRemoving} />
               </>
             )}
           </div>

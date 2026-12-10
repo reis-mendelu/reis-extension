@@ -114,6 +114,7 @@ export function useRegistrationView() {
     nextPickAt,
     specializace,
     phase,
+    opened,
     zameraniGroup,
     zameranis,
   };

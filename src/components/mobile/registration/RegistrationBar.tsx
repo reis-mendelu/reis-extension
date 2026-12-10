@@ -1,40 +1,13 @@
-import type { ReactNode } from 'react';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { pluralSuffix } from '../../../utils/plural';
 import { barMissing } from './needText';
 import { pragueTime } from './format';
 import type { useRegistrationView } from './useRegistrationView';
+import { Bar } from './BarShell';
+import { QueueBar, UnsentBar } from './PhaseBars';
 
 type View = ReturnType<typeof useRegistrationView>;
-
-function Bar({
-  lines,
-  children,
-  stacked,
-}: {
-  lines: ReactNode;
-  children: ReactNode;
-  /** Two buttons: the text above them, so neither squeezes it into four lines. */
-  stacked?: boolean;
-}) {
-  return (
-    <div className="border-t border-base-content/10 bg-base-100 px-4 pb-[calc(0.75rem_+_var(--safe-bottom,0px))] pt-3">
-      <div
-        className={`mx-auto flex max-w-2xl gap-2 ${stacked ? 'flex-col md:flex-row md:items-center' : 'items-center'}`}
-      >
-        <div className="min-w-0 flex-1">{lines}</div>
-        {stacked ? (
-          <div className="flex gap-2 [&>*]:whitespace-nowrap [&>*:first-child]:flex-[3] [&>*:last-child]:flex-[2] md:[&>*]:flex-none">
-            {children}
-          </div>
-        ) : (
-          children
-        )}
-      </div>
-    </div>
-  );
-}
 
 /**
  * The bottom bar of Registrace, by phase. Čekání: until when the choice can
@@ -49,6 +22,8 @@ export function RegistrationBar({ view }: { view: View }) {
   const patch = useAppStore((s) => s.patchRegistration);
   const { r, phase, nextPickAt } = view;
 
+  if (phase.phase === 'queue') return <QueueBar view={view} />;
+  if (phase.phase === 'send') return r.send.phase === 'unsent' ? <UnsentBar view={view} /> : null;
   if (phase.phase === 'wait') {
     if (phase.lastMinutes || nextPickAt === null) return null;
     return (
@@ -76,7 +51,11 @@ export function RegistrationBar({ view }: { view: View }) {
 
   const missing = view.missing.length;
   const first = view.missing[0];
-  const canFinish = phase.phase === 'choose' && nextPickAt !== null;
+  // Hotovo while picks wait for an opening, and after it: it ends Upravit
+  // výběr, and with something missing it warns, never blocks (rule 5).
+  const canFinish =
+    phase.phase === 'choose' &&
+    (nextPickAt !== null || r.choice === 'editing' || (view.opened && view.arch.length > 0));
   const waiting = r.picks.filter((p) => !view.arch.some((a) => a.code === p.code)).length;
   const lines = !view.needs ? (
     // P1e: what goes out and when, since what IS requires is unknown.

@@ -67,6 +67,10 @@ export function registrationPhase(s: PhaseInput): PhaseView {
   // Due now, not yet in flight: the scheduler sends them at its next tick. A
   // pick whose window has closed is not due: it waits on Výběr to be removed.
   if (s.due > 0) return view('send');
+  // Upravit výběr after the opening (rule 11): what is added goes out at once.
+  if (s.choice === 'editing') return view('choose');
+  // Hotovo with something missing warns, never blocks (rule 5).
+  if (s.choice === 'done' && s.opened && s.arch > 0) return view('queue');
   if (s.missing !== null && s.missing > 0) return view('choose');
   if (s.missing === null) return view(s.opened && s.archChosen > 0 ? 'queue' : 'choose');
   if (s.arch > 0 && (s.archChosen > 0 || s.added > 0 || s.opened)) return view('queue');

@@ -34,6 +34,8 @@ export interface RegistrationSendState {
   /** Codes the last send could not get in: they wait for Zkusit znovu or for
    *  Registrace to be opened (Claude's call 2); other picks still fire. */
   unsent: string[];
+  /** Codes IS has already taken in the send under way (P3a's "v IS" rows). */
+  done?: string[];
 }
 
 /** Everything that talks to IS, injectable so tests and the dev webapp never reach it. */
@@ -98,6 +100,8 @@ export interface RegistrationState {
   refused: RegRefused[];
   /** Names IS added in the last send: the result says what got in, not only what did not. */
   added: string[];
+  /** When the last send finished, on IS's clock (P3b: "Odesláno ve 2:45:01"); memory only. */
+  sentAt: number | null;
   send: RegistrationSendState;
   /** IS clock minus the phone's, in ms; 0 unless the phone is clearly off. */
   clockOffset: number;
@@ -160,6 +164,7 @@ export const initialRegistrationState: RegistrationState = {
   picksLoaded: false,
   refused: [],
   added: [],
+  sentAt: null,
   send: { phase: 'idle', attempt: 0, startedAt: null, codes: [], unsent: [] },
   clockOffset: 0,
   clockFromPhone: false,
