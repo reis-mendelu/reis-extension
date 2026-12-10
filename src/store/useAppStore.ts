@@ -24,6 +24,7 @@ import { createEduroamSlice } from './slices/createEduroamSlice';
 import { createDocumentsSlice } from './slices/createDocumentsSlice';
 import { createStudyPlanSlice } from './slices/createStudyPlanSlice';
 import { createCvicneTestsSlice } from './slices/createCvicneTestsSlice';
+import { createUnfinishedSlice } from './slices/createUnfinishedSlice';
 import { createErasmusSlice } from './slices/createErasmusSlice';
 import { retireBulletin } from '../services/cleanup/retireBulletin';
 import { createMenuSlice } from './slices/createMenuSlice';
@@ -114,6 +115,7 @@ export const useAppStore = create<AppState>()(
     ...createDocumentsSlice(...a),
     ...createStudyPlanSlice(...a),
     ...createCvicneTestsSlice(...a),
+    ...createUnfinishedSlice(...a),
     ...createErasmusSlice(...a),
     ...createMenuSlice(...a),
     ...createHiddenItemsSlice(...a),

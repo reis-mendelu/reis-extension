@@ -629,6 +629,10 @@
     "notNow": "Teď ne"
   },
   "subjects": {
+    "unfinished": {
+      "title": "Neukončené předměty",
+      "hint": "IS je nabízí k zápisu znovu."
+    },
     "title": "Moje předměty",
     "credits": "kreditů",
     "creditsShort": "kr.",
@@ -1400,6 +1404,7 @@
       "signalRegistrationAdded": "Odeslání s přidaným předmětem",
       "signalRegistrationRefused": "Odeslání s odmítnutým předmětem",
       "signalRegistrationUnsent": "Odeslání bez odpovědi IS",
+      "signalPracticeTestOpened": "Cvičný test otevřen",
       "signalRegistrationSendLate": "Odeslání víc než 2 min po otevření",
       "signalShare": "{pct} % denních instalací",
       "signalShareHint": "Průměrný den za 30 dní: kolik z instalací, které ten den reIS otevřely, otevřelo i tohle. Kalendář je na telefonu úvodní obrazovka, takže tam je skoro vždy.",

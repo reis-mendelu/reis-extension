@@ -1,3 +1,4 @@
+import { parseUnfinished } from '../src/api/registration/parseUnfinished';
 import pageHtml from '../src/api/registration/__fixtures__/page.html?raw';
 import addHtml from '../src/api/registration/__fixtures__/add-mixed.html?raw';
 import planHtml from '../src/api/registration/__fixtures__/plan.html?raw';
@@ -44,7 +45,8 @@ const isTime = (ms: number) => {
   return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 };
 
-const base = parseRegistrationPage(pageHtml);
+// The GET also carries Neukončené předměty, as fetchRegistrationPage reads them.
+const base = { ...parseRegistrationPage(pageHtml), unfinished: parseUnfinished(pageHtml) };
 let plan = parsePlanGroups(planHtml);
 
 function withWindows(page: RegistrationPage, startMs: number): RegistrationPage {

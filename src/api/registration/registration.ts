@@ -1,6 +1,7 @@
 import { fetchWithAuth } from '../client';
 import { schoolOrigin } from '../../utils/school';
 import { parseRegistrationPage } from './parsePage';
+import { parseUnfinished } from './parseUnfinished';
 import { parsePlanGroups } from './parsePlan';
 import { parseSearchResults } from './parseSearch';
 import type { PlanGroups, RegSubject, RegistrationPage } from './types';
@@ -70,7 +71,10 @@ export async function postRegistration(
 
 export async function fetchRegistrationPage(studium: string): Promise<Timed<RegistrationPage>> {
   const res = await timed(registrationUrl(studium), { method: 'GET' });
-  return { ...res, value: parseRegistrationPage(res.value) };
+  return {
+    ...res,
+    value: { ...parseRegistrationPage(res.value), unfinished: parseUnfinished(res.value) },
+  };
 }
 
 /** IS's "Zobrazit studijní plán": the plan's groups for the semester being registered. */

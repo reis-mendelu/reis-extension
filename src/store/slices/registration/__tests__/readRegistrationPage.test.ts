@@ -7,6 +7,7 @@ import {
 } from '../registrationTypes';
 import type { RegistrationPage } from '../../../../api/registration/types';
 import type { AppState } from '../../../types';
+import type { UnfinishedSubject } from '../../../../api/registration/parseUnfinished';
 
 vi.mock('../../../../utils/reportError', () => ({ logError: vi.fn() }));
 
@@ -14,13 +15,38 @@ const PAGE: RegistrationPage = { windows: [], arch: [], messages: [], predaneObd
 
 function harness(loadPage: RegistrationIo['loadPage'], start: Partial<RegistrationState> = {}) {
   let registration: RegistrationState = { ...initialRegistrationState, ...start };
+  let unfinished: UnfinishedSubject[] | null = null;
   const io = { studium: async () => '1', loadPage } as unknown as RegistrationIo;
-  const get = () => ({ registration, registrationIo: io }) as unknown as AppState;
+  const setUnfinishedSubjects = (u: UnfinishedSubject[]) => (unfinished = u);
+  const get = () =>
+    ({ registration, registrationIo: io, setUnfinishedSubjects }) as unknown as AppState;
   const patch = (p: Partial<RegistrationState>) => (registration = { ...registration, ...p });
-  return { read: makeReadPage(get, patch, () => {}), state: () => registration };
+  return {
+    read: makeReadPage(get, patch, () => {}),
+    state: () => registration,
+    unfinished: () => unfinished,
+  };
 }
 
 describe('readRegistrationPage', () => {
+  // The same daily read carries IS's Neukončené předměty for Předměty's card.
+  it("hands IS's unfinished subjects to the store", async () => {
+    const one: UnfinishedSubject = {
+      code: 'EBC-XYZ',
+      name: 'Ukázkový předmět',
+      faculty: 'PEF',
+      period: 'LS 2025/2026',
+      note: 'Předmět může být zapsán do období LS 2026/2027.',
+    };
+    const h = harness(async () => ({
+      value: { ...PAGE, unfinished: [one] },
+      serverDate: null,
+      midpoint: 0,
+    }));
+    await h.read();
+    expect(h.unfinished()).toEqual([one]);
+  });
+
   it('says the time is the phone when IS sent no Date header', async () => {
     const h = harness(async () => ({ value: PAGE, serverDate: null, midpoint: Date.now() }));
     await h.read();
