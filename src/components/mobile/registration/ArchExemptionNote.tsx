@@ -76,7 +76,7 @@ export function ArchExemptionNote({
         </p>
         <button
           type="button"
-          onClick={openAdd}
+          onClick={() => openAdd()}
           className="btn btn-ghost btn-sm min-h-11 px-0 text-sm font-semibold text-base-content underline"
         >
           {t(

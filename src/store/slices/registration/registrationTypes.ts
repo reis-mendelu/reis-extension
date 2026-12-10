@@ -123,7 +123,8 @@ export interface RegistrationSlice {
   /** The daily read (boot) or a fresh one (`force`, when Registrace opens). */
   loadRegistration: (opts?: { force?: boolean }) => Promise<void>;
   openRegistration: () => void;
-  openRegistrationAdd: () => void;
+  /** A requirement group's screen by its index in IS's plan; no index: Navíc (search). */
+  openRegistrationAdd: (group?: number) => void;
   loadRegistrationPlan: () => Promise<void>;
   searchRegistrationSubjects: (text: string) => Promise<void>;
   /**

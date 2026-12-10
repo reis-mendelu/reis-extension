@@ -44,4 +44,13 @@ describe('the bottom bar names what is still missing (žádost session, 9 Dec)',
       'Ještě chybí: Povinně volitelné, Pro celé studium · skupina 2'
     );
   });
+
+  it('the zaměření group counts in zaměření, not subjects (P1a "Chybí 1 zaměření")', () => {
+    const zam = need({ unit: 'zamerani', missing: 1 });
+    expect(barMissing([zam], tOf(cs), 'cz')).toBe('Chybí 1 zaměření');
+    expect(barMissing([need({ unit: 'zamerani', missing: 2 })], tOf(cs), 'cz')).toBe(
+      'Chybí 2 zaměření'
+    );
+    expect(barMissing([zam], tOf(en), 'en')).toBe('1 specialisation missing');
+  });
 });

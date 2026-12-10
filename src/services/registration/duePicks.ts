@@ -25,3 +25,9 @@ export function duePicks(s: RegistrationState): { p: RegPick; at: number }[] {
     })
     .filter((x): x is { p: RegPick; at: number } => x.at !== null);
 }
+
+/** How many picks the scheduler would send now: Odeslání only when one is (review #872). */
+export function dueNowCount(s: RegistrationState): number {
+  const now = isNow(s.clockOffset);
+  return duePicks(s).filter((d) => d.at <= now).length;
+}

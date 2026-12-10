@@ -48,6 +48,12 @@ export function barMissing(
   language: string
 ): string {
   const one = missing.length === 1 ? missing[0] : undefined;
+  if (one?.unit === 'zamerani') {
+    // P1a: a zaměření is what the student chooses, so the bar counts in them.
+    return t(`registration.barMissingZamerani${pluralSuffix(language, one.missing)}`, {
+      count: one.missing,
+    });
+  }
   if (one) {
     const amount =
       one.unit === 'credits'

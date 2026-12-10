@@ -57,7 +57,7 @@ second the faculty opens, while reIS is open.
 | --- | --- | --- |
 | 1 | A new standalone feature, reached from a row on Předměty that exists only while a registration window is open or announced. Not part of StudyPlanPage. | Dominik 2026-12-08 |
 | 2 | **One Registrace screen, phase by phase.** A stepper on top of every Registrace screen: **Výběr → Čekání → Odeslání → V pořadí → Rozvrh** (Rozvrh is the January zápis, greyed, a future phase). The phase comes from state that already exists (`src/services/registration/registrationPhase.ts`) and decides the body and the bottom bar: Výběr the path of requirement groups (P1a), Čekání the opening card (P2a) or the last-15-minutes ring (P2b), Odeslání the send and its to-do list (P3a–P3d), V pořadí the subjects in IS (P4a–P4b). The arch is still called "Zaregistrované"/"v IS", never "arch" or "zapsané". *Superseded on 2026-12-10:* the v1 single page of banner + "Na N. semestr potřebuješ" + "Čeká na odeslání" + "Zaregistrované". | Dominik 2026-12-09 ("make it dead simple"); stepper and phases Dominik 2026-12-10 (approved mockup) |
-| 3 | **One Přidat screen, ordered by requirement:** search on top, then the groups IS sets for the semester being registered (Povinné, Povinně volitelné, Pro celé studium), each with "chybí N". Later semesters are folded below. Done returns to Registrace. | Dominik 2026-12-09 |
+| 3 | **Výběr is a path, each group its own screen** (mockup P1a–P1e): Povinné, Povinně volitelné, Pro celé studium, Sport and Navíc, each with what IS has (✓) and what waits (clock); a tap opens the group's screen (on the iPad, beside the path). "Přidat jiný předmět" on every Výběr screen opens Navíc, the search. *Superseded on 2026-12-10:* one Přidat screen ordered by requirement. | Dominik 2026-12-09; path Dominik 2026-12-10 |
 | 4 | **No Naplánovat button.** Anything in "Čeká na odeslání" is scheduled. | Dominik 2026-12-09 ("I love this") |
 | 5 | Sends only while reIS is open. If reIS was closed at the opening, it sends as soon as Registrace is opened, without asking. | Dominik 2026-12-08; simplification 2026-12-09 |
 | 6 | Retry: fire at the opening second on **IS's clock**, read from the `Date` header of the `registrace.pl` GET through the same transport as the send (call 8; `serverTime.ts` asks with a bare `HEAD`, which the Capacitor transport does not carry). If that probe fails the screen says the time is the phone's; a new try every 0.4 s, at most 3 in flight, stop after **5 s**. | Dominik 2026-12-08 ("max 5 seconds") |
@@ -314,6 +314,36 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
     (P2a). The last 15 minutes (P2b) say it once: "Jen nech reIS otevřený." and the screen chip,
     green "Displej zůstane zapnutý" only while the screen really is held, otherwise "Nech
     displej zapnutý" (Dominik 2026-12-10: no repeating the same instruction).
+
+26. **The zaměření group counts in zaměření** (P1a, P1b): "Zaměření 1 ze 2", "Chybí 1
+    zaměření". The minimum is the plan's `zameraniMinimum` (else 2). A zaměření counts when it
+    is chosen and every subject it has this semester is in IS, passed or picked; Zahraniční
+    mobilita counts with nothing registered (`zameraniCards.ts`). The choice is stored in the
+    store (`zameraniPicks`), so Studijní plán and Registrace see one copy.
+27. **Ticking one subject of a zaměření not chosen does not choose it:** the subject is
+    picked as any other; only a tap on the card chooses it (and adds its missing subjects).
+28. **Search never blocks a pick:** a hit that belongs to one of the plan's groups keeps its
+    Přidat, with "ze skupiny Povinně volitelné" in its grey line. "Jiné fakulty" are folded
+    under the student's own faculty when it has hits, and open when it has none.
+29. **Path nodes:** a check when met or covered by a subject taken now, a ring "have/min"
+    while missing, a dashed plus for Navíc and for a Sport with nothing in it. The sport
+    credit (KRED) is "+1 kr." on its sport, not a row of its own.
+30. **Výběr's bar:** what is missing ("Chybí 1 zaměření") with a primary button that opens
+    the first missing group ("Vybrat zaměření", else "Doplnit"), and Hotovo while picks wait
+    for an opening (rule 5). With both buttons the text sits above them.
+31. **iPad:** two columns, the path (5/12) and the chosen group's screen (7/12), the first
+    missing group by default; Sport still opens its own screen.
+32. **A zaměření card's line** is "N předměty v tomto semestru · X kr." for every card; a
+    passed subject says "splněno" on its row (the mockup's per-card sentence, "Ekonomii máš
+    splněnou · přidáme jen Právo IS", is left out: one pattern reads faster).
+33. **P1e** keeps the search on the screen itself ("Přidat předmět: název nebo kód") and lists
+    "Tvůj výběr": a waiting pick has its ×, a subject in IS its × through the removal confirm,
+    a compulsory one none. The bar says how many go out and when.
+34. **Group screens** keep their subjects' Přidat/Odebrat and "Přidat zbývající N"; their
+    header is the group ("Povinně volitelné", "4. semestr · podle IS") and their bar what the
+    group still misses and what is picked in it.
+35. **Sport (P1d)** gets the stepper, "Chceš sport?" with when a pick goes out (CSA's own
+    window), and "Přidat jiný předmět"; its rules, picks and places are unchanged.
 
 ## Left to the builder
 

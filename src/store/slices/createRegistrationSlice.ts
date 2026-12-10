@@ -100,8 +100,10 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
         });
     },
 
-    openRegistrationAdd: () => {
-      get().pushSheet({ kind: 'registrationAdd' });
+    openRegistrationAdd: (group) => {
+      get().pushSheet(
+        group === undefined ? { kind: 'registrationAdd' } : { kind: 'registrationAdd', group }
+      );
       // Its search field opens empty, so the hits of an earlier visit go too.
       patch({ searchQuery: '', searchResults: null, searchLoading: false });
       void get().loadSportCreditOptOut();

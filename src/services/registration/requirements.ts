@@ -10,8 +10,11 @@ import { poolGroupsFor } from './poolGroups';
 export interface GroupNeed {
   group: PlanGroup;
   index: number;
-  /** Subjects or credits; null for a group with no minimum (compulsory, optional). */
-  unit: 'subjects' | 'credits' | null;
+  /**
+   * Subjects or credits; null for a group with no minimum (compulsory, optional).
+   * `zamerani`: the zaměření group, counted in whole zaměření (`withZamerani`).
+   */
+  unit: 'subjects' | 'credits' | 'zamerani' | null;
   min: number | null;
   have: number;
   /** Of `have`: registered, or done in an earlier semester (whole-plan groups). */
