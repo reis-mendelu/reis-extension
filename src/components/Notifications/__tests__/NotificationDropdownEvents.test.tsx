@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
+import { novinkyOf } from './novinkyProp';
 import { NotificationDropdown } from '../NotificationDropdown';
 import { useAppStore } from '../../../store/useAppStore';
 import { openExternal } from '../../../mobile/openExternal';
@@ -41,13 +42,10 @@ function renderDropdown(n: SpolekNotification, extra: { onClose?: () => void } =
   const onClose = extra.onClose ?? vi.fn();
   render(
     <NotificationDropdown
-      notifications={[n]}
-      loading={false}
+      novinky={novinkyOf({ notifications: [n], alerts: [], markVisible: vi.fn() })}
       onClose={onClose}
-      onVisible={vi.fn()}
       onShowMap={onShowMap}
       dropdownRef={createRef<HTMLDivElement>()}
-      deadlineAlerts={[]}
     />
   );
   return { onShowMap, onClose };
@@ -74,8 +72,8 @@ describe('NotificationDropdown event notifications', () => {
   it('renders a linkless event as interactive', () => {
     renderDropdown(notification);
     const row = screen.getByText('City Game').closest('button');
+    expect(row).not.toBeNull();
     expect(row).not.toBeDisabled();
-    expect(row?.className).toContain('cursor-pointer');
   });
 
   it('opens a linkless event on the map and closes the dropdown', () => {
@@ -125,8 +123,8 @@ describe('NotificationDropdown event notifications', () => {
   it('stays inert when neither a link nor a map event exists', () => {
     useAppStore.setState({ mapEvents: [], mapEventsLoaded: true } as never);
     const { onShowMap } = renderDropdown(notification);
-    const row = screen.getByText('City Game').closest('button');
-    expect(row).toBeDisabled();
+    // Nothing to open: the row is not a control at all.
+    expect(screen.getByText('City Game').closest('button')).toBeNull();
     fireEvent.click(screen.getByText('City Game'));
     expect(onShowMap).not.toHaveBeenCalled();
   });

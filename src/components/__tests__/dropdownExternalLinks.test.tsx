@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
 import { useAppStore } from '../../store/useAppStore';
 import { createRef } from 'react';
+import { novinkyOf } from '../Notifications/__tests__/novinkyProp';
 import { NotificationDropdown } from '../Notifications/NotificationDropdown';
 import type { SpolekNotification } from '../../services/spolky';
 
@@ -44,13 +45,10 @@ describe('dropdown external links', () => {
     useAppStore.setState({ mapEvents: [], mapEventsLoaded: true } as never);
     render(
       <NotificationDropdown
-        notifications={[notification]}
-        loading={false}
+        novinky={novinkyOf({ notifications: [notification], alerts: [], markVisible: () => {} })}
         onClose={() => {}}
-        onVisible={() => {}}
         onShowMap={() => {}}
         dropdownRef={createRef<HTMLDivElement>()}
-        deadlineAlerts={[]}
       />
     );
     fireEvent.click(screen.getByText(notification.title));

@@ -11,6 +11,25 @@ import { isNoticeRows, pragueMinuteIso } from '../isNoticeRows';
 /** reIS's own rows are for everyone, exchange students included. */
 const isReisRow = (n: SpolekNotification) => isReisOwn(n.associationId);
 
+/**
+ * Is this society row the student's, by audience or by their own choice
+ * (RE-010)? Asked of today's rows here, and of remembered ones by Novinky's
+ * history, so hiding a society takes its old rows with it.
+ */
+export const inStudentsNovinky = (
+  n: SpolekNotification,
+  { societies, viewer, societyPrefs }: Pick<FeedInputs, 'societies' | 'viewer' | 'societyPrefs'>
+): boolean =>
+  isReisRow(n) ||
+  inNovinky(
+    societyPrefFor(
+      { societyId: n.associationId ?? '', subscribersOnly: n.subscribersOnly },
+      societies,
+      viewer,
+      societyPrefs
+    )
+  );
+
 /** What Novinky's society and MENDELU rows are built from. */
 export interface FeedInputs {
   allNotifications: AppState['notifications']['data'];
@@ -66,17 +85,8 @@ export function buildFeed({
         // The student's own IS notices lead, under MENDELU. They skip the
         // audience rule: IS already decided they are for this student.
         ...isNoticeRows(isNotices[language] ?? [], isNoticeMutes, todayIso, nowMinute),
-        ...allNotifications.filter(
-          (n) =>
-            isReisRow(n) ||
-            inNovinky(
-              societyPrefFor(
-                { societyId: n.associationId ?? '', subscribersOnly: n.subscribersOnly },
-                societies,
-                viewer,
-                societyPrefs
-              )
-            )
+        ...allNotifications.filter((n) =>
+          inStudentsNovinky(n, { societies, viewer, societyPrefs })
         ),
       ],
       todayIso

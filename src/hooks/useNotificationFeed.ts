@@ -14,7 +14,6 @@ export function useNotificationFeed() {
   const readIds = useAppStore((s) => s.notifications.readIds);
   const viewedIds = useAppStore((s) => s.notifications.viewedIds);
 
-  const markNotificationsRead = useAppStore((s) => s.markNotificationsRead);
   const markNotificationViewed = useAppStore((s) => s.markNotificationViewed);
   const fetchNotifications = useAppStore((s) => s.fetchNotifications);
   const refreshQuestions = useAppStore((s) => s.refreshQuestions);
@@ -96,9 +95,8 @@ export function useNotificationFeed() {
     // A question published a moment ago shows on the next open, not at the
     // next five-minute refresh (review #587). The phone's bell does the same.
     if (!isOpen) void refreshQuestions();
-    if (!isOpen && notifications.length > 0) {
-      markNotificationsRead(notifications.map((n) => n.id));
-    }
+    // Reading is marked by the open list (NovinkyList), after it has shown
+    // the unread rows bold: marked here, before the first frame, they never were.
   };
 
   const markVisible = (id: string) => {

@@ -23,7 +23,7 @@ describe('NotificationItem: when and where', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(NOW);
-    useAppStore.setState({ language: 'cz' } as never);
+    useAppStore.setState({ language: 'cz', now: NOW } as never);
   });
   afterEach(() => vi.useRealTimers());
 
@@ -31,24 +31,38 @@ describe('NotificationItem: when and where', () => {
     render(
       <NotificationItem
         notification={event({ time: '17:00', location: 'Orlí 36', venueKind: 'offcampus' })}
+        arrivedAt={NOW.getTime() - 3 * 86_400_000}
+        unread={false}
         onClick={vi.fn()}
       />
     );
-    // When in full strength, the place muted after it: one line, two weights.
-    expect(screen.getByText('St 9. 12. · od 17:00')).toBeInTheDocument();
-    expect(screen.getByText('· Orlí 36')).toBeInTheDocument();
-    expect(screen.getByText('St 9. 12. · od 17:00').parentElement).toHaveTextContent(
-      'St 9. 12. · od 17:00 · Orlí 36'
-    );
+    // One muted line: when, then where (the simpler row, 10 Dec 2026).
+    expect(screen.getByText('St 9. 12. · od 17:00 · Orlí 36')).toBeInTheDocument();
   });
 
-  it('the right column counts down', () => {
-    render(<NotificationItem notification={event({ time: '17:00' })} onClick={vi.fn()} />);
-    expect(screen.getByText('za 4 dny')).toBeInTheDocument();
+  // The right side is when the post arrived, as every Novinky row's is: the
+  // line under the title already says when the event is.
+  it('the right side says when the post arrived', () => {
+    render(
+      <NotificationItem
+        notification={event({ time: '17:00' })}
+        arrivedAt={NOW.getTime() - 3 * 86_400_000}
+        unread={false}
+        onClick={vi.fn()}
+      />
+    );
+    expect(screen.getByText('3 d')).toBeInTheDocument();
   });
 
   it('without a time it shows the date only', () => {
-    render(<NotificationItem notification={event({})} onClick={vi.fn()} />);
+    render(
+      <NotificationItem
+        notification={event({})}
+        arrivedAt={NOW.getTime() - 3 * 86_400_000}
+        unread={false}
+        onClick={vi.fn()}
+      />
+    );
     expect(screen.getByText('St 9. 12.')).toBeInTheDocument();
   });
 
@@ -56,6 +70,8 @@ describe('NotificationItem: when and where', () => {
     render(
       <NotificationItem
         notification={event({ time: '17:00', location: 'Brno', venueKind: 'tba' })}
+        arrivedAt={NOW.getTime() - 3 * 86_400_000}
+        unread={false}
         onClick={vi.fn()}
       />
     );
@@ -70,6 +86,8 @@ describe('NotificationItem: when and where', () => {
           endDate: '2026-12-20',
           expiresAt: '2026-12-20',
         })}
+        arrivedAt={NOW.getTime() - 3 * 86_400_000}
+        unread={false}
         onClick={vi.fn()}
       />
     );
@@ -82,7 +100,14 @@ describe('NotificationItem: when and where', () => {
   // the row keeps its old shape (sender, then the expiry date) and does not break.
   it('an old cached row without startsAt still renders', () => {
     const old = event({ startsAt: undefined, expiresAt: '2026-12-09' });
-    render(<NotificationItem notification={old} onClick={vi.fn()} />);
+    render(
+      <NotificationItem
+        notification={old}
+        arrivedAt={NOW.getTime() - 3 * 86_400_000}
+        unread={false}
+        onClick={vi.fn()}
+      />
+    );
     expect(screen.getByText('Workshop EY')).toBeInTheDocument();
     expect(screen.getByText('ESN MENDELU')).toBeInTheDocument();
   });

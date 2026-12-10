@@ -20,12 +20,20 @@ describe('the exam row says when like the events do', () => {
   beforeEach(() => useAppStore.setState({ language: 'cz', now: new Date(NOW) } as never));
 
   it('two days out: "Út 8. 12. · 9:00"', () => {
-    render(<DeadlineAlertItem alert={exam(new Date(2026, 11, 8, 9, 0))} />);
+    render(
+      <DeadlineAlertItem alert={exam(new Date(2026, 11, 8, 9, 0))} arrivedAt={NOW} unread={false} />
+    );
     expect(screen.getByText('Út 8. 12. · 9:00')).toBeInTheDocument();
   });
 
   it('tomorrow: "Zítra · 11:00"', () => {
-    render(<DeadlineAlertItem alert={exam(new Date(2026, 11, 7, 11, 0))} />);
+    render(
+      <DeadlineAlertItem
+        alert={exam(new Date(2026, 11, 7, 11, 0))}
+        arrivedAt={NOW}
+        unread={false}
+      />
+    );
     expect(screen.getByText('Zítra · 11:00')).toBeInTheDocument();
   });
 });

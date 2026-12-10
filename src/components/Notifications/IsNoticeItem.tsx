@@ -12,43 +12,47 @@ import { currentSchool } from '../../utils/school';
  * announcement; its link is only the test site it mentions). The link is a
  * button under the text, and only that button leaves the app.
  *
- * Same row as every other one, so the list keeps one left edge; the card
- * around it grows instead of a second card appearing.
+ * Same row as every other one; the text unfolds under it, indented to the
+ * title.
  */
 export function IsNoticeItem({
   notification,
+  arrivedAt,
+  unread,
   onOpen,
   onVisible,
 }: {
   notification: SpolekNotification;
+  arrivedAt: number;
+  unread: boolean;
   onOpen: () => void;
   onVisible?: () => void;
 }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
   const toggle = () => {
     const next = !open;
     setOpen(next);
     // The extension's bell is a 320px dropdown that scrolls: unfolded near its
     // bottom edge, the text and its button would open out of sight.
-    if (next) requestAnimationFrame(() => cardRef.current?.scrollIntoView?.({ block: 'nearest' }));
+    if (next) requestAnimationFrame(() => textRef.current?.scrollIntoView?.({ block: 'nearest' }));
   };
   const toIs = isIsLink(notification.link);
 
   return (
-    <div ref={cardRef} className="overflow-hidden rounded-2xl border border-base-300 bg-base-100">
-      <NotificationItem
-        notification={notification}
-        onClick={toggle}
-        onVisible={onVisible}
-        clickable
-        expanded={open}
-        bare
-      />
+    <NotificationItem
+      notification={notification}
+      arrivedAt={arrivedAt}
+      unread={unread}
+      onClick={toggle}
+      onVisible={onVisible}
+      clickable
+      expanded={open}
+    >
       {open && (
-        // Indented to the title (32px mark + 10px gap + 14px padding).
-        <div className="flex flex-col items-start gap-2.5 pb-3 pl-14 pr-3.5">
+        // Indented to the title (8px gutter + 40px mark + two 10px gaps + 6px padding).
+        <div ref={textRef} className="flex flex-col items-start gap-2.5 pb-3 pl-[74px] pr-4">
           <p className="whitespace-pre-line text-sm text-base-content/80">{notification.body}</p>
           {notification.link && (
             <button type="button" className="btn btn-outline btn-sm" onClick={onOpen}>
@@ -58,7 +62,7 @@ export function IsNoticeItem({
           )}
         </div>
       )}
-    </div>
+    </NotificationItem>
   );
 }
 

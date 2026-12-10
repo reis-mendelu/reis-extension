@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Bell } from 'lucide-react';
-import { useNotificationFeed } from '../hooks/useNotificationFeed';
-import { useDeadlineAlerts, type DeadlineAlert } from '../hooks/useDeadlineAlerts';
+import type { DeadlineAlert } from '../hooks/useDeadlineAlerts';
+import { useNovinky } from '../hooks/useNovinky';
 import { NotificationDropdown } from './Notifications/NotificationDropdown';
 import { useQuestions } from '../hooks/useQuestions';
 import { useEscapeLayer } from '../hooks/ui/useEscapeLayer';
@@ -19,15 +19,11 @@ export function NotificationFeed({
   onShowExams?: () => void;
   onOpenSubject?: (alert: DeadlineAlert) => void;
 }) {
-  const { isOpen, setIsOpen, notifications, loading, readIds, toggle, markVisible } =
-    useNotificationFeed();
-  const { alerts: deadlineAlerts, markAllSeen, unseenCount } = useDeadlineAlerts();
+  const novinky = useNovinky();
+  const { isOpen, setIsOpen, toggle } = novinky.feed;
   const questions = useQuestions();
   const reisForClaude = useReisForClaude();
   const markReisForClaudeSeen = useAppStore((s) => s.markReisForClaudeSeen);
-  useEffect(() => {
-    if (isOpen) markAllSeen(deadlineAlerts.map((a) => a.id));
-  }, [isOpen, markAllSeen, deadlineAlerts]);
   // Opening Novinky with the reIS-v-Claude row in it takes it off the badge.
   useEffect(() => {
     if (isOpen && reisForClaude.visible) markReisForClaudeSeen();
@@ -53,11 +49,7 @@ export function NotificationFeed({
 
   // Console questions count until the dropdown is opened with them in, as on
   // the phone's HeaderActions.
-  const unreadCount =
-    notifications.filter((n) => !readIds.has(n.id)).length +
-    unseenCount +
-    questions.badge +
-    reisForClaude.badge;
+  const unreadCount = novinky.unreadCount + questions.badge + reisForClaude.badge;
 
   return (
     <div className={`relative ${className}`}>
@@ -76,12 +68,9 @@ export function NotificationFeed({
       {isOpen && (
         <NotificationDropdown
           dropdownRef={dropdownRef}
-          notifications={notifications}
-          loading={loading}
+          novinky={novinky}
           onClose={() => setIsOpen(false)}
-          onVisible={markVisible}
           onShowMap={onShowMap}
-          deadlineAlerts={deadlineAlerts}
           onOpenSubject={onOpenSubject}
           onShowExams={onShowExams}
         />

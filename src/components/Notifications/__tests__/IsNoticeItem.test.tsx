@@ -30,7 +30,15 @@ beforeEach(() => useAppStore.setState({ language: 'cz' } as never));
 describe('an IS notice in Novinky', () => {
   it('shows its text on tap, and opens nothing yet', () => {
     const onOpen = vi.fn();
-    render(<NotificationRow notification={isRow} onOpen={onOpen} clickable />);
+    render(
+      <NotificationRow
+        notification={isRow}
+        onOpen={onOpen}
+        clickable
+        arrivedAt={Date.now()}
+        unread={false}
+      />
+    );
     const row = screen.getByRole('button', { name: /Nový design UIS/ });
     expect(screen.queryByText(/nová podoba designu/)).toBeNull();
     expect(row).toHaveAttribute('aria-expanded', 'false');
@@ -43,7 +51,15 @@ describe('an IS notice in Novinky', () => {
 
   it('opens the link only from the button under the text', () => {
     const onOpen = vi.fn();
-    render(<NotificationRow notification={isRow} onOpen={onOpen} clickable />);
+    render(
+      <NotificationRow
+        notification={isRow}
+        onOpen={onOpen}
+        clickable
+        arrivedAt={Date.now()}
+        unread={false}
+      />
+    );
     fireEvent.click(screen.getByRole('button', { name: /Nový design UIS/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Otevřít odkaz' }));
     expect(onOpen).toHaveBeenCalledTimes(1);
@@ -55,6 +71,8 @@ describe('an IS notice in Novinky', () => {
         notification={{ ...isRow, link: 'https://is.mendelu.cz/auth/kontrola/?lang=cz' }}
         onOpen={vi.fn()}
         clickable
+        arrivedAt={Date.now()}
+        unread={false}
       />
     );
     fireEvent.click(screen.getByRole('button', { name: /Nový design UIS/ }));
@@ -62,7 +80,15 @@ describe('an IS notice in Novinky', () => {
   });
 
   it('collapses again on a second tap', () => {
-    render(<NotificationRow notification={isRow} onOpen={vi.fn()} clickable />);
+    render(
+      <NotificationRow
+        notification={isRow}
+        onOpen={vi.fn()}
+        clickable
+        arrivedAt={Date.now()}
+        unread={false}
+      />
+    );
     const row = screen.getByRole('button', { name: /Nový design UIS/ });
     fireEvent.click(row);
     fireEvent.click(row);
@@ -76,6 +102,8 @@ describe('an IS notice in Novinky', () => {
         notification={{ ...isRow, id: 'e1', associationId: 'esn', source: undefined }}
         onOpen={onOpen}
         clickable
+        arrivedAt={Date.now()}
+        unread={false}
       />
     );
     fireEvent.click(screen.getByRole('button', { name: /Nový design UIS/ }));

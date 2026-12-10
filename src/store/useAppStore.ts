@@ -52,6 +52,7 @@ import { createViewportSlice } from './slices/createViewportSlice';
 import { createMobileUiSlice } from './slices/createMobileUiSlice';
 import { createHintsSlice } from './slices/createHintsSlice';
 import { createSocietyPrefsSlice } from './slices/createSocietyPrefsSlice';
+import { createNovinkyHistorySlice } from './slices/createNovinkyHistorySlice';
 import { createMapSlice } from './slices/createMapSlice';
 import { createSocietiesSlice } from './slices/createSocietiesSlice';
 import { createAdminSlice } from './slices/createAdminSlice';
@@ -141,6 +142,7 @@ export const useAppStore = create<AppState>()(
     ...createMobileUiSlice(...a),
     ...createHintsSlice(...a),
     ...createSocietyPrefsSlice(...a),
+    ...createNovinkyHistorySlice(...a),
     ...createMapSlice(...a),
     ...createSocietiesSlice(...a),
     ...createAdminSlice(...a),
@@ -256,6 +258,7 @@ export const initializeStore = async () => {
     s2.fetchOdevzdavarny();
     void s2.loadExamTermsNew();
     void s2.loadNotifySocieties();
+    void s2.hydrateNovinkyHistory();
     s2.fetchAllFiles();
     s2.fetchAllClassmates();
     await s2.hydrateLastFilesFetchedAt();

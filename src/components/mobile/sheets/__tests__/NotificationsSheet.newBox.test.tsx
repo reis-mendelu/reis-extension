@@ -44,9 +44,8 @@ describe('NotificationsSheet: new odevzdávárna', () => {
     } as never);
   });
 
-  it('lists the subject, the box and its deadline under Záznamník', () => {
+  it('lists the subject, the box and its deadline', () => {
     render(<NotificationsSheet onClose={vi.fn()} />);
-    expect(screen.getByText('Záznamník')).toBeInTheDocument();
     expect(screen.getByText('Matematika')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Matematika/ })).toHaveTextContent(
       'Nová · Build MATLAB Proficiency'

@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { Bell, BriefcaseBusiness, Search } from 'lucide-react';
 import { useAppStore } from '../../../store/useAppStore';
-import { useNotificationFeed } from '../../../hooks/useNotificationFeed';
-import { useDeadlineAlerts } from '../../../hooks/useDeadlineAlerts';
+import { useNovinky } from '../../../hooks/useNovinky';
 import { useQuestions } from '../../../hooks/useQuestions';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { usePartnerInternships } from '../../../hooks/usePartnerInternships';
@@ -34,8 +33,7 @@ import { visibleSupportRow } from '../../../utils/supportRowVisible';
 export function HeaderActions({ leading }: { leading?: ReactNode }) {
   const { t } = useTranslation();
   const pushSheet = useAppStore((s) => s.pushSheet);
-  const { notifications, readIds } = useNotificationFeed();
-  const { unseenCount } = useDeadlineAlerts();
+  const { unreadCount: novinkyUnread } = useNovinky();
   const questions = useQuestions();
   const refreshQuestions = useAppStore((s) => s.refreshQuestions);
   const hasInternships = usePartnerInternships().length > 0;
@@ -48,18 +46,13 @@ export function HeaderActions({ leading }: { leading?: ReactNode }) {
     return !!row && row.id !== s.supportRowSeenId;
   });
 
-  // Deadlines count too, exactly as they do on desktop's NotificationFeed. The
-  // calendar used to carry them in a strip above the day chips; that strip is
-  // gone — Novinky is the one place for a deadline now — so without this a
-  // closing registration or an assignment due in four hours would arrive with
-  // no signal anywhere in the app.
+  // Every bold row in Novinky counts (useNovinky), deadlines and remembered
+  // rows included, exactly as on desktop's NotificationFeed: Novinky is the one
+  // place for a deadline, so without it a closing registration would arrive
+  // with no signal anywhere in the app.
   // So does an unanswered console question, until Novinky is opened with it in.
   const unreadCount =
-    notifications.filter((n) => !readIds.has(n.id)).length +
-    unseenCount +
-    questions.badge +
-    (appUpdateUnseen ? 1 : 0) +
-    (supportRowUnseen ? 1 : 0);
+    novinkyUnread + questions.badge + (appUpdateUnseen ? 1 : 0) + (supportRowUnseen ? 1 : 0);
 
   // Four 40px targets plus three gaps spend 184px of a 320px viewport, and with
   // the screen's own 40px of padding that left the title 96px — "Zkoušky"

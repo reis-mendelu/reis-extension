@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { createRef } from 'react';
+import { novinkyOf } from './novinkyProp';
 import { NotificationDropdown } from '../NotificationDropdown';
 import { useAppStore } from '../../../store/useAppStore';
 import type { DeadlineAlert } from '../../../hooks/useDeadlineAlerts';
@@ -22,17 +23,14 @@ describe('extension bell: new záznamník points', () => {
     const onOpenSubject = vi.fn();
     render(
       <NotificationDropdown
+        novinky={novinkyOf({ notifications: [], alerts: [POINTS], markVisible: vi.fn() })}
         dropdownRef={createRef()}
-        notifications={[]}
-        loading={false}
         onClose={onClose}
-        onVisible={vi.fn()}
         onShowMap={vi.fn()}
-        deadlineAlerts={[POINTS]}
         onOpenSubject={onOpenSubject}
       />
     );
-    expect(screen.getByText('Nové body')).toBeInTheDocument();
+    expect(screen.getByText(/^Nové body · /)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Počítačové sítě/ }));
     expect(onClose).toHaveBeenCalled();
     expect(onOpenSubject).toHaveBeenCalledWith(POINTS);
