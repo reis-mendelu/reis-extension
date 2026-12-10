@@ -1,11 +1,12 @@
-import { Plus, Search } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 
 /**
- * "Přidat jiný předmět" on every Výběr screen (rule 2): opens Navíc, the
- * search for any subject, so the layout never stands between the student and
- * a pick. `label` for the screens after sending ("· odejde hned").
+ * "Přidat jiný předmět" on every Výběr screen (rule 2): opens Přidat, the one
+ * place with a search field (bug 6), so the layout never stands between the
+ * student and a pick. A button, not a field look-alike: there is one search.
+ * `label` for the screens after sending ("· odejde hned").
  */
 export function AddEntry({ label }: { label?: string }) {
   const { t } = useTranslation();
@@ -15,13 +16,12 @@ export function AddEntry({ label }: { label?: string }) {
       type="button"
       data-testid="registration-add-entry"
       onClick={() => open()}
-      className="flex min-h-12 w-full flex-shrink-0 items-center gap-3 rounded-2xl border border-base-content/15 bg-base-200 px-4 text-left"
+      className="btn btn-outline min-h-12 w-full flex-shrink-0 justify-start gap-3 px-4 text-base font-semibold"
     >
-      <Search size={18} className="flex-shrink-0 text-base-content/70" aria-hidden />
-      <span className="min-w-0 flex-1 truncate text-base text-base-content/80">
+      <Plus size={20} className="flex-shrink-0" aria-hidden />
+      <span className="min-w-0 flex-1 truncate text-left">
         {label ?? t('registration.addOther')}
       </span>
-      <Plus size={20} className="flex-shrink-0 text-base-content/80" aria-hidden />
     </button>
   );
 }

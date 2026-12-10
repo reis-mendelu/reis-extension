@@ -47,8 +47,10 @@ export function GroupBody({
     return (
       <>
         <Heading title={t('registration.searchTitle')} sub={t('registration.searchSub')} />
-        <ExtraRows view={view} />
+        {/* The one search field of Registrace (bug 6): on top, every other screen opens it. */}
         <RegistrationSearch autoFocus />
+        {/* While searching, the hits carry their own Přidat/Odebrat: no second list. */}
+        {view.r.searchQuery.trim() === '' && <ExtraRows view={view} />}
       </>
     );
   }
