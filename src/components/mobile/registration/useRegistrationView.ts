@@ -10,6 +10,7 @@ import { isTime, pickOpensAt } from '../../../services/registration/opensAt';
 import { isClock } from '../../../services/registration/registrationSender';
 import { specializaceOf } from '../../../services/registration/subPlan';
 import { registrationPhase } from '../../../services/registration/registrationPhase';
+import { dueNowCount } from '../../../services/registration/duePicks';
 import { homeFaculty } from '../../../services/registration/homeFaculty';
 import { chooseBanner } from './chooseBanner';
 
@@ -51,11 +52,8 @@ export function useRegistrationView() {
     unsent: r.send.phase === 'unsent',
     refused: r.refused.length,
     added: r.added.length,
-    due: r.picks.filter((p) => {
-      if (r.send.unsent.includes(p.code)) return false;
-      const at = pickOpensAt(p, windows, now);
-      return at !== null && at <= now;
-    }).length,
+    // The scheduler's own count, so Odeslání means a send is really coming.
+    due: dueNowCount(r),
     nextPickAt,
     now,
     missing: needs ? missing.length : null,
