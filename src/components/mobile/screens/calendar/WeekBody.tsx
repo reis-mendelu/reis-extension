@@ -2,6 +2,8 @@ import { useEffect, useRef, type RefObject } from 'react';
 import type { BlockLesson } from '../../../../types/calendarTypes';
 import type { NowNext } from '../../../../utils/mobile/nowNext';
 import { useWideViewport } from '../../../../hooks/ui/useWideViewport';
+import { useTranslation } from '../../../../hooks/useTranslation';
+import { isOutsideTeaching } from '../../../../utils/mobile/teachingPeriod';
 import { useAppStore } from '../../../../store/useAppStore';
 import { useEventStartDays } from '../../../../hooks/useEventStartDays';
 import { trackFeatureSignal } from '../../../../api/featureUsage';
@@ -49,7 +51,9 @@ export function WeekBody({
   onSelectDay,
   pullSurfaceRef,
 }: WeekBodyProps) {
+  const { t } = useTranslation();
   const wide = useWideViewport();
+  const teachingWeekData = useAppStore((s) => s.teachingWeekData);
   const gridRef = useRef<HTMLDivElement>(null);
   const scheduleRefreshing = useAppStore((s) => s.scheduleRefreshing);
   const triggerScheduleRefresh = useAppStore((s) => s.triggerScheduleRefresh);
@@ -73,6 +77,12 @@ export function WeekBody({
     )
   );
   const week = { ...useWeekDayEvents(days), eventHintWaits: lessonHint.pending };
+  // An empty week says so, as Den's empty day does and in the extension's words
+  // (WeeklyCalendar): a bare grid read as "not loaded yet" (Dominik, 10. 12.).
+  const weekEmpty = !days.some((iso) => lessons.some((l) => l.date === toCompact(iso)));
+  const outsideTeaching =
+    weekEmpty &&
+    days.every((iso) => isOutsideTeaching(teachingWeekData, new Date(`${iso}T00:00:00`)));
   // How many installs use Týden at all — Tonda's "people pick a view once and
   // never switch", answered with a number (decision 15). A write, not a
   // fetch: the counter latches once per session, the database once a day.
@@ -117,6 +127,16 @@ export function WeekBody({
             columnMinWidths={columnMinWidths}
             lessonHint={lessonHint}
           />
+          {weekEmpty && (
+            <div
+              data-testid="week-empty"
+              className="pointer-events-none absolute inset-0 flex items-center justify-center px-6"
+            >
+              <p className="text-center text-sm font-medium text-base-content/70">
+                {t(outsideTeaching ? 'calendar.outsideSemester' : 'calendar.emptyWeek')}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </>

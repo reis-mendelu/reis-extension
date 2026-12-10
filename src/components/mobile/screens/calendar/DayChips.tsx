@@ -65,10 +65,11 @@ export function DayChips({
   const todayIso = toIso(useAppStore((s) => s.now));
   const eventDays = useEventStartDays();
   const days = weekDays(selectedIso, lessonDates, todayIso, eventDays);
-  // Týden with events anywhere in the feed: each chip carries its day's pill
-  // (or a holiday's word) under its name, 4px down (WeekDaySlot), and loses
-  // the slot it has otherwise.
-  const tight = view === 'week' && eventDays.size > 0;
+  // A Týden week with events on a shown day: each chip carries its day's tag
+  // (or a holiday's word) under its name, 2px down (WeekDaySlot), and loses
+  // the slot it has otherwise. A week with none has no row of tags at all
+  // (Dominik, 10. 12.: no room spent on nothing).
+  const tight = view === 'week' && !!week?.any;
 
   const elementRef = useRef<HTMLDivElement>(null);
   // English only: "Mon 21" is 37px on a 320pt phone and 45 on a 390, where a
@@ -124,7 +125,7 @@ export function DayChips({
   return (
     // Positioned: the one-time bubble hangs from it (WeekEventHint).
     <div
-      className={`relative flex flex-shrink-0 items-center gap-1 px-2 pt-4 ${tight ? 'pb-1' : 'pb-2.5'}`}
+      className={`relative flex flex-shrink-0 items-center gap-1 px-2 pt-4 ${tight ? 'pb-0.5' : 'pb-2.5'}`}
     >
       <button
         type="button"
@@ -174,7 +175,9 @@ export function DayChips({
               }
               tight={tight}
               below={
-                tight ? <WeekDaySlot iso={iso} events={week?.byDay.get(iso) ?? []} /> : undefined
+                tight ? (
+                  <WeekDaySlot iso={iso} slot={week?.chips.get(iso) ?? { kind: 'none' }} />
+                ) : undefined
               }
               labelForm={labelForm}
               measureForms={language === 'en'}

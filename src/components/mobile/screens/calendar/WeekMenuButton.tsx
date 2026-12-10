@@ -5,8 +5,12 @@ import { menuForDay } from '../../../../utils/menuForDay';
 import { useIskamStore } from '../../../../mobile/iskam/iskamStore';
 
 /**
- * The jídelníček's way in from the week view: a chef hat in the header that
- * opens the menu of the WEEK on screen.
+ * The jídelníček's way in from the calendar's header: a chef hat that opens
+ * the menu of the WEEK on screen. In Týden and, since 10. 12., in Den as well,
+ * where the menu card under the lessons also leads there: the header is then
+ * the same in both views, and its icons no longer move when the student
+ * switches (Dominik). In Den it opens on the day being looked at, when that
+ * day serves.
  *
  * Den carries the menu as a card under the day's lessons, but the week grid
  * fills the screen and has no room for it, so a student who saved Týden never
@@ -26,14 +30,19 @@ import { useIskamStore } from '../../../../mobile/iskam/iskamStore';
 export function WeekMenuButton({ days, todayIso }: { days: string[]; todayIso: string }) {
   const { t } = useTranslation();
   const view = useAppStore((s) => s.mobileCalendarView);
+  const selectedIso = useAppStore((s) => s.mobileSelectedDayIso);
   const menu = useAppStore((s) => s.menu);
   const pushSheet = useAppStore((s) => s.pushSheet);
 
-  if (view !== 'week') return null;
+  const serves = (d: string) => menuForDay(menu, new Date(`${d}T00:00:00`)).length > 0;
   // ISO dates compare as strings.
   const ahead = days.includes(todayIso) ? days.filter((d) => d >= todayIso) : days;
-  const dayIso = ahead.find((d) => menuForDay(menu, new Date(`${d}T00:00:00`)).length);
-  if (!dayIso) return null;
+  const next = ahead.find(serves);
+  if (!next) return null;
+  const dayIso =
+    view === 'day' && selectedIso && days.includes(selectedIso) && serves(selectedIso)
+      ? selectedIso
+      : next;
 
   return (
     <button

@@ -10,7 +10,7 @@ vi.mock('../../../../../api/featureUsage', () => ({ trackFeatureSignal: vi.fn() 
 
 /**
  * Týden's society events (RE-006, m6) and RE-009: the whole day — its name,
- * its date and its emoji pill — is one control. A day with one event opens
+ * its date and its tag — is one control. A day with one event opens
  * that event's card, a day with more opens the day's list, both in the sheet
  * over the week. A day with none does nothing: no Den, no press. A one-time
  * bubble says so the first time a week has an event day.
@@ -79,29 +79,48 @@ const chip = (iso: string) =>
 describe('Týden: a day with events is one control', () => {
   beforeEach(() => setEvents([pdv, ice, quiz, thu]));
 
-  it('the pill sits inside the day chip, two emoji then +N', () => {
+  it('the tag sits inside the day chip: the count on a day with more', () => {
     renderWeek();
     const tue = chip('2026-12-08');
-    const pill = within(tue).getByTestId('day-events-pill');
-    expect(within(pill).getByTestId('day-events-two').querySelectorAll('img')).toHaveLength(2);
-    expect(within(pill).getByTestId('day-events-more-2').textContent).toBe('+1');
-    // The name, the date and the pill are one button.
+    const tag = within(tue).getByTestId('day-event-chip');
+    expect(tag.querySelectorAll('img')).toHaveLength(1);
+    expect(tag.textContent).toContain('3 akce');
+    // The name, the date and the tag are one button.
     expect(tue.textContent).toMatch(/Út\s*8/);
-    // Its visible "Út 8" names it, then the count (WCAG 2.5.3), never "+2".
+    // Its visible "Út 8" names it, then the count (WCAG 2.5.3).
     expect(tue).toHaveAccessibleName(/^Út\s*8.*Akce tento den: 3$/);
     expect(tue.getAttribute('aria-label')).toBeNull();
   });
 
-  it('a chip-style pill with a press state, never primary', () => {
+  it('a day with one event shows its emoji and title (Google Calendar’s way)', () => {
     renderWeek();
-    const pill = within(chip('2026-12-08')).getByTestId('day-events-pill');
-    expect(pill.className).toContain('rounded-full');
-    expect(pill.className).toContain('bg-base-content/15');
-    // Dominik 9. 12.: an outline around two pictures looked squeezed.
-    expect(pill.className).not.toMatch(/ring-/);
-    expect(pill.className).toContain('group-active:');
-    expect(pill.className).not.toMatch(/primary/);
+    const tag = within(chip('2026-12-10')).getByTestId('day-event-chip');
+    expect(tag.querySelectorAll('img')).toHaveLength(1);
+    expect(tag.textContent).toContain('Čtvrteční kino');
+  });
+
+  it('looks like Den’s strip and shows the day’s press state', () => {
+    renderWeek();
+    const tag = within(chip('2026-12-08')).getByTestId('day-event-chip');
+    expect(tag.className).toContain('border-primary/40');
+    expect(tag.className).toContain('bg-primary/10');
+    expect(tag.className).toContain('group-active:');
     expect(chip('2026-12-08').className).toContain('group');
+  });
+
+  it('a multi-day event alone on its days is one tag across them', () => {
+    setEvents([ev({ id: 'trip', title: 'Výlet', date: '2026-12-09', endDate: '2026-12-11' })]);
+    renderWeek();
+    const tag = within(chip('2026-12-09')).getByTestId('day-event-chip');
+    expect(tag.style.width).toBe('calc(3 * 100% + 2 * var(--wk-gap))');
+    expect(within(chip('2026-12-10')).queryByTestId('day-event-chip')).toBeNull();
+    expect(within(chip('2026-12-11')).queryByTestId('day-event-chip')).toBeNull();
+  });
+
+  it('a week without events has no row of tags at all', () => {
+    renderWeek('2026-12-15');
+    expect(screen.queryByTestId('day-event-chip')).toBeNull();
+    expect(screen.queryAllByTestId('week-event-holiday')).toHaveLength(0);
   });
 
   it('a day with several events opens the day’s list', () => {
@@ -133,7 +152,7 @@ describe('Týden: a day with events is one control', () => {
     expect(useAppStore.getState().mobileSelectedDayIso).not.toBe('2026-12-07');
     expect(mon).toHaveAttribute('aria-disabled', 'true');
     expect(mon).toHaveAttribute('tabindex', '-1');
-    expect(within(mon).queryByTestId('day-events-pill')).toBeNull();
+    expect(within(mon).queryByTestId('day-event-chip')).toBeNull();
   });
 
   it('with no events anywhere, no day is a control and none opens Den', () => {
@@ -150,20 +169,7 @@ describe('Týden: a day with events is one control', () => {
   it('a weekend event gets its day', () => {
     setEvents([ev({ id: 'sat', title: 'Sobotní párty', date: '2026-12-12' }), pdv]);
     renderWeek();
-    expect(within(chip('2026-12-12')).getByTestId('day-events-pill')).toBeTruthy();
-  });
-
-  // Elijah 8. 12.: by the column's width, not the day count. Two pictures
-  // from 56px, where they fit with real padding (Dominik 9. 12., variant B).
-  it('renders both layouts and the cell width picks one', () => {
-    renderWeek();
-    const pill = within(chip('2026-12-08')).getByTestId('day-events-pill');
-    expect(pill.parentElement!.className).toContain('@container');
-    expect(within(pill).getByTestId('day-events-two').className).toContain('@[56px]:flex');
-    const one = within(pill).getByTestId('day-events-one');
-    expect(one.className).toContain('@[56px]:hidden');
-    expect(one.querySelectorAll('img')).toHaveLength(1);
-    expect(one.textContent).toBe('+2');
+    expect(within(chip('2026-12-12')).getByTestId('day-event-chip')).toBeTruthy();
   });
 
   it('says "svátek" on a holiday without events, in the same slot', () => {

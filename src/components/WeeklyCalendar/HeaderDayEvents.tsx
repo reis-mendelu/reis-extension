@@ -3,20 +3,22 @@ import { ChevronLeft, X } from 'lucide-react';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useAppStore } from '../../store/useAppStore';
 import { DayEventsBody } from '../CampusMap/DayEventsBody';
-import { DayEventsPill } from '../CampusMap/DayEventsPill';
+import { DayEventChip } from '../CampusMap/DayEventChip';
 import { dayEventsTitle } from '../../utils/dayEvents';
 import type { MapEvent } from '../../types/events';
+import type { WeekChipSlot } from '../../utils/weekEventChips';
 
 /**
  * The extension's society events in its week (RE-006, RE-009, the phone's
- * rule): under a day's name in the header, the emoji of what is on on a pill,
- * at most two and then "+N".
+ * rule): under a day's name in the header, a tag with the emoji and the title,
+ * or the count on a day with more (DayEventChip, as Týden's); a multi-day
+ * event alone on its days runs across them (`slot`, weekEventChips).
  *
  * The whole day's header is the control, its date, its name and its pill
  * (RE-009): a click opens a popover under the header, with the event's card
  * at once when there is one, or the day's list (emoji, title, time, place)
  * and from it a card. A day with none is a plain label with an empty slot of
- * the pill's height, so the row lines up across the week. Nothing among the
+ * the tag's height, so the row lines up across the week. Nothing among the
  * hours: a block there would sit on a lesson.
  *
  * `events` are already the day's visible ones (`eventsOnDay` over
@@ -25,12 +27,15 @@ import type { MapEvent } from '../../types/events';
 export function HeaderDayEvents({
   dayIso,
   events,
+  slot,
   alignLeft,
   onShowMap,
   children,
 }: {
   dayIso: string;
   events: MapEvent[];
+  /** What this day shows under its name: its tag, the run of an earlier one, or none. */
+  slot: WeekChipSlot;
   /** The first two columns open their popover rightwards, like the menu's. */
   alignLeft: boolean;
   /** The extension's map view; a campus venue on the card goes there. */
@@ -76,7 +81,7 @@ export function HeaderDayEvents({
     return (
       <div className="flex h-full flex-col items-center justify-center">
         {children}
-        <div className="mt-1 h-[22px]" />
+        <div className="mt-1 h-6" />
       </div>
     );
 
@@ -89,14 +94,18 @@ export function HeaderDayEvents({
         data-day-iso={dayIso}
         onClick={() => (isOpen ? close() : show())}
         // Named by what it shows, the date and the day, and the pill's count
-        // for a screen reader (DayEventsPill): no aria-label over them.
+        // for a screen reader (DayEventChip): no aria-label over them.
         aria-expanded={isOpen}
         title={t('mobile.calendar.eventsOnCount', { n: events.length })}
         className="group flex h-full w-full flex-col items-center justify-center rounded-md"
       >
         {children}
-        <span className="mt-1 flex w-full">
-          <DayEventsPill events={events} anchorIso={dayIso} />
+        <span className="mt-1 flex h-6 w-full">
+          {slot.kind === 'chip' && (
+            // 17px from one day's box to the next: the cell's padding twice
+            // and its border.
+            <DayEventChip events={slot.events} span={slot.span} bridge="17px" anchorIso={dayIso} />
+          )}
         </span>
       </button>
 

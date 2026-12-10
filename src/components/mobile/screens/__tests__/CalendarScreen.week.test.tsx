@@ -189,6 +189,8 @@ describe('CalendarScreen — week view', () => {
     const strip = screen.getByTestId('week-now-strip');
     expect(within(strip).getByText(/Programovací jazyk Java/)).toBeTruthy();
     expect(within(strip).getByText(/Q07/)).toBeTruthy();
+    // How long it has left, as Den's card says it.
+    expect(within(strip).getByTestId('week-now-ends-in').textContent).toMatch(/konec za \d+ min/);
   });
 
   it('has no Teď strip when nothing is running', () => {

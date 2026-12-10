@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { NowNextCard } from '../NowNextCard';
 import { useAppStore } from '../../../../../store/useAppStore';
 import { makeLesson } from '../../../../../test/fixtures/lesson';
@@ -67,6 +67,12 @@ describe('NowNextCard', () => {
   it('says nothing about what follows when nothing does', () => {
     render(<NowNextCard data={nowNext({ next: null })} onRoute={() => {}} />);
     expect(screen.queryByText(/Následuje/)).not.toBeInTheDocument();
+  });
+
+  // Týden's strip says "Teď"; Den's card says it the same way (10. 12.).
+  it('names the running lesson "Teď", as Týden does', () => {
+    render(<NowNextCard data={nowNext()} onRoute={() => {}} />);
+    expect(within(screen.getByTestId('now-next-card')).getByText('Teď')).toBeInTheDocument();
   });
 
   it('does not label the card "Teď běží"', () => {

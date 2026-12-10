@@ -70,11 +70,26 @@ describe('WeekMenuButton', () => {
     expect(hat()).toBeNull();
   });
 
-  // Den has the menu card under the day's lessons.
-  it('is not shown in the day view', () => {
-    useAppStore.setState({ mobileCalendarView: 'day' } as never);
-    render(<WeekMenuButton days={WEEK} todayIso="2026-10-07" />);
-    expect(hat()).toBeNull();
+  // Den has it too, so the header is the same in both views (Dominik,
+  // 10. 12.), and it opens on the day the student is looking at.
+  it('is shown in the day view too, on the selected day when it serves', () => {
+    useAppStore.setState({
+      mobileCalendarView: 'day',
+      mobileSelectedDayIso: '2026-10-14',
+    } as never);
+    render(<WeekMenuButton days={WEEK} todayIso="2026-10-12" />);
+    fireEvent.click(hat()!);
+    expect(opened()).toEqual([{ kind: 'menu', dayIso: '2026-10-14', week: WEEK }]);
+  });
+
+  it('in the day view, a selected day that does not serve opens the next that does', () => {
+    useAppStore.setState({
+      mobileCalendarView: 'day',
+      mobileSelectedDayIso: '2026-10-13',
+    } as never);
+    render(<WeekMenuButton days={WEEK} todayIso="2026-10-12" />);
+    fireEvent.click(hat()!);
+    expect(opened()).toEqual([{ kind: 'menu', dayIso: '2026-10-12', week: WEEK }]);
   });
 
   // Like the extension's hat: no menu, no control.
