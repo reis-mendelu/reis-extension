@@ -11,8 +11,10 @@ function isNow(offset: number): number {
  * (Claude's call 2). A companion goes with its waiting lead, or alone once the
  * lead is registered; never without either.
  */
-export function duePicks(s: RegistrationState): { p: RegPick; at: number }[] {
-  const now = isNow(s.clockOffset);
+export function duePicks(
+  s: RegistrationState,
+  now: number = isNow(s.clockOffset)
+): { p: RegPick; at: number }[] {
   const windows = s.page?.windows ?? [];
   const arch = new Set((s.page?.arch ?? []).map((r) => r.code));
   const sendable = s.picks.filter((p) => !s.send.unsent.includes(p.code));
@@ -28,6 +30,8 @@ export function duePicks(s: RegistrationState): { p: RegPick; at: number }[] {
 
 /** How many picks the scheduler would send now: Odeslání only when one is (review #872). */
 export function dueNowCount(s: RegistrationState): number {
+  // One clock read for both: an open window's `at` is `now`, and a second
+  // read a millisecond later would leave it uncounted.
   const now = isNow(s.clockOffset);
-  return duePicks(s).filter((d) => d.at <= now).length;
+  return duePicks(s, now).filter((d) => d.at <= now).length;
 }

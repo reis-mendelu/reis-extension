@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { dueNowCount } from '../duePicks';
 import {
   initialRegistrationState,
@@ -37,6 +37,16 @@ const state = (picks: RegPick[], arch: string[] = []) => ({
 describe('dueNowCount', () => {
   it('counts a pick whose window is open', () => {
     expect(dueNowCount(state([pick('VOL')]))).toBe(1);
+  });
+
+  it('counts it even when the clock ticks between reads (CI flake on #886)', () => {
+    let t = Date.UTC(2026, 11, 10, 12);
+    const spy = vi.spyOn(Date, 'now').mockImplementation(() => t++);
+    try {
+      expect(dueNowCount(state([pick('VOL')]))).toBe(1);
+    } finally {
+      spy.mockRestore();
+    }
   });
 
   it('a companion whose lead is neither waiting nor in IS is not due (review #872)', () => {

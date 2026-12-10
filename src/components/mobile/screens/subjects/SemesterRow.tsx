@@ -1,6 +1,6 @@
 import { useTranslation } from '../../../../hooks/useTranslation';
 import { useCourseGrade } from '../../../../hooks/data/useCourseGrade';
-import { gradeBadge } from '../../../../utils/gradeLookup';
+import { badgeText, gradeBadge, isFailedBadge } from '../../../../utils/gradeLookup';
 import { isRealCredits } from '../../../SubjectsPanel/utils';
 import { computeFailRate } from '../../../SubjectsPanel/computeFailRate';
 import { failRateTone } from '../../../SubjectsPanel/failRateTone';
@@ -15,13 +15,8 @@ function GradeChip({ subject }: { subject: SubjectStatus }) {
   const badge = gradeBadge(grade);
   if (!badge) return null;
 
-  const isFail = badge.kind === 'letter' && !badge.passed;
-  const text =
-    badge.kind === 'letter'
-      ? badge.text
-      : badge.kind === 'credited'
-        ? t('subjects.grade.credited')
-        : t('subjects.grade.completed');
+  const isFail = isFailedBadge(badge);
+  const text = badgeText(badge, grade?.gradeText ?? '', t);
 
   return (
     <span

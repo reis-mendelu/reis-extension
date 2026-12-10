@@ -42,7 +42,8 @@
     "claimDue": "splatné do {date}",
     "payClaim": "Zaplatit",
     "claimShort": "Na kontě chybí {amount}. Nejdřív dobij, pak zaplať.",
-    "claimPaid": "Zaplaceno {amount}"
+    "claimPaid": "Zaplaceno {amount}",
+    "claimsUnavailable": "Platby teď nejde načíst"
   },
   "settings": {
     "title": "Nastavení",
@@ -689,6 +690,8 @@
     "grade": {
       "credited": "ZAP",
       "completed": "ZAK",
+      "notCredited": "NEZAP",
+      "notCompleted": "NEZAK",
       "attempt": "{n}. pokus"
     },
     "comparison": {

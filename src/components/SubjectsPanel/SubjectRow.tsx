@@ -6,7 +6,7 @@ import { useCourseName } from '@/hooks/ui/useCourseName';
 import { useTimeline } from '@/hooks/useTimeline';
 import { useSpeculativeHover } from '@/hooks/data/useSpeculativeHover';
 import { useCourseGrade } from '@/hooks/data/useCourseGrade';
-import { gradeBadge } from '@/utils/gradeLookup';
+import { badgeText, gradeBadge, isFailedBadge } from '@/utils/gradeLookup';
 import { useAppStore } from '@/store/useAppStore';
 import { isZameraniCode } from './utils';
 import { resolvePredmetId } from './resolvePredmetId';
@@ -77,20 +77,16 @@ export function SubjectRow({
   const badge = gradeBadge(grade);
   // A failing grade on a still-enrolled subject is unresolved, not a dead end — surface
   // which attempt this was (fact from IS, not a computed "attempts remaining" guess).
-  const isUnresolvedFail =
-    badge?.kind === 'letter' && !badge.passed && subject.isEnrolled && !subject.isFulfilled;
+  const failed = isFailedBadge(badge);
+  const isUnresolvedFail = failed && subject.isEnrolled && !subject.isFulfilled;
   const attemptNumber = isUnresolvedFail ? (grade?.attempt ?? null) : null;
   const badgeEl = badge ? (
     <span className="flex items-baseline gap-1 shrink-0">
       <span
-        className={`text-sm font-mono font-medium ${badge.kind === 'letter' && !badge.passed ? 'text-error' : 'text-success/60'}`}
+        className={`text-sm font-mono font-medium ${failed ? 'text-error' : 'text-success/60'}`}
         title={grade?.gradeText}
       >
-        {badge.kind === 'letter'
-          ? badge.text
-          : badge.kind === 'credited'
-            ? t('subjects.grade.credited')
-            : t('subjects.grade.completed')}
+        {badgeText(badge, grade?.gradeText ?? '', t)}
       </span>
       {attemptNumber != null && (
         <span className="text-[10px] text-error/60 font-normal">
@@ -100,7 +96,7 @@ export function SubjectRow({
     </span>
   ) : null;
   // A subject counts as "successfully graded" for a passing letter (A–E) or a záp/zak completion.
-  const hasSuccessGrade = !!badge && (badge.kind !== 'letter' || badge.passed);
+  const hasSuccessGrade = !!badge && !failed;
   const typeEl =
     typeLabel && !(hideTypeWhenGraded && hasSuccessGrade) ? (
       <span className="hidden md:inline text-[10px] font-mono uppercase text-base-content/70 shrink-0">

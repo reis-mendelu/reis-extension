@@ -170,6 +170,21 @@ describe('IskamBalanceRow', () => {
     setState({ status: 'balance', balance: { amount: 10 }, claims: [] });
     render(<IskamBalanceRow />);
     expect(screen.queryByTestId('iskam-claims')).toBeNull();
+    expect(screen.queryByTestId('iskam-claims-unreadable')).toBeNull();
+  });
+
+  // null is "WebISKAM's page could not be read", not "nothing owed": silence
+  // there reads as paid. The row says so and reads again on a tap, as the
+  // balance's own "nejde načíst" line does.
+  it('claims that could not be read say so, never nothing', () => {
+    const check = vi.fn(async () => {});
+    setState({ status: 'balance', balance: { amount: 10 }, claims: null, check });
+    render(<IskamBalanceRow />);
+    expect(screen.queryByTestId('iskam-claims')).toBeNull();
+    const line = screen.getByTestId('iskam-claims-unreadable');
+    expect(line).toHaveTextContent('Platby teď nejde načíst');
+    fireEvent.click(line);
+    expect(check).toHaveBeenCalled();
   });
 
   it('says Zaplaceno beside a claim that is still open', () => {

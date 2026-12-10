@@ -1,11 +1,12 @@
 import type { Odevzdavarna } from '../../api/odevzdavarny';
-import { boxDeadline } from '../../utils/submissionBoxes';
+import { boxDeadline, boxState } from '../../utils/submissionBoxes';
 import { useBoxLabels } from './useBoxLabels';
 
 /**
  * Boxes IS no longer takes files for, collapsed and in grey. Most of a
  * period's closed boxes are exam-date boxes the student never sat (one per
- * date), so an empty one reads "nic", never "missed".
+ * date), so an empty one reads "nic", never "missed". One with files that were
+ * never confirmed says "Nepotvrzeno": IS did not take it as handed in.
  */
 export function ClosedBoxes({ boxes }: { boxes: Odevzdavarna[] }) {
   const L = useBoxLabels();
@@ -24,6 +25,8 @@ export function ClosedBoxes({ boxes }: { boxes: Odevzdavarna[] }) {
           const deadline = boxDeadline(box);
           const facts = [
             deadline ? L.shortDate(deadline) : '',
+            // Files IS never saw confirmed: uploaded, not handed in.
+            boxState(box) === 'unconfirmed' ? L.t('odevzdavarny.unconfirmedShort') : '',
             box.fileCount > 0 ? L.files(box.fileCount) : L.t('odevzdavarny.nothing'),
             box.points ? L.t('odevzdavarny.points', { n: box.points }) : '',
           ].filter(Boolean);
