@@ -78,6 +78,8 @@ export function WeeklyCalendarHeader({
     <div
       className={`relative z-20 flex border-b border-base-300 bg-base-100 flex-shrink-0 ${showEvents ? 'h-[74px]' : 'h-[48px]'}`}
       data-testid="weekly-calendar-header"
+      // Where a multi-day tag measures its last day (DayEventChip).
+      data-week-row
     >
       {/* The corner above the hours never holds a day or a lesson, which is
           why the Halloween week's cobweb lives here. */}

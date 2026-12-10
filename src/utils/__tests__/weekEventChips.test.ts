@@ -14,7 +14,7 @@ describe('weekEventChips', () => {
     const svarak = ev('svarak', '2026-12-15');
     const slots = weekEventChips(days, byDayOf({ '2026-12-15': [svarak] }));
     expect(slots.map((s) => s.kind)).toEqual(['none', 'chip', 'none', 'none', 'none']);
-    expect(slots[1]).toEqual({ kind: 'chip', events: [svarak], span: 1 });
+    expect(slots[1]).toEqual({ kind: 'chip', events: [svarak], span: 1, endIso: '2026-12-15' });
   });
 
   it('runs one multi-day event across its days as one tag', () => {
@@ -24,7 +24,7 @@ describe('weekEventChips', () => {
       byDayOf({ '2026-12-16': [trip], '2026-12-17': [trip], '2026-12-18': [trip] })
     );
     expect(slots.map((s) => s.kind)).toEqual(['none', 'none', 'chip', 'covered', 'covered']);
-    expect(slots[2]).toEqual({ kind: 'chip', events: [trip], span: 3 });
+    expect(slots[2]).toEqual({ kind: 'chip', events: [trip], span: 3, endIso: '2026-12-18' });
   });
 
   it('breaks the run on a day that has something else as well', () => {
@@ -44,8 +44,8 @@ describe('weekEventChips', () => {
     const b = ev('b', '2026-12-15');
     const slots = weekEventChips(days, byDayOf({ '2026-12-14': [a], '2026-12-15': [b] }));
     expect(slots.slice(0, 2)).toEqual([
-      { kind: 'chip', events: [a], span: 1 },
-      { kind: 'chip', events: [b], span: 1 },
+      { kind: 'chip', events: [a], span: 1, endIso: '2026-12-14' },
+      { kind: 'chip', events: [b], span: 1, endIso: '2026-12-15' },
     ]);
   });
 });

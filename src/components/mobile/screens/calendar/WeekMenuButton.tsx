@@ -37,12 +37,13 @@ export function WeekMenuButton({ days, todayIso }: { days: string[]; todayIso: s
   const serves = (d: string) => menuForDay(menu, new Date(`${d}T00:00:00`)).length > 0;
   // ISO dates compare as strings.
   const ahead = days.includes(todayIso) ? days.filter((d) => d >= todayIso) : days;
-  const next = ahead.find(serves);
-  if (!next) return null;
-  const dayIso =
+  // Den: the day being looked at first, even one already past this week.
+  const selected =
     view === 'day' && selectedIso && days.includes(selectedIso) && serves(selectedIso)
       ? selectedIso
-      : next;
+      : undefined;
+  const dayIso = selected ?? ahead.find(serves);
+  if (!dayIso) return null;
 
   return (
     <button

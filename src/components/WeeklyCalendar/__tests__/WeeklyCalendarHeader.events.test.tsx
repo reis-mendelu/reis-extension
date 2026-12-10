@@ -78,9 +78,10 @@ describe('WeeklyCalendarHeader — society events', () => {
     const tag = within(tue).getByTestId('day-event-chip');
     expect(tag.textContent).toContain('akce');
     expect(tag.querySelectorAll('img')).toHaveLength(1);
-    // Every day of the trip is a control; the tag starts where the run does.
+    // Every day of the trip is a control; the tag starts where the run does,
+    // and a day under it keeps its count for a screen reader.
     expect(day('2026-12-09')).toBeTruthy();
-    expect(day('2026-12-10')).toBeTruthy();
+    expect(day('2026-12-10')).toHaveAccessibleName(/Akce tento den: 1$/);
     expect(day('2026-12-07')).toBeUndefined();
   });
 

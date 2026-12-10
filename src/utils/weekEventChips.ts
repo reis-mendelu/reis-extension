@@ -4,7 +4,7 @@ import type { MapEvent } from '../types/events';
 export type WeekChipSlot =
   | { kind: 'none' }
   /** A tag starting here, `span` days wide (a multi-day event alone on its days). */
-  | { kind: 'chip'; events: MapEvent[]; span: number }
+  | { kind: 'chip'; events: MapEvent[]; span: number; endIso: string }
   /** Under a tag that started on an earlier day. */
   | { kind: 'covered' };
 
@@ -36,7 +36,7 @@ export function weekEventChips(
     const alone = only(days[i]);
     let span = 1;
     while (alone && only(days[i + span])?.id === alone.id) span++;
-    slots.push({ kind: 'chip', events, span });
+    slots.push({ kind: 'chip', events, span, endIso: days[i + span - 1] ?? days[i] ?? '' });
     for (let k = 1; k < span; k++) slots.push({ kind: 'covered' });
     i += span - 1;
   }

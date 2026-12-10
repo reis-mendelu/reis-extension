@@ -115,6 +115,16 @@ describe('Týden: a day with events is one control', () => {
     expect(tag.style.width).toBe('calc(3 * 100% + 2 * var(--wk-gap))');
     expect(within(chip('2026-12-10')).queryByTestId('day-event-chip')).toBeNull();
     expect(within(chip('2026-12-11')).queryByTestId('day-event-chip')).toBeNull();
+    // A tap on the run lands on the day under it (CodeRabbit on #878).
+    expect(tag.className).toContain('pointer-events-none');
+    fireEvent.click(chip('2026-12-10'));
+    expect(useAppStore.getState().mobileSheets.at(-1)).toEqual({
+      kind: 'dayEvents',
+      dayIso: '2026-12-10',
+      eventId: 'trip',
+    });
+    // A day under the run keeps its count for a screen reader.
+    expect(chip('2026-12-11')).toHaveAccessibleName(/^Pá\s*11.*Akce tento den: 1$/);
   });
 
   it('a week without events has no row of tags at all', () => {

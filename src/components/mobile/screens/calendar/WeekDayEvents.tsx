@@ -23,12 +23,20 @@ export function WeekDaySlot({ iso, slot }: { iso: string; slot: WeekChipSlot }) 
         <DayEventChip
           events={slot.events}
           span={slot.span}
+          endIso={slot.endIso}
           bridge="var(--wk-gap)"
           anchorIso={iso}
         />
       </span>
     );
-  if (slot.kind === 'covered') return <span className="mt-0.5 block h-6 w-full" />;
+  if (slot.kind === 'covered')
+    return (
+      // Under a run from an earlier day: the tag is that day's, the count for
+      // a screen reader this day's own (one event: the run's).
+      <span className="mt-0.5 block h-6 w-full">
+        <span className="sr-only">{t('mobile.calendar.eventsOnCount', { n: 1 })}</span>
+      </span>
+    );
   return (
     <span
       data-testid="week-event-holiday"

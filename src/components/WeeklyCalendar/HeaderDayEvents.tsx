@@ -102,9 +102,22 @@ export function HeaderDayEvents({
         {children}
         <span className="mt-1 flex h-6 w-full">
           {slot.kind === 'chip' && (
-            // 17px from one day's box to the next: the cell's padding twice
-            // and its border.
-            <DayEventChip events={slot.events} span={slot.span} bridge="17px" anchorIso={dayIso} />
+            // 17px from one day's box to the next (the cell's padding twice
+            // and its border): the first guess until the run is measured.
+            <DayEventChip
+              events={slot.events}
+              span={slot.span}
+              endIso={slot.endIso}
+              bridge="17px"
+              anchorIso={dayIso}
+            />
+          )}
+          {/* Under a run from an earlier day: the count for a screen reader is
+              still this day's own. */}
+          {slot.kind === 'covered' && (
+            <span className="sr-only">
+              {t('mobile.calendar.eventsOnCount', { n: events.length })}
+            </span>
           )}
         </span>
       </button>

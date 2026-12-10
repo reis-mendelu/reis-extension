@@ -149,6 +149,8 @@ export function DayChips({
       <div
         ref={elementRef}
         data-testid="day-strip"
+        // Where a multi-day tag measures its last day (DayEventChip).
+        data-week-row
         {...handlers}
         className={`flex min-w-0 flex-1 touch-none gap-[var(--wk-gap)] transition-transform duration-200 ease-out ${WEEK_ROW_VARS}`}
       >
