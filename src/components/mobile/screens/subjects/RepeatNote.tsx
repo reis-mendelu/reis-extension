@@ -32,7 +32,10 @@ export function RepeatNote({ subject }: { subject: SubjectStatus }) {
         </span>
       )}
       {attempt != null && (
-        <span data-testid="subject-attempt" className="text-xs font-medium text-[var(--tone-error)]">
+        <span
+          data-testid="subject-attempt"
+          className="text-xs font-medium text-[var(--tone-error)]"
+        >
           {t('subjects.grade.attempt', { n: attempt })}
         </span>
       )}
