@@ -2232,7 +2232,7 @@
     "waitTitle": "Vybráno, teď čekáš",
     "waitWhen": "{date} · za {countdown}",
     "waitMustOpen": "V tu chvíli musíš mít reIS otevřený.",
-    "waitUnlocked": "Odemčený telefon, reIS na obrazovce. Zamčený telefon se nepočítá.",
+    "waitUnlocked": "Odemčený telefon, reIS na obrazovce.",
     "waitNoNotif": "Na upozornění nespoléhej, může přijít pozdě.",
     "waitMissed": "Když to nestihneš, otevři reIS hned potom, odešle výběr sám (nebo přidej v IS).",
     "waitAllPicked": "Všechno vybráno",
@@ -2249,7 +2249,6 @@
     "lastSendIn": "odešleme za",
     "lastAt": "ve {time}",
     "lastKeepOpen": "Jen nech reIS otevřený.",
-    "lastKeepOpenSub": "Odemčený telefon, reIS na obrazovce. Zavřený reIS nic nepošle, dokud ho znovu neotevřeš.",
     "screenHeldChip": "Displej zůstane zapnutý",
     "screenManualChip": "Nech displej zapnutý"
   },

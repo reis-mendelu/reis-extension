@@ -66,9 +66,6 @@ export function LastMinutes({ at, now, screenHeld, phoneClock, onEdit }: Props) 
         <p className="mt-4 text-2xl font-bold text-base-content">
           {t('registration.lastKeepOpen')}
         </p>
-        <p className="mt-1 max-w-sm text-base text-base-content/80">
-          {t('registration.lastKeepOpenSub')}
-        </p>
         {screenHeld ? (
           <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-success/15 px-3 py-1 text-sm font-medium text-base-content">
             <Sun size={14} className="text-success" aria-hidden />

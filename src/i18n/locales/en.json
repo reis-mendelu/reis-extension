@@ -2232,7 +2232,7 @@
     "waitTitle": "Chosen, now you wait",
     "waitWhen": "{date} · in {countdown}",
     "waitMustOpen": "At that moment reIS has to be open.",
-    "waitUnlocked": "Phone unlocked, reIS on screen. A locked phone does not count.",
+    "waitUnlocked": "Phone unlocked, reIS on screen.",
     "waitNoNotif": "Don't rely on the notification, it can come late.",
     "waitMissed": "If you miss it, open reIS right after: it sends your choice by itself (or add it in IS).",
     "waitAllPicked": "Everything chosen",
@@ -2249,7 +2249,6 @@
     "lastSendIn": "sending in",
     "lastAt": "at {time}",
     "lastKeepOpen": "Just keep reIS open.",
-    "lastKeepOpenSub": "Phone unlocked, reIS on screen. A closed reIS sends nothing until you open it again.",
     "screenHeldChip": "The screen stays on",
     "screenManualChip": "Keep the screen on"
   },

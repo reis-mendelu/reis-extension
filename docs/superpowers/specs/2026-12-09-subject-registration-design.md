@@ -306,10 +306,10 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
 23. **After a send with a requirement still missing** the screen goes back to Výběr (the path
     shows what is missing and anything added goes out at once), not to V pořadí.
 24. **Rozvrh has no date:** registrace.pl lists no zápis date, so the step is only "Rozvrh".
-25. **The locked-phone line** reads "Odemčený telefon, reIS na obrazovce. Zamčený telefon se
-    nepočítá." on the opening card, and "Odemčený telefon, reIS na obrazovce. Zavřený reIS nic
-    nepošle, dokud ho znovu neotevřeš." in the last 15 minutes. The green "Displej zůstane
-    zapnutý" chip shows only while the screen really is held; otherwise "Nech displej zapnutý".
+25. **The locked-phone line** reads "Odemčený telefon, reIS na obrazovce." on the opening card
+    (P2a). The last 15 minutes (P2b) say it once: "Jen nech reIS otevřený." and the screen chip,
+    green "Displej zůstane zapnutý" only while the screen really is held, otherwise "Nech
+    displej zapnutý" (Dominik 2026-12-10: no repeating the same instruction).
 
 ## Left to the builder
 
