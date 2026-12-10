@@ -1,6 +1,6 @@
 import type { SubjectStatus } from '../types/studyPlan';
 import type { CourseGrade } from '../types/documents';
-import { gradeBadge } from './gradeLookup';
+import { gradeBadge, isFailedBadge } from './gradeLookup';
 
 type Row = Pick<SubjectStatus, 'enrollmentCount' | 'isEnrolled' | 'isFulfilled'>;
 
@@ -19,7 +19,7 @@ export function repeatEnrolment(subject: Row): number | null {
  */
 export function unresolvedFailAttempt(subject: Row, grade: CourseGrade | null): number | null {
   const badge = gradeBadge(grade);
-  const failed = badge?.kind === 'letter' && !badge.passed;
+  const failed = isFailedBadge(badge);
   if (!failed || !subject.isEnrolled || subject.isFulfilled) return null;
   return grade?.attempt ?? null;
 }

@@ -83,8 +83,36 @@ describe('gradeBadge', () => {
     });
   });
 
+  // No negative text exists in any fixture, snapshot or dev data; "Nezapočteno"
+  // is UIS's own word (the VŠE syllabus fixture's scale), the rest is IS's
+  // positive words with "ne" in front.
+  it('maps a failed zápočet to failed, never to credited', () => {
+    expect(gradeBadge(g({ gradeLetter: '', gradeText: 'nezapočteno (zap)' }))).toEqual({
+      kind: 'failed',
+      of: 'zap',
+    });
+  });
+
+  it('maps a failed zakončení to failed, never to completed', () => {
+    expect(gradeBadge(g({ gradeLetter: '', gradeText: 'neúspěšně absolvován (zak)' }))).toEqual({
+      kind: 'failed',
+      of: 'zak',
+    });
+  });
+
+  it('maps a letterless failure to failed, not to "not graded yet"', () => {
+    expect(gradeBadge(g({ gradeLetter: '', gradeText: 'neabsolvováno' }))).toEqual({
+      kind: 'failed',
+      of: null,
+    });
+    expect(gradeBadge(g({ gradeLetter: '', gradeText: 'neukončeno' }))).toEqual({
+      kind: 'failed',
+      of: null,
+    });
+  });
+
   it('returns null for a null grade or an unrecognised no-letter result', () => {
     expect(gradeBadge(null)).toBeNull();
-    expect(gradeBadge(g({ gradeLetter: '', gradeText: 'neabsolvováno' }))).toBeNull();
+    expect(gradeBadge(g({ gradeLetter: '', gradeText: 'zapsáno' }))).toBeNull();
   });
 });

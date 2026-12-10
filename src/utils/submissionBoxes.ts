@@ -37,15 +37,17 @@ export type BoxState = 'empty' | 'unconfirmed' | 'confirmed';
 
 /**
  * IS takes a submission in two steps: upload files, then confirm. A box moves
- * to the "s odevzdanými soubory" table only on the second, so a box that is
- * still under "Kam mohu odevzdávat" with files in it was uploaded to, not
- * handed in. Any other row (a closed box, or one cached before the parser kept
- * `section`) has no such table to go by and reads by its files, as it always did.
+ * to the "s odevzdanými soubory" table only on the second, and stays there once
+ * it closes. So files in a box under "Kam mohu odevzdávat" or "Kam nemohu
+ * odevzdávat" were uploaded, not handed in: IS's own note above the latter
+ * says "nedostupné odevzdávárny bez potvrzeného odevzdání souborů". Only a row
+ * cached before the parser kept `section` has no table to go by and reads by
+ * its files, as it always did.
  */
 export function boxState(box: Odevzdavarna): BoxState {
   if (box.section === 'submitted') return 'confirmed';
   if (box.fileCount === 0) return 'empty';
-  return box.section === 'open' ? 'unconfirmed' : 'confirmed';
+  return box.section === undefined ? 'confirmed' : 'unconfirmed';
 }
 
 /**

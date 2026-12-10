@@ -6,6 +6,7 @@ import {
   splitBoxes,
   boxesDueSoon,
   boxState,
+  submittedBoxes,
 } from '../submissionBoxes';
 import type { Odevzdavarna } from '../../api/odevzdavarny';
 
@@ -114,6 +115,19 @@ describe('boxState', () => {
 
   it('confirmed: IS moved the box to the submitted table', () => {
     expect(boxState(box({ section: 'submitted', fileCount: 1 }))).toBe('confirmed');
+  });
+
+  // IS's own note above "Kam nemohu odevzdávat": "nedostupné odevzdávárny bez
+  // potvrzeného odevzdání souborů" (fixtures/odevzdavarny/*.html). A confirmed
+  // box stays in the submitted table after it closes (obdobi-812).
+  it('unconfirmed: files in a box IS lists under "Kam nemohu odevzdávat"', () => {
+    expect(boxState(box({ section: 'closed', isOpen: false, fileCount: 2 }))).toBe('unconfirmed');
+    expect(boxState(box({ section: 'closed', isOpen: false, fileCount: 0 }))).toBe('empty');
+  });
+
+  it('a closed box with unconfirmed files is not listed as handed in', () => {
+    const b = box({ section: 'closed', isOpen: false, fileCount: 1, deadline: '01.10.2026 10:00' });
+    expect(submittedBoxes([b], NOW, null)).toEqual([]);
   });
 
   it('a row cached by an older build (no section) reads by its files, as before', () => {

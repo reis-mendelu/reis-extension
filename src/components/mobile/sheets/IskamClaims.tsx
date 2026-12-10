@@ -18,7 +18,8 @@ function formatDue(iso: string, language: string): string {
  * pays there with WebISKAM's button, and reIS sends nothing itself. It pays
  * from the Hlavní konto, so it is enabled only when the balance covers the
  * claim; otherwise the row says how much to top up, with Dobít right above.
- * Shown only beside a balance WebISKAM has just confirmed.
+ * Shown only beside a balance WebISKAM has just confirmed. Claims that could
+ * not be read say so: "nothing" is only WebISKAM's empty list.
  */
 export function IskamClaims() {
   const { t, language } = useTranslation();
@@ -34,7 +35,23 @@ export function IskamClaims() {
       {t('iskam.claimPaid', { amount: formatKc(paid.amount, language, { whole: true }) })}
     </p>
   ) : null;
-  if (!claims?.length) return paidNotice;
+  // null = WebISKAM's page could not be read: say so, or silence reads as
+  // "nothing owed". A tap reads again, as the balance's own line does.
+  if (claims === null)
+    return (
+      <>
+        {paidNotice}
+        <button
+          type="button"
+          data-testid="iskam-claims-unreadable"
+          className="mt-2 block w-full text-left text-2sm text-base-content/70"
+          onClick={() => void useIskamStore.getState().check()}
+        >
+          {t('iskam.claimsUnavailable')}
+        </button>
+      </>
+    );
+  if (!claims.length) return paidNotice;
 
   return (
     <>

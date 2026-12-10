@@ -48,6 +48,12 @@ describe('unresolvedFailAttempt', () => {
   it('is the attempt of an F on a subject still enrolled and open', () => {
     expect(unresolvedFailAttempt(subject(), grade('F', 2))).toBe(2);
   });
+  // A letterless failure IS words ("nezapočteno (zap)") counts as a fail too,
+  // the same rule as the red badge (isFailedBadge).
+  it('is the attempt of a worded failure as well', () => {
+    const nezap = { ...grade('', 3), gradeText: 'nezapočteno (zap)' };
+    expect(unresolvedFailAttempt(subject(), nezap)).toBe(3);
+  });
   it('is nothing for a pass, a closed subject, or a grade IS gives no attempt for', () => {
     expect(unresolvedFailAttempt(subject(), grade('A', 2))).toBeNull();
     expect(unresolvedFailAttempt(subject({ isFulfilled: true }), grade('F', 2))).toBeNull();

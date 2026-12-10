@@ -42,7 +42,8 @@
     "claimDue": "due {date}",
     "payClaim": "Pay",
     "claimShort": "Your account is {amount} short. Top up first, then pay.",
-    "claimPaid": "Paid {amount}"
+    "claimPaid": "Paid {amount}",
+    "claimsUnavailable": "Payments unavailable right now"
   },
   "settings": {
     "title": "Settings",
@@ -689,6 +690,8 @@
     "grade": {
       "credited": "ZAP",
       "completed": "ZAK",
+      "notCredited": "NEZAP",
+      "notCompleted": "NEZAK",
       "attempt": "attempt {n}"
     },
     "comparison": {
