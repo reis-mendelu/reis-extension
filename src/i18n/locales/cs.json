@@ -1230,7 +1230,12 @@
         "workout": "Workout",
         "pingpong": "Ping-pong"
       }
-    }
+    },
+    "eventPrev": "Předchozí",
+    "eventNext": "Další",
+    "eventPrevNamed": "Předchozí akce: {title}",
+    "eventNextNamed": "Další akce: {title}",
+    "eventStep": "{n} / {total}"
   },
   "admin": {
     "entry": "Správa",
@@ -1661,7 +1666,10 @@
       "railOpen": "Zobrazit panel",
       "eventsOpen": "Akce, {count} tento týden",
       "eventsClose": "Zavřít akce",
-      "eventsBack": "Zpět na akce"
+      "eventsBack": "Zpět na akce",
+      "eventSwipe": "{n} / {total} · přejeď pro další",
+      "eventOpenFull": "Zobrazit celou akci",
+      "eventCardClose": "Zavřít akci"
     },
     "welcome": {
       "title": "Vítej v reISu",

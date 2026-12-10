@@ -124,7 +124,7 @@ describe('MapScreen', () => {
   // Regression: a drag ends in a click on whatever was under the finger. The
   // handle and tabs guarded against that; the sheet's CONTENT did not — so
   // collapsing the sheet with a drag starting on a card could press one of its
-  // buttons as a side effect. Events left the sheet (MapEventsScreen); a pin's
+  // buttons as a side effect. Events left the sheet (MapEventCard, MapEventsPanel); a pin's
   // card is what it carries now, so a card is what these drive.
   it('swallows the click that ends a drag, so content actions do not fire', () => {
     useAppStore.setState({ mapSelection: CARD } as never);
@@ -225,22 +225,23 @@ describe('MapScreen', () => {
   // A tapped pin used to open the event in the sheet. On a phone it is a page
   // of its own now (RE-002): the sheet stays out of it, and Back leads to the
   // overview of every event, not back to the bare map.
-  it('opens a tapped event full screen, and Back returns to the overview', () => {
+  it('shows a tapped event as a card over the map, and Back closes it', () => {
     useAppStore.setState({
       mapEvents: [EVENT],
       mapSelection: { kind: 'event', event: EVENT },
     } as never);
     render(<MapScreen />);
 
-    expect(screen.getByTestId('map-events-screen')).toBeInTheDocument();
+    expect(screen.getByTestId('map-event-card')).toBeInTheDocument();
+    expect(screen.queryByTestId('map-events-panel')).not.toBeInTheDocument();
     expect(screen.queryByTestId('map-sheet')).not.toBeInTheDocument();
     // By role, not text: the boardgames category label is also "Deskovky",
     // so a bare text query matches the card's category row as well.
     expect(screen.getByRole('heading', { name: 'Deskovky' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Zpět na akce/ }));
+    act(() => void useAppStore.getState().mapEventsBack());
     expect(useAppStore.getState().mapSelection).toBeNull();
-    expect(screen.getByRole('heading', { name: 'Akce' })).toBeInTheDocument();
+    expect(screen.queryByTestId('map-event-card')).not.toBeInTheDocument();
   });
 
   it('mounts the map canvas', () => {
@@ -307,14 +308,14 @@ describe('MapScreen', () => {
     expect(useAppStore.getState().mapSheetState).toBe('peek');
   });
 
-  it('the map canvas stays mounted while the events page opens and closes', () => {
+  it('the map canvas stays mounted while the Akce panel opens and closes', () => {
     render(<MapScreen />);
     const canvas = screen.getByTestId('mock-map-canvas');
     fireEvent.click(screen.getByTestId('map-events-button'));
-    expect(screen.getByTestId('map-events-screen')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Zavřít akce' }));
+    expect(screen.getByTestId('map-events-panel')).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('map-events-scrim'));
     // Same mounted node, not a fresh one — proves MapCanvas wasn't torn down
-    // and rebuilt under the page.
+    // and rebuilt under the panel.
     expect(screen.getByTestId('mock-map-canvas')).toBe(canvas);
   });
 

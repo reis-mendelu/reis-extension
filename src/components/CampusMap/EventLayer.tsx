@@ -14,6 +14,9 @@ import { DraftPin } from './DraftPin';
 import { useSociety } from '../../hooks/useSociety';
 import { isSoonEvent, localTodayIso } from './eventWindow';
 import { trackMapEventView } from '../../api/featureUsage';
+import { usePhoneViewport } from '../../hooks/ui/usePhoneViewport';
+import { getMapInstance } from './mapInstance';
+import { panPinClearOfSheet } from './sheetClearance';
 
 const ROOM_INDEX = roomsIndexJson as RoomIndexEntry[];
 
@@ -87,11 +90,20 @@ export function EventLayer() {
   // it. Tracked here rather than inside `focusEventById`, because that action
   // is also how a Novinky feed click and the admin console's own list open an
   // event — both of which would arrive as map views.
-  const selectEvent = (id: string) => {
+  const isPhone = usePhoneViewport();
+  const selectEvent = (id: string, x: number, y: number) => {
     if (!authoring) void trackMapEventView(id);
     // In a floor view the tap selects in place; the overview call is unchanged.
     if (activeBuildingId === null) focusEvent(id);
     else focusEvent(id, { keepBuilding: true });
+    // On a phone the event's card rises over the bottom of the map, so a pin
+    // tapped down there would end up under it: moved clear, as a sport pin is.
+    const map = getMapInstance();
+    if (isPhone && !authoring && map)
+      panPinClearOfSheet(map, map.layerPointToLatLng([x, y]), {
+        afterMs: 340,
+        onlyIfCovered: true,
+      });
   };
   const draftSociety = useSociety(assocId);
   const draftColor = draftSociety?.color ?? '#0046a0';
@@ -134,6 +146,7 @@ export function EventLayer() {
           x={p.x}
           y={p.y}
           selected={p.group.events.some((e) => e.id === selectedId)}
+          dimmed={selectedId !== null && !p.group.events.some((e) => e.id === selectedId)}
           otherFloor={p.group.otherFloor}
           floorLevel={p.group.floorLevel}
           floorLabel={
@@ -142,7 +155,7 @@ export function EventLayer() {
               : undefined
           }
           locale={language === 'en' ? 'en-US' : 'cs-CZ'}
-          onSelect={selectEvent}
+          onSelect={(id) => selectEvent(id, p.x, p.y)}
         />
       ))}
       {shownDraft && (

@@ -2,6 +2,18 @@ import type L from 'leaflet';
 import { sheetClearancePanPx } from '../../utils/mapSheetClearance';
 
 /**
+ * Whatever covers the bottom of the phone's map: the sheet, or the event card
+ * and the Akce panel (`data-map-cover`). The highest one if several are up.
+ */
+function mapCover(): Element | null {
+  const covers = [...document.querySelectorAll('[data-testid="map-sheet"], [data-map-cover]')];
+  if (covers.length < 2) return covers[0] ?? null;
+  return covers.reduce((a, b) =>
+    b.getBoundingClientRect().top < a.getBoundingClientRect().top ? b : a
+  );
+}
+
+/**
  * On a phone, move a just-focused pin out from behind the map sheet.
  *
  * The phone's `railOffsetPx`: Leaflet centres on its whole container, and the
@@ -41,7 +53,7 @@ export function panPinClearOfSheet(
   const run = () => {
     map.off('unload', onUnload);
     if (removed) return;
-    const sheet = document.querySelector('[data-testid="map-sheet"]');
+    const sheet = mapCover();
     if (!sheet) return;
     const container = map.getContainer();
     const origin = container.getBoundingClientRect().top;
@@ -80,7 +92,7 @@ export function fitAboveSheet(
   setTimeout(() => {
     map.off('unload', onUnload);
     if (removed || !stillWanted()) return;
-    const sheet = document.querySelector('[data-testid="map-sheet"]');
+    const sheet = mapCover();
     const container = map.getContainer();
     const origin = container.getBoundingClientRect().top;
     const search = container.parentElement?.querySelector('label');

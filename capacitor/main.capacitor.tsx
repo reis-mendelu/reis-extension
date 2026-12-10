@@ -96,6 +96,7 @@ void CapApp.addListener('backButton', () => {
     closeBulletin: () => void s.setBulletinExpanded(false),
     tab: s.mobileTab,
     goToCalendar: () => s.setMobileTab('calendar'),
+    mapBack: s.mapEventsBack,
     criticalPopupOpen: s.criticalPopupOpen,
     closeCriticalPopup: s.closeCriticalPopup,
   });

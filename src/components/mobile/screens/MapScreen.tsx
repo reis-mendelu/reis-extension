@@ -17,7 +17,9 @@ import type { MapSelection } from '../../../types/campusMap';
 import { FloorSwitcher } from './map/FloorSwitcher';
 import { MapSheet } from './map/MapSheet';
 import { MapRail } from './map/MapRail';
-import { MapEventsButton, MapEventsScreen } from './map/MapEventsScreen';
+import { MapEventsButton } from './map/MapEventsButton';
+import { MapEventCard } from './map/MapEventCard';
+import { MapEventsPanel } from './map/MapEventsPanel';
 import { useWideViewport } from '../../../hooks/ui/useWideViewport';
 import { useMapDwell } from '../../../hooks/useMapDwell';
 
@@ -178,12 +180,14 @@ export function MapScreen() {
       {isRail ? (
         <MapRail />
       ) : (
-        // The phone: the events are a page over the map behind a button, not
-        // the sheet (RE-002). The sheet stays for rooms, pins and the library.
+        // The phone: an event is a card over the map and the list a tall panel
+        // over it, never the sheet and never a page that hides the map. The
+        // sheet stays for rooms, pins and the library.
         <>
           <MapEventsButton />
           <MapSheet />
-          <MapEventsScreen />
+          <MapEventCard />
+          <MapEventsPanel />
         </>
       )}
     </div>

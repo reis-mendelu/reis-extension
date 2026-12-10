@@ -8,7 +8,7 @@ import { useRoomDirections } from '../../../CampusMap/useRoomDirections';
  *
  * It used to name the next event ("Akce na kampusu" before that). The phone's
  * events moved to a page of their own behind the "Akce" button over the map
- * (MapEventsScreen, RE-002), so the sheet only appears when a room gives it
+ * (MapEventCard, MapEventsPanel), so the sheet only appears when a room gives it
  * something to say, and this band says it.
  */
 export function MapSheetPeek() {

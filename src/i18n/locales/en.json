@@ -1230,7 +1230,12 @@
         "workout": "Outdoor gym",
         "pingpong": "Table tennis"
       }
-    }
+    },
+    "eventPrev": "Previous",
+    "eventNext": "Next",
+    "eventPrevNamed": "Previous event: {title}",
+    "eventNextNamed": "Next event: {title}",
+    "eventStep": "{n} of {total}"
   },
   "admin": {
     "entry": "Admin",
@@ -1661,7 +1666,10 @@
       "railOpen": "Show panel",
       "eventsOpen": "Events, {count} this week",
       "eventsClose": "Close events",
-      "eventsBack": "Back to events"
+      "eventsBack": "Back to events",
+      "eventSwipe": "{n} of {total} · swipe for more",
+      "eventOpenFull": "Show the whole event",
+      "eventCardClose": "Close event"
     },
     "welcome": {
       "title": "Welcome to reIS",
