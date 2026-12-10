@@ -12,6 +12,8 @@ import { isHarnessEnabled } from '../src/utils/harnessEnabled';
 import { exemptionIo, exemptionPageNow, seedExemption } from './registrationExemptionSeed';
 import { SHAPES, shapeStudyPlan } from './registrationShapes';
 import { seedPrereq } from './registrationPrereqSeed';
+import { zameraniPlan } from './registrationZameraniShape';
+import { seedZamerani } from './registrationZameraniSeed';
 
 /**
  * Registrace předmětů on the dev webapp, with no IS at all. The harness always
@@ -30,6 +32,9 @@ import { seedPrereq } from './registrationPrereqSeed';
  *   (registrationPrereqSeed.ts).
  * - `credits`, `stacked`, `specializace`, `rule`: Přidat open on one requirement
  *   shape of mockup rows 5–7 (dev/registrationShapes.ts).
+ * - `zamerani`, `zamerani-group`, `zamerani-search`: the zaměření semester of
+ *   mockup P1a–P1c (dev/registrationZameraniSeed.ts);
+ * - `noplan`: IS's plan cannot be read (P1e).
  */
 const MIN = 60_000;
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -58,6 +63,7 @@ let hangAdds = false;
 /** `phoneclock`: answer without a Date header, as a transport that drops it would. */
 let noDate = false;
 let signedOut = false;
+let noPlan = false;
 /** The žádost states read the arch with PLA over its limit. */
 let archPage: () => RegistrationPage = () => base;
 const timed = <T>(value: T) => ({
@@ -73,7 +79,10 @@ const fixtureIo: RegistrationIo = {
     if (signedOut) throw Object.assign(new Error('signed out'), { sessionExpired: true });
     return timed(withWindows(archPage(), opensAt));
   },
-  loadPlan: async () => ({ plan, page: withWindows(archPage(), opensAt) }),
+  loadPlan: async () => {
+    if (noPlan) throw new Error('plan unreadable');
+    return { plan, page: withWindows(archPage(), opensAt) };
+  },
   search: async () => ({
     results: parseSearchResults(searchHtml),
     page: withWindows(archPage(), opensAt),
@@ -119,6 +128,11 @@ async function seedShape(mode: string): Promise<void> {
 
 async function seed(mode: string): Promise<void> {
   if (SHAPES[mode]) return seedShape(mode);
+  if (mode.startsWith('zamerani')) {
+    plan = zameraniPlan;
+    return seedZamerani(mode);
+  }
+  noPlan = mode === 'noplan';
   const s = useAppStore.getState();
   const electives = (plan?.groups ?? []).flatMap((g) => (g.kind === 'required' ? [] : g.subjects));
   const two = electives
@@ -136,7 +150,7 @@ async function seed(mode: string): Promise<void> {
   archPage = exemption ? () => exemptionPageNow(mode) : () => base;
   if (exemption) opensAt = Date.now() - 3 * MIN;
   s.patchRegistration({
-    picks: waits || mode === 'unsent' ? two : [],
+    picks: waits || mode === 'unsent' || mode === 'noplan' ? two : [],
     picksLoaded: true,
     choice: mode === 'wait' ? 'done' : null,
   });

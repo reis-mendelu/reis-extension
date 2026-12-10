@@ -104,7 +104,10 @@ describe('Přidat search (Pixel, 9 Dec)', () => {
       [archRow('EBC-FJP', 'PEF')]
     );
     submit(input, 'xx');
-    await waitFor(() => expect(names()).toHaveLength(5));
+    // Own faculty in its card; the others folded under "Jiné fakulty · 3" (mockup P1c).
+    await waitFor(() => expect(names()).toHaveLength(2));
+    fireEvent.click(screen.getByRole('button', { name: /Jiné fakulty · 3/ }));
+    expect(names()).toHaveLength(5);
     expect(names().map((n) => /^(\S+) –/.exec(n ?? '')?.[1])).toEqual([
       'EBC-1',
       'EBC-2',
@@ -112,5 +115,12 @@ describe('Přidat search (Pixel, 9 Dec)', () => {
       'TVS-VOL',
       'ZF-2',
     ]);
+  });
+
+  it('with nothing of its own faculty, the other faculties are open', async () => {
+    const input = setup(async () => [KRAR, KRACH], [archRow('EBC-FJP', 'PEF')]);
+    submit(input, 'kraj');
+    await waitFor(() => expect(names()).toHaveLength(2));
+    expect(screen.queryByRole('button', { name: /Jiné fakulty/ })).toBeNull();
   });
 });

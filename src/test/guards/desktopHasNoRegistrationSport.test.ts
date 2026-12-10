@@ -17,7 +17,6 @@ const SRC = resolve(process.cwd(), 'src');
 const DIR = 'components/mobile/registration/sport';
 
 const PHONE_ONLY = [
-  'components/mobile/registration/sport/SportCard.tsx',
   'components/mobile/registration/sport/SportCreditWarning.tsx',
   'components/mobile/registration/sport/SportDetailSheet.tsx',
   'components/mobile/registration/sport/SportPickedList.tsx',
@@ -55,9 +54,11 @@ describe('registration sport placement', () => {
     expect(offenders).toEqual([]);
   });
 
-  it('the phone reaches Sport from Přidat and the 8d warning from Registrace', () => {
+  it('the phone reaches Sport from the Výběr path and the 8d warning from Registrace', () => {
     const read = (f: string) => readFileSync(join(SRC, f), 'utf8');
-    expect(read('components/mobile/registration/RegistrationAddSheet.tsx')).toContain('<SportCard');
+    expect(read('components/mobile/registration/ChoosePath.tsx')).toContain(
+      'openRegistrationSport'
+    );
     expect(read('components/mobile/registration/RegistrationSheet.tsx')).toContain(
       '<SportCreditWarning'
     );

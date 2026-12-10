@@ -6,7 +6,7 @@ import { useAppStore } from '../../../store/useAppStore';
 import type { ArchRow } from '../../../api/registration/types';
 import { useRegistrationView } from './useRegistrationView';
 import { RegistrationBanner } from './RegistrationBanner';
-import { RegistrationNeedsCard } from './RegistrationNeedsCard';
+import { ChoosePhase } from './ChoosePhase';
 import { RefusedList, RegisteredList, WaitingList } from './RegistrationRows';
 import { RemoveArchSheet } from './RemoveArchSheet';
 import { ExemptionSheet } from './ExemptionSheet';
@@ -28,7 +28,6 @@ import { LastMinutes } from './LastMinutes';
 export function RegistrationSheet({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const view = useRegistrationView();
-  const openAdd = useAppStore((s) => s.openRegistrationAdd);
   const patch = useAppStore((s) => s.patchRegistration);
   const [removing, setRemoving] = useState<ArchRow | null>(null);
   const { r, banner, now, phase, nextPickAt } = view;
@@ -51,6 +50,7 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
       ? t('registration.subtitlePhase', { period, semester })
       : t('registration.subtitle', { period, end });
   const waiting = phase.phase === 'wait' && nextPickAt !== null;
+  const choosing = phase.phase === 'choose';
   const signedOut = banner.kind === 'signedOut';
 
   return (
@@ -60,10 +60,12 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
         <div className="flex-1 overflow-y-auto">
           <div
             data-phase={phase.phase}
-            className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pb-32 pt-1"
+            className={`mx-auto flex max-w-2xl flex-col gap-4 px-4 pb-32 pt-1 ${choosing ? 'md:max-w-6xl' : ''}`}
           >
-            <RegistrationStepper phase={phase.phase} warn={r.send.phase === 'unsent'} />
-            {waiting && signedOut && (
+            <div className="mx-auto w-full max-w-2xl">
+              <RegistrationStepper phase={phase.phase} warn={r.send.phase === 'unsent'} />
+            </div>
+            {(waiting || choosing) && signedOut && (
               <RegistrationBanner
                 banner={banner}
                 now={now}
@@ -81,20 +83,19 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
               />
             )}
             {waiting && !phase.lastMinutes && <WaitPhase view={view} at={nextPickAt} />}
-            {!waiting && (
+            {choosing && (
+              <>
+                <ChoosePhase view={view} onRemoveArch={setRemoving} />
+                <SportCreditWarning />
+              </>
+            )}
+            {!waiting && !choosing && (
               <>
                 <RegistrationBanner
                   banner={banner}
                   now={now}
                   studium={r.studium}
                   screenHeld={screenHeld}
-                />
-                <RegistrationNeedsCard
-                  needs={view.needs}
-                  semester={semester}
-                  loading={r.planLoading || (!r.plan && r.loading)}
-                  specializace={view.specializace}
-                  onOpenGroup={() => openAdd()}
                 />
                 <RefusedList />
                 <WaitingList />

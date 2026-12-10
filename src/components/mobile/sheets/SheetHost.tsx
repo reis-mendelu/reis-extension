@@ -52,7 +52,7 @@ export function SheetHost() {
           case 'registration':
             return <RegistrationSheet key={index} onClose={popSheet} />;
           case 'registrationAdd':
-            return <RegistrationAddSheet key={index} onClose={popSheet} />;
+            return <RegistrationAddSheet key={index} group={sheet.group} onClose={popSheet} />;
           case 'registrationSport':
             return <SportSheet key={index} onClose={popSheet} />;
           case 'registrationSportDetail':

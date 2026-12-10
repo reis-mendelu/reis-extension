@@ -269,6 +269,14 @@ export interface StudyPlanSlice {
   setStudyComparison: (c: StudyComparison) => void;
   loadGradeHistory: () => Promise<void>;
   setGradeHistory: (g: GradeHistory) => void;
+  /**
+   * The zaměření the student picked (normalised names), shared by Studijní plán
+   * and Registrace so a pick in one shows in the other at once. Null until read
+   * from IndexedDB (`subjects_zamerani_picks`; IS does not record it).
+   */
+  zameraniPicks: string[] | null;
+  loadZameraniPicks: () => Promise<void>;
+  toggleZameraniPick: (normalizedName: string) => void;
 }
 
 export interface ErasmusStudentInfo {
@@ -534,7 +542,8 @@ export type MobileSheet =
   | { kind: 'studyPlan' }
   /** Registrace předmětů and its Přidat screen (phone and iPad, v1). */
   | { kind: 'registration' }
-  | { kind: 'registrationAdd' }
+  /** A requirement group's screen (`group`: its index in IS's plan), or Navíc's search. */
+  | { kind: 'registrationAdd'; group?: number }
   /** Přidat's Sport card and one sport's detail (decisions 21–23). */
   | { kind: 'registrationSport' }
   | { kind: 'registrationSportDetail'; code: string }

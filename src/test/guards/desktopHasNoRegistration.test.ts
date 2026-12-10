@@ -24,14 +24,12 @@ const PHONE_ONLY = [
   'components/mobile/registration/RegistrationAddSheet.tsx',
   'components/mobile/registration/RegistrationBanner.tsx',
   'components/mobile/registration/RegistrationGroupCard.tsx',
-  'components/mobile/registration/RegistrationNeedsCard.tsx',
   'components/mobile/registration/RegistrationRow.tsx',
   'components/mobile/registration/RegistrationRows.tsx',
   'components/mobile/registration/RegistrationSearch.tsx',
   'components/mobile/registration/RegistrationSheet.tsx',
   'components/mobile/registration/RegistrationSubjectRow.tsx',
   'components/mobile/registration/RemoveArchSheet.tsx',
-  'components/mobile/registration/ZameraniChooser.tsx',
   'components/mobile/registration/exemptionChip.ts',
   'components/mobile/registration/format.ts',
   'components/mobile/registration/needText.ts',
@@ -49,12 +47,23 @@ const PHONE_ONLY = [
   'components/mobile/registration/RegistrationStepper.tsx',
   'components/mobile/registration/WaitPhase.tsx',
   'components/mobile/registration/WaitingPicksCard.tsx',
+  'components/mobile/registration/AddEntry.tsx',
+  'components/mobile/registration/ChoosePath.tsx',
+  'components/mobile/registration/ChoosePhase.tsx',
+  'components/mobile/registration/GroupBar.tsx',
+  'components/mobile/registration/GroupBody.tsx',
+  'components/mobile/registration/NoPlanCard.tsx',
+  'components/mobile/registration/PathCard.tsx',
+  'components/mobile/registration/ProgressRing.tsx',
+  'components/mobile/registration/ZameraniCardView.tsx',
+  'components/mobile/registration/ZameraniPicker.tsx',
+  'components/mobile/registration/pathText.ts',
 ];
 
 /**
  * Touched by registration work but not phone-only, named so the tree-parity
  * hook sees the decision: SheetHost is the phone's screen host (it renders the
- * two Registrace screens), and requirements.ts, poolGroups.ts, subPlan.ts, prereqInProgress.ts and
+ * two Registrace screens), and requirements.ts, zameraniCards.ts, choosePath.ts, poolGroups.ts, subPlan.ts, prereqInProgress.ts and
  * homeFaculty.ts are shared logic the extension will reuse when its Registrace lands.
  */
 const ALSO_PHONE_REGISTRATION = [
@@ -65,6 +74,8 @@ const ALSO_PHONE_REGISTRATION = [
   'services/registration/prereqInProgress.ts',
   'services/registration/registrationPhase.ts',
   'services/registration/homeFaculty.ts',
+  'services/registration/zameraniCards.ts',
+  'services/registration/choosePath.ts',
 ];
 
 function walk(dir: string, out: string[] = []): string[] {

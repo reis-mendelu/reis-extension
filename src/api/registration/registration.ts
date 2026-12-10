@@ -21,6 +21,11 @@ export function registrationUrl(studium: string): string {
   return `${schoolOrigin()}${REGISTRATION_PATH}?studium=${encodeURIComponent(studium)};lang=cz`;
 }
 
+/** The student's study plan in IS ("Plán v IS", mockup P1e). */
+export function studyPlanUrl(studium: string): string {
+  return `${schoolOrigin()}/auth/studijni/studijni_povinnosti.pl?studium=${encodeURIComponent(studium)};lang=cz`;
+}
+
 export interface Timed<T> {
   value: T;
   /** IS's Date header and the request's midpoint, for the clock (null when absent). */

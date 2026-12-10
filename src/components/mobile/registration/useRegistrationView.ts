@@ -8,10 +8,13 @@ import {
 } from '../../../services/registration/requirements';
 import { isTime, pickOpensAt } from '../../../services/registration/opensAt';
 import { isClock } from '../../../services/registration/registrationSender';
-import { specializaceOf } from '../../../services/registration/subPlan';
+import { specializaceOf, zameraniApplies } from '../../../services/registration/subPlan';
+import { withZamerani, zameraniCards } from '../../../services/registration/zameraniCards';
 import { registrationPhase } from '../../../services/registration/registrationPhase';
+import { dueNowCount } from '../../../services/registration/duePicks';
 import { homeFaculty } from '../../../services/registration/homeFaculty';
 import { chooseBanner } from './chooseBanner';
+import { useZameraniFilter } from './useZameraniFilter';
 
 /** What Registrace draws, derived from the slice (no fetching here). */
 export function useRegistrationView() {
@@ -23,9 +26,43 @@ export function useRegistrationView() {
   const windows = useMemo(() => r.page?.windows ?? [], [r.page]);
   const arch = useMemo(() => r.page?.arch ?? [], [r.page]);
 
+  const zam = useZameraniFilter();
+  const specializace = specializaceOf(r.plan?.subPlans ?? []);
+
+  // The zaměření group (rule 3): the semester's group whose subjects belong to zaměření.
+  const zameraniGroup = useMemo(() => {
+    const i = (r.plan?.groups ?? []).findIndex(
+      (g) =>
+        !g.wholePlan &&
+        g.kind !== 'required' &&
+        zameraniApplies(g, zam.groupHasZamerani(g.subjects), specializace)
+    );
+    return i >= 0 ? i : null;
+  }, [r.plan, zam, specializace]);
+
+  const zameranis = useMemo(
+    () =>
+      zameraniGroup === null || !r.plan
+        ? null
+        : zameraniCards({
+            zameranis: zam.zameranis,
+            minimum: zam.minimum,
+            offered: r.plan.groups.flatMap((g) => g.subjects),
+            arch: new Set(arch.map((a) => a.code)),
+            picks: new Set(r.picks.map((p) => p.code)),
+            chosen: zam.picks,
+            studyPlan,
+            semester: r.plan.semester,
+          }),
+    [zameraniGroup, r.plan, r.picks, arch, zam, studyPlan]
+  );
+
   const needs: GroupNeed[] | null = useMemo(
-    () => (r.plan ? computeNeeds(r.plan, arch, r.picks, studyPlan) : null),
-    [r.plan, arch, r.picks, studyPlan]
+    () =>
+      r.plan
+        ? withZamerani(computeNeeds(r.plan, arch, r.picks, studyPlan), zameraniGroup, zameranis)
+        : null,
+    [r.plan, arch, r.picks, studyPlan, zameraniGroup, zameranis]
   );
 
   const nextPickAt = useMemo(() => {
@@ -37,7 +74,6 @@ export function useRegistrationView() {
   }, [r.picks, r.send.unsent, windows, now]);
 
   const banner = chooseBanner(r, now, nextPickAt);
-  const specializace = specializaceOf(r.plan?.subPlans ?? []);
 
   const missing = needs ? stillMissing(needs) : [];
   const semesterCredits =
@@ -51,11 +87,8 @@ export function useRegistrationView() {
     unsent: r.send.phase === 'unsent',
     refused: r.refused.length,
     added: r.added.length,
-    due: r.picks.filter((p) => {
-      if (r.send.unsent.includes(p.code)) return false;
-      const at = pickOpensAt(p, windows, now);
-      return at !== null && at <= now;
-    }).length,
+    // The scheduler's own count, so Odeslání means a send is really coming.
+    due: dueNowCount(r),
     nextPickAt,
     now,
     missing: needs ? missing.length : null,
@@ -81,5 +114,7 @@ export function useRegistrationView() {
     nextPickAt,
     specializace,
     phase,
+    zameraniGroup,
+    zameranis,
   };
 }
