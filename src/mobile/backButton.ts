@@ -46,9 +46,6 @@ export function handleBackPress({
     closeCriticalPopup();
     return 'popped';
   }
-  // The vývěska used to need a branch of its own here, because it was a portal
-  // outside the sheet stack. It is a sheet now — see sheets/BulletinSheet — so
-  // the stack covers it, which is the point of having a stack.
   if (sheetCount > 0) {
     popSheet();
     return 'popped';

@@ -4,7 +4,6 @@ import { DayBody } from '../DayBody';
 import { useAppStore } from '../../../../../store/useAppStore';
 
 vi.mock('../RecentFilesStrip', () => ({ RecentFilesStrip: () => <div /> }));
-vi.mock('../MenuCard', () => ({ MenuCard: () => <div /> }));
 
 /**
  * "Možnost pohybovat se pomocí swipu na obrazovce."

@@ -25,6 +25,7 @@ import { createDocumentsSlice } from './slices/createDocumentsSlice';
 import { createStudyPlanSlice } from './slices/createStudyPlanSlice';
 import { createCvicneTestsSlice } from './slices/createCvicneTestsSlice';
 import { createErasmusSlice } from './slices/createErasmusSlice';
+import { retireBulletin } from '../services/cleanup/retireBulletin';
 import { createMenuSlice } from './slices/createMenuSlice';
 import { createHiddenItemsSlice } from './slices/createHiddenItemsSlice';
 import { createTeachingWeekSlice } from './slices/createTeachingWeekSlice';
@@ -46,7 +47,6 @@ import { createSearchSlice } from './slices/createSearchSlice';
 import { createRecentPdfsSlice } from './slices/createRecentPdfsSlice';
 import { createPdfPositionsSlice } from './slices/createPdfPositionsSlice';
 import { createPersonProfileSlice } from './slices/createPersonProfileSlice';
-import { createBulletinSlice } from './slices/createBulletinSlice';
 import { createIsNoticesSlice } from './slices/createIsNoticesSlice';
 import { createViewportSlice } from './slices/createViewportSlice';
 import { createMobileUiSlice } from './slices/createMobileUiSlice';
@@ -136,7 +136,6 @@ export const useAppStore = create<AppState>()(
     ...createRecentPdfsSlice(...a),
     ...createPdfPositionsSlice(...a),
     ...createPersonProfileSlice(...a),
-    ...createBulletinSlice(...a),
     ...createIsNoticesSlice(...a),
     ...createViewportSlice(...a),
     ...createMobileUiSlice(...a),
@@ -271,7 +270,8 @@ export const initializeStore = async () => {
     s2.fetchTeachingWeek();
     s2.loadRecentSearches();
     s2.refreshRecentPdfs();
-    s2.hydrateBulletin();
+    // Vývěska's cache, left on devices that had it (removed 10 Dec 2026).
+    void retireBulletin();
     // The notices on the student's own IS home page, shown under MENDELU in
     // Novinky. The cache first, then IS; useNotificationFeed re-asks with the
     // feed's five-minute refresh, and the 30-minute TTL keeps that to one
@@ -284,7 +284,7 @@ export const initializeStore = async () => {
     if (societyContent()) s2.loadMapEvents();
     // The jídelníček. It used to be fetched from a useEffect in each of the
     // three components that show it (the weekly header, its popover, the
-    // phone's MenuCard) — three triggers for one request, and an Iron Rule
+    // phone's old Den card) — three triggers for one request, and an Iron Rule
     // violation. App.tsx runs useAppLogic() above the phone/desktop branch, so
     // this one call covers both trees. The store owns the request guard, so a
     // menu already in hand is not re-fetched.

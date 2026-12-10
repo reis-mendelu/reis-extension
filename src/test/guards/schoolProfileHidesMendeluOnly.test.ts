@@ -38,7 +38,7 @@ describe('school profiles in the build', () => {
    * either one fails here, not only removing the last gate in a file.
    */
   const GATES: Record<string, Feature[]> = {
-    'components/AppHeader.tsx': ['bulletin', 'internships', 'novinky'],
+    'components/AppHeader.tsx': ['internships', 'novinky'],
     'components/AppMain.tsx': ['campusMap', 'erasmus'],
     'components/AppOverlays.tsx': [
       'welcome',

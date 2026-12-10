@@ -3,14 +3,15 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * The jídelníček is reachable from the WEEK view on both trees, by a chef hat —
- * placed differently on each, on purpose (2026-10-10).
+ * The jídelníček is reachable on both trees by a chef hat — placed
+ * differently on each, on purpose (2026-10-10).
  *
  * The extension's week has a hat on every day column that serves
  * (`WeeklyCalendarHeader`). The phone's week grid has no room for that: a row
  * of per-day icons under the date strip was mocked and cost the grid ~35px,
  * truncating lesson names that fit. So the phone has ONE hat in the header,
- * week view only — Den shows the menu card instead.
+ * in Den and in Týden alike; Den's old menu card under the day went with
+ * #879, since it showed the same menu twice.
  *
  * Both halves are pinned so neither quietly loses its way to the menu.
  *
@@ -48,9 +49,12 @@ describe('the week view reaches the menu on both trees', () => {
     expect(read('components/mobile/screens/calendar/WeekMenuButton.tsx')).toContain('<ChefHat');
   });
 
-  // PR #618 review: the hat is Týden's way in; Den's card must stay.
-  it('Den still carries the menu card under the day', () => {
-    expect(read('components/mobile/screens/calendar/DayBody.tsx')).toContain('<MenuCard');
+  // Since #878 the hat is in Den's header too, so the card under the day
+  // showed the same menu twice (Dominik, 10 Dec 2026): the hat is the one way
+  // in, in both views.
+  it('Den has no second menu card under the day', () => {
+    expect(read('components/mobile/screens/calendar/DayBody.tsx')).not.toContain('MenuCard');
+    expect(() => read('components/mobile/screens/calendar/MenuCard.tsx')).toThrow();
   });
 
   it('the extension week keeps a chef hat per day', () => {
