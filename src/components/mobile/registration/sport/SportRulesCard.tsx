@@ -30,7 +30,7 @@ function Link({ href, children }: { href: string; children: string }) {
 
 /**
  * The rules, on top of Sport (8a): free sports for the whole study, the credit
- * with the first sport, the hour at zápis. With no free sport left (8c) the
+ * with the first sport (only while IS's plan shows one still free), the hour at zápis. With no free sport left (8c) the
  * card says so and why paying matters.
  */
 export function SportRulesCard({ view }: { view: SportView }) {
@@ -66,9 +66,11 @@ export function SportRulesCard({ view }: { view: SportView }) {
       ) : (
         <>
           <Line icon={<Check size={17} className="text-success" />}>{ruleText(t, view)}</Line>
-          <Line icon={<Plus size={17} className="text-primary" />}>
-            {t('registrationSport.ruleCredit')}
-          </Line>
+          {view.creditFree && (
+            <Line icon={<Plus size={17} className="text-primary" />}>
+              {t('registrationSport.ruleCredit')}
+            </Line>
+          )}
           <Line icon={<Clock size={17} className="text-base-content/70" />}>
             {t('registrationSport.ruleHour')}
           </Line>

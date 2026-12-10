@@ -1,42 +1,45 @@
 import type { ArchRow, PlanGroup, PlanGroups, RegSubject } from '../../api/registration/types';
 import type { StudyPlan, SubjectStatus } from '../../types/studyPlan';
-import { poolGroupsFor } from './poolGroups';
+import { isGroupsFor, isMissingOf } from './isGroupStatus';
 
 /**
  * "Na N. semestr potřebuješ" (decision 2): one line per group IS sets for the
- * semester, counted from the arch and the waiting picks. IS prints no "chybí":
- * it is the group's minimum minus what is there.
+ * semester. What is missing is IS's own number, the Studijní plán's "chybí N"
+ * for that group (`isGroupStatus.ts`), less what is on its way: the group's
+ * subjects in the arch or waiting to be sent. reIS never counts a group itself.
+ * Where IS gives no number (no plan, no matching group, a line reIS cannot
+ * read) the group is `known: false` and nothing is said about it.
  */
 export interface GroupNeed {
   group: PlanGroup;
   index: number;
-  /**
-   * Subjects or credits; null for a group with no minimum (compulsory, optional).
-   * `zamerani`: the zaměření group, counted in whole zaměření (`withZamerani`).
-   */
-  unit: 'subjects' | 'credits' | 'zamerani' | null;
+  /** Subjects or credits; null when IS gives no number, or none is asked (compulsory). */
+  unit: 'subjects' | 'credits' | null;
+  /** The minimum in IS's heading ("min. 4 př."); null when it has none or the number is unknown. */
   min: number | null;
   have: number;
-  /** Of `have`: registered, or done in an earlier semester (whole-plan groups). */
+  /** Of `have`: passed (as IS counts them) or registered. */
   done: number;
   /** Of `have`: the student's own waiting picks. */
   picked: number;
   missing: number;
+  /** Whether IS gave a number for the group: false, nothing is shown about it. */
+  known: boolean;
   /** Whole-plan group (decision 18): due now only in the plan's last semester. */
   dueNow: boolean;
   /**
-   * The chip (mockup rows 5–7): `met` nothing missing without the student's
-   * picks (collapsed), `ok` met with them, `short` a semester group still
-   * missing (amber), `later` a whole-plan group not due yet (grey), `urgent` a
-   * whole-plan group due this, the last, semester (red), or one a current
-   * subject will fill. Null: an optional group with no minimum.
+   * The chip: `met` nothing missing without the student's picks (collapsed),
+   * `ok` met with them, `short` a semester group still missing (amber),
+   * `later` a whole-plan group not due yet (grey), `urgent` a whole-plan group
+   * due this, the last, semester (red). Null: no number from IS, or an
+   * optional group with no minimum.
    */
   tone: 'met' | 'ok' | 'short' | 'later' | 'urgent' | null;
   /** 1, 2… when more than one whole-plan group is listed ("· skupina 1"); else null. */
   wholeOrdinal: number | null;
   /** A subject the student is enrolled in now that will fill it ("nic nepřidávej"). */
   coveredByCurrent: string | null;
-  /** Compulsory: what IS has not yet put in the arch. */
+  /** Compulsory: what IS has not yet put in the arch (only while IS says one is missing). */
   compulsoryMissing: RegSubject[];
 }
 
@@ -54,13 +57,11 @@ export function lastSemester(plan: StudyPlan | null): number | null {
 const amount = (credits: boolean, list: { credits: number }[]) =>
   credits ? list.reduce((n, s) => n + s.credits, 0) : list.length;
 
-function toneOf(need: Omit<GroupNeed, 'tone' | 'wholeOrdinal'>): GroupNeed['tone'] {
-  if (need.group.kind === 'required') return need.missing > 0 ? 'short' : 'met';
-  // No minimum: an optional group is "nepovinné"; anything else asks nothing.
-  if (need.min === null) return need.group.kind === 'optional' ? null : 'met';
-  if (need.missing === 0) return need.done >= need.min ? 'met' : 'ok';
-  if (!need.group.wholePlan) return 'short';
-  return need.dueNow ? 'urgent' : 'later';
+function toneOf(n: Omit<GroupNeed, 'tone' | 'wholeOrdinal'>): GroupNeed['tone'] {
+  if (!n.known) return null;
+  if (n.missing === 0) return n.picked === 0 ? 'met' : 'ok';
+  if (!n.group.wholePlan) return 'short';
+  return n.dueNow ? 'urgent' : 'later';
 }
 
 export function computeNeeds(
@@ -70,62 +71,62 @@ export function computeNeeds(
   studyPlan: StudyPlan | null
 ): GroupNeed[] {
   const archCodes = new Set(arch.map((r) => r.code));
-  const pickCodes = new Set(picks.map((p) => p.code));
+  const pickCodes = new Set(picks.map((p) => p.code).filter((c) => !archCodes.has(c)));
   const last = lastSemester(studyPlan);
-  const pools = poolGroupsFor(plan.groups, studyPlan);
+  const isGroups = isGroupsFor(plan.groups, studyPlan, plan.semester);
   const wholeCount = plan.groups.filter((g) => g.wholePlan && !isPlaceholderGroup(g)).length;
   let wholeSeen = 0;
   return plan.groups
     .map((group, index) => ({ group, index }))
     .filter(({ group }) => !isPlaceholderGroup(group))
     .map(({ group, index }) => {
-      const credits = group.minCredits !== undefined;
-      let done = amount(
+      const isGroup = isGroups.get(index);
+      const is = isGroup ? isMissingOf(isGroup.statusDescription) : null;
+      const credits = is?.unit ? is.unit === 'credits' : group.minCredits !== undefined;
+      // Every subject of the group, as both pages list it; IS counted the passed ones.
+      const own: Pick<SubjectStatus, 'code' | 'name' | 'credits' | 'isFulfilled' | 'isEnrolled'>[] =
+        [
+          ...(isGroup?.subjects ?? []),
+          ...group.subjects
+            .filter((s) => !isGroup?.subjects.some((x) => x.code === s.code))
+            .map((s) => ({ ...s, isFulfilled: false, isEnrolled: false })),
+        ];
+      const open = own.filter((s) => !s.isFulfilled);
+      const inArch = amount(
         credits,
-        group.subjects.filter((s) => archCodes.has(s.code))
+        open.filter((s) => archCodes.has(s.code))
       );
       const picked = amount(
         credits,
-        group.subjects.filter((s) => pickCodes.has(s.code) && !archCodes.has(s.code))
+        open.filter((s) => pickCodes.has(s.code))
       );
-      let coveredByCurrent: string | null = null;
-      let currentAmount = 0;
-      if (group.wholePlan) {
-        const own: SubjectStatus[] = pools.get(index) ?? [];
-        done += amount(
-          credits,
-          own.filter((s) => s.isFulfilled && !archCodes.has(s.code) && !pickCodes.has(s.code))
-        );
-        const current = own.filter((s) => s.isEnrolled && !s.isFulfilled);
-        currentAmount = amount(credits, current);
-        coveredByCurrent = current.map((s) => s.name).join(', ') || null;
-      }
-      const have = done + picked;
-      const min = group.minCount ?? group.minCredits ?? null;
-      const unit = group.minCount !== undefined ? 'subjects' : credits ? 'credits' : null;
-      const compulsoryMissing =
-        group.kind === 'required'
-          ? group.subjects.filter((s) => !archCodes.has(s.code) && !pickCodes.has(s.code))
-          : [];
-      const missing =
-        group.kind === 'required'
-          ? compulsoryMissing.length
-          : min !== null
-            ? Math.max(0, min - have)
-            : 0;
+      const current = open.filter(
+        (s) => s.isEnrolled && !archCodes.has(s.code) && !pickCodes.has(s.code)
+      );
+      const known = is !== null;
+      const gap = known ? Math.max(0, is.missing - inArch - picked) : 0;
+      const min = known ? (group.minCount ?? group.minCredits ?? null) : null;
+      // Done as IS sees it: the minimum less IS's own "chybí", plus the arch.
+      const done =
+        min === null ? inArch : Math.min(min, Math.max(0, min - (is?.missing ?? 0)) + inArch);
       const need = {
         group,
         index,
-        unit,
+        unit: !known ? null : group.kind === 'required' ? null : credits ? 'credits' : 'subjects',
         min,
-        have,
+        have: done + picked,
         done,
         picked,
-        missing,
+        missing: gap,
+        known,
         dueNow: !group.wholePlan || (last !== null && plan.semester === last),
         // Only when what the student takes now fills the whole gap.
-        coveredByCurrent: missing > 0 && currentAmount >= missing ? coveredByCurrent : null,
-        compulsoryMissing,
+        coveredByCurrent:
+          gap > 0 && amount(credits, current) >= gap ? current.map((s) => s.name).join(', ') : null,
+        compulsoryMissing:
+          group.kind === 'required' && gap > 0
+            ? group.subjects.filter((s) => !archCodes.has(s.code) && !pickCodes.has(s.code))
+            : [],
       } as const;
       if (group.wholePlan) wholeSeen += 1;
       return {

@@ -87,7 +87,7 @@ export function ChoosePhase({
         )}
       </div>
       <div className="flex flex-col gap-4">
-        <GroupBody target={target} view={view} onRemoveArch={onRemoveArch} embedded />
+        <GroupBody target={target} view={view} embedded />
       </div>
     </div>
   );

@@ -54,7 +54,8 @@ export function WaitPhase({ view, at }: { view: View; at: number }) {
           <p className="mt-2 text-xs text-base-content/70">{t('registration.phoneClock')}</p>
         )}
       </section>
-      {view.needs && (
+      {/* "Vše vybráno" only on IS's own word for every group (Dominik 2026-12-10). */}
+      {view.needs && (missing.length > 0 || view.needsKnown) && (
         <section
           data-testid="registration-wait-status"
           className="flex flex-shrink-0 items-center gap-3 rounded-2xl border border-base-300 bg-base-100 px-4 py-3"

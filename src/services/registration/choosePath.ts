@@ -13,7 +13,7 @@ export interface PathRow {
 export type PathNode =
   | { type: 'done' }
   | { type: 'ring'; have: number; min: number }
-  /** Optional, nothing asked: a dashed plus. */
+  /** No count to show (optional, or IS gave no number): a dashed plus, never a check. */
   | { type: 'plus' };
 
 export interface PathItem {
@@ -37,8 +37,9 @@ interface Input {
 const isOpen = (n: GroupNeed) => n.missing > 0 && n.dueNow && !n.coveredByCurrent;
 
 function nodeOf(n: GroupNeed): PathNode {
+  // A check only where IS's own number says the group is met (or a current subject fills it).
   if (n.coveredByCurrent || n.tone === 'met' || n.tone === 'ok') return { type: 'done' };
-  if (n.min === null) return n.group.kind === 'required' ? { type: 'done' } : { type: 'plus' };
+  if (n.min === null) return { type: 'plus' };
   return { type: 'ring', have: n.have, min: n.min };
 }
 
@@ -100,7 +101,9 @@ export function choosePath({ needs, arch, picks, sportCodes }: Input): PathItem[
       need: null,
       node: { type: 'plus' },
       rows: [
-        ...arch.filter((a) => !a.required && extra(a.code)).map(archRow),
+        // Every subject IS has outside the groups, a povinný repeat (EBC-AOS) too:
+        // it has to be seen to be removed.
+        ...arch.filter((a) => extra(a.code)).map(archRow),
         ...waiting.filter((p) => extra(p.code)).map(pickRow),
       ],
       now: false,

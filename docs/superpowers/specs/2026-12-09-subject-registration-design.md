@@ -62,8 +62,8 @@ second the faculty opens, while reIS is open.
 | 5 | Sends only while reIS is open. If reIS was closed at the opening, it sends as soon as Registrace is opened, without asking. | Dominik 2026-12-08; simplification 2026-12-09 |
 | 6 | Retry: fire at the opening second on **IS's clock**, read from the `Date` header of the `registrace.pl` GET through the same transport as the send (call 8; `serverTime.ts` asks with a bare `HEAD`, which the Capacitor transport does not carry). If that probe fails the screen says the time is the phone's; a new try every 0.4 s, at most 3 in flight, stop after **5 s**. | Dominik 2026-12-08 ("max 5 seconds") |
 | 7 | Partial success is the normal case: each subject shows its own result. A refused subject shows IS's reason and a link to the IS page. | Dominik 2026-12-08 |
-| 8 | **Per-subject toggles** instead of an Odebrat button on every row: a waiting pick is a ticked box (untick removes it, no question). Removing a subject **already in IS** stays explicit and asks first, through the arch-removal confirm (the place in the queue is lost). Mandatory rows have no toggle. *Superseded on 2026-12-10:* "Odebrat" on every row. | Dominik 2026-12-08; toggles Dominik 2026-12-10 |
-| 9 | **Zaměření are cards, only a picker** (rule 3 below): one card per zaměření listing only its subjects offered this semester, later semesters on one grey line; tapping a card adds its missing subjects, each subject can be ticked on its own, and there is **no Změnit**. The choice is still the one Studijní plán stores (`useZameraniPicks`, IndexedDB `subjects_zamerani_picks`; IS does not record it), so a pick in one place holds in both. Other programmes show IS's groups; a credit minimum is shown in credits. A whole-plan group notes a subject the student is enrolled in now. *Superseded on 2026-12-10:* the chooser-then-list with Změnit. | Dominik 2026-12-08, 2026-12-09; cards Dominik 2026-12-10 |
+| 8 | **Per-subject toggles** instead of an Odebrat button on every row: a waiting pick is a ticked box (untick removes it, no question). Removing a subject **already in IS** stays explicit and asks first, through the arch-removal confirm (the place in the queue is lost). Mandatory rows have no toggle. *Superseded on 2026-12-10:* "Odebrat" on every row. *Superseded again on 2026-12-10 (truthful registrace):* every row says **Odebrat**, in Výběr, the queue and V pořadí: a waiting pick goes at once, a subject in IS through the removal confirm (the exact `_mazane_predmety` POST). A row IS gives no removal box for says "IS ho odebrat nedovolí". No checkboxes. | Dominik 2026-12-08; toggles Dominik 2026-12-10; Odebrat everywhere Dominik 2026-12-10 |
+| 9 | **Zaměření are cards, only a picker** (rule 3 below): one card per zaměření listing only its subjects offered this semester, later semesters on one grey line; tapping a card only selects it (*since the truthful-registrace PR:* it adds nothing), each subject is added with its own Přidat, and there is **no Změnit**. The choice is still the one Studijní plán stores (`useZameraniPicks`, IndexedDB `subjects_zamerani_picks`; IS does not record it), so a pick in one place holds in both. Other programmes show IS's groups; a credit minimum is shown in credits. A whole-plan group notes a subject the student is enrolled in now. *Superseded on 2026-12-10:* the chooser-then-list with Změnit. | Dominik 2026-12-08, 2026-12-09; cards Dominik 2026-12-10 |
 | 10 | No reassurance lines ("jsi přihlášený v IS"). A signed-out student gets the app's existing sign-in handling. | Dominik 2026-12-08 |
 | 11 | Both trees: phone/iPad first, then the extension. | Dominik 2026-12-09 |
 | 12 | Notifications a, b, c (below), phone and iPad only, each also a Novinky row. | Dominik 2026-12-09 |
@@ -80,11 +80,12 @@ second the faculty opens, while reIS is open.
 | 23 | A sport that can carry the credit (not Posilovna) registered **without** it while one is still available (for example straight in IS) shows a warning in Registrace with "Přidat kredit": without it the student gets 0 kr. for the sport. | Dominik 2026-12-09 (mockup 8d) |
 | 24 | **Never promise a reminder or a wake-up.** Notifications can come hours late (one reached a friend 3 h late). Čekání's biggest element is the opening time card: "V tu chvíli musíš mít reIS otevřený. Na upozornění nespoléhej, může přijít pozdě." A locked phone does not count as open: "Odemčený telefon, reIS na obrazovce." And: "Když to nestihneš, otevři reIS hned potom, odešle výběr sám (nebo přidej v IS)" (decision 5, call 11). No copy says that sending first puts you at the top ("Pořadí" below). | Dominik 2026-12-10 (rule 1) |
 | 25 | **There is always a way to search for and add any subject.** "Přidat jiný předmět" on every Výběr screen, "Přidat jiný předmět · odejde hned" on the result and V pořadí screens. When reIS cannot read the plan groups, P1e: the message, Zkusit znovu, Plán v IS, the picks so far and the search. The layout never blocks a pick. | Dominik 2026-12-10 (rule 2) |
-| 26 | **Zaměření are only a picker.** Students sign up for subjects, not for a zaměření. A card lists only the subjects offered this semester; later semesters go on one grey line ("Další v 5. a 6. semestru: …"). A subject already in IS or passed shows "✓ už v IS" / "✓ splněno" and counts toward the card. Tapping a card adds only its missing subjects; deselecting it removes its waiting subjects without asking. A subject already in IS stays unless removed explicitly (decision 8). Each subject can be ticked on its own. No Změnit. | Dominik 2026-12-10 (rule 3) |
-| 27 | **Unticking one subject of a zaměření:** that zaměření no longer counts; the card says "neúplné" and the count drops (2/2 → 1/2). A note only: sending still works. | Dominik 2026-12-10 (rule 4) |
+| 26 | **Zaměření are only a picker.** Students sign up for subjects, not for a zaměření. A card lists only the subjects offered this semester; later semesters go on one grey line ("Další v 5. a 6. semestru: …"). A subject already in IS or passed shows "✓ už v IS" / "✓ splněno" and counts toward the card. *Changed by the truthful-registrace PR (2026-12-10):* a tap on a card **only selects it**; it adds nothing and deselecting removes nothing. Subjects are added with their own Přidat, or with "Přidat zbývající N" on a chosen card. A subject already in IS stays unless removed explicitly (decision 8). No Změnit. reIS counts no zaměření. | Dominik 2026-12-10 (rule 3); a tap never adds, Dominik 2026-12-10 |
+| 27 | ~~Unticking one subject of a zaměření: the card says "neúplné" and the count drops.~~ *Dropped 2026-12-10 (truthful registrace):* reIS no longer counts zaměření, so there is no "neúplné". What is missing is IS's own "chybí N" for the group (decision 31). | Dominik 2026-12-10 (rule 4); dropped with decision 31 |
 | 28 | **Hotovo while a requirement is missing warns but does not block.** | Dominik 2026-12-10 (rule 5) |
 | 29 | **Zahraniční mobilita** fills one zaměření slot: "počítá se jako 1 zaměření · po výjezdu" / "Teď nic neregistruješ. Předměty ti uznají po výjezdu." | Dominik 2026-12-10 (rule 6) |
 | 30 | **A refused žádost is about one subject only.** The row shows "zamítnuto" with Vybrat jiný / Odebrat; nothing happens at zaměření level. IS's own state is shown verbatim; reIS does not invent what IS does after a refusal. | Dominik 2026-12-10 (rule 7) |
+| 31 | **IS's own number, never recomputed (truthful registrace).** Every "chybí N" is IS's "chybí N" from the Studijní plán, less what is in the arch or waiting; every group is named as IS names it, with IS's minimum ("Povinně volitelné (min. 4 př.)"). Where IS gives no number reIS says nothing: no "chybí", no "Nic ti nechybí", no check on the path. A sport credit is promised only while the plan shows one still free. | Dominik 2026-12-10 |
 | 31 | **No queue positions anywhere.** No bars, no "22. v pořadí", no "limit 40" on a subject within its limit. Within: name + "✓ v IS". Over: "Za limitem N" with Požádat o výjimku, or the žádost's status. | Dominik 2026-12-10 (rule 8) |
 | 32 | **No credit target.** "zatím 28 kr. v semestru" is fine; "30/36" or "běžně 30 kr." are not. | Dominik 2026-12-10 (rule 9) |
 | 33 | **A prerequisite the student is taking now is normal:** one calm grey line ("Splníš, až uděláš X (máš ho teď)"), never a warning. | Dominik 2026-12-10 (rule 10) |
@@ -100,7 +101,7 @@ app. Common fields: `lang=cz`, `_pzu=1`, `studium`, `predane_obdobi`.
 | --- | --- |
 | Windows (when each faculty opens and closes) | GET page: tables "Nyní je možné pracovat…" and "Termíny budoucích akcí › Registrace" |
 | Arch | GET page: the table whose header has "Pořadí". Mandatory rows have no `_mazane_predmety` box. |
-| What the student may register from the plan | POST `_zobraz_plan`: groups with "min. N př." / "min. N kr." and rows with a checkbox value `<id>:5`. Zaměření rows have no checkbox. IS prints no "chybí": reIS computes it from the group minimum, the arch and the waiting picks (`src/services/registration/requirements.ts`). |
+| What the student may register from the plan | POST `_zobraz_plan`: groups with "min. N př." / "min. N kr." and rows with a checkbox value `<id>:5`. Zaměření rows have no checkbox. registrace.pl prints no "chybí". **What is missing is the Studijní plán's own line for the same group** (studijni_povinnosti.pl, "NESPLNĚNA chybí 2 předměty" / "SPLNĚNA", already synced), matched by the subjects the two groups share (`isGroupStatus.ts`), less the group's subjects in the arch and waiting picks (`requirements.ts`). IS counts passed subjects only (EXA-UP placeholders included), so a registered one is subtracted once. No study plan, no matching group or a line reIS cannot read: the group is unknown and nothing is said about it. |
 | Search | POST `_predm_vzorek=<text>`, `_predm_dohledat`, `_mezifakultni_zapis=1` |
 | Add | POST `_predm_pridat=<id>` (repeatable), `_pridat_oznacene`. The plan sends `<id>:5`, search the bare id; IS accepts both. |
 | Remove | POST `_mazane_predmety=<arch row id>`, `_odebrat_predmety` |
@@ -161,7 +162,7 @@ on B-OI the semester-4 group is "min. 4 př." only on the ZBOI sub-plan (the mai
 "Zaměření: …" rows of 0 kr.); with two zaměření that is all four of their subjects, so Přidat
 offers "Přidat zbývající N". The cards:
 
-- **Compulsory only:** one line "v archu" and "Na N. semestr ti nic nechybí"; search for extras.
+- **Compulsory only:** one line "v archu" and "Na N. semestr ti nic nechybí" (only when IS gives a number for every group); search for extras.
 - **Minimum in subjects:** "chybí N"; **minimum in credits:** "chybí N kr." with a bar.
 - **A large group** (B-AII 19 subjects, B-RER 40): a search inside the group and the first four.
   B-METS lists most subjects twice (Czech and "v AJ"): shown once, in the version that matches the student's reIS language.
@@ -315,20 +316,22 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
     green "Displej zůstane zapnutý" only while the screen really is held, otherwise "Nech
     displej zapnutý" (Dominik 2026-12-10: no repeating the same instruction).
 
-26. **The zaměření group counts in zaměření** (P1a, P1b): "Zaměření 1 ze 2", "Chybí 1
+26. *Withdrawn 2026-12-10 (decision 31): reIS counts no zaměření; the group shows IS's "chybí N" in subjects.* ~~**The zaměření group counts in zaměření** (P1a, P1b): "Zaměření 1 ze 2", "Chybí 1
     zaměření". The minimum is the plan's `zameraniMinimum` (else 2). A zaměření counts when it
     is chosen and every subject it has this semester is in IS, passed or picked; Zahraniční
     mobilita counts with nothing registered (`zameraniCards.ts`). The choice is stored in the
-    store (`zameraniPicks`), so Studijní plán and Registrace see one copy.
+    store (`zameraniPicks`), so Studijní plán and Registrace see one copy.~~ The choice is still
+    stored there.
 27. **Ticking one subject of a zaměření not chosen does not choose it:** the subject is
-    picked as any other; only a tap on the card chooses it (and adds its missing subjects).
+    picked as any other; only a tap on the card chooses it (and since 2026-12-10 adds nothing).
 28. **Search never blocks a pick:** a hit that belongs to one of the plan's groups keeps its
     Přidat, with "ze skupiny Povinně volitelné" in its grey line. "Jiné fakulty" are folded
     under the student's own faculty when it has hits, and open when it has none.
-29. **Path nodes:** a check when met or covered by a subject taken now, a ring "have/min"
-    while missing, a dashed plus for Navíc and for a Sport with nothing in it. The sport
+29. **Path nodes:** a check when IS says the group is met or a subject taken now covers it, a
+    ring "have/min" while missing, a dashed plus for Navíc, for a Sport with nothing in it and
+    for a group IS gives no number for (never a check). The sport
     credit (KRED) is "+1 kr." on its sport, not a row of its own.
-30. **Výběr's bar:** what is missing ("Chybí 1 zaměření") with a primary button that opens
+30. **Výběr's bar:** what is missing ("Ještě chybí: Povinně volitelné (min. 4 př.) · 1 předmět") with a primary button that opens
     the first missing group ("Vybrat zaměření", else "Doplnit"), and Hotovo while picks wait
     for an opening (rule 5). With both buttons the text sits above them.
 31. **iPad:** two columns, the path (5/12) and the chosen group's screen (7/12), the first
@@ -369,15 +372,30 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
     subject over the limit, then a žádost waiting for the garant. The title is "Jsi v pořadí"
     when nothing needs the student, otherwise "N věci k dořešení". Rows needing the student
     come first.
-41. **Only a refused žádost gets buttons on its row:** Vybrat jiný opens that subject's group,
-    and Odebrat goes through the removal confirm. Removing any other subject happens in Výběr,
-    reached by Upravit výběr (the mockup shows no Odebrat on other rows).
+41. **A refused žádost gets Vybrat jiný** (opens that subject's group) and Odebrat; *since
+    2026-12-10 (decision 8) every other row says Odebrat too*, through the removal confirm.
 42. **The sport credit** shows as "+1 kr." on a sport that is in IS, not as a row of its own.
     The Rozvrh card names no month.
 43. **P3c:** the title is the action, with the subject's name under it. The box gives the limit
     from IS's arch row. The body keeps the existing text ("Žádost dostane garant (…) e-mailem").
 44. **P3d's bar:** "2 předměty čekají", "nebo dokonči v IS" and Zkusit znovu. The screen
     explains, the bar acts.
+45. **IS's "chybí" is read from the Studijní plán** (truthful registrace, 2026-12-10):
+    registrace.pl prints none, and the Studijní plán line is IS's own verdict, so it beats any
+    count reIS could make. The plan syncs every 24 h; registrace does not fetch it again on open.
+46. **Unknown means silent:** a group IS gives no number for has no chip, no "chybí", no check,
+    and keeps the bar from saying "nic nechybí"; the bar then says how many subjects are in IS.
+47. **Odebrat is offered where IS gives a removal box** (the arch row's `_mazane_predmety`),
+    not where the row is "povinný": IS decides. A povinný repeat (EBC-AOS) is listed in Navíc
+    with its Odebrat.
+48. **"Přidat zbývající N"** stays on a chosen zaměření card with more than one subject left:
+    it is an explicit Přidat, one tap for all.
+49. **The sport credit moves with the student's own picks:** removing the sport it rides with
+    hands it to the next sport the student picked (the credit was their choice, not reIS's);
+    it never attaches to a sport in IS on its own.
+50. **A refused subject's group is described only from IS's number:** "Bez něj ti chybí: …"
+    when IS says the group still lacks it, "Nepovinný, nic ti kvůli němu nechybí" only when
+    IS says the group is met, otherwise nothing.
 
 ## Left to the builder
 

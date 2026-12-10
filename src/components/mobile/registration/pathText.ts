@@ -13,7 +13,7 @@ export function pathTitle(item: PathItem, t: T): string {
 }
 
 /**
- * The grey line under it (mockup P1a): "Zaměření 1 ze 2 · vyber ještě 1",
+ * The grey line under it (mockup P1a): "chybí 1 předmět" (IS's own number),
  * "Nic nepřidávej: stačí Management, který máš teď", "IS je zaregistroval sám".
  */
 export function pathSub(
@@ -25,12 +25,6 @@ export function pathSub(
   if (item.kind === 'sport') return t('registration.optional');
   if (item.kind === 'extra') return t('registration.pathExtra');
   const need = item.need!;
-  if (need.unit === 'zamerani') {
-    const counted = { have: need.have, min: need.min ?? 0 };
-    return need.missing > 0
-      ? t('registration.pathZamerani', { ...counted, missing: need.missing })
-      : t('registration.pathZameraniDone', counted);
-  }
   if (need.coveredByCurrent) return t('registration.pathCovered', { name: need.coveredByCurrent });
   const line = needSubline(need, t, specializace);
   const status =

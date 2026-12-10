@@ -38,7 +38,7 @@ const required = need(
   },
   [subj('FJP')]
 );
-const zam = need(1, { unit: 'zamerani', min: 2, have: 1, missing: 1 }, [subj('WAF'), subj('WGD')]);
+const zam = need(1, { min: 4, have: 3, missing: 1 }, [subj('WAF'), subj('WGD')]);
 const whole = need(
   2,
   {
@@ -62,8 +62,16 @@ describe('the Výběr path (mockup P1a)', () => {
   });
 
   it('a met group is a check, a short one a ring with have/min, a covered one a check', () => {
+    const unknown = choosePath({
+      needs: [{ ...required, known: false, tone: null }],
+      arch: [],
+      picks: [],
+      sportCodes: new Set(),
+    });
+    // IS gave no number: never a check.
+    expect(unknown[0]!.node).toEqual({ type: 'plus' });
     expect(items[0]!.node).toEqual({ type: 'done' });
-    expect(items[1]!.node).toEqual({ type: 'ring', have: 1, min: 2 });
+    expect(items[1]!.node).toEqual({ type: 'ring', have: 3, min: 4 });
     expect(items[2]!.node).toEqual({ type: 'done' });
   });
 

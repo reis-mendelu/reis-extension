@@ -32,6 +32,7 @@ const need = (index: number, codes: string[], missing: number): GroupNeed =>
     done: 0,
     picked: 0,
     missing,
+    known: true,
     dueNow: true,
     tone: missing ? 'short' : 'met',
     wholeOrdinal: null,
@@ -72,21 +73,40 @@ describe('sendResult (P3b)', () => {
     expect(missing?.kind === 'missing' && missing.need.index).toBe(2);
   });
 
-  it('a refused subject from no missing group is optional: nothing is missing because of it', () => {
+  it('a refused subject of a group IS calls met: nothing is missing because of it', () => {
     const r = sendResult({
       added: [],
-      refused: [{ code: 'X', name: 'X', reason: 'r' }],
+      refused: [{ code: 'D', name: 'D', reason: 'r' }],
       arch: [],
       needs: [need(1, ['D'], 0)],
     });
     expect(r.todos).toEqual([
       {
         kind: 'refused',
-        refused: { code: 'X', name: 'X', reason: 'r' },
-        group: null,
+        refused: { code: 'D', name: 'D', reason: 'r' },
+        group: 1,
         needed: false,
+        optional: true,
       },
     ]);
+  });
+
+  it('a refused subject IS gives no number for: neither needed nor optional is claimed', () => {
+    const outside = sendResult({
+      added: [],
+      refused: [{ code: 'X', name: 'X', reason: 'r' }],
+      arch: [],
+      needs: [need(1, ['D'], 0)],
+    }).todos[0];
+    expect(outside).toMatchObject({ group: null, needed: false, optional: false });
+    const unknown = { ...need(1, ['D'], 0), known: false, tone: null } as GroupNeed;
+    const r = sendResult({
+      added: [],
+      refused: [{ code: 'D', name: 'D', reason: 'r' }],
+      arch: [],
+      needs: [unknown],
+    });
+    expect(r.todos[0]).toMatchObject({ needed: false, optional: false });
   });
 });
 

@@ -1,20 +1,32 @@
 import type { GroupNeed } from '../../../services/registration/requirements';
 import { pluralSuffix } from '../../../utils/plural';
 
-/** The group's name on screen. */
+/** IS's own minimum from the group's heading, "(min. 4 př.)", or ''. */
+function isMinimum(need: GroupNeed): string {
+  const m = /\(min\.[^)]*\)/.exec(need.group.title);
+  return m ? ` ${m[0]}` : '';
+}
+
+/**
+ * The group's name on screen, with IS's minimum as IS prints it ("Povinně
+ * volitelné (min. 4 př.)"), so two groups of one kind are never confused and
+ * every "chybí" names the group IS means.
+ */
 export function groupLabel(
   need: GroupNeed,
   t: (k: string, p?: Record<string, string | number>) => string
 ): string {
   if (need.group.wholePlan) {
     // Stacked whole-plan groups (mockup 7c): numbered in IS's order.
-    return need.wholeOrdinal
-      ? t('registration.groupWholeNumbered', { n: need.wholeOrdinal })
-      : t('registration.groupWhole');
+    return (
+      (need.wholeOrdinal
+        ? t('registration.groupWholeNumbered', { n: need.wholeOrdinal })
+        : t('registration.groupWhole')) + isMinimum(need)
+    );
   }
   if (need.group.kind === 'required') return t('registration.groupRequired');
-  if (need.group.kind === 'elective') return t('registration.groupElective');
-  return t('registration.groupOptional');
+  if (need.group.kind === 'elective') return t('registration.groupElective') + isMinimum(need);
+  return t('registration.groupOptional') + isMinimum(need);
 }
 
 /** The grey line under a group: who fills it and when it is due. */
@@ -34,7 +46,9 @@ export function needSubline(
   if (need.group.subPlan) {
     return t(specializace ? 'registration.fromSpecializace' : 'registration.fromZamerani');
   }
-  if (need.tone === null && need.group.kind === 'optional') return t('registration.optionalNone');
+  // Only when IS itself says nothing is missing there: a volitelné group can have a minimum.
+  if (need.group.kind === 'optional' && need.known && need.missing === 0)
+    return t('registration.optionalNone');
   return null;
 }
 
@@ -48,12 +62,6 @@ export function barMissing(
   language: string
 ): string {
   const one = missing.length === 1 ? missing[0] : undefined;
-  if (one?.unit === 'zamerani') {
-    // P1a: a zaměření is what the student chooses, so the bar counts in them.
-    return t(`registration.barMissingZamerani${pluralSuffix(language, one.missing)}`, {
-      count: one.missing,
-    });
-  }
   if (one) {
     const amount =
       one.unit === 'credits'
@@ -61,7 +69,7 @@ export function barMissing(
         : t(`registration.amountSubjects${pluralSuffix(language, one.missing)}`, {
             count: one.missing,
           });
-    return t('registration.barMissingNamed', { groups: `${groupLabel(one, t)} (${amount})` });
+    return t('registration.barMissingNamed', { groups: `${groupLabel(one, t)} · ${amount}` });
   }
   return t('registration.barMissingNamed', {
     groups: missing.map((n) => groupLabel(n, t)).join(', '),

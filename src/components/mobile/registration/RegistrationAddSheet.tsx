@@ -1,13 +1,10 @@
-import { useState } from 'react';
 import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
 import { useTranslation } from '../../../hooks/useTranslation';
-import type { ArchRow } from '../../../api/registration/types';
 import { useRegistrationView } from './useRegistrationView';
 import { RegistrationStepper } from './RegistrationStepper';
 import { GroupBody } from './GroupBody';
 import { GroupBar } from './GroupBar';
-import { RemoveArchSheet } from './RemoveArchSheet';
 import { groupLabel } from './needText';
 
 /**
@@ -18,7 +15,6 @@ import { groupLabel } from './needText';
 export function RegistrationAddSheet({ group, onClose }: { group?: number; onClose: () => void }) {
   const { t } = useTranslation();
   const view = useRegistrationView();
-  const [removing, setRemoving] = useState<ArchRow | null>(null);
   const need = group === undefined ? null : view.needs?.find((n) => n.index === group);
   const semester = view.r.plan?.semester;
   const title = need ? groupLabel(need, t) : t('registration.groupExtra');
@@ -40,17 +36,12 @@ export function RegistrationAddSheet({ group, onClose }: { group?: number; onClo
                 {t(view.r.planLoading ? 'registration.needsLoading' : 'registration.needsFailed')}
               </p>
             ) : (
-              <GroupBody
-                target={need ? need.index : 'extra'}
-                view={view}
-                onRemoveArch={setRemoving}
-              />
+              <GroupBody target={need ? need.index : 'extra'} view={view} />
             )}
           </div>
         </div>
         <GroupBar view={view} need={need ?? null} onDone={onClose} />
       </div>
-      {removing && <RemoveArchSheet row={removing} onClose={() => setRemoving(null)} />}
     </Sheet>
   );
 }

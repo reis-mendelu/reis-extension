@@ -75,7 +75,11 @@ export function RegistrationBar({ view }: { view: View }) {
   ) : (
     <>
       <div className="line-clamp-2 text-sm font-semibold text-base-content">
-        {missing > 0 ? barMissing(view.missing, t, language) : t('registration.barAllSet')}
+        {missing > 0
+          ? barMissing(view.missing, t, language)
+          : view.needsKnown
+            ? t('registration.barAllSet')
+            : t('registration.inIsCount', { count: view.arch.length })}
       </div>
       <div className="text-xs text-base-content/70">
         {t('registration.barCredits', { count: view.semesterCredits })}
@@ -91,7 +95,7 @@ export function RegistrationBar({ view }: { view: View }) {
           onClick={() => openAdd(first.index)}
           className="btn btn-primary min-h-11 px-4"
         >
-          {t(first.unit === 'zamerani' ? 'registration.barPickZamerani' : 'registration.barFill')}
+          {t('registration.barFill')}
         </button>
       )}
       {canFinish && (

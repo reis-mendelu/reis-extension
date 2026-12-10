@@ -132,10 +132,27 @@ export function zameraniStudyPlan(base: StudyPlan): StudyPlan {
       sem(1),
       sem(2, [status('EBC-EKON', 'Ekonomie', { isFulfilled: true, rawStatusText: 'SPLNĚNO' })]),
       sem(3),
-      sem(
-        4,
-        offered.filter((s) => s.code !== 'EBC-EKON').map((s) => status(s.code, s.name))
-      ),
+      {
+        // IS's own lines for the semester (studijni_povinnosti.pl): what reIS shows as missing.
+        title: '4. semestr',
+        groups: [
+          {
+            name: 'Skupina předmětů povinných',
+            statusDescription: 'NESPLNĚNA chybí 2 předměty',
+            subjects: [
+              status('EBC-FJP', 'Formální jazyky a překladače'),
+              status('EBC-ST', 'Statistika'),
+            ],
+          },
+          {
+            name: 'Skupina předmětů povinně volitelných (min. 2 př.)',
+            statusDescription: 'NESPLNĚNA chybí 2 předměty',
+            subjects: offered
+              .filter((s) => s.code !== 'EBC-EKON')
+              .map((s) => status(s.code, s.name)),
+          },
+        ],
+      },
       sem(5, [
         status('EBC-WAB', 'Webové aplikace: backend'),
         status('EBC-VA2', 'Android 2'),
@@ -154,7 +171,7 @@ export function zameraniStudyPlan(base: StudyPlan): StudyPlan {
         groups: [
           {
             name: 'PV 1',
-            statusDescription: '',
+            statusDescription: 'NESPLNĚNA chybí 1 předmět',
             minCount: 1,
             subjects: [status('EBC-MNG', 'Management', { isEnrolled: true })],
           },

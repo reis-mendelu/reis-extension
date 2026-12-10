@@ -68,6 +68,8 @@ export function useSportView() {
       freeOf: sem.degree ? FREE_SPORTS[sem.degree] : null,
       creditsUsed: Math.min(creditsUsed, MAX_SPORT_CREDITS),
       creditsKnown: sem.history !== null,
+      // A credit is promised only when IS's plan shows one is still free.
+      creditFree: sem.history !== null && creditsUsed < MAX_SPORT_CREDITS,
       // Until "Bez kreditu" is read, a warning could contradict the student's choice.
       warning: registrationSport.optOutLoaded ? sportWithoutCredit(sem) : null,
       resolving: registrationSport.resolving,

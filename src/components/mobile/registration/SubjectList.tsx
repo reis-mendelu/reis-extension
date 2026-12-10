@@ -25,8 +25,10 @@ interface Props {
  * Subjects in IS, each with IS's state (P3b "V pořádku", P4 "Tvé předměty"):
  * "✓ v IS", "Za limitem N" with Požádat o výjimku, the žádost's state, or IS's
  * reason. No queue places (rule 8). A refused žádost gets Vybrat jiný and
- * Odebrat on its own row only (rule 7). The sport's credit is a "+1 kr." on
- * its sport, not a row of its own.
+ * Odebrat together (rule 7); every other row has its own Odebrat whenever IS
+ * gives the row a remove box, a povinný one included, and says so when IS
+ * gives none (Dominik 2026-12-10). The sport's credit is a "+1 kr." on its
+ * sport, not a row of its own.
  */
 export function SubjectList({ title, rows, onRemove, groupOf }: Props) {
   const { t } = useTranslation();
@@ -106,10 +108,27 @@ export function SubjectList({ title, rows, onRemove, groupOf }: Props) {
                   </div>
                 </>
               )}
+              {status !== 'rejected' && <RemoveLine row={row} onRemove={onRemove} />}
             </li>
           );
         })}
       </ul>
     </section>
+  );
+}
+
+/** Odebrat under a subject in IS, through the removal confirm; IS's refusal in words otherwise. */
+function RemoveLine({ row, onRemove }: { row: ArchRow; onRemove: (row: ArchRow) => void }) {
+  const { t } = useTranslation();
+  return row.rowId ? (
+    <button
+      type="button"
+      onClick={() => onRemove(row)}
+      className="link -my-1 min-h-11 self-start text-sm font-medium text-base-content/80"
+    >
+      {t('registration.remove')}
+    </button>
+  ) : (
+    <p className="text-xs text-base-content/70">{t('registration.cannotRemove')}</p>
   );
 }

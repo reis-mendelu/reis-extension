@@ -63,8 +63,11 @@ export function sportHistoryFromPlan(plan: StudyPlan | null): SportHistory | nul
   for (const block of plan.blocks) {
     for (const group of block.groups) {
       for (const s of group.subjects) {
-        if (seen.has(s.id)) continue;
-        seen.add(s.id);
+        // A row IS prints without a link has no id: '' must not swallow every
+        // other unlinked row, so such a row is known by its code instead.
+        const key = s.id || `code:${s.code}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
         const taken = s.isFulfilled || s.isEnrolled;
         const credit = csaCreditCode(s.code);
         if (credit) {

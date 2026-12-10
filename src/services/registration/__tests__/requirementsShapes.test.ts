@@ -32,24 +32,33 @@ const status = (code: string, over: Partial<SubjectStatus> = {}): SubjectStatus 
   rawStatusText: '',
   ...over,
 });
-function studyPlan(semesters: number, pools: SubjectStatus[][]): StudyPlan {
+interface IsGroup {
+  status: string;
+  subjects: SubjectStatus[];
+}
+/** A Studijní plán: `sem` holds the semester's groups, `pools` the whole-plan ones. */
+function studyPlan(
+  semesters: number,
+  at: number,
+  sem: IsGroup[],
+  pools: IsGroup[] = []
+): StudyPlan {
+  const g = (x: IsGroup, i: number) => ({
+    name: `Skupina ${i + 1}`,
+    statusDescription: x.status,
+    subjects: x.subjects,
+  });
   return {
     title: '',
     isFulfilled: false,
     creditsAcquired: 0,
     creditsRequired: 120,
     blocks: [
-      ...Array.from({ length: semesters }, (_, i) => ({ title: `${i + 1}.`, groups: [] })),
-      {
-        title: 'Skupiny předmětů pro celý plán',
-        isWholePlanPool: true,
-        groups: pools.map((subjects, i) => ({
-          name: `PV ${i + 1}`,
-          statusDescription: '',
-          minCount: 1,
-          subjects,
-        })),
-      },
+      ...Array.from({ length: semesters }, (_, i) => ({
+        title: `${i + 1}. semestr`,
+        groups: i + 1 === at ? sem.map(g) : [],
+      })),
+      { title: 'Skupiny předmětů pro celý plán', isWholePlanPool: true, groups: pools.map(g) },
     ],
   };
 }
@@ -69,19 +78,27 @@ const arch = (code: string, credits = 5): ArchRow => ({
   exemption: null,
 });
 
-describe('computeNeeds: the shapes of rows 5–7', () => {
+describe('computeNeeds: the shapes of rows 5–7, on IS’s own numbers', () => {
   it('splits a credit group into done and picked, for the bar', () => {
     const plan: PlanGroups = {
       semester: 2,
       subPlans: [],
       groups: [group({ minCredits: 10, subjects: [subj('A', 2), subj('B', 3), subj('C', 6)] })],
     };
-    const [n] = computeNeeds(plan, [arch('A', 2)], [subj('B', 3)], null);
+    const is = {
+      status: 'NESPLNĚNA chybí 10 kreditů',
+      subjects: [
+        status('A', { credits: 2 }),
+        status('B', { credits: 3 }),
+        status('C', { credits: 6 }),
+      ],
+    };
+    const [n] = computeNeeds(plan, [arch('A', 2)], [subj('B', 3)], studyPlan(4, 2, [is]));
     expect(n).toMatchObject({ unit: 'credits', min: 10, done: 2, picked: 3, missing: 5 });
     expect(n?.tone).toBe('short');
   });
 
-  it('a group met by what is done collapses ("met"); met with a pick stays open ("ok")', () => {
+  it('a group IS calls met collapses ("met"); met with a pick stays open ("ok")', () => {
     const plan: PlanGroups = {
       semester: 2,
       subPlans: [],
@@ -90,23 +107,28 @@ describe('computeNeeds: the shapes of rows 5–7', () => {
         group({ minCount: 1, subjects: [subj('C'), subj('D')] }),
       ],
     };
-    const needs = computeNeeds(plan, [arch('A')], [subj('C')], null);
+    const sp = studyPlan(4, 2, [
+      { status: 'SPLNĚNA', subjects: [status('A', { isFulfilled: true }), status('B')] },
+      { status: 'NESPLNĚNA chybí 1 předmět', subjects: [status('C'), status('D')] },
+    ]);
+    const needs = computeNeeds(plan, [], [subj('C')], sp);
     expect(needs.map((n) => n.tone)).toEqual(['met', 'ok']);
   });
 
   it('a whole-plan group is grey before the last semester and red in it', () => {
     const groups = [group({ wholePlan: true, minCount: 1, subjects: [subj('X')] })];
+    const pool = [{ status: 'NESPLNĚNA chybí 1 předmět', subjects: [status('X')] }];
     const early = computeNeeds(
       { semester: 2, subPlans: [], groups },
       [],
       [],
-      studyPlan(4, [[status('X')]])
+      studyPlan(4, 2, [], pool)
     );
     const last = computeNeeds(
       { semester: 4, subPlans: [], groups },
       [],
       [],
-      studyPlan(4, [[status('X')]])
+      studyPlan(4, 4, [], pool)
     );
     expect(early[0]?.tone).toBe('later');
     expect(last[0]?.tone).toBe('urgent');
@@ -118,7 +140,8 @@ describe('computeNeeds: the shapes of rows 5–7', () => {
       subPlans: [],
       groups: [group({ minCount: 2, subjects: [subj('A')] })],
     };
-    expect(computeNeeds(plan, [], [], studyPlan(4, []))[0]?.tone).toBe('short');
+    const sp = studyPlan(4, 4, [{ status: 'NESPLNĚNA chybí 2 předměty', subjects: [status('A')] }]);
+    expect(computeNeeds(plan, [], [], sp)[0]?.tone).toBe('short');
   });
 
   it('numbers stacked whole-plan groups, and leaves a lone one unnumbered', () => {
@@ -136,42 +159,63 @@ describe('computeNeeds: the shapes of rows 5–7', () => {
     expect(computeNeeds(one, [], [], null).map((n) => n.wholeOrdinal)).toEqual([null, null]);
   });
 
-  it('two whole-plan groups with the same minimum each count their own pool group', () => {
-    // Neither registrace group lists a subject: both fall back to the minimum,
-    // and must not both claim the first pool (double counting).
+  it('two whole-plan groups each read their own Studijní plán group', () => {
     const plan: PlanGroups = {
       semester: 2,
       subPlans: [],
-      groups: [group({ wholePlan: true, minCount: 1 }), group({ wholePlan: true, minCount: 1 })],
+      groups: [
+        group({ wholePlan: true, minCount: 1, subjects: [subj('P2')] }),
+        group({ wholePlan: true, minCount: 1, subjects: [subj('Q2')] }),
+      ],
     };
-    const sp = studyPlan(4, [[status('P1', { isFulfilled: true })], [status('P2'), status('Q2')]]);
-    const needs = computeNeeds(plan, [], [], sp);
-    expect(needs.map((n) => n.done)).toEqual([1, 0]);
+    const sp = studyPlan(
+      4,
+      2,
+      [],
+      [
+        { status: 'SPLNĚNA', subjects: [status('P1', { isFulfilled: true }), status('P2')] },
+        { status: 'NESPLNĚNA chybí 1 předmět', subjects: [status('Q2')] },
+      ]
+    );
+    expect(computeNeeds(plan, [], [], sp).map((n) => n.missing)).toEqual([0, 1]);
   });
 
-  it('a placeholder group never takes the pool group of a real one', () => {
+  it('a group with no subject to match gets no number from IS', () => {
+    const plan: PlanGroups = {
+      semester: 2,
+      subPlans: [],
+      groups: [group({ wholePlan: true, minCount: 1 })],
+    };
+    const sp = studyPlan(
+      4,
+      2,
+      [],
+      [{ status: 'NESPLNĚNA chybí 1 předmět', subjects: [status('P1')] }]
+    );
+    expect(computeNeeds(plan, [], [], sp)[0]).toMatchObject({
+      known: false,
+      missing: 0,
+      tone: null,
+    });
+  });
+
+  it('a placeholder group never takes the Studijní plán group of a real one', () => {
     const plan: PlanGroups = {
       semester: 2,
       subPlans: [],
       groups: [
         group({ wholePlan: true, minCount: 1, placeholderRows: 2 }),
-        group({ wholePlan: true, minCount: 1 }),
+        group({ wholePlan: true, minCount: 1, subjects: [subj('P1')] }),
       ],
     };
-    const sp = studyPlan(4, [[status('P1', { isFulfilled: true })]]);
-    expect(computeNeeds(plan, [], [], sp).map((n) => n.done)).toEqual([1]);
-  });
-
-  it('an elective group with no minimum IS gave is not called optional', () => {
-    const plan: PlanGroups = {
-      semester: 2,
-      subPlans: [],
-      groups: [
-        group({ subjects: [subj('A')] }),
-        group({ kind: 'optional', subjects: [subj('B')] }),
-      ],
-    };
-    expect(computeNeeds(plan, [], [], null).map((n) => n.tone)).toEqual(['met', null]);
+    const sp = studyPlan(
+      4,
+      2,
+      [],
+      [{ status: 'NESPLNĚNA chybí 1 předmět', subjects: [status('P1')] }]
+    );
+    const needs = computeNeeds(plan, [], [], sp);
+    expect(needs.map((n) => [n.known, n.missing])).toEqual([[true, 1]]);
   });
 
   it('a group a current subject will fill is not drawn as met', () => {
@@ -180,7 +224,17 @@ describe('computeNeeds: the shapes of rows 5–7', () => {
       subPlans: [],
       groups: [group({ wholePlan: true, minCount: 1, subjects: [subj('X')] })],
     };
-    const sp = studyPlan(4, [[status('X'), status('Y', { isEnrolled: true })]]);
+    const sp = studyPlan(
+      4,
+      2,
+      [],
+      [
+        {
+          status: 'NESPLNĚNA chybí 1 předmět',
+          subjects: [status('X'), status('Y', { isEnrolled: true })],
+        },
+      ]
+    );
     const [n] = computeNeeds(plan, [], [], sp);
     expect(n?.coveredByCurrent).toBe('Y');
     expect(n?.tone).toBe('later');

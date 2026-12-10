@@ -45,10 +45,16 @@ export function GroupBar({
       : t('registration.leavesAt', { time: pragueTime(at) })
     : null;
 
+  // "Nic ti nechybí" only on IS's own word: a group with no number says what is picked.
   const line1 = need
     ? missing
       ? barMissing([need], t, language)
-      : t('registration.barAllSet')
+      : need.known
+        ? t('registration.barAllSet')
+        : t(`registration.groupBar${pluralSuffix(language, rows.length)}`, {
+            count: rows.length,
+            credits,
+          })
     : rows.length
       ? t(`registration.extraBar${pluralSuffix(language, rows.length)}`, { count: rows.length })
       : t('registration.extraNone');
