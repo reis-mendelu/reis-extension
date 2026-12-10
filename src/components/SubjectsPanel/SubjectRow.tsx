@@ -13,6 +13,7 @@ import { isZameraniCode } from './utils';
 import { resolvePredmetId } from './resolvePredmetId';
 import { failRateTone } from './failRateTone';
 import { FailRatePill } from './FailRatePill';
+import { IsStatusLine } from './IsStatusLine';
 import { SubjectCredits } from './SubjectCredits';
 
 interface SubjectRowProps {
@@ -137,6 +138,7 @@ export function SubjectRow({
           <span className="flex-1 min-w-0 flex flex-col">
             <span className="text-sm font-medium truncate">{displayName}</span>
             {!isZamerani && <SubjectCredits credits={subject.credits} />}
+            <IsStatusLine subject={subject} />
           </span>
           {timeline && (
             <span className="text-[9px] font-bold text-[var(--tone-primary)] shrink-0">
@@ -246,6 +248,10 @@ export function SubjectRow({
         <div className="flex-1 min-w-0 flex flex-col">
           <span className="text-sm truncate font-medium">{displayName}</span>
           {!isZamerani && <SubjectCredits credits={subject.credits} />}
+          {/* The badge at the end of the row says it from md: up. */}
+          {!hideStatus && hasId && (
+            <IsStatusLine subject={subject} className="text-base-content/70 md:hidden" />
+          )}
           {timeline && (
             <div className="flex items-center gap-1 text-[10px] font-bold text-[var(--tone-primary)] mt-0.5">
               <Timer size={10} />
