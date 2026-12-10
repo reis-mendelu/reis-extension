@@ -32,29 +32,29 @@ const post = (id: string, createdAt: string): FeedSource => ({
 describe('recordHistory', () => {
   it('a row arrives when reIS first shows it, and keeps that arrival', () => {
     const seed = { key: 'n:old', firstSeenAt: NOW - DAY, source: post('old', '2026-12-09') };
-    const first = recordHistory([seed as never], [alert()], NOW)!;
+    const first = recordHistory([seed as never], [alert()], NOW, false)!;
     expect(first.find((e) => e.key === 'a:zaznamnik-1')?.firstSeenAt).toBe(NOW);
-    const later = recordHistory(first, [alert()], NOW + 3_600_000);
+    const later = recordHistory(first, [alert()], NOW + 3_600_000, false);
     expect(later).toBeNull();
   });
 
   it('the very first recording dates society posts by publication, not by now', () => {
-    const h = recordHistory([], [post('p1', '2026-12-08T10:00:00Z'), alert()], NOW)!;
+    const h = recordHistory([], [post('p1', '2026-12-08T10:00:00Z'), alert()], NOW, true)!;
     expect(h.find((e) => e.key === 'n:p1')?.firstSeenAt).toBe(Date.parse('2026-12-08T10:00:00Z'));
     expect(h.find((e) => e.key === 'a:zaznamnik-1')?.firstSeenAt).toBe(NOW);
   });
 
   it('forgets what arrived more than 30 days ago', () => {
-    const old = recordHistory([], [alert({ id: 'x' })], NOW - 31 * DAY)!;
-    const h = recordHistory(old, [alert()], NOW)!;
+    const old = recordHistory([], [alert({ id: 'x' })], NOW - 31 * DAY, false)!;
+    const h = recordHistory(old, [alert()], NOW, false)!;
     expect(h.map((e) => e.key)).toEqual(['a:zaznamnik-1']);
   });
 
   it('a "Nový termín" row under a new id continues the one it was, keeping its arrival', () => {
     const terms = (id: string, parts: string[]) =>
       alert({ id, type: 'exam-new-term', parts, title: 'Mikroekonomie' });
-    const h1 = recordHistory([], [terms('exam-new-a|b', ['a', 'b'])], NOW - DAY)!;
-    const h2 = recordHistory(h1, [terms('exam-new-b', ['b'])], NOW)!;
+    const h1 = recordHistory([], [terms('exam-new-a|b', ['a', 'b'])], NOW - DAY, false)!;
+    const h2 = recordHistory(h1, [terms('exam-new-b', ['b'])], NOW, false)!;
     expect(h2).toHaveLength(1);
     expect(h2[0]).toMatchObject({ key: 'a:exam-new-b', firstSeenAt: NOW - DAY });
   });
@@ -70,7 +70,8 @@ describe('recordHistory', () => {
         },
       ],
       [alert({ id: 'odev-1', type: 'assignment', deadline, hoursUntil: 5 })],
-      NOW
+      NOW,
+      false
     )!;
     const stored = h.find((e) => e.key === 'a:odev-1')!.source;
     expect(stored.kind === 'alert' && stored.alert.deadline).toBe(deadline.toISOString());
@@ -86,15 +87,23 @@ describe('recordHistory', () => {
     expect(MetaSchema.safeParse(stored).success).toBe(true);
   });
 
-  it('an IS row recorded first does not end the dating of posts by publication', () => {
-    const isOnly = recordHistory([], [alert()], NOW)!;
-    const next = recordHistory(isOnly, [alert(), post('p', '2026-12-01T10:00:00Z')], NOW + 60_000)!;
-    expect(next.find((e) => e.key === 'n:p')?.firstSeenAt).toBe(Date.parse('2026-12-01T10:00:00Z'));
+  // Whether posts are still being seeded is the caller's to say: read off the
+  // rows, an IS row recorded first, an empty first feed or expired posts would
+  // each answer it wrongly.
+  it('dates a post by publication only while seeding, whatever the history holds', () => {
+    const isOnly = recordHistory([], [alert()], NOW, true)!;
+    const p = post('p', '2026-12-01T10:00:00Z');
+    const seeding = recordHistory(isOnly, [alert(), p], NOW + 60_000, true)!;
+    expect(seeding.find((e) => e.key === 'n:p')?.firstSeenAt).toBe(
+      Date.parse('2026-12-01T10:00:00Z')
+    );
+    const after = recordHistory([], [p], NOW, false)!;
+    expect(after.find((e) => e.key === 'n:p')?.firstSeenAt).toBe(NOW);
   });
 
   it('a row still live keeps its arrival past 30 days', () => {
     const old = { key: 'a:zaznamnik-1', firstSeenAt: NOW - 40 * DAY, source: toStored(alert()) };
-    const next = recordHistory([old], [alert(), post('x', '2026-12-10')], NOW)!;
+    const next = recordHistory([old], [alert(), post('x', '2026-12-10')], NOW, false)!;
     expect(next.find((e) => e.key === 'a:zaznamnik-1')?.firstSeenAt).toBe(NOW - 40 * DAY);
   });
 });

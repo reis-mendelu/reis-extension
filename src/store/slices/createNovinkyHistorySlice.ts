@@ -7,11 +7,16 @@ export interface NovinkyHistorySlice {
   novinkyHistory: HistoryEntry[];
   novinkyHistoryReady: boolean;
   hydrateNovinkyHistory: () => Promise<void>;
-  /** Notes today's rows: new ones arrive now, known ones keep their arrival. */
-  recordNovinkyHistory: (live: FeedSource[]) => void;
+  /**
+   * Notes today's rows: new ones arrive now, known ones keep their arrival.
+   * `postsLoaded` says the society feed has answered; until it first has on
+   * this device, posts are dated by publication (utils/novinky/timeline).
+   */
+  recordNovinkyHistory: (live: FeedSource[], postsLoaded: boolean) => void;
 }
 
 const KEY = 'novinky_history';
+const SEEDED_KEY = 'novinky_posts_seeded';
 
 const isHistory = (v: unknown): v is HistoryEntry[] =>
   Array.isArray(v) &&
@@ -34,26 +39,46 @@ export const createNovinkyHistorySlice: AppSlice<NovinkyHistorySlice> = (set, ge
   // A write that failed is retried at the next recording, even one that
   // changes nothing: memory moved on, and without this the disk never would.
   let unsaved = false;
+  // Has the society feed answered once on this device? Kept apart from the
+  // rows (meta.novinky_posts_seeded), which cannot tell an empty first feed
+  // or expired posts from a feed that never loaded.
+  let seeded = false;
+  let seededUnsaved = false;
   return {
     novinkyHistory: [],
     novinkyHistoryReady: false,
 
     hydrateNovinkyHistory: async () => {
       let stored: unknown;
+      let flag: unknown;
       try {
-        stored = await IndexedDBService.get('meta', KEY);
+        [stored, flag] = await Promise.all([
+          IndexedDBService.get('meta', KEY),
+          IndexedDBService.get('meta', SEEDED_KEY),
+        ]);
       } catch {
         // Unread is not empty: recording now would write today's rows over
         // the saved history. Stay off; the next launch reads it again.
         return;
       }
+      seeded = flag === true;
       set({ novinkyHistory: isHistory(stored) ? stored : [], novinkyHistoryReady: true });
     },
 
-    recordNovinkyHistory: (live) => {
+    recordNovinkyHistory: (live, postsLoaded) => {
       if (!get().novinkyHistoryReady) return;
-      const next = recordHistory(get().novinkyHistory, live, get().now.getTime());
+      const next = recordHistory(get().novinkyHistory, live, get().now.getTime(), !seeded);
       if (next) set({ novinkyHistory: next });
+      if (postsLoaded && !seeded) {
+        seeded = true;
+        seededUnsaved = true;
+      }
+      if (seededUnsaved) {
+        seededUnsaved = false;
+        IndexedDBService.set('meta', SEEDED_KEY, true).catch(() => {
+          seededUnsaved = true;
+        });
+      }
       if (!next && !unsaved) return;
       unsaved = false;
       IndexedDBService.set('meta', KEY, next ?? get().novinkyHistory).catch(() => {

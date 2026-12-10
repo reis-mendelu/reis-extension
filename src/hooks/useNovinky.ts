@@ -33,6 +33,7 @@ export function useNovinky() {
   const saved = useAppStore((s) => s.novinkyHistory);
   const history = persona ? NONE : saved;
   const record = useAppStore((s) => s.recordNovinkyHistory);
+  const postsLoaded = useAppStore((s) => s.notifications.status === 'success');
   const ready = useAppStore((s) => s.novinkyHistoryReady);
   const now = useAppStore((s) => s.now).getTime();
   const markNotificationsRead = useAppStore((s) => s.markNotificationsRead);
@@ -50,8 +51,8 @@ export function useNovinky() {
   );
 
   useEffect(() => {
-    if (ready && !persona) record(live);
-  }, [ready, persona, live, record]);
+    if (ready && !persona) record(live, postsLoaded);
+  }, [ready, persona, live, postsLoaded, record]);
 
   const items = useMemo(
     () =>
