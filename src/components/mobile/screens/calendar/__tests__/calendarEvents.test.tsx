@@ -34,7 +34,6 @@ const ev = (over: Partial<MapEvent>): MapEvent =>
 
 const pdv = ev({ id: 'pdv', title: 'Pro Dobro Vánoc', time: '10:00', emoji: '1f381' });
 const ice = ev({ id: 'ice', title: 'Karneval na ledě', time: '18:00', emoji: '26f8' });
-const trip = ev({ id: 'trip', title: 'Výlet', date: '2026-12-07', endDate: '2026-12-09' });
 
 const setEvents = (mapEvents: MapEvent[]) =>
   useAppStore.setState({ mapEvents, mobileSheets: [], now: new Date('2026-12-07T09:00:00') });
