@@ -2,7 +2,7 @@ import type { RegistrationState } from '../../../store/slices/registration/regis
 import { isTime, nextOpening } from '../../../services/registration/opensAt';
 import type { RegWindow } from '../../../api/registration/types';
 import { homeFaculty } from '../../../services/registration/homeFaculty';
-import { LAST_MINUTES_MS } from './format';
+import { LAST_MINUTES_MS } from '../../../services/registration/registrationPhase';
 
 export type BannerState =
   | { kind: 'loading' }

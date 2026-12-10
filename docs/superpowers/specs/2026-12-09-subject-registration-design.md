@@ -1,7 +1,11 @@
 # Subject registration (Registrace předmětů) – design
 
-Date: 2026-12-09. Agreed with Dominik on 2026-12-08 and 2026-12-09.
-Mockup of every state: https://claude.ai/artifact/PXi7EUYXNahG6YvdHvAafY
+Date: 2026-12-09. Agreed with Dominik on 2026-12-08 and 2026-12-09; screens redesigned
+phase by phase and approved on 2026-12-10.
+Mockup of every state (v1): https://claude.ai/artifact/PXi7EUYXNahG6YvdHvAafY
+Mockup of the phase redesign (2026-12-10, supersedes v1's screens): https://claude.ai/artifact/61QPhFXGjTk7w7pPnKDVks
+(frames P1a–P4b, iPad, light twins; PNGs and the generator with every Czech string in
+`research/registrace-redesign-2026-12/`)
 IS research (fields, actions, live tests): shared Drive `Funkce/Registrace předmětů/`,
 "Registrace předmětů – výzkum IS (2026-12)". Raw HTML of every page state is Dominik's
 personal data and stays in his own Drive (`IS snímky/registrace/`).
@@ -43,7 +47,8 @@ second the faculty opens, while reIS is open.
   (`EBC-AOS`) has a **pre-checked** box. reIS builds its own minimal POST; it never
   submits the page's form.
 - Retrying a subject IS refused. Only "not open yet" and network failures retry.
-- A separate screen for each step. The student has two screens in total.
+- A separate top-level screen for each step. Registrace is one screen whose body follows
+  the phase (stepper, below); its sub-screens (a group, search, sport) return to it.
 - Anything sent anywhere but IS. No server takes part in sending.
 
 ## Decisions
@@ -51,14 +56,14 @@ second the faculty opens, while reIS is open.
 | # | Decision | Source |
 | --- | --- | --- |
 | 1 | A new standalone feature, reached from a row on Předměty that exists only while a registration window is open or announced. Not part of StudyPlanPage. | Dominik 2026-12-08 |
-| 2 | **One Registrace screen** in every state: a status banner on top, then **"Na N. semestr potřebuješ"** (one line per requirement group from IS, with "chybí N" counting the waiting picks; each line opens Přidat at that group), then "Čeká na odeslání", then "Zaregistrované" (IS's arch; students do not say "arch", and "zapsané" would collide with the January zápis), then one bottom bar with what is still missing and **Přidat**. Results are row states on this screen, not screens of their own. | Dominik 2026-12-09 ("make it dead simple"; "requirements are the input I care about the most") |
+| 2 | **One Registrace screen, phase by phase.** A stepper on top of every Registrace screen: **Výběr → Čekání → Odeslání → V pořadí → Rozvrh** (Rozvrh is the January zápis, greyed, a future phase). The phase comes from state that already exists (`src/services/registration/registrationPhase.ts`) and decides the body and the bottom bar: Výběr the path of requirement groups (P1a), Čekání the opening card (P2a) or the last-15-minutes ring (P2b), Odeslání the send and its to-do list (P3a–P3d), V pořadí the subjects in IS (P4a–P4b). The arch is still called "Zaregistrované"/"v IS", never "arch" or "zapsané". *Superseded on 2026-12-10:* the v1 single page of banner + "Na N. semestr potřebuješ" + "Čeká na odeslání" + "Zaregistrované". | Dominik 2026-12-09 ("make it dead simple"); stepper and phases Dominik 2026-12-10 (approved mockup) |
 | 3 | **One Přidat screen, ordered by requirement:** search on top, then the groups IS sets for the semester being registered (Povinné, Povinně volitelné, Pro celé studium), each with "chybí N". Later semesters are folded below. Done returns to Registrace. | Dominik 2026-12-09 |
 | 4 | **No Naplánovat button.** Anything in "Čeká na odeslání" is scheduled. | Dominik 2026-12-09 ("I love this") |
 | 5 | Sends only while reIS is open. If reIS was closed at the opening, it sends as soon as Registrace is opened, without asking. | Dominik 2026-12-08; simplification 2026-12-09 |
 | 6 | Retry: fire at the opening second on **IS's clock**, read from the `Date` header of the `registrace.pl` GET through the same transport as the send (call 8; `serverTime.ts` asks with a bare `HEAD`, which the Capacitor transport does not carry). If that probe fails the screen says the time is the phone's; a new try every 0.4 s, at most 3 in flight, stop after **5 s**. | Dominik 2026-12-08 ("max 5 seconds") |
 | 7 | Partial success is the normal case: each subject shows its own result. A refused subject shows IS's reason and a link to the IS page. | Dominik 2026-12-08 |
-| 8 | Removal is a visible text button "Odebrat" on every row that can be removed (waiting or in the arch). Removing from the arch asks first (the place in the queue is lost); removing a waiting pick does not. Mandatory rows show a lock. | Dominik 2026-12-08 |
-| 9 | **Zaměření:** Povinně volitelné shows only the subjects of the student's own zaměření for that semester, tagged with the zaměření. The choice is the one Studijní plán already stores (`useZameraniPicks`, IndexedDB `subjects_zamerani_picks`; IS does not record it), so a pick in one place holds in both. A student with fewer picks than the minimum chooses first, inside the group: each zaměření with IS's description, its subjects across semesters and their failure rates. Other programmes show IS's groups; a credit minimum is shown in credits. A whole-plan group notes a subject the student is enrolled in now ("když ho uděláš, je splněno"). | Dominik 2026-12-08, 2026-12-09 |
+| 8 | **Per-subject toggles** instead of an Odebrat button on every row: a waiting pick is a ticked box (untick removes it, no question). Removing a subject **already in IS** stays explicit and asks first, through the arch-removal confirm (the place in the queue is lost). Mandatory rows have no toggle. *Superseded on 2026-12-10:* "Odebrat" on every row. | Dominik 2026-12-08; toggles Dominik 2026-12-10 |
+| 9 | **Zaměření are cards, only a picker** (rule 3 below): one card per zaměření listing only its subjects offered this semester, later semesters on one grey line; tapping a card adds its missing subjects, each subject can be ticked on its own, and there is **no Změnit**. The choice is still the one Studijní plán stores (`useZameraniPicks`, IndexedDB `subjects_zamerani_picks`; IS does not record it), so a pick in one place holds in both. Other programmes show IS's groups; a credit minimum is shown in credits. A whole-plan group notes a subject the student is enrolled in now. *Superseded on 2026-12-10:* the chooser-then-list with Změnit. | Dominik 2026-12-08, 2026-12-09; cards Dominik 2026-12-10 |
 | 10 | No reassurance lines ("jsi přihlášený v IS"). A signed-out student gets the app's existing sign-in handling. | Dominik 2026-12-08 |
 | 11 | Both trees: phone/iPad first, then the extension. | Dominik 2026-12-09 |
 | 12 | Notifications a, b, c (below), phone and iPad only, each also a Novinky row. | Dominik 2026-12-09 |
@@ -66,13 +71,24 @@ second the faculty opens, while reIS is open.
 | 14 | All MENDELU faculties, since everything comes from the student's own page. Tested on PEF and CSA only. | Dominik 2026-12-09 |
 | 15 | Talk to IS in Czech only (`lang=cz`): `lang=en` changes both the messages and the arch headers. Known IS messages get reIS's own Czech and English text; an unknown refusal is shown word for word in Czech, marked "IS:". | Dominik 2026-12-09 |
 | 16 | One install-level feature counter when a send goes out, with its disclosure. | Dominik 2026-12-09 |
-| 17 | **Words on screen:** the arch is "Zaregistrované" ("Registered" in English); a rank shows as "22. v pořadí", plus "· limit 40" where IS sets one, never "22/40" or "z 52"; every "chybí" names its unit ("chybí 2 předměty", "chybí 3 kr."); the bottom bar shows the semester's credits so far. Hotovo is an outline button while a requirement is still missing. | Claude's call 2026-12-09, from three persona walks (all three misread "v archu" and "X. z Y") |
+| 17 | **Words on screen:** the arch is "Zaregistrované"/"v IS" ("Registered" in English); **no rank or queue position anywhere** (rule 8 below): a subject within its limit shows its name and "✓ v IS", one over its limit "Za limitem N"; compulsory subjects show no rank either. Every "chybí" names its unit ("chybí 2 předměty", "chybí 3 kr."); the bottom bar shows the semester's credits so far, never a target. Hotovo is an outline button while a requirement is still missing. *Superseded on 2026-12-10:* "22. v pořadí · limit 40". | Claude's call 2026-12-09, from three persona walks; no ranks Dominik 2026-12-10 |
 | 18 | **Pro celé studium** ("Skupiny předmětů pro celý plán") counts what the student has already passed and is enrolled in (`SubjectStatus.isFulfilled` / `isEnrolled` in the student's own plan) against the group's minimum. Normally it reads "do konce studia, ne nutně teď" in grey. **In the plan's last semester it is due now:** "To je tento semestr, takže teď", red when something is missing. A current subject that will fill it shows "nic nepřidávej". | Claude's call 2026-12-09, from the live catalogue (B-APS, B-RER, B-FLT, N-OI, N-DESG) |
 | 19 | Recognised exchange subjects (`EXA-UP*`, `Uznaný předmět …`) are shown as one row "po výjezdu", without IS's 999 kr. placeholder: Zahraniční mobilita is a real choice. | Dominik 2026-12-09 |
 | 20 | A **specializace** comes from IS (shown "podle IS", no Změnit) and its groups join the semester's; a **zaměření** is the reIS pick (decision 9). A rule IS states only in the plan's comment (N-DESG: "aspoň 1 předmět v AJ") is shown as IS's own text, marked "IS:"; reIS does not check it. | Claude's call 2026-12-09 |
 | 21 | **Sport** is one more card inside Přidat (decision 3 still holds: it opens a list within Přidat, not a second top-level screen): the 37 subjects IS lists under the faculty "Centrum sportovních aktivit" (catalogue, Předměty dle pracovišť, `fakulta=43980932`), grouped by **where they take place**. The place, what to bring and the description live only on csa.mendelu.cz, so reIS keeps a hand-made table code → place and CSA page, and links CSA's page for the rest. Rules shown: Bc. 3 sports free, NMgr. 2, **for the whole study**; each further one 540 Kč a semester; Posilovna always 1 200 Kč; an unpaid fee blocks the state exams; the hour is chosen at zápis, not now. | Dominik 2026-12-09 ("per the whole study"); rules from csa.mendelu.cz 26228, 26229, 26311, 26317 |
 | 22 | **The credit rides with the sport.** The first sport picked in a semester that can carry the credit (any but Posilovna) adds Sport – kredit (KRED) with it, or Sport – Kredit 2 (KRED2) once KRED is done; one row "1 kr. s kreditem" with one line naming the credit subject and a "Bez kreditu" link. A Posilovna picked first leaves the credit for the next eligible sport. Other sports that semester read "0 kr."; after both credits, every sport reads "0 kr.". Posilovna never carries the credit. At most 2 credits per study, one per semester. The sport is sent before its credit, in its own POST, and the credit only once the sport is in the arch (IS requires a sport registered at the same time); this is the one exception to call 3. | Dominik 2026-12-09 ("let's go with that", mockup row 8) |
 | 23 | A sport that can carry the credit (not Posilovna) registered **without** it while one is still available (for example straight in IS) shows a warning in Registrace with "Přidat kredit": without it the student gets 0 kr. for the sport. | Dominik 2026-12-09 (mockup 8d) |
+| 24 | **Never promise a reminder or a wake-up.** Notifications can come hours late (one reached a friend 3 h late). Čekání's biggest element is the opening time card: "V tu chvíli musíš mít reIS otevřený. Na upozornění nespoléhej, může přijít pozdě." A locked phone does not count as open: "Odemčený telefon, reIS na obrazovce." And: "Když to nestihneš, otevři reIS hned potom, odešle výběr sám (nebo přidej v IS)" (decision 5, call 11). No copy says that sending first puts you at the top ("Pořadí" below). | Dominik 2026-12-10 (rule 1) |
+| 25 | **There is always a way to search for and add any subject.** "Přidat jiný předmět" on every Výběr screen, "Přidat jiný předmět · odejde hned" on the result and V pořadí screens. When reIS cannot read the plan groups, P1e: the message, Zkusit znovu, Plán v IS, the picks so far and the search. The layout never blocks a pick. | Dominik 2026-12-10 (rule 2) |
+| 26 | **Zaměření are only a picker.** Students sign up for subjects, not for a zaměření. A card lists only the subjects offered this semester; later semesters go on one grey line ("Další v 5. a 6. semestru: …"). A subject already in IS or passed shows "✓ už v IS" / "✓ splněno" and counts toward the card. Tapping a card adds only its missing subjects; deselecting it removes its waiting subjects without asking. A subject already in IS stays unless removed explicitly (decision 8). Each subject can be ticked on its own. No Změnit. | Dominik 2026-12-10 (rule 3) |
+| 27 | **Unticking one subject of a zaměření:** that zaměření no longer counts; the card says "neúplné" and the count drops (2/2 → 1/2). A note only: sending still works. | Dominik 2026-12-10 (rule 4) |
+| 28 | **Hotovo while a requirement is missing warns but does not block.** | Dominik 2026-12-10 (rule 5) |
+| 29 | **Zahraniční mobilita** fills one zaměření slot: "počítá se jako 1 zaměření · po výjezdu" / "Teď nic neregistruješ. Předměty ti uznají po výjezdu." | Dominik 2026-12-10 (rule 6) |
+| 30 | **A refused žádost is about one subject only.** The row shows "zamítnuto" with Vybrat jiný / Odebrat; nothing happens at zaměření level. IS's own state is shown verbatim; reIS does not invent what IS does after a refusal. | Dominik 2026-12-10 (rule 7) |
+| 31 | **No queue positions anywhere.** No bars, no "22. v pořadí", no "limit 40" on a subject within its limit. Within: name + "✓ v IS". Over: "Za limitem N" with Požádat o výjimku, or the žádost's status. | Dominik 2026-12-10 (rule 8) |
+| 32 | **No credit target.** "zatím 28 kr. v semestru" is fine; "30/36" or "běžně 30 kr." are not. | Dominik 2026-12-10 (rule 9) |
+| 33 | **A prerequisite the student is taking now is normal:** one calm grey line ("Splníš, až uděláš X (máš ho teď)"), never a warning. | Dominik 2026-12-10 (rule 10) |
+| 34 | **Adding after the first wave stays first-class:** while a window is open a new pick is sent at once (`pickOpensAt` returns now), and the screens say "odejde hned". | Dominik 2026-12-10 (rule 11) |
 
 ## How it talks to IS
 
@@ -107,17 +123,27 @@ its own before the opening (FJP and ST were in the arch on 5 December).
 New parsers follow the Parser Rules in CLAUDE.md. Fixtures are built from the real
 HTML with every person replaced by a made-up one.
 
-## Screens
+## Screens (phase redesign, 2026-12-10)
 
-See the mockup, rows 1–5. In short:
+The 2026-12-10 mockup (frames named below) supersedes v1's rows 1–4. One Registrace screen
+with a stepper on top; its body follows the phase.
 
-- **Registrace** (`1b`–`1d`, `3a`–`3d`): banner (opening time / countdown / sending /
-  result), "Čeká na odeslání" (or "Nepřidáno" after a refusal), "Zaregistrované" with rank and
-  limit, with the requirements card above them and a bottom bar (what is missing + Přidat).
-- **Přidat** (`2a`–`2c`, `5b`): search on top; then one card per requirement group
-  with "chybí N"; the zaměření chooser inside Povinně volitelné until enough are picked
-  (`2a`); later semesters folded. A picked row is tinted and its button reads "Odebrat".
-- **Remove from the arch** (`4a`): a confirm sheet.
+| Phase | When (`registrationPhase.ts`) | Frames |
+| --- | --- | --- |
+| **Výběr** | the default: nothing picked, a requirement still missing, or the student pressed Upravit výběr | P1a the path of groups (Povinné, Povinně volitelné, Pro celé studium, Sport, Navíc), P1b zaměření cards, P1c search, P1d sport, P1e the plan could not be read |
+| **Čekání** | picks wait for an opening still ahead, and nothing is missing or the student pressed Hotovo; **always** in the last 15 minutes unless the student is editing | P2a the opening card (more than 15 min), P2b the ring (last 15 min, screen held) |
+| **Odeslání** | the send is in flight, ran out of time, or IS refused a pick in this run; picks due now | P3a sending, P3b result with a numbered to-do list, P3c žádost sheet, P3d not sent |
+| **V pořadí** | nothing waits and the arch holds the student's own subjects (or, for a compulsory-only plan, the window is open), with nothing missing | P4a waiting on a garant, P4b a žádost refused |
+| Rozvrh | the January zápis: not covered, always grey, no date (registrace.pl gives none) | — |
+
+V pořadí is read from the arch, not from the send's result: the result (`added`, `refused`)
+lives in memory and is gone after a restart. The screen hold (decision 13) lives in the
+shell, so it survives every change of phase.
+
+- **Remove from the arch**: a confirm sheet (decision 8).
+- Shipped in three PRs: the phase shell with Čekání (P2a, P2b), then Výběr (P1a–P1e and the
+  iPad layout), then Odeslání and V pořadí (P3a–P4b). Until a phase is redesigned it shows
+  v1's banner and lists under the stepper.
 
 ### Requirement shapes (mockup rows 5–6)
 
@@ -270,6 +296,20 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
     The English plan borrows the Czech comment.
 20. **Not in this step:** the in-card search of a large group (5c), the continuing language
     (6a) and the "v AJ" row tags (7d): each needs data reIS does not have yet.
+21. **Výběr → Čekání** (2026-12-10): picks waiting for an opening ahead move to Čekání by
+    themselves once nothing is missing; with something missing only when the student presses
+    Hotovo (rule 5). Upravit výběr goes back to Výběr even with nothing missing. Both are
+    memory only (`registration.choice`): after a restart the phase is derived again.
+22. **The last 15 minutes always show Čekání** (P2b), whatever was picked or pressed, so a
+    student who opens reIS at T−10 is not left on Výběr; the one exception is Upravit výběr
+    pressed in that time.
+23. **After a send with a requirement still missing** the screen goes back to Výběr (the path
+    shows what is missing and anything added goes out at once), not to V pořadí.
+24. **Rozvrh has no date:** registrace.pl lists no zápis date, so the step is only "Rozvrh".
+25. **The locked-phone line** reads "Odemčený telefon, reIS na obrazovce. Zamčený telefon se
+    nepočítá." on the opening card, and "Odemčený telefon, reIS na obrazovce. Zavřený reIS nic
+    nepošle, dokud ho znovu neotevřeš." in the last 15 minutes. The green "Displej zůstane
+    zapnutý" chip shows only while the screen really is held; otherwise "Nech displej zapnutý".
 
 ## Left to the builder
 

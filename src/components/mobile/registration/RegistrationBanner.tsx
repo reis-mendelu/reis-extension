@@ -2,7 +2,8 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { registrationUrl } from '../../../api/registration/registration';
 import type { BannerState } from './chooseBanner';
-import { countdown, LAST_MINUTES_MS, pragueTime, splitIsTime } from './format';
+import { LAST_MINUTES_MS } from '../../../services/registration/registrationPhase';
+import { countdown, pragueTime, splitIsTime } from './format';
 import { recoverSession } from '../../../mobile/sessionRecovery';
 
 interface Props {

@@ -1,4 +1,4 @@
-import { LAST_MINUTES_MS } from './format';
+import { LAST_MINUTES_MS } from '../../../services/registration/registrationPhase';
 
 export interface HoldInput {
   sending: boolean;

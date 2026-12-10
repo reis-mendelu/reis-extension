@@ -16,9 +16,6 @@ export function countdown(ms: number): string {
   return `0:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
 }
 
-/** The last 15 minutes: the screen stays on (decision 13). */
-export const LAST_MINUTES_MS = 15 * 60_000;
-
 /** An IS-clock instant as Prague's "2:45", like splitIsTime's time. */
 export function pragueTime(ms: number): string {
   const parts = new Intl.DateTimeFormat('cs-CZ', {
@@ -29,4 +26,10 @@ export function pragueTime(ms: number): string {
   }).formatToParts(new Date(ms));
   const get = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
   return `${Number(get('hour'))}:${get('minute')}`;
+}
+
+/** "12 min 30 s" for the last 15 minutes (mockup P2b). */
+export function minSec(ms: number): string {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)} min ${s % 60} s`;
 }
