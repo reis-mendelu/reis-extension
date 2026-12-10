@@ -5,6 +5,7 @@ import { useAppStore } from '../../store/useAppStore';
 import { DayEventsBody } from '../CampusMap/DayEventsBody';
 import { DayEventsPill } from '../CampusMap/DayEventsPill';
 import { dayEventsTitle } from '../../utils/dayEvents';
+import { trackFeatureSignal } from '../../api/featureUsage';
 import type { MapEvent } from '../../types/events';
 
 /**
@@ -135,6 +136,8 @@ export function HeaderDayEvents({
               open={open}
               onOpen={setOpenId}
               onShowMap={() => {
+                // The extension's twin of the phone's DayEventsSheet (spec 2026-12-10).
+                void trackFeatureSignal('map_from_event');
                 close();
                 onShowMap?.();
               }}

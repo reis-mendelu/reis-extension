@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useAppStore } from '../../store/useAppStore';
 import { useMapEvents } from '../../hooks/useMapEvents';
 import { resolveSociety } from '../../utils/societies/resolveSociety';
-import { trackMapEventView } from '../../api/featureUsage';
+import { trackFeatureSignal, trackMapEventView } from '../../api/featureUsage';
 import { sortByDate } from './eventHelpers';
 import { eventDirectLink } from './eventLinks';
 import type { MapEvent, Society } from '../../types/events';
@@ -51,6 +51,7 @@ export function useEventSteps() {
     const to = neighbour(step);
     if (!to) return;
     void trackMapEventView(to.id);
+    void trackFeatureSignal('map_event_opened');
     focusEvent(to.id, { fly: true });
   };
   return { index, total: order.length, neighbour, go };

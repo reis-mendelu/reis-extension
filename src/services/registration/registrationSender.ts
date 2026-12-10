@@ -8,6 +8,7 @@ import type {
 import { logError } from '../../utils/reportError';
 import { duePicks } from './duePicks';
 import { sendOutcome } from './sendOutcome';
+import { isLateSend, sendOutcomeSignals, type SendOutcomeSignal } from './sendSignals';
 import { runSend, SEND, type SendRun } from './sendScheduler';
 
 /**
@@ -22,8 +23,13 @@ export interface SenderHost {
   /** A fresh GET of registrace.pl (predane_obdobi, the clock, the session). */
   reload: () => Promise<void>;
   persistPicks: (picks: RegPick[]) => void;
-  /** Once per send, not per subject: the `registration_send` counter (decision 16). */
-  onSend?: () => void;
+  /**
+   * Once per send, not per subject: the `registration_send` counter (decision
+   * 16), and whether it went late (`registration_send_late`).
+   */
+  onSend?: (o: { late: boolean }) => void;
+  /** Once per finished send: how it ended, as counter labels (spec 2026-12-10). */
+  onOutcome?: (signals: SendOutcomeSignal[]) => void;
 }
 
 /** A fresh read this long before an opening (Claude's call 21). */
@@ -109,7 +115,9 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
   host.patch({
     send: { ...start.send, phase: 'sending', attempt: 0, startedAt: null, codes, done: [] },
   });
-  host.onSend?.();
+  host.onSend?.({
+    late: isLateSend(batch, start.page?.windows ?? [], isClock(start.clockOffset)),
+  });
   running = runSend(
     batch.map((p) => ({
       code: p.code,
@@ -169,8 +177,10 @@ function fire(host: SenderHost, batch: RegPick[], at: number): void {
   );
   void running.done
     .then((result) => {
-      const update = sendOutcome(host.state(), result, lastPage);
+      const before = host.state();
+      const update = sendOutcome(before, result, lastPage);
       host.patch(update);
+      host.onOutcome?.(sendOutcomeSignals(before, result, update));
       host.persistPicks(update.picks);
       // Up to three answers can land out of order: read the arch once more
       // so Zaregistrované shows what IS really holds.

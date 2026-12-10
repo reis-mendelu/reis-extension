@@ -3,6 +3,9 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { useAppStore } from '../../../../store/useAppStore';
 import { makeLesson } from '../../../../test/fixtures/lesson';
 import { CourseMeta } from '../CourseMeta';
+import { trackFeatureSignal } from '../../../../api/featureUsage';
+
+vi.mock('../../../../api/featureUsage', () => ({ trackFeatureSignal: vi.fn() }));
 
 /**
  * The desktop subject drawer used to decide with `lesson.room.startsWith('Q')`
@@ -16,6 +19,7 @@ const focus = vi.fn();
 
 beforeEach(() => {
   focus.mockClear();
+  vi.mocked(trackFeatureSignal).mockClear();
   useAppStore.setState({ language: 'cz', focusRoomByCode: focus });
 });
 
@@ -33,7 +37,7 @@ describe('CourseMeta room control', () => {
     renderRoom(room);
     const btn = screen.getByRole('button', { name: room });
     fireEvent.click(btn);
-    expect(focus).toHaveBeenCalledWith(room);
+    expect(focus).toHaveBeenCalledWith(room, { from: 'lesson' });
   });
 
   // No floor plan, but the map can show the building (T) or campus (Lednice)
@@ -41,7 +45,7 @@ describe('CourseMeta room control', () => {
   it.each(['T18', 'ZFAC1 (Led)'])('offers %s, which has only a building, as a button', (room) => {
     renderRoom(room);
     fireEvent.click(screen.getByRole('button', { name: room }));
-    expect(focus).toHaveBeenCalledWith(room);
+    expect(focus).toHaveBeenCalledWith(room, { from: 'lesson' });
   });
 
   it('shows a room the map cannot place at all as plain text rather than a dead button', () => {
@@ -55,5 +59,14 @@ describe('CourseMeta room control', () => {
   it('shows a virtual room as plain text too', () => {
     renderRoom('B Virtuální 6');
     expect(screen.queryByRole('button', { name: 'B Virtuální 6' })).toBeNull();
+  });
+
+  // The extension's lesson-to-map entry (spec 2026-12-10): counted on the click.
+  it('counts map_from_lesson once per click, and nothing on render', () => {
+    renderRoom('Q01');
+    expect(trackFeatureSignal).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Q01' }));
+    expect(trackFeatureSignal).toHaveBeenCalledTimes(1);
+    expect(trackFeatureSignal).toHaveBeenCalledWith('map_from_lesson');
   });
 });

@@ -1,6 +1,7 @@
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../hooks/useTranslation';
 import { roomLabel } from './mapHelpers';
+import { trackFeatureSignal } from '../../api/featureUsage';
 
 export function RoomSearch() {
   const { t } = useTranslation();
@@ -40,6 +41,9 @@ export function RoomSearch() {
                 <button
                   className="w-full text-left px-3 py-1.5 hover:bg-base-200 text-sm"
                   onClick={() => {
+                    // The map's own search landed on a room (spec 2026-12-10).
+                    if (m.kind === 'roomRef' || m.kind === 'placedRoom')
+                      void trackFeatureSignal('map_room_searched');
                     if (m.kind === 'poi') focusPoiById(m.poi.id);
                     else if (m.kind === 'roomRef') focusRoomByCode(m.entry.code);
                     else if (m.kind === 'landmark') focusLandmarkById(m.landmark.id);

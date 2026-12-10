@@ -703,7 +703,11 @@ export interface MapSlice {
   selectMapLibrary: (featureId?: number) => void;
   selectMapPoi: (poi: PoiProperties, coord: [number, number]) => void;
   setMapSearchQuery: (q: string) => void;
-  focusRoomByCode: (code: string) => void;
+  /**
+   * `from: 'lesson'` when a timetable lesson asked: only then does a room with
+   * no floor plan count as `map_room_not_on_plan`.
+   */
+  focusRoomByCode: (code: string, opts?: { from?: 'lesson' }) => void;
   focusPoiById: (id: number) => void;
   focusLandmarkById: (id: number) => void;
   /** Fly to an off-campus MENDELU site (arboretum, Lednice, Žabčice, Křtiny). */

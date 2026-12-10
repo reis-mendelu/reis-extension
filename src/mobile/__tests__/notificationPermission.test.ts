@@ -6,6 +6,8 @@ const downloads = vi.hoisted(() => ({ openNotificationSettings: vi.fn() }));
 const launch = vi.hoisted(() => vi.fn());
 const mac = vi.hoisted(() => ({ isMacApp: vi.fn(), openOnMac: vi.fn() }));
 const platform = vi.hoisted(() => ({ name: 'android' }));
+const track = vi.hoisted(() => vi.fn());
+vi.mock('../../api/featureUsage', () => ({ trackFeatureSignal: track }));
 
 vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: ln }));
 vi.mock('../openInBrowser', () => ({ launchInSystemBrowser: launch }));
@@ -193,5 +195,18 @@ describe('notification permission', () => {
       expect(ln.requestPermissions).toHaveBeenCalledTimes(1);
       stop();
     });
+  });
+
+  // notifications_granted is a state (spec 2026-12-10): counted when the system
+  // says on, never for off or not yet asked.
+  it.each([
+    ['granted', 1],
+    ['denied', 0],
+    ['prompt', 0],
+    ['prompt-with-rationale', 0],
+  ])('counts notifications_granted for %s: %i', async (display, times) => {
+    ln.checkPermissions.mockResolvedValue({ display });
+    await refreshNotificationStatus();
+    expect(track.mock.calls.filter(([s]) => s === 'notifications_granted')).toHaveLength(times);
   });
 });

@@ -12,6 +12,7 @@ import { resolveRoomCode } from '../../../utils/mobile/resolveRoomCode';
 import { personInitials } from '../../../utils/mobile/personInitials';
 import { isPersonProfileUrl } from '../../../utils/isPersonProfileUrl';
 import type { MobileSheet } from '../../../store/types';
+import { trackFeatureSignal } from '../../../api/featureUsage';
 
 type PersonSheetData = Extract<MobileSheet, { kind: 'person' }>;
 
@@ -94,6 +95,9 @@ export function PersonSheet({ sheet, onClose }: PersonSheetProps) {
 
   const onShowOnMap = () => {
     if (!room) return;
+    // A teacher's office on the map (spec 2026-12-10). Phone/iPad only: the
+    // extension has no person-to-map path.
+    void trackFeatureSignal('map_from_person');
     setMobileTab('map');
     focusRoomByCode(room.code);
   };

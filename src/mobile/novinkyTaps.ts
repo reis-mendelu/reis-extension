@@ -4,6 +4,7 @@ import { openExternal } from './openExternal';
 import { eventDirectLink } from '../components/CampusMap/eventLinks';
 import { resolveSociety } from '../utils/societies/resolveSociety';
 import { DEADLINE_REMINDER_KIND } from '../utils/deadlineReminders';
+import { trackFeatureSignal } from '../api/featureUsage';
 
 /** 5.7.x posted "Nové body" under this kind; one may still be in the tray. */
 const LEGACY_POINTS_KIND = 'zaznamnik-new-points';
@@ -42,6 +43,9 @@ async function openEvent(id: string): Promise<void> {
     void openExternal(direct.href);
     return;
   }
+  // An event opened on the map from its notification (spec 2026-12-10).
+  void trackFeatureSignal('map_from_event');
+  void trackFeatureSignal('map_event_opened');
   store.focusEventById(id, { fly: true });
   store.setMobileTab('map');
 }

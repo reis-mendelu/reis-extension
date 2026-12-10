@@ -13,7 +13,7 @@ import { EventPin } from './EventPin';
 import { DraftPin } from './DraftPin';
 import { useSociety } from '../../hooks/useSociety';
 import { isSoonEvent, localTodayIso } from './eventWindow';
-import { trackMapEventView } from '../../api/featureUsage';
+import { trackFeatureSignal, trackMapEventView } from '../../api/featureUsage';
 import { usePhoneViewport } from '../../hooks/ui/usePhoneViewport';
 import { getMapInstance } from './mapInstance';
 import { panPinClearOfSheet } from './sheetClearance';
@@ -92,7 +92,11 @@ export function EventLayer() {
   // event — both of which would arrive as map views.
   const isPhone = usePhoneViewport();
   const selectEvent = (id: string, x: number, y: number) => {
-    if (!authoring) void trackMapEventView(id);
+    if (!authoring) {
+      void trackMapEventView(id);
+      // THAT this install opened an event, never which (spec 2026-12-10).
+      void trackFeatureSignal('map_event_opened');
+    }
     // In a floor view the tap selects in place; the overview call is unchanged.
     if (activeBuildingId === null) focusEvent(id);
     else focusEvent(id, { keepBuilding: true });

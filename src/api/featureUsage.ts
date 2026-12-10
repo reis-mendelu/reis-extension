@@ -145,6 +145,47 @@ export const FEATURE_SIGNALS = [
    * or what the garant answers; the žádost itself goes only to IS.
    */
   'registration_exemption_send',
+  /*
+   * Three open decisions read from data (spec 2026-12-10, decision counters).
+   * Like every label: the install id, the school and the label, never which
+   * room, building, event, subject, notification or time.
+   *
+   * 1. What the map is for: how the student got there (both trees).
+   */
+  /** A lesson's room was shown on the map (phone: agenda pin, Trasa, week sheet; extension: the room button). */
+  'map_from_lesson',
+  /** The map opened from its own tab (phone tab bar, extension sidebar). */
+  'map_from_tab',
+  /** A teacher's office shown on the map (phone/iPad only: the extension has no person-to-map path). */
+  'map_from_person',
+  /** An event opened on the map from outside it: a Novinky row, a notification tap, the calendar's day events. */
+  'map_from_event',
+  /** The map's own search landed on a room. */
+  'map_room_searched',
+  /** An event opened on the map from anywhere, pins included. THAT one was, never WHICH (event_map_views keeps that, with no install id). */
+  'map_event_opened',
+  /** A lesson's room resolved to a building or campus only, or to nothing (online rooms excluded). */
+  'map_room_not_on_plan',
+  /* 2. Whether system notifications work (phone/iPad only: the extension is bell-only). */
+  /** The system says notifications are on: a state, read at launch and resume. */
+  'notifications_granted',
+  /** An exam reminder tapped (exam-opening). */
+  'notification_tapped_exam',
+  /** A Novinky notification tapped (new terms, points, boxes, society events). */
+  'notification_tapped_novinky',
+  /** A deadline reminder tapped (your exam tomorrow, a closing registration, a box). */
+  'notification_tapped_deadline',
+  /* 3. How registration goes (phone/iPad only, like registration itself). */
+  /** Registrace was shown. */
+  'screen_registration',
+  /** A send ended with at least one subject in IS. Never which or how many. */
+  'registration_added',
+  /** A send ended with at least one subject refused. Never which, how many, or IS's reason. */
+  'registration_refused',
+  /** A send ended with subjects IS did not answer for (Zkusit znovu). */
+  'registration_unsent',
+  /** A send went out more than 2 minutes after the window of a subject waiting for it opened: reIS was closed or asleep. */
+  'registration_send_late',
 ] as const;
 
 /** Each label must also be in the database whitelist (featureSignalWhitelist.test.ts). */

@@ -38,7 +38,8 @@ export function sendOutcome(
       // IS named a later opening than we fired at: wait for it instead.
       if (later !== null && later > now + SEND.budgetMs) picks.push({ ...p, openAt: r.notYetAt });
       else {
-        picks.push(p);
+        // Its wait starts again: a retry later is not a late send (sendSignals.ts).
+        picks.push({ ...p, waitingSince: now });
         if (!unsent.includes(p.code)) unsent.push(p.code);
       }
     }
