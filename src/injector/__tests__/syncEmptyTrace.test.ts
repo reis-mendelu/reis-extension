@@ -50,6 +50,8 @@ vi.mock('../../api/studyComparison', () => ({
 vi.mock('../../services/sync/syncCvicneTests', () => ({
   syncCvicneTests: (...a: unknown[]) => api.cvicneTests(...a),
 }));
+// IS's Neukončené předměty: no IS here (syncUnfinished.test.ts covers it).
+vi.mock('../../api/registration/fetchUnfinished', () => ({ fetchUnfinished: async () => [] }));
 vi.mock('../../services/sync/syncOdevzdavarny', () => ({
   syncOdevzdavarny: (...a: unknown[]) => api.odevzdavarny(...a),
 }));

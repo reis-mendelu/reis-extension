@@ -112,6 +112,7 @@ export function SubjectsPanel({
             onOpenSubject={onOpenSubject}
             onSearchSubject={onSearchSubject}
           />
+          <UnfinishedSubjectsCard className="mt-3" />
           {/* The phone shows the link whatever the plan; so does this branch. */}
           <StudyAidsLink className="mt-3" />
           {boxesSummary('mt-3 max-w-xl mx-auto')}
