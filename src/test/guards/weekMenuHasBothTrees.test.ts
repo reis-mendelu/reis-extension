@@ -3,14 +3,15 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * The jídelníček is reachable from the WEEK view on both trees, by a chef hat —
- * placed differently on each, on purpose (2026-10-10).
+ * The jídelníček is reachable on both trees by a chef hat — placed
+ * differently on each, on purpose (2026-10-10).
  *
  * The extension's week has a hat on every day column that serves
  * (`WeeklyCalendarHeader`). The phone's week grid has no room for that: a row
  * of per-day icons under the date strip was mocked and cost the grid ~35px,
  * truncating lesson names that fit. So the phone has ONE hat in the header,
- * week view only — Den shows the menu card instead.
+ * in Den and in Týden alike; Den's old menu card under the day went with
+ * #879, since it showed the same menu twice.
  *
  * Both halves are pinned so neither quietly loses its way to the menu.
  *
