@@ -30,25 +30,35 @@ const isHistory = (v: unknown): v is HistoryEntry[] =>
  * is recorded until the saved history is read, or the first recording would
  * take today's rows for the first ever and date every post by publication.
  */
-export const createNovinkyHistorySlice: AppSlice<NovinkyHistorySlice> = (set, get) => ({
-  novinkyHistory: [],
-  novinkyHistoryReady: false,
+export const createNovinkyHistorySlice: AppSlice<NovinkyHistorySlice> = (set, get) => {
+  // A write that failed is retried at the next recording, even one that
+  // changes nothing: memory moved on, and without this the disk never would.
+  let unsaved = false;
+  return {
+    novinkyHistory: [],
+    novinkyHistoryReady: false,
 
-  hydrateNovinkyHistory: async () => {
-    let stored: unknown;
-    try {
-      stored = await IndexedDBService.get('meta', KEY);
-    } catch {
-      stored = undefined;
-    }
-    set({ novinkyHistory: isHistory(stored) ? stored : [], novinkyHistoryReady: true });
-  },
+    hydrateNovinkyHistory: async () => {
+      let stored: unknown;
+      try {
+        stored = await IndexedDBService.get('meta', KEY);
+      } catch {
+        // Unread is not empty: recording now would write today's rows over
+        // the saved history. Stay off; the next launch reads it again.
+        return;
+      }
+      set({ novinkyHistory: isHistory(stored) ? stored : [], novinkyHistoryReady: true });
+    },
 
-  recordNovinkyHistory: (live) => {
-    if (!get().novinkyHistoryReady) return;
-    const next = recordHistory(get().novinkyHistory, live, get().now.getTime());
-    if (!next) return;
-    set({ novinkyHistory: next });
-    void IndexedDBService.set('meta', KEY, next).catch(() => {});
-  },
-});
+    recordNovinkyHistory: (live) => {
+      if (!get().novinkyHistoryReady) return;
+      const next = recordHistory(get().novinkyHistory, live, get().now.getTime());
+      if (next) set({ novinkyHistory: next });
+      if (!next && !unsaved) return;
+      unsaved = false;
+      IndexedDBService.set('meta', KEY, next ?? get().novinkyHistory).catch(() => {
+        unsaved = true;
+      });
+    },
+  };
+};

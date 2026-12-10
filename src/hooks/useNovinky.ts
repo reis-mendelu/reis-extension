@@ -6,7 +6,12 @@ import { useViewer } from './useViewer';
 import { isAlertSeen } from '../utils/novinky/buildDeadlineAlerts';
 import { inStudentsNovinky } from '../utils/novinky/buildFeed';
 import { isIsNoticeRow } from '../utils/isNoticeRows';
-import { buildTimeline, type FeedSource, type TimelineItem } from '../utils/novinky/timeline';
+import {
+  buildTimeline,
+  type FeedSource,
+  type HistoryEntry,
+  type TimelineItem,
+} from '../utils/novinky/timeline';
 
 /**
  * Novinky as one chronological list, on both trees: today's IS rows and
@@ -15,12 +20,18 @@ import { buildTimeline, type FeedSource, type TimelineItem } from '../utils/novi
  * is written whenever reIS is open, not only when Novinky is, and the badge is
  * the number of bold rows.
  */
+const NONE: HistoryEntry[] = [];
+
 export function useNovinky() {
   const feed = useNotificationFeed();
   const { notifications, loading, readIds, markVisible } = feed;
   const { alerts } = useDeadlineAlerts();
   const seenIds = useAppStore((s) => s.notifications.seenDeadlineAlertIds);
-  const history = useAppStore((s) => s.novinkyHistory);
+  // A persona (the admin's "view as") shows the persona's rows only: the
+  // device's history is the admin's own, kept for when they return to "Já".
+  const persona = useAppStore((s) => !!s.impersonation);
+  const saved = useAppStore((s) => s.novinkyHistory);
+  const history = persona ? NONE : saved;
   const record = useAppStore((s) => s.recordNovinkyHistory);
   const ready = useAppStore((s) => s.novinkyHistoryReady);
   const now = useAppStore((s) => s.now).getTime();
@@ -39,8 +50,8 @@ export function useNovinky() {
   );
 
   useEffect(() => {
-    if (ready) record(live);
-  }, [ready, live, record]);
+    if (ready && !persona) record(live);
+  }, [ready, persona, live, record]);
 
   const items = useMemo(
     () =>
@@ -48,10 +59,12 @@ export function useNovinky() {
         history,
         live,
         now,
+        // An IS notice lives only while IS shows it and it is not muted
+        // (utils/isNoticeRows): the history never brings one back.
         (s) =>
           s.kind === 'alert' ||
-          isIsNoticeRow(s.notification) ||
-          inStudentsNovinky(s.notification, { societies, viewer, societyPrefs })
+          (!isIsNoticeRow(s.notification) &&
+            inStudentsNovinky(s.notification, { societies, viewer, societyPrefs }))
       ),
     [history, live, now, societies, viewer, societyPrefs]
   );

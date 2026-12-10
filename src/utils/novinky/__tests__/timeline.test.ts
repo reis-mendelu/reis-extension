@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { buildTimeline, recordHistory, type FeedSource } from '../timeline';
+import { buildTimeline, recordHistory, toStored, type FeedSource } from '../timeline';
+import { MetaSchema } from '../../../types/schemas/meta.schema';
 import type { DeadlineAlert } from '../../../hooks/useDeadlineAlerts';
 import type { SpolekNotification } from '../../../services/spolky/types';
 
@@ -74,6 +75,27 @@ describe('recordHistory', () => {
     const stored = h.find((e) => e.key === 'a:odev-1')!.source;
     expect(stored.kind === 'alert' && stored.alert.deadline).toBe(deadline.toISOString());
     expect(JSON.stringify(stored)).not.toContain('hoursUntil');
+  });
+  // The meta store rejects an `undefined` anywhere, and one linkless post
+  // (link: undefined) would drop the whole history unwritten.
+  it('stores plain JSON, with no undefined fields the meta store would reject', () => {
+    const linkless = post('p', '2026-12-09');
+    (linkless as { notification: { link?: string } }).notification.link = undefined;
+    const stored = [linkless, alert({ link: undefined })].map(toStored);
+    expect(JSON.stringify(stored)).not.toContain('undefined');
+    expect(MetaSchema.safeParse(stored).success).toBe(true);
+  });
+
+  it('an IS row recorded first does not end the dating of posts by publication', () => {
+    const isOnly = recordHistory([], [alert()], NOW)!;
+    const next = recordHistory(isOnly, [alert(), post('p', '2026-12-01T10:00:00Z')], NOW + 60_000)!;
+    expect(next.find((e) => e.key === 'n:p')?.firstSeenAt).toBe(Date.parse('2026-12-01T10:00:00Z'));
+  });
+
+  it('a row still live keeps its arrival past 30 days', () => {
+    const old = { key: 'a:zaznamnik-1', firstSeenAt: NOW - 40 * DAY, source: toStored(alert()) };
+    const next = recordHistory([old], [alert(), post('x', '2026-12-10')], NOW)!;
+    expect(next.find((e) => e.key === 'a:zaznamnik-1')?.firstSeenAt).toBe(NOW - 40 * DAY);
   });
 });
 

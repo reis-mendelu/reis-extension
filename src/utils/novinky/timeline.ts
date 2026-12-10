@@ -46,13 +46,20 @@ export interface TimelineItem {
 export const keyOf = (s: FeedSource | StoredSource): string =>
   s.kind === 'alert' ? `a:${s.alert.id}` : `n:${s.notification.id}`;
 
+/**
+ * Plain JSON, with no `undefined` fields: the meta store's schema rejects an
+ * `undefined` anywhere (a linkless post's `link: undefined`), and one such
+ * field would drop the whole history unwritten.
+ */
 export function toStored(s: FeedSource): StoredSource {
-  if (s.kind === 'notification') return s;
+  if (s.kind === 'notification') return JSON.parse(JSON.stringify(s)) as StoredSource;
   const { deadline, hoursUntil: _drop, ...rest } = s.alert;
-  return {
-    kind: 'alert',
-    alert: { ...rest, ...(deadline ? { deadline: deadline.toISOString() } : {}) },
-  };
+  return JSON.parse(
+    JSON.stringify({
+      kind: 'alert',
+      alert: { ...rest, ...(deadline ? { deadline: deadline.toISOString() } : {}) },
+    })
+  ) as StoredSource;
 }
 
 export function fromStored(s: StoredSource, now: number): FeedSource {
@@ -94,7 +101,10 @@ export function recordHistory(
   live: FeedSource[],
   now: number
 ): HistoryEntry[] | null {
-  const first = prev.length === 0;
+  // Until the first society post is recorded, posts are dated by publication:
+  // asked of the posts, not of the whole history, so an IS row recorded a
+  // moment before a slow society feed lands does not end the first recording.
+  const firstPosts = !prev.some((e) => e.source.kind === 'notification');
   const byKey = new Map(prev.map((e) => [e.key, e]));
   let changed = false;
   for (const s of live) {
@@ -113,12 +123,15 @@ export function recordHistory(
     const published = s.kind === 'notification' ? Date.parse(s.notification.createdAt) : NaN;
     const firstSeenAt =
       predecessor?.firstSeenAt ??
-      (first && Number.isFinite(published) ? Math.min(published, now) : now);
+      (firstPosts && Number.isFinite(published) ? Math.min(published, now) : now);
     byKey.set(key, { key, firstSeenAt, source: stored });
     changed = true;
   }
+  // 30 days for what only the history remembers; a row still on today's list
+  // (a new box nobody has opened for weeks) keeps its arrival however old.
+  const liveKeys = new Set(live.map(keyOf));
   const kept = [...byKey.values()]
-    .filter((e) => now - e.firstSeenAt <= HISTORY_MS)
+    .filter((e) => liveKeys.has(e.key) || now - e.firstSeenAt <= HISTORY_MS)
     .sort((a, b) => b.firstSeenAt - a.firstSeenAt)
     .slice(0, MAX_ENTRIES);
   if (kept.length !== byKey.size) changed = true;
