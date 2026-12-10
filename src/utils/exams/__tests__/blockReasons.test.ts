@@ -3,6 +3,7 @@ import {
   classifyBlockReason,
   isTermBlocked,
   isSectionBlocked,
+  blockReasonsOutdated,
   sharedSectionReasons,
   termBlockReasons,
 } from '../blockReasons';
@@ -91,19 +92,36 @@ describe('isTermBlocked', () => {
     ).toBe(true);
   });
 
-  it('only "not yet open" or only "full" read from IS do not block', () => {
-    expect(isTermBlocked(term({ blockReasons: [NOT_YET] }), NOW)).toBe(false);
+  it('only "not yet open" or only "full" read from IS do not block while still true', () => {
+    expect(
+      isTermBlocked(term({ registrationStart: '11.12.2026 09:00', blockReasons: [NOT_YET] }), NOW)
+    ).toBe(false);
     expect(isTermBlocked(term({ blockReasons: [FULL], full: true }), NOW)).toBe(false);
+  });
+
+  it('a remembered "not open yet" past its opening, still with no sign-up, is blocked, not blank', () => {
+    expect(isTermBlocked(term({ blockReasons: [NOT_YET] }), new Date(2026, 11, 12))).toBe(true);
+  });
+
+  it('a remembered "full" on a term with a free seat and no sign-up is blocked', () => {
+    expect(isTermBlocked(term({ blockReasons: [FULL] }), NOW)).toBe(true);
+  });
+
+  it('those two are outdated, so the sync asks IS again', () => {
+    expect(blockReasonsOutdated(term(), [NOT_YET], new Date(2026, 11, 12))).toBe(true);
+    expect(blockReasonsOutdated(term(), [NOT_YET], NOW)).toBe(false);
+    expect(blockReasonsOutdated(term(), [FULL], NOW)).toBe(true);
+    expect(blockReasonsOutdated(term({ full: true }), [FULL], NOW)).toBe(false);
+    expect(blockReasonsOutdated(term(), [NO_CREDIT], NOW)).toBe(false);
+  });
+
+  it('in a registered section, "another term" alone is not stamped on the row', () => {
+    const t = term({ blockReasons: [OTHER_TERM] });
+    expect(termBlockReasons(t, section([t], 'registered'))).toEqual([]);
   });
 
   it('"another term" with "full" blocks', () => {
     expect(isTermBlocked(term({ blockReasons: [OTHER_TERM, FULL] }), NOW)).toBe(true);
-  });
-
-  it('in the student\'s own registered section, "another term" says nothing new', () => {
-    const t = term({ blockReasons: [OTHER_TERM] });
-    expect(termBlockReasons(t, section([t], 'registered'))).toEqual([]);
-    expect(isTermBlocked(t, NOW, section([t], 'registered'))).toBe(false);
   });
 });
 
@@ -133,6 +151,15 @@ describe('sections — "Nelze se přihlásit" and the one shared sentence', () =
     const s = section([
       term({ id: 'a', blockReasons: [NO_CREDIT] }),
       term({ id: 'b', blockReasons: [NO_CREDIT, ATTEMPTS] }),
+    ]);
+    expect(sharedSectionReasons(s, NOW)).toBeNull();
+  });
+
+  it('"not open yet" on different dates → none shared', () => {
+    const later = NOT_YET.replace('11. 12. 2026 09:00', '18. 12. 2026 09:00');
+    const s = section([
+      term({ id: 'a', blockReasons: [NO_CREDIT, NOT_YET] }),
+      term({ id: 'b', blockReasons: [NO_CREDIT, later] }),
     ]);
     expect(sharedSectionReasons(s, NOW)).toBeNull();
   });

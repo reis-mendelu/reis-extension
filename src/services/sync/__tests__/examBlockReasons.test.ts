@@ -2,6 +2,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('../../../utils/reportError', () => ({ logError: vi.fn() }));
 vi.mock('../../../api/examBlockReason', () => ({ fetchBlockReasons: vi.fn() }));
+const stored = vi.hoisted(() => ({ map: {} as Record<string, unknown> }));
+vi.mock('../blockReasonStore', () => ({
+  loadStoredReasons: async () => stored.map,
+  saveStoredReasons: async (m: Record<string, unknown>) => {
+    stored.map = m;
+  },
+}));
 
 import { enrichExamsWithBlockReasons, BLOCK_REASON_TTL_MS } from '../examBlockReasons';
 import { fetchBlockReasons } from '../../../api/examBlockReason';
@@ -37,6 +44,7 @@ const termsOf = (data: ExamSubject[]) => data[0]!.sections[0]!.terms;
 describe('enrichExamsWithBlockReasons', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    stored.map = {};
     fetchMock.mockResolvedValue([NO_CREDIT]);
   });
 
@@ -65,6 +73,15 @@ describe('enrichExamsWithBlockReasons', () => {
     expect(termsOf(out)[0]!.blockReasonsAt).toBe(NOW - 3_600_000);
   });
 
+  it('remembers across a reload: an empty in-memory list still asks nothing within 24 h', async () => {
+    await enrichExamsWithBlockReasons(exams(blocked('1')), [], NOW);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    // A new content script / cold app start: no cached exams, only the device's store.
+    const out = await enrichExamsWithBlockReasons(exams(blocked('1')), [], NOW + 3_600_000);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(termsOf(out)[0]!.blockReasons).toEqual([NO_CREDIT]);
+  });
+
   it('asks again once the reason is older than 24 h', async () => {
     const cached = exams(
       blocked('1', { blockReasons: ['old'], blockReasonsAt: NOW - BLOCK_REASON_TTL_MS - 1 })
@@ -79,6 +96,17 @@ describe('enrichExamsWithBlockReasons', () => {
     const fresh = exams(blocked('1', { canRegisterNow: true, blockReasonUrl: undefined }));
     const out = await enrichExamsWithBlockReasons(fresh, cached, NOW);
     expect(termsOf(out)[0]!.blockReasons).toBeUndefined();
+  });
+
+  it('asks again within 24 h when the remembered reason is no longer true', async () => {
+    const NOT_YET =
+      'Na tento termín se ještě nelze přihlašovat. Přihlášení bude možné od 10. 12. 2026 09:00.';
+    const cached = exams(
+      blocked('1', { blockReasons: [NOT_YET], blockReasonsAt: NOW - 3_600_000 })
+    );
+    const out = await enrichExamsWithBlockReasons(exams(blocked('1')), cached, NOW);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(termsOf(out)[0]!.blockReasons).toEqual([NO_CREDIT]);
   });
 
   it('a failed read leaves the term without a reason and is asked again next sync', async () => {

@@ -67,22 +67,38 @@ const at = (s?: string) => (s ? parseRegistrationStart(s) : null);
 
 /**
  * The student cannot sign up for this term, for a reason other than "not open
- * yet" or "full". True for "Kam se přihlásit nemohu?" (table_3), for a reason
- * read from IS, and for a "Kam se mohu přihlásit" row that has IS's reason link
- * and no sign-up link while its reason is not read yet: that row used to show
- * nothing at all.
+ * yet" or "full". True for "Kam se přihlásit nemohu?" (table_3), for a stopping
+ * reason read from IS, and for a "Kam se mohu přihlásit" row that has IS's
+ * reason link and no sign-up link with nothing that explains it NOW: that row
+ * used to show nothing at all. A remembered "not open yet" or "full" explains
+ * the missing link only while it is still true, so a term that opened (or got
+ * a free seat) and still offers no sign-up is blocked, not blank.
  */
 export function isTermBlocked(term: ExamTerm, now: Date, section?: ExamSection): boolean {
   if (term.canRegisterNow) return false;
   if (term.cannotRegister) return true;
-  if (term.blockReasons?.length) return termBlockReasons(term, section).some(STOPS);
+  if (termBlockReasons(term, section).some(STOPS)) return true;
   if (!term.blockReasonUrl) return false;
-  // Unread: only the cases with a display of their own stay out.
   const start = at(term.registrationStart);
   const end = at(term.registrationEnd);
   const opensLater = !!start && (start.getTime() > now.getTime() || isJustOpened(term, now));
   const closed = !!end && end.getTime() < now.getTime();
   return !isFull(term) && !opensLater && !closed;
+}
+
+/**
+ * A remembered reason that is no longer true: "not open yet" past its opening,
+ * or "full" on a term with a free seat. The sync asks IS again rather than
+ * keep it for the rest of the 24 h.
+ */
+export function blockReasonsOutdated(term: ExamTerm, reasons: string[], now: Date): boolean {
+  return reasons
+    .map(classifyBlockReason)
+    .some(
+      (r) =>
+        (r.kind === 'notYetOpen' && !!r.opensAt && r.opensAt.getTime() <= now.getTime()) ||
+        (r.kind === 'full' && !isFull(term))
+    );
 }
 
 /** Every term of the section is blocked: it goes under "Nelze se přihlásit". */
@@ -98,7 +114,7 @@ export function sharedSectionReasons(section: ExamSection, now: Date): BlockReas
   if (!isSectionBlocked(section, now)) return null;
   const sets = section.terms.map((t) => termBlockReasons(t, section));
   const key = (rs: BlockReason[]) =>
-    rs.map((r) => (r.kind === 'unknown' ? r.text : r.kind)).join('|');
+    rs.map((r) => (r.kind === 'unknown' || r.kind === 'notYetOpen' ? r.text : r.kind)).join('|');
   const first = sets[0];
   if (!first?.length) return null;
   return sets.every((rs) => rs.length > 0 && key(rs) === key(first)) ? first : null;

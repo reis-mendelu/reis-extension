@@ -1,5 +1,7 @@
 import { fetchBlockReasons } from '../../api/examBlockReason';
 import { logError } from '../../utils/reportError';
+import { blockReasonsOutdated } from '../../utils/exams/blockReasons';
+import { loadStoredReasons, saveStoredReasons } from './blockReasonStore';
 import type { ExamSubject, ExamTerm } from '../../types/exams';
 
 /**
@@ -13,7 +15,7 @@ import type { ExamSubject, ExamTerm } from '../../types/exams';
  *
  * Load on IS: one GET per such term, three at a time, inside one budget; a
  * reason is kept for 24 h by term id, so a sync asks only terms without a
- * fresh one. A failed read is not kept: the term shows IS's link, as before,
+ * fresh one, kept on the device across reloads (blockReasonStore). A failed read is not kept: the term shows IS's link, as before,
  * and the next sync asks again.
  */
 
@@ -30,8 +32,17 @@ interface Reasons {
 /** A term IS shows a reason link for and offers no sign-up. */
 const wantsReason = (t: ExamTerm) => !!t.blockReasonUrl && !t.canRegisterNow;
 
-function cachedReasons(exams: ExamSubject[], nowMs: number): Map<string, Reasons> {
+const fresh = (r: Reasons | undefined, nowMs: number): r is Reasons =>
+  !!r?.reasons?.length && typeof r.at === 'number' && nowMs - r.at < BLOCK_REASON_TTL_MS;
+
+/** What the device remembers: its stored copy, then the last list the sync holds. */
+function cachedReasons(
+  exams: ExamSubject[],
+  stored: Record<string, Reasons>,
+  nowMs: number
+): Map<string, Reasons> {
   const map = new Map<string, Reasons>();
+  for (const [id, r] of Object.entries(stored)) if (fresh(r, nowMs)) map.set(id, r);
   for (const subject of exams)
     for (const section of subject.sections)
       for (const t of section.terms)
@@ -50,7 +61,7 @@ export async function resolveBlockReasons(
   cachedExams: ExamSubject[],
   nowMs: number = Date.now()
 ): Promise<Map<string, Reasons>> {
-  const known = cachedReasons(cachedExams, nowMs);
+  const known = cachedReasons(cachedExams, await loadStoredReasons(), nowMs);
   const resolved = new Map<string, Reasons>();
   const pending: ExamTerm[] = [];
   for (const subject of exams)
@@ -58,7 +69,7 @@ export async function resolveBlockReasons(
       for (const t of section.terms) {
         if (!wantsReason(t) || resolved.has(t.id) || pending.some((p) => p.id === t.id)) continue;
         const hit = known.get(t.id);
-        if (hit) resolved.set(t.id, hit);
+        if (hit && !blockReasonsOutdated(t, hit.reasons, new Date(nowMs))) resolved.set(t.id, hit);
         else pending.push(t);
       }
 
@@ -84,6 +95,8 @@ export async function resolveBlockReasons(
   ]);
   clearTimeout(timer);
   stopped = true;
+  // Only the terms still wanting one: a term that opened or went away drops out.
+  await saveStoredReasons(Object.fromEntries(resolved));
   return resolved;
 }
 
