@@ -39,8 +39,33 @@ describe('parsePlanGroups (_zobraz_plan)', () => {
       name: 'Formální jazyky a překladače',
       faculty: 'PEF',
       credits: 5,
+      language: 'cz',
+      place: 'Brno',
     });
     expect(plan.groups[3]?.subjects.map((s) => s.code)).toContain('EBC-WAF');
+  });
+
+  /*
+   * IS's Jaz. and Místo výuky columns, read by their header like every other
+   * column. The real page (9 Dec 2026) has only "cz" and "Brno" on rows that
+   * can be added, so the other values here are put into that page's own
+   * FJP row: the structure is IS's, the values are the test's.
+   */
+  it("reads the row's language and place as IS writes them", () => {
+    const html = fixture('plan.html');
+    const row = html.indexOf('value="167307:5"');
+    const lang = html.indexOf('>cz<', row);
+    const place = html.indexOf('>Brno<', row);
+    const edited =
+      html.slice(0, lang) +
+      '>eng<' +
+      html.slice(lang + 4, place) +
+      '>Lednice<' +
+      html.slice(place + 6);
+    const fjp = parsePlanGroups(edited).groups[0]?.subjects[0];
+    expect(fjp?.code).toBe('EBC-FJP');
+    expect(fjp?.language).toBe('eng');
+    expect(fjp?.place).toBe('Lednice');
   });
 });
 
@@ -55,6 +80,8 @@ describe('parseSearchResults', () => {
       name: 'Plavání',
       faculty: 'CSA',
       credits: 0,
+      // The search table has Jaz. but no Místo výuky column.
+      language: 'cz',
     });
   });
 

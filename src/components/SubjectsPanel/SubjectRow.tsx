@@ -7,11 +7,13 @@ import { useTimeline } from '@/hooks/useTimeline';
 import { useSpeculativeHover } from '@/hooks/data/useSpeculativeHover';
 import { useCourseGrade } from '@/hooks/data/useCourseGrade';
 import { badgeText, gradeBadge, isFailedBadge } from '@/utils/gradeLookup';
+import { repeatEnrolment, unresolvedFailAttempt } from '@/utils/subjectAttempt';
 import { useAppStore } from '@/store/useAppStore';
 import { isZameraniCode } from './utils';
 import { resolvePredmetId } from './resolvePredmetId';
 import { failRateTone } from './failRateTone';
 import { FailRatePill } from './FailRatePill';
+import { IsStatusLine } from './IsStatusLine';
 import { SubjectCredits } from './SubjectCredits';
 
 interface SubjectRowProps {
@@ -78,8 +80,8 @@ export function SubjectRow({
   // A failing grade on a still-enrolled subject is unresolved, not a dead end — surface
   // which attempt this was (fact from IS, not a computed "attempts remaining" guess).
   const failed = isFailedBadge(badge);
-  const isUnresolvedFail = failed && subject.isEnrolled && !subject.isFulfilled;
-  const attemptNumber = isUnresolvedFail ? (grade?.attempt ?? null) : null;
+  const attemptNumber = unresolvedFailAttempt(subject, grade);
+  const repeat = repeatEnrolment(subject);
   const badgeEl = badge ? (
     <span className="flex items-baseline gap-1 shrink-0">
       <span
@@ -133,6 +135,7 @@ export function SubjectRow({
           <span className="flex-1 min-w-0 flex flex-col">
             <span className="text-sm font-medium truncate">{displayName}</span>
             {!isZamerani && <SubjectCredits credits={subject.credits} />}
+            <IsStatusLine subject={subject} className="text-[var(--tone-error)]" />
           </span>
           {timeline && (
             <span className="text-[9px] font-bold text-[var(--tone-primary)] shrink-0">
@@ -242,6 +245,10 @@ export function SubjectRow({
         <div className="flex-1 min-w-0 flex flex-col">
           <span className="text-sm truncate font-medium">{displayName}</span>
           {!isZamerani && <SubjectCredits credits={subject.credits} />}
+          {/* The badge at the end of the row says it from md: up. */}
+          {!hideStatus && hasId && (
+            <IsStatusLine subject={subject} className="text-base-content/70 md:hidden" />
+          )}
           {timeline && (
             <div className="flex items-center gap-1 text-[10px] font-bold text-[var(--tone-primary)] mt-0.5">
               <Timer size={10} />
@@ -275,13 +282,13 @@ export function SubjectRow({
         ) : subject.isFulfilled ? (
           <CheckCircle2 className="w-4 h-4 text-success/50 shrink-0" />
         ) : null}
-        {subject.enrollmentCount >= 2 && !subject.isFulfilled && (
+        {repeat != null && (
           <span
             className="badge badge-sm badge-error gap-1 shrink-0"
-            title={t('subjects.repeatWarning')}
+            title={t('subjects.repeatWarning', { n: repeat })}
           >
             <AlertTriangle className="w-3 h-3" />
-            {subject.enrollmentCount}x
+            {repeat}x
           </span>
         )}
         {!hideStatus &&

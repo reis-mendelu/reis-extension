@@ -63,8 +63,9 @@ describe('SemesterCard fail rate', () => {
     render(<SemesterCard enrolled={[enrolledOf(subj())]} semester={3} onOpenSubject={() => {}} />);
     const chip = screen.getByTestId('subject-fail-rate');
     const name = screen.getByText('Počítačové sítě');
-    // Same row means the same flex parent, side by side.
-    expect(chip.parentElement).toBe(name.parentElement);
+    // Same row means the same flex parent, side by side. The name sits in a
+    // column of its own, which carries the repeat note under it (RepeatNote).
+    expect(chip.parentElement).toBe(name.parentElement?.parentElement);
   });
 
   beforeEach(() => {

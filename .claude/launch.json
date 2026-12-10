@@ -79,6 +79,13 @@
       "autoPort": true
     },
     {
+      "name": "reis-webapp-silent-states",
+      "runtimeExecutable": "/usr/bin/env",
+      "runtimeArgs": ["REIS_FIXTURE=silentStates", "npx", "vite", "--config", "vite.web.config.ts"],
+      "port": 3000,
+      "autoPort": true
+    },
+    {
       "name": "reis-webapp-block-reasons",
       "runtimeExecutable": "/usr/bin/env",
       "runtimeArgs": [

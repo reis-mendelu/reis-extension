@@ -27,6 +27,7 @@ export function parseSearchResults(html: string): RegSubject[] {
       name: cellText(at('Název')),
       faculty: /\s-\s(\S+)/.exec(period)?.[1] ?? null,
       credits: toInt(cellText(at('Kr.'))),
+      language: cellText(at('Jaz.')) || null,
     });
   }
   return results;

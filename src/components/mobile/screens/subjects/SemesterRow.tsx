@@ -8,6 +8,7 @@ import { useAppStore } from '../../../../store/useAppStore';
 import { useCourseName } from '../../../../hooks/ui/useCourseName';
 import { pluralSuffix } from '../../../../utils/plural';
 import type { SubjectStatus } from '../../../../types/studyPlan';
+import { RepeatNote } from './RepeatNote';
 
 function GradeChip({ subject }: { subject: SubjectStatus }) {
   const { t } = useTranslation();
@@ -112,7 +113,10 @@ export function SemesterRow({
           mid-word ("Databázové systémy a návrh d…"), losing the half that
           distinguishes one subject from another. */}
       <span className="flex min-w-0 flex-1 flex-row items-start justify-between gap-2.5">
-        <span className="min-w-0 break-words text-md font-medium text-base-content">{name}</span>
+        <span className="flex min-w-0 flex-col gap-1">
+          <span className="break-words text-md font-medium text-base-content">{name}</span>
+          <RepeatNote subject={subject} />
+        </span>
         <FailRate subject={subject} />
       </span>
       <GradeChip subject={subject} />

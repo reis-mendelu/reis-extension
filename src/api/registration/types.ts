@@ -60,6 +60,10 @@ export interface RegSubject {
   name: string;
   faculty: string | null;
   credits: number;
+  /** IS's Jaz. cell ("cz", "eng"), verbatim. In the plan and the search. */
+  language?: string | null;
+  /** IS's Místo výuky cell ("Brno"), verbatim. In the plan only: search has no such column. */
+  place?: string | null;
 }
 
 export interface PlanGroup {

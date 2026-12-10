@@ -4,6 +4,7 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import type { RegSubject } from '../../../api/registration/types';
 import { RemoveArchSheet } from './RemoveArchSheet';
+import { SubjectFacts } from './SubjectFacts';
 
 interface Props {
   subject: RegSubject;
@@ -62,6 +63,7 @@ export function RegistrationSubjectRow({ subject, first, note, passed }: Props) 
           {status ? ` · ${status}` : ''}
           {note ? ` · ${note}` : ''}
         </div>
+        <SubjectFacts subject={subject} />
       </div>
       {state === 'passed' ? (
         <span className="badge flex-shrink-0 gap-1 border-0 bg-success/15 font-semibold text-base-content">

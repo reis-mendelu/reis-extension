@@ -43,9 +43,12 @@ const credits: PlanGroups = {
       title: 'Skupina předmětů povinně volitelných (min. 10 kr.)',
       minCredits: 10,
       subjects: [
-        subj('EBC-FIA', 'Finanční analýza', 4),
+        // IS's Jaz. and Místo výuky, on made-up rows: an English-taught one and
+        // a Lednice one, so the row's chips can be seen (SubjectFacts).
+        { ...subj('EBC-FIA', 'Finanční analýza', 4), language: 'eng' },
         subj('EBC-PEN', 'Podnikové finance', 6),
         subj('EBC-DAN', 'Daňová soustava', 5),
+        { ...subj('ZAC-ZEL', 'Zelinářství', 5, 'ZF'), place: 'Lednice' },
         ...exchange,
       ],
     }),

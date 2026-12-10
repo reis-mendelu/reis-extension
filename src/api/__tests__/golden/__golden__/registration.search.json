@@ -6,7 +6,8 @@
       "code": "KOP",
       "name": "Kondiční plavání",
       "faculty": "CSA",
-      "credits": 0
+      "credits": 0,
+      "language": "cz"
     },
     {
       "subjectId": "169301",
@@ -14,7 +15,8 @@
       "code": "PLA",
       "name": "Plavání",
       "faculty": "CSA",
-      "credits": 0
+      "credits": 0,
+      "language": "cz"
     }
   ]
 }
