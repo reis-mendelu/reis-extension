@@ -26,13 +26,13 @@ export function RepeatNote({ subject }: { subject: SubjectStatus }) {
       {repeat != null && (
         <span
           data-testid="subject-repeat"
-          className="rounded bg-error/10 px-1.5 py-0.5 text-xs font-semibold text-error"
+          className="rounded bg-error/10 px-1.5 py-0.5 text-xs font-semibold text-[var(--tone-error)]"
         >
           {t('subjects.repeatWarning', { n: repeat })}
         </span>
       )}
       {attempt != null && (
-        <span data-testid="subject-attempt" className="text-xs font-medium text-error">
+        <span data-testid="subject-attempt" className="text-xs font-medium text-[var(--tone-error)]">
           {t('subjects.grade.attempt', { n: attempt })}
         </span>
       )}

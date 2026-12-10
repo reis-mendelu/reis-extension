@@ -138,7 +138,7 @@ export function SubjectRow({
           <span className="flex-1 min-w-0 flex flex-col">
             <span className="text-sm font-medium truncate">{displayName}</span>
             {!isZamerani && <SubjectCredits credits={subject.credits} />}
-            <IsStatusLine subject={subject} />
+            <IsStatusLine subject={subject} className="text-[var(--tone-error)]" />
           </span>
           {timeline && (
             <span className="text-[9px] font-bold text-[var(--tone-primary)] shrink-0">
