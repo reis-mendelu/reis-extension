@@ -30,7 +30,7 @@ export interface DayChipProps {
   /**
    * Týden only: the word under a holiday ("svátek"). Its column in the grid is
    * washed red and empty, and that alone did not say why — Dominik on the
-   * Pixel, 28 Oct 2026. Set on every Týden chip, so every slot is one height.
+   * Pixel, 28 Oct 2026. Set on every chip of a Týden week that has a holiday.
    */
   holidayWord?: string;
   /** Týden only: the CSS min-width of the column under this chip. */
@@ -151,16 +151,20 @@ export function DayChip({
           closure is the more surprising fact, and the banner above the
           agenda still names it either way.
           The week view has no dots: the grid below shows the lessons — "the
-          bullets below the days are useless in the weekly view" — and its
-          slot is a line tall on every chip for the holiday word, so the strip
-          is one height in every week, and a few px taller than in Den. */}
+          bullets below the days are useless in the weekly view" — and in a
+          week with a holiday its slot is a line tall on every chip for the
+          holiday word. A week without one has no slot: it was an empty gap
+          over the hours (Dominik, 10. 12.). */}
       {holidayWord !== undefined ? (
-        // Týden: the slot is a line of text tall on every chip, so a week
-        // with a holiday is not a different height from one without.
+        // Týden, in a week with a holiday: a line of text tall on every chip,
+        // so the days of that week stay level.
         // --tone-error, not error: raw red on the light page is under AA.
         // 9px and tight below 360pt, as in WeekDaySlot: "holiday" at
         // 10px is wider than a seventh of a 320pt phone.
-        <span className="mx-auto block h-3 text-[10px] font-medium leading-3 text-[var(--tone-error)] max-[359px]:text-[9px] max-[359px]:tracking-tight">
+        <span
+          data-testid="day-chip-holiday-slot"
+          className="mx-auto block h-3 text-[10px] font-medium leading-3 text-[var(--tone-error)] max-[359px]:text-[9px] max-[359px]:tracking-tight"
+        >
           {holiday ? holidayWord : null}
         </span>
       ) : showDot && holiday ? (

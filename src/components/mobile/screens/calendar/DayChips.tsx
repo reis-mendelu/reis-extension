@@ -8,6 +8,7 @@ import { useSwipeSteps } from '../../primitives/useSwipeSteps';
 import { DayChip } from './DayChip';
 import { useChipLabelForm } from './useChipLabelForm';
 import { WEEK_ROW_VARS } from './weekLayout';
+import { getCzechHoliday } from '../../../../utils/holidays';
 import { WeekDaySlot, WeekEventHint } from './WeekDayEvents';
 import { useWeekDayEvents, type WeekDayEvents } from './useWeekDayEvents';
 
@@ -88,6 +89,9 @@ export function DayChips({
   // its name, 2px down (WeekDaySlot). A week with none has no row of tags at
   // all (Dominik, 10. 12.: no room spent on nothing).
   const tight = !!shown?.any;
+  // Týden's line for "svátek" only in a week that has a holiday: in every
+  // other week it was an empty gap over the hours (Dominik, 10. 12.).
+  const weekHasHoliday = days.some((d) => !!getCzechHoliday(d, 'cz'));
 
   const elementRef = useRef<HTMLDivElement>(null);
   // English only: "Mon 21" is 37px on a 320pt phone and 45 on a 390, where a
@@ -143,7 +147,9 @@ export function DayChips({
   return (
     // Positioned: the one-time bubble hangs from it (WeekEventHint).
     <div
-      className={`relative flex flex-shrink-0 items-center gap-1 px-2 pt-4 ${tight ? 'pb-0.5' : 'pb-2.5'}`}
+      className={`relative flex flex-shrink-0 items-center gap-1 px-2 pt-4 ${
+        tight ? 'pb-0.5' : view === 'week' ? 'pb-1' : 'pb-2.5'
+      }`}
     >
       <button
         type="button"
@@ -191,7 +197,9 @@ export function DayChips({
               hasLessons={lessonDates.has(toCompact(iso))}
               showDot={view === 'day'}
               holidayWord={
-                view === 'week' && !tight ? t('mobile.calendar.holidayShort') : undefined
+                view === 'week' && !tight && weekHasHoliday
+                  ? t('mobile.calendar.holidayShort')
+                  : undefined
               }
               tight={tight}
               below={
