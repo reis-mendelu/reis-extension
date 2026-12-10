@@ -284,7 +284,7 @@ export const initializeStore = async () => {
     if (societyContent()) s2.loadMapEvents();
     // The jídelníček. It used to be fetched from a useEffect in each of the
     // three components that show it (the weekly header, its popover, the
-    // phone's MenuCard) — three triggers for one request, and an Iron Rule
+    // phone's old Den card) — three triggers for one request, and an Iron Rule
     // violation. App.tsx runs useAppLogic() above the phone/desktop branch, so
     // this one call covers both trees. The store owns the request guard, so a
     // menu already in hand is not re-fetched.

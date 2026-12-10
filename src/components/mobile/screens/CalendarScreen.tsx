@@ -17,7 +17,6 @@ import { NowNextCard } from './calendar/NowNextCard';
 import { DayChips } from './calendar/DayChips';
 import { denLandingDay, toIso } from '../../../utils/mobile/weekDays';
 import { DayBody } from './calendar/DayBody';
-import { DayEventStrip } from './calendar/DayEventStrip';
 import { WeekBody } from './calendar/WeekBody';
 import { usePinchView, dayIsoAt } from './calendar/usePinchView';
 import { CalendarViewSwitch } from './calendar/CalendarViewSwitch';
@@ -273,9 +272,6 @@ export function CalendarScreen() {
         onSelect={setMobileSelectedDay}
         lessonDates={lessonDates}
       />
-
-      {/* Society events on this day (RE-006, m5): one line above the hours. */}
-      <DayEventStrip dayIso={selectedIso} />
 
       <DayBody
         agenda={agenda}

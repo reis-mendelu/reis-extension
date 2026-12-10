@@ -31,7 +31,7 @@ export interface MenuSheetProps {
  * Content only — the fetch belongs to the store (`initializeStore` and the two
  * language handlers in store/useAppStore.ts). A sheet that fetched on mount
  * would have a loading state that can never be reached anyway, since it cannot
- * be opened unless `MenuCard` already had the data.
+ * be opened unless the chef hat already had the data.
  */
 export function MenuSheet({ dayIso, week, onClose }: MenuSheetProps) {
   useScreenSignal('screen_menu');

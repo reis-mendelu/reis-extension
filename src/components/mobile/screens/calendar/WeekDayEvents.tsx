@@ -32,8 +32,10 @@ export function WeekDaySlot({ iso, slot }: { iso: string; slot: WeekChipSlot }) 
   if (slot.kind === 'covered')
     return (
       // Under a run from an earlier day: the tag is that day's, the count for
-      // a screen reader this day's own (one event: the run's).
-      <span className="mt-0.5 block h-6 w-full">
+      // a screen reader this day's own (one event: the run's). Still this
+      // day's hint anchor: Den's bubble points at the selected day, which can
+      // be one under a run (CodeRabbit on #879).
+      <span data-event-hint-anchor={iso} className="mt-0.5 block h-6 w-full">
         <span className="sr-only">{t('mobile.calendar.eventsOnCount', { n: 1 })}</span>
       </span>
     );
