@@ -22,7 +22,9 @@ export function TermBuiltinActions({ term }: { term: ExamTerm }) {
 
   return (
     <>
-      {term.blockReasonUrl && (
+      {/* IS's link only while reIS has not read the reason itself
+          (TermBlockedLabel says it then). */}
+      {term.blockReasonUrl && !term.blockReasons?.length && (
         <a
           href={term.blockReasonUrl}
           target="_blank"

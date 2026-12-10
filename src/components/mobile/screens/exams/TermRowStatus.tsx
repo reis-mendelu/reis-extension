@@ -3,6 +3,8 @@ import { useTranslation } from '../../../../hooks/useTranslation';
 import { formatOpensAtBare } from '../../../../utils/mobile/examOpening';
 import { parseRegistrationStart } from '../../../../utils/termUtils';
 import { isJustOpened } from '../../../../utils/exams/registrationOpening';
+import { isTermBlocked } from '../../../../utils/exams/blockReasons';
+import { TermBlockedStatus } from './TermBlockedStatus';
 
 export interface TermRowStatusProps {
   term: ExamTerm;
@@ -12,11 +14,13 @@ export interface TermRowStatusProps {
   isRegHere: boolean;
   isProcessing: boolean;
   onRegister: (section: ExamSection, termId: string) => void;
+  /** The card states the reason once for all its terms: the row adds nothing. */
+  reasonInBox?: boolean;
 }
 
 /**
  * A term row's trailing slot: its one answer to "can I act on this?" — your
- * term, closed, cannot register (with IS's reason), full, register, or when it
+ * term, closed, IS's reason it cannot be taken, full, register, or when it
  * opens. Nothing at all only where none of those is true.
  */
 export function TermRowStatus({
@@ -26,6 +30,7 @@ export function TermRowStatus({
   isRegHere,
   isProcessing,
   onRegister,
+  reasonInBox = false,
 }: TermRowStatusProps) {
   const { t } = useTranslation();
   const isFull = term.full || !!(term.capacity && term.capacity.occupied >= term.capacity.total);
@@ -54,25 +59,12 @@ export function TermRowStatus({
     <span className="flex-shrink-0 text-sm font-semibold text-base-content/60">
       {t('mobile.exams.closed')}
     </span>
-  ) : term.cannotRegister ? (
-    // From "Kam se přihlásit nemohu?": its registration may open later on
-    // paper, but not for this student — so no "otevírá se", and IS's own
-    // reason one tap away.
-    <span className="flex flex-shrink-0 flex-col items-end leading-tight">
-      <span className="whitespace-nowrap text-2sm text-base-content/60">
-        {t('mobile.exams.cannotRegister')}
-      </span>
-      {term.blockReasonUrl && (
-        <a
-          href={term.blockReasonUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="whitespace-nowrap text-2sm font-semibold text-base-content underline"
-        >
-          {t('mobile.exams.whyNot')}
-        </a>
-      )}
-    </span>
+  ) : isTermBlocked(term, now, section) ? (
+    // IS will not take this student here: its reasons, or nothing when the
+    // card already says them once for every term (BlockReasonBox).
+    reasonInBox ? null : (
+      <TermBlockedStatus term={term} section={section} />
+    )
   ) : isFull ? (
     <span className="flex-shrink-0 text-sm font-semibold text-base-content/60">
       {t('mobile.exams.full')}

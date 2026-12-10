@@ -19,6 +19,7 @@ import {
 import { dropFinished } from '../../../utils/mobile/examWhen';
 import { splitByRegistrationOpen } from '../../../utils/mobile/examOpening';
 import { pluralSuffix } from '../../../utils/plural';
+import { isSectionBlocked } from '../../../utils/exams/blockReasons';
 import { ScreenHeader } from './calendar/ScreenHeader';
 import { ExamGroup } from './exams/ExamGroup';
 import { RegisteredStrip } from './exams/RegisteredStrip';
@@ -116,11 +117,12 @@ export function ExamsScreen() {
   // utils/mobile/examOpening.
   // Sections whose every term sits under "Kam se přihlásit nemohu?" are their
   // own group: nothing to book, and nothing that opens later either.
+  // A section whose every term IS will not take this student on (table_3, or
+  // a reason read from IS) is one of them too.
   const { blocked, joinable } = useMemo(() => {
-    const onlyBlocked = (r: OpenExam) =>
-      r.section.terms.length > 0 && r.section.terms.every((term) => term.cannotRegister);
+    const onlyBlocked = (r: OpenExam) => isSectionBlocked(r.section, now);
     return { blocked: open.filter(onlyBlocked), joinable: open.filter((r) => !onlyBlocked(r)) };
-  }, [open]);
+  }, [open, now]);
   const { notYetOpen, open: bookable } = useMemo(
     () => splitByRegistrationOpen(joinable, now),
     [joinable, now]

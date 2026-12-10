@@ -46,6 +46,8 @@ export const ExamTermSchema = z
     detailUrl: z.string().optional(),
     durationMinutes: z.number().nullable().optional(),
     cannotRegister: z.boolean().optional(),
+    blockReasons: z.array(z.string()).optional(),
+    blockReasonsAt: z.number().optional(),
   })
   // A reserve takes the seat: IS's "59/60(1)" (read 2026-11-25) offers no
   // "Přihlásit" and its reason page says "Tento termín je již obsazený". The

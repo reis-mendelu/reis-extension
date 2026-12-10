@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { parseExamData } from '../index';
+import { isTermBlocked } from '../../../exams/blockReasons';
 
 // Minimal table_2 fixture faithful to real IS Mendelu available-terms HTML.
 // Columns: Poř. | Kód | Předmět | Datum | Kde | Sekce | Vypsal | Obsazenost | Typ | Přihlašování | Info
@@ -275,5 +276,31 @@ describe('availableTermsParser — terms the student cannot sign up for (table_3
   it('does not mark the terms of table_2 as blocked', () => {
     const result = parseExamData(wrapInPage(modernRow(typeIcon('termin-radny', 'řádný'))), 'cz');
     expect(result[0]!.sections[0]!.terms[0]!.cannotRegister).toBeUndefined();
+  });
+});
+
+// Real table_2 row ("Kam se mohu přihlásit", IS Mendelu, captured 2026-10-26):
+// IS shows "Zobrazit důvod" and the watchdog, and no "Ihned se přihlásit" —
+// the student cannot take it. Teacher, ids and the room replaced, the seats
+// changed from 14/14 to 3/14 (a term blocked by its reason, not by being
+// full), the SVGs dropped; every cell and link otherwise as IS sent it.
+const TABLE2_REASON_ROW = `<tr class=" uis-hl-table lbn" ><td class="odsazena" align="right">1.</td><td class="odsazena" align="center"><span class="uf-icon xxs" role="img" data-sysid="termin-nevhodny" data-id="2545" aria-label="Nevhodný termín" alt="Nevhodný termín" title="Nevhodný termín" >  </span></td><td class="odsazena" align="left">EBC-PS</td><td class="odsazena" align="left"><a href="/auth/katalog/syllabus.pl?predmet=100002;zpet=/auth/student/terminy_seznam.pl?;lang=cz" target="_blank">Počítačové sítě</a><span class="uf-icon xs" role="img" data-sysid="hvezda-nesvitici" data-id="2500" style="cursor: pointer;vertical-align: middle;" aria-label="Oblíbený předmět" alt="Oblíbený předmět" title="Oblíbený předmět" >  </span></td><td class="odsazena" align="left" nowrap="1">ZS 2026/2027 - PEF</td><td class="odsazena" align="left" nowrap="1">07.01.2027 18:00 (čt)</td><td class="odsazena" align="left" nowrap="1"><a href="/auth/mistnosti/index.pl?zobrazit_mistnost=400;zpet=/auth/student/terminy_seznam.pl?;lang=cz">Q01 (ČP)</a></td><td class="odsazena" align="left" nowrap="1">zkouška<br />(písemná)</td><td class="odsazena" nowrap="nowrap" align="left"><a href="/auth/lide/clovek.pl?id=12345;lang=cz" target="_blank">J. Novák</a></td><td class="odsazena" align="center" nowrap="1">3/14</td><td class="odsazena" align="center" nowrap="1"><span class="uf-icon xs" role="img" data-sysid="termin-radny" data-id="2227" aria-label="řádný" alt="řádný" title="řádný" >  </span></td><td class="odsazena" align="center" nowrap="1">--<br />06.01.2027 17:00<br />06.01.2027 17:00</td><td class="odsazena" align="left" nowrap="1"><a href="terminy_info.pl?termin=900002;studium=100001;obdobi=800;lang=cz"><span class="uf-icon sm" role="img" data-sysid="prohlizeni-info" data-id="1146" aria-label="Podrobnosti" alt="Podrobnosti" title="Podrobnosti" >  </span></a><a href="/auth/student/terminy_seznam.pl?termin=900002;studium=100001;obdobi=800;zobraz_duvod=1;lang=cz"><span class="uf-icon sm" role="img" data-sysid="studevid-nesplnene-povinnosti" data-id="2139" aria-label="Zobrazit důvod" alt="Zobrazit důvod" title="Zobrazit důvod" >  </span></a><a href="/auth/student/terminy_seznam.pl?termin=900002;studium=100001;obdobi=800;aktivace=1;lang=cz"><span class="uf-icon sm" role="img" data-sysid="terminy-pes" data-id="2546" aria-label="Aktivovat" alt="Aktivovat" title="Aktivovat" >  </span></a></td><td class="odsazena" align="center"><a href="terminy_prihlaseni.pl?termin=900002;studium=100001;obdobi=800;lang=cz"><span class="uf-icon sm" role="img" data-sysid="cekarna" data-id="2543" aria-label="Čekárna" alt="Čekárna" title="Čekárna" >  </span></a></td></tr>`;
+
+describe('availableTermsParser — a table_2 term with a reason and no sign-up', () => {
+  it('keeps the reason link and no sign-up, without marking it table_3', () => {
+    const terms = parseExamData(wrapInPage(TABLE2_REASON_ROW), 'cz').flatMap((s) =>
+      s.sections.flatMap((sec) => sec.terms)
+    );
+    expect(terms).toHaveLength(1);
+    const term = terms[0]!; // safe: length asserted above
+    expect(term.id).toBe('900002');
+    expect(term.canRegisterNow).toBe(false);
+    expect(term.full).toBe(false);
+    expect(term.cannotRegister).toBeUndefined();
+    expect(term.blockReasonUrl).toBe(
+      'https://is.mendelu.cz/auth/student/terminy_seznam.pl?termin=900002;studium=100001;obdobi=800;zobraz_duvod=1;lang=cz'
+    );
+    // Blocked all the same: reIS used to show nothing for it.
+    expect(isTermBlocked(term, new Date(2026, 11, 10, 12, 0))).toBe(true);
   });
 });

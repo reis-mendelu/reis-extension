@@ -15,6 +15,8 @@ import { AttemptBadge } from './AttemptBadge';
 import { MoreChip } from './MoreChip';
 import { TermDetails } from './TermDetails';
 import { TermRowStatus } from './TermRowStatus';
+import { TermUnknownReasons } from './TermBlockedStatus';
+import { isTermBlocked } from '../../../../utils/exams/blockReasons';
 import { SummaryShell } from './SummaryShell';
 
 export interface TermRowProps {
@@ -27,6 +29,8 @@ export interface TermRowProps {
   onRegister: (section: ExamSection, termId: string) => void;
   /** False under a registered card, whose own "Více" already holds the details. */
   showDetails?: boolean;
+  /** The card states IS's reason once for all its terms (BlockReasonBox). */
+  reasonInBox?: boolean;
 }
 
 /**
@@ -46,6 +50,7 @@ export function TermRow({
   isProcessing,
   onRegister,
   showDetails = true,
+  reasonInBox = false,
 }: TermRowProps) {
   const { t, language } = useTranslation();
   const { armed, firing, feedback, errorMessage, toggle } = useWatchdog(term);
@@ -85,6 +90,9 @@ export function TermRow({
   // shows just the seat count here, and the teacher stays available on the
   // subject's own screen.
   const seats = freeSeats(term);
+  // A term IS will not take this student on is greyed: green seats on it
+  // would read as bookable.
+  const blocked = isTermBlocked(term, now, section);
   const subline = seats ? t('mobile.exams.freeOf', { free: seats.free, total: seats.total }) : '';
   // Under a registered card the row opens nothing, so the one detail it still
   // needs is on the row: until when the student can move onto this term.
@@ -126,9 +134,11 @@ export function TermRow({
             {subline && (
               <span
                 className={`flex-shrink-0 ${
-                  seats && seats.free > 0
-                    ? 'text-[var(--tone-success)]'
-                    : 'text-[var(--tone-error)]'
+                  blocked
+                    ? 'text-base-content/60'
+                    : seats && seats.free > 0
+                      ? 'text-[var(--tone-success)]'
+                      : 'text-[var(--tone-error)]'
                 }`}
               >
                 {subline}
@@ -165,6 +175,7 @@ export function TermRow({
           isRegHere={isRegHere}
           isProcessing={isProcessing}
           onRegister={onRegister}
+          reasonInBox={reasonInBox}
         />
 
         {term.watchdogUrl && (
@@ -190,6 +201,7 @@ export function TermRow({
           </button>
         )}
       </div>
+      {blocked && !reasonInBox && <TermUnknownReasons term={term} section={section} />}
       {showDetails && open && (
         <TermDetails term={term} section={section} isRegHere={isRegHere} now={now} />
       )}

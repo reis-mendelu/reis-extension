@@ -1,0 +1,18 @@
+{
+  "result": {
+    "ONE_REASON_PAGE": [
+      "Na tento termín se ještě nelze přihlašovat. Přihlášení bude možné od 11. 12. 2026 09:00."
+    ],
+    "TWO_REASONS_PAGE": [
+      "Existuje přihlášení na termín stejného druhu, ze kterého se lze odhlásit.",
+      "Tento termín je již obsazený."
+    ],
+    "NO_CREDIT_PAGE": [
+      "Nemáte udělen úspěšný zápočet, proto se na termín nemůžete přihlásit."
+    ],
+    "UNKNOWN_REASON_PAGE": [
+      "Termín je vyhrazen pro studenty jiného oboru."
+    ],
+    "LOGIN_PAGE": null
+  }
+}

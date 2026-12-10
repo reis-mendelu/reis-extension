@@ -25,7 +25,7 @@ import {
   traceStudyPlanAnswer,
   traceSubjectsAnswer,
 } from '../utils/diagnostics/syncTrace';
-import { enrichExamsWithDurations } from '../services/sync/examDurations';
+import { enrichExams } from '../services/sync/enrichExams';
 import type { ExamSubject } from '../types/exams';
 import { fetchFullSemesterSchedule } from './dataFetchers';
 import { createUnreadableRun } from './unreadableRun';
@@ -368,12 +368,7 @@ export async function syncAllData() {
     // write the old study's data into the cleared cache.
     const enrichedExams =
       exams.status === 'fulfilled' && exams.value.length > 0
-        ? await enrichExamsWithDurations(
-            exams.value,
-            cachedExams(),
-            studium ?? '',
-            userParams?.obdobi ?? ''
-          )
+        ? await enrichExams(exams.value, cachedExams(), studium ?? '', userParams?.obdobi ?? '')
         : null;
 
     if (live())
@@ -741,7 +736,7 @@ export async function refreshExams(): Promise<void> {
     return;
   }
   const params = await getUserParams();
-  const enriched = await enrichExamsWithDurations(
+  const enriched = await enrichExams(
     fresh,
     cachedExams(),
     params?.studium ?? '',

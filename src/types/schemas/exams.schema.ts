@@ -43,6 +43,8 @@ const ExamTermSchema = z
     detailUrl: z.string().optional(),
     durationMinutes: z.number().nullable().optional(),
     cannotRegister: z.boolean().optional(),
+    blockReasons: z.array(z.string()).optional(),
+    blockReasonsAt: z.number().optional(),
   })
   .passthrough();
 

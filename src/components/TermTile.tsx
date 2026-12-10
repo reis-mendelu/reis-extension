@@ -9,6 +9,8 @@ import { TermExtras } from './ExamPanel/TermExtras';
 import { AttemptPill } from './ExamPanel/AttemptPill';
 import { OpeningNow } from './ExamPanel/OpeningNow';
 import { isJustOpened } from '../utils/exams/registrationOpening';
+import { isTermBlocked } from '../utils/exams/blockReasons';
+import { TermBlockedLabel } from './ExamPanel/TermBlockedLabel';
 import { schoolOrigin } from '../utils/school';
 
 const attemptAccentClass: Record<string, string> = {
@@ -40,9 +42,10 @@ export function TermTile({
   const regStart = term.registrationStart ? parseRegistrationStart(term.registrationStart) : null;
   const regEnd = term.registrationEnd ? parseRegistrationStart(term.registrationEnd) : null;
   const msRemaining = regStart ? regStart.getTime() - now.getTime() : 0;
-  // From "Kam se přihlásit nemohu?": IS's dates stay on it, but they never open
-  // for this student — so no countdown, and never an auto-registration to arm.
-  const cannotRegister = !!term.cannotRegister;
+  // From "Kam se přihlásit nemohu?", or IS gave a reason (Nemáš zápočet…): IS's
+  // dates stay on it, but they never open for this student — so no countdown,
+  // and never an auto-registration to arm.
+  const cannotRegister = isTermBlocked(term, now, section);
   const isFuture = !cannotRegister && !!(regStart && regStart > now),
     isClosed = !!(regEnd && regEnd < now),
     isFull = term.full || (term.capacity && term.capacity.occupied >= term.capacity.total);
@@ -186,9 +189,7 @@ export function TermTile({
                 <OpeningNow />
               ) : isClosed || isBlocked ? (
                 <div className="flex items-center gap-2 flex-wrap justify-end">
-                  <span className="text-[10px] font-bold opacity-30 uppercase tracking-wider">
-                    {blockedLabel}
-                  </span>
+                  <TermBlockedLabel term={term} section={section} fallback={blockedLabel} />
                   <TermBuiltinActions term={term} />
                 </div>
               ) : term.capacity ? (
@@ -357,9 +358,12 @@ export function TermTile({
                   <OpeningNow compact />
                 ) : isClosed || isBlocked ? (
                   <div className="flex items-center gap-2">
-                    <span className="text-[9px] font-bold opacity-30 uppercase tracking-wider">
-                      {blockedLabel}
-                    </span>
+                    <TermBlockedLabel
+                      term={term}
+                      section={section}
+                      fallback={blockedLabel}
+                      compact
+                    />
                     <TermBuiltinActions term={term} />
                   </div>
                 ) : term.capacity ? (

@@ -77,8 +77,8 @@ vi.mock('../../utils/userParams', () => ({
 vi.mock('../iframeManager', () => ({ sendToIframe: vi.fn() }));
 // Passes the exams through; one test holds it open to switch study mid-await.
 const enrichExams = vi.fn(async (exams: unknown) => exams);
-vi.mock('../../services/sync/examDurations', () => ({
-  enrichExamsWithDurations: (exams: unknown) => enrichExams(exams),
+vi.mock('../../services/sync/enrichExams', () => ({
+  enrichExams: (exams: unknown) => enrichExams(exams),
 }));
 const mergePastSubjectsMock = vi.fn();
 vi.mock('../../services/sync/mergePastSubjects', () => ({
