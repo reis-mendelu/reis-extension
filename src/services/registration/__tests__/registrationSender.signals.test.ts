@@ -187,10 +187,21 @@ describe('registration send counters', () => {
     expect(h.onOutcome).toHaveBeenCalledWith(['registration_added']);
   });
 
-  it("measures late from the faculty window's own start, not IS's per-subject time", async () => {
+  it('is not late when it goes at the later time IS named for the pick', async () => {
+    // Window 02:45; IS said "od 02:54" for this pick; reIS sends at 02:55.
     vi.setSystemTime(PEF_AT + 10 * MIN);
-    // IS once said "od" a later time for this pick; the window opened at 02:45.
     const p = { ...pick('EBC-WGD', PEF_AT - 60 * MIN), openAt: '09.12.2026 02:54' };
+    const h = harness([p], allIn, true);
+    armRegistrationSender(h.host);
+    vi.setSystemTime(Date.now() + 3);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(h.onSend).toHaveBeenCalledWith({ late: false });
+  });
+
+  it('is late when it goes well after the later time IS named', async () => {
+    // IS said "od 02:50"; reIS was closed and sends at 02:55.
+    vi.setSystemTime(PEF_AT + 10 * MIN);
+    const p = { ...pick('EBC-WGD', PEF_AT - 60 * MIN), openAt: '09.12.2026 02:50' };
     const h = harness([p], allIn, true);
     armRegistrationSender(h.host);
     vi.setSystemTime(Date.now() + 3);

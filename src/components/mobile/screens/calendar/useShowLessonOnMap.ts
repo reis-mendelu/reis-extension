@@ -18,9 +18,6 @@ export function useShowLessonOnMap(): (lesson: BlockLesson) => void {
   const { language } = useTranslation();
 
   return (lesson) => {
-    // How the student got to the map (spec 2026-12-10): here, from a lesson.
-    // At the entry, not in focusRoomByCode, which the map's own search calls too.
-    void trackFeatureSignal('map_from_lesson');
     setMobileTab('map');
     // A library booking's room has no IS code to look up: its pin opens the
     // library card on that room instead.
@@ -29,6 +26,10 @@ export function useShowLessonOnMap(): (lesson: BlockLesson) => void {
       openLibrary(libraryRoom);
       return;
     }
+    // How the student got to the map (spec 2026-12-10): here, from a lesson
+    // (a library booking above is not one). At the entry, not in
+    // focusRoomByCode, which the map's own search calls too.
+    void trackFeatureSignal('map_from_lesson');
     // The room exactly as IS printed it, campus and all: "ZFAC1 (Led)" is how
     // a room with no floor plan finds its campus (lookupRoomPlace); the room
     // lookup strips the bracket itself.

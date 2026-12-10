@@ -14,14 +14,18 @@ export type SendOutcomeSignal =
 export const LATE_MS = 2 * 60_000;
 
 /**
- * When the pick's faculty window opened, on IS's clock: the window's own
- * `start`, open or not. Null when reIS cannot tell (no faculty, no window).
+ * When the pick could first be sent, on IS's clock: its faculty window's own
+ * `start`, open or not, or IS's own later "od …" for it when IS named one (a
+ * send at that time is on time, not late). Null when reIS cannot tell.
  * Not `pickOpensAt`, which answers "now" for an open window: the send is due
  * now, but the window opened when it opened (spec 2026-12-10).
  */
 function openedAt(p: RegPick, windows: RegWindow[]): number | null {
   const own = windows.find((w) => w.faculty !== null && w.faculty === p.faculty);
-  return own ? isTime(own.start) : null;
+  const start = own ? isTime(own.start) : null;
+  const isOwn = p.openAt ? isTime(p.openAt) : null;
+  if (start === null) return isOwn;
+  return isOwn === null ? start : Math.max(start, isOwn);
 }
 
 /**

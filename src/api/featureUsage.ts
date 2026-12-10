@@ -169,11 +169,11 @@ export const FEATURE_SIGNALS = [
   /* 2. Whether system notifications work (phone/iPad only: the extension is bell-only). */
   /** The system says notifications are on: a state, read at launch and resume. */
   'notifications_granted',
-  /** An exam reminder tapped (exam-opening). */
+  /** An exam reminder tapped (exam-opening, and the deadline reminder of your own exam). */
   'notification_tapped_exam',
   /** A Novinky notification tapped (new terms, points, boxes, society events). */
   'notification_tapped_novinky',
-  /** A deadline reminder tapped (your exam tomorrow, a closing registration, a box). */
+  /** A deadline reminder tapped (a closing registration, a box). Your-exam reminders count as `_exam`. */
   'notification_tapped_deadline',
   /* 3. How registration goes (phone/iPad only, like registration itself). */
   /** Registrace was shown. */
