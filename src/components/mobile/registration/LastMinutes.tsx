@@ -66,17 +66,20 @@ export function LastMinutes({ at, now, screenHeld, phoneClock, onEdit }: Props) 
         <p className="mt-4 text-2xl font-bold text-base-content">
           {t('registration.lastKeepOpen')}
         </p>
-        {screenHeld ? (
-          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-success/15 px-3 py-1 text-sm font-medium text-base-content">
-            <Sun size={14} className="text-success" aria-hidden />
-            {t('registration.screenHeldChip')}
-          </span>
-        ) : (
-          <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-warning/15 px-3 py-1 text-sm font-medium text-base-content">
-            <AlertTriangle size={14} className="text-warning" aria-hidden />
-            {t('registration.screenManualChip')}
-          </span>
-        )}
+        {/* A live region: the chip changes if the phone lets the screen go. */}
+        <div role="status" className="mt-3">
+          {screenHeld ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-success/15 px-3 py-1 text-sm font-medium text-base-content">
+              <Sun size={14} className="text-success" aria-hidden />
+              {t('registration.screenHeldChip')}
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-warning/15 px-3 py-1 text-sm font-medium text-base-content">
+              <AlertTriangle size={14} className="text-warning" aria-hidden />
+              {t('registration.screenManualChip')}
+            </span>
+          )}
+        </div>
         {phoneClock && (
           <p className="mt-2 text-xs text-base-content/70">{t('registration.phoneClock')}</p>
         )}

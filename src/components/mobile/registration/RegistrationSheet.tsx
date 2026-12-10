@@ -77,7 +77,7 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
                 now={now}
                 screenHeld={screenHeld}
                 phoneClock={r.clockFromPhone}
-                onEdit={() => patch({ choice: 'editing' })}
+                onEdit={() => patch({ choice: 'editing', choiceAt: now })}
               />
             )}
             {waiting && !phase.lastMinutes && <WaitPhase view={view} at={nextPickAt} />}

@@ -2250,7 +2250,8 @@
     "lastAt": "at {time}",
     "lastKeepOpen": "Just keep reIS open.",
     "screenHeldChip": "The screen stays on",
-    "screenManualChip": "Keep the screen on"
+    "screenManualChip": "Keep the screen on",
+    "pickAtDate": "{date} at {time}"
   },
   "societyPrefs": {
     "menuLabel": "Options for {society}",

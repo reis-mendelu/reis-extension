@@ -113,6 +113,8 @@ export interface RegistrationState {
   readSeq: number | null;
   /** Hotovo / Upravit výběr, for the stepper (`registrationPhase.ts`). Memory only. */
   choice: RegChoice;
+  /** When `choice` was set, on IS's clock (memory only). */
+  choiceAt: number | null;
 }
 
 export interface RegistrationSlice {
@@ -166,4 +168,5 @@ export const initialRegistrationState: RegistrationState = {
   exemptionSent: [],
   readSeq: null,
   choice: null,
+  choiceAt: null,
 };

@@ -304,7 +304,11 @@ One label in `FEATURE_SIGNALS` (`src/api/featureUsage.ts`) when a send goes out,
     student who opens reIS at T−10 is not left on Výběr; the one exception is Upravit výběr
     pressed in that time.
 23. **After a send with a requirement still missing** the screen goes back to Výběr (the path
-    shows what is missing and anything added goes out at once), not to V pořadí.
+    shows what is missing and anything added goes out at once), not to V pořadí. A finished
+    send clears the student's Hotovo, so the next opening is judged afresh. One exception:
+    when IS refused a pick, the screen stays on Odeslání, whose result (P3b) lists the
+    refusal together with what is still missing. A pick whose window closed unsent is not
+    "due": it waits on Výběr to be removed, never on Odeslání.
 24. **Rozvrh has no date:** registrace.pl lists no zápis date, so the step is only "Rozvrh".
 25. **The locked-phone line** reads "Odemčený telefon, reIS na obrazovce." on the opening card
     (P2a). The last 15 minutes (P2b) say it once: "Jen nech reIS otevřený." and the screen chip,

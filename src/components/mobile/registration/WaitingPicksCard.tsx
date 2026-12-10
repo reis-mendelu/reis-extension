@@ -3,7 +3,7 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { pluralSuffix } from '../../../utils/plural';
 import { pickOpensAt } from '../../../services/registration/opensAt';
-import { pragueTime } from './format';
+import { pragueDate, pragueTime } from './format';
 
 const NONE: never[] = [];
 
@@ -43,7 +43,9 @@ export function WaitingPicksCard({ at, now }: { at: number | null; now: number }
               <span className="min-w-0 flex-1 text-base-content">{p.name}</span>
               {other && (
                 <span className="flex-shrink-0 text-xs text-base-content/70">
-                  {t('registration.pickAt', { time: pragueTime(own) })}
+                  {at !== null && pragueDate(own) !== pragueDate(at)
+                    ? t('registration.pickAtDate', { date: pragueDate(own), time: pragueTime(own) })
+                    : t('registration.pickAt', { time: pragueTime(own) })}
                 </span>
               )}
             </li>

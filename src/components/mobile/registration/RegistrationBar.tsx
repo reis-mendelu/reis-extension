@@ -46,7 +46,7 @@ export function RegistrationBar({ view }: { view: View }) {
         <button
           type="button"
           data-testid="registration-edit"
-          onClick={() => patch({ choice: 'editing' })}
+          onClick={() => patch({ choice: 'editing', choiceAt: view.now })}
           className="btn btn-outline min-h-11 px-5"
         >
           {t('registration.editChoice')}
@@ -86,7 +86,7 @@ export function RegistrationBar({ view }: { view: View }) {
         <button
           type="button"
           data-testid="registration-finish"
-          onClick={() => patch({ choice: 'done' })}
+          onClick={() => patch({ choice: 'done', choiceAt: view.now })}
           className={`btn min-h-11 px-4 ${missing === 0 ? 'btn-primary' : 'btn-outline'}`}
         >
           {t('registration.done')}

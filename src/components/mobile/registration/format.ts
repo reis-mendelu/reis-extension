@@ -33,3 +33,14 @@ export function minSec(ms: number): string {
   const s = Math.max(0, Math.ceil(ms / 1000));
   return `${Math.floor(s / 60)} min ${s % 60} s`;
 }
+
+/** An IS-clock instant as Prague's "9. 12.", like splitIsTime's date. */
+export function pragueDate(ms: number): string {
+  const parts = new Intl.DateTimeFormat('cs-CZ', {
+    timeZone: 'Europe/Prague',
+    day: 'numeric',
+    month: 'numeric',
+  }).formatToParts(new Date(ms));
+  const get = (t: string) => parts.find((x) => x.type === t)?.value ?? '';
+  return `${Number(get('day'))}. ${Number(get('month'))}.`;
+}

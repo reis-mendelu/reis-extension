@@ -2250,7 +2250,8 @@
     "lastAt": "ve {time}",
     "lastKeepOpen": "Jen nech reIS otevřený.",
     "screenHeldChip": "Displej zůstane zapnutý",
-    "screenManualChip": "Nech displej zapnutý"
+    "screenManualChip": "Nech displej zapnutý",
+    "pickAtDate": "{date} ve {time}"
   },
   "societyPrefs": {
     "menuLabel": "Možnosti pro {society}",

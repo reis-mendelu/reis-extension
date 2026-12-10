@@ -51,11 +51,16 @@ export function useRegistrationView() {
     unsent: r.send.phase === 'unsent',
     refused: r.refused.length,
     added: r.added.length,
-    picks: r.picks.length,
+    due: r.picks.filter((p) => {
+      if (r.send.unsent.includes(p.code)) return false;
+      const at = pickOpensAt(p, windows, now);
+      return at !== null && at <= now;
+    }).length,
     nextPickAt,
     now,
     missing: needs ? missing.length : null,
     choice: r.choice,
+    editingSince: r.choice === 'editing' ? r.choiceAt : null,
     arch: arch.length,
     archChosen: arch.filter((a) => !a.required).length,
     opened,

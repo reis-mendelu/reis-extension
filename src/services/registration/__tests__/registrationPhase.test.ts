@@ -9,7 +9,7 @@ const base: PhaseInput = {
   unsent: false,
   refused: 0,
   added: 0,
-  picks: 0,
+  due: 0,
   nextPickAt: null,
   now: NOW,
   missing: 1,
@@ -26,49 +26,54 @@ describe('registrationPhase (stepper: Výběr → Čekání → Odeslání → V
   });
 
   it('stays in Výběr while picks wait and a requirement is still missing', () => {
-    expect(at({ picks: 2, nextPickAt: NOW + 2 * HOUR }).phase).toBe('choose');
+    expect(at({ due: 2, nextPickAt: NOW + 2 * HOUR }).phase).toBe('choose');
   });
 
   it('moves to Čekání once picks wait and nothing is missing', () => {
-    expect(at({ picks: 2, nextPickAt: NOW + 2 * HOUR, missing: 0 }).phase).toBe('wait');
+    expect(at({ due: 2, nextPickAt: NOW + 2 * HOUR, missing: 0 }).phase).toBe('wait');
   });
 
   it('Hotovo moves to Čekání even with a requirement missing (rule 5: warns, never blocks)', () => {
-    expect(at({ picks: 2, nextPickAt: NOW + 2 * HOUR, choice: 'done' }).phase).toBe('wait');
+    expect(at({ due: 2, nextPickAt: NOW + 2 * HOUR, choice: 'done' }).phase).toBe('wait');
   });
 
   it('Upravit výběr goes back to Výběr even when nothing is missing', () => {
-    const p = at({ picks: 2, nextPickAt: NOW + 2 * HOUR, missing: 0, choice: 'editing' });
+    const p = at({ due: 2, nextPickAt: NOW + 2 * HOUR, missing: 0, choice: 'editing' });
     expect(p.phase).toBe('choose');
   });
 
   it('lands on the last 15 minutes whatever was picked or pressed', () => {
-    const p = at({ picks: 2, nextPickAt: NOW + 10 * 60_000 });
+    const p = at({ due: 2, nextPickAt: NOW + 10 * 60_000 });
     expect(p).toEqual({ phase: 'wait', lastMinutes: true });
-    expect(at({ picks: 2, nextPickAt: NOW + LAST_MINUTES_MS }).lastMinutes).toBe(true);
+    expect(at({ due: 2, nextPickAt: NOW + LAST_MINUTES_MS }).lastMinutes).toBe(true);
   });
 
   it('keeps Výběr in the last 15 minutes only when the student asked to edit', () => {
-    const p = at({ picks: 2, nextPickAt: NOW + 10 * 60_000, choice: 'editing' });
+    const p = at({
+      due: 2,
+      nextPickAt: NOW + 10 * 60_000,
+      choice: 'editing',
+      editingSince: NOW - 60_000,
+    });
     expect(p).toEqual({ phase: 'choose', lastMinutes: true });
   });
 
   it('the next send counting down beats an earlier result on screen', () => {
-    const p = at({ picks: 1, nextPickAt: NOW + 5 * 60_000, refused: 1, unsent: true });
+    const p = at({ due: 1, nextPickAt: NOW + 5 * 60_000, refused: 1, unsent: true });
     expect(p.phase).toBe('wait');
   });
 
   it('Odeslání while the send is in flight', () => {
-    expect(at({ sending: true, picks: 2 }).phase).toBe('send');
+    expect(at({ sending: true, due: 2 }).phase).toBe('send');
   });
 
   it('Odeslání when the send ran out of time, or IS refused a pick', () => {
-    expect(at({ unsent: true, picks: 2 }).phase).toBe('send');
+    expect(at({ unsent: true, due: 2 }).phase).toBe('send');
     expect(at({ refused: 1, arch: 4, archChosen: 2, opened: true }).phase).toBe('send');
   });
 
   it('Odeslání when picks are due now and about to go out', () => {
-    expect(at({ picks: 1, nextPickAt: null, opened: true }).phase).toBe('send');
+    expect(at({ due: 1, nextPickAt: null, opened: true }).phase).toBe('send');
   });
 
   it('V pořadí after a send with nothing left to do', () => {
@@ -91,5 +96,19 @@ describe('registrationPhase (stepper: Výběr → Čekání → Odeslání → V
   it('unknown requirements: V pořadí only after the opening, with the student’s own subjects', () => {
     expect(at({ missing: null, arch: 3, archChosen: 1, opened: true }).phase).toBe('queue');
     expect(at({ missing: null, arch: 3, archChosen: 1, opened: false }).phase).toBe('choose');
+  });
+
+  it('an edit begun before the last 15 minutes gives way to the countdown (review #872)', () => {
+    const at10 = NOW + 10 * 60_000;
+    expect(at({ nextPickAt: at10, choice: 'editing', editingSince: NOW - HOUR }).phase).toBe(
+      'wait'
+    );
+    expect(at({ nextPickAt: at10, choice: 'editing', editingSince: NOW - 60_000 }).phase).toBe(
+      'choose'
+    );
+  });
+
+  it('a pick whose window has closed is not due: no Odeslání without a send (review #872)', () => {
+    expect(at({ due: 0, nextPickAt: null, missing: 1 }).phase).toBe('choose');
   });
 });

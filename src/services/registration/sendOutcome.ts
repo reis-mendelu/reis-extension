@@ -17,7 +17,9 @@ export function sendOutcome(
   s: RegistrationState,
   result: SendResult,
   lastPage: RegistrationPage | null
-): Pick<RegistrationState, 'picks' | 'added' | 'refused' | 'send'> & { page?: RegistrationPage } {
+): Pick<RegistrationState, 'picks' | 'added' | 'refused' | 'send' | 'choice' | 'choiceAt'> & {
+  page?: RegistrationPage;
+} {
   const now = Date.now() + s.clockOffset; // IS's clock
   const refused: RegRefused[] = [];
   const added: string[] = [];
@@ -42,6 +44,9 @@ export function sendOutcome(
   return {
     picks,
     added,
+    // A finished send ends the student's Hotovo: what is left is judged again (review #872).
+    choice: null,
+    choiceAt: null,
     refused: [...s.refused.filter((x) => !refused.some((r) => r.code === x.code)), ...refused],
     send: {
       phase: unsent.length > 0 ? 'unsent' : 'idle',

@@ -15,14 +15,16 @@ export interface PhaseInput {
   refused: number;
   /** Subjects IS added in this run's send (memory only). */
   added: number;
-  /** Picks waiting in "Čeká na odeslání". */
-  picks: number;
+  /** Waiting picks whose window is open now: the scheduler sends them at its next tick. */
+  due: number;
   /** The next waiting pick's opening still ahead, on IS's clock; null when none. */
   nextPickAt: number | null;
   now: number;
   /** Requirement groups due now still missing something; null while unknown. */
   missing: number | null;
   choice: RegChoice;
+  /** When the student pressed Upravit výběr, on IS's clock; null otherwise. */
+  editingSince?: number | null;
   /** Rows in IS's arch. */
   arch: number;
   /** Of those, the ones the student put there (not IS's compulsory ones). */
@@ -50,16 +52,21 @@ export function registrationPhase(s: PhaseInput): PhaseView {
 
   if (s.sending) return view('send');
   if (s.nextPickAt !== null) {
-    if (s.choice === 'editing') return view('choose');
+    // An edit counts in the last 15 minutes only if it began in them: one
+    // left open from earlier must not keep the countdown away (P2b).
+    const lateEdit = (s.editingSince ?? -Infinity) >= s.nextPickAt - LAST_MINUTES_MS;
+    if (s.choice === 'editing' && (!lastMinutes || lateEdit)) return view('choose');
     // The countdown wins over an earlier result: the next send is coming.
     if (lastMinutes) return view('wait');
   }
+  // A refusal stays on Odeslání: its result (P3b) lists it with what is still missing.
   if (s.unsent || s.refused > 0) return view('send');
   if (s.nextPickAt !== null) {
     return view(s.choice === 'done' || s.missing === 0 ? 'wait' : 'choose');
   }
-  // Due now, not yet in flight: the scheduler sends them at its next tick.
-  if (s.picks > 0) return view('send');
+  // Due now, not yet in flight: the scheduler sends them at its next tick. A
+  // pick whose window has closed is not due: it waits on Výběr to be removed.
+  if (s.due > 0) return view('send');
   if (s.missing !== null && s.missing > 0) return view('choose');
   if (s.missing === null) return view(s.opened && s.archChosen > 0 ? 'queue' : 'choose');
   if (s.arch > 0 && (s.archChosen > 0 || s.added > 0 || s.opened)) return view('queue');
