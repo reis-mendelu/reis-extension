@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { trackNotificationClick } from '../services/spolky';
+import { trackFeatureSignal } from '../api/featureUsage';
 import type { SpolekNotification } from '../services/spolky';
 import { openExternal } from '../mobile/openExternal';
 import { useAppStore } from '../store/useAppStore';
@@ -149,6 +150,10 @@ export function useOpenNotification({
         const direct = eventDirectLink(event, resolveSociety(societies, event.societyId));
         if (direct) return openLink(direct.href);
         track();
+        // An event opened on the map from a Novinky row, both trees (spec
+        // 2026-12-10): THAT one was, never which.
+        void trackFeatureSignal('map_from_event');
+        void trackFeatureSignal('map_event_opened');
         focusEventById(n.id, { fly: true });
         showMap();
         onClose();

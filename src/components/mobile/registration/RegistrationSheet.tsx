@@ -20,6 +20,7 @@ import { RegistrationStepper } from './RegistrationStepper';
 import { RegistrationBar } from './RegistrationBar';
 import { WaitPhase } from './WaitPhase';
 import { LastMinutes } from './LastMinutes';
+import { useScreenSignal } from '../../../hooks/useScreenSignal';
 
 /**
  * Registrace: one screen, phase by phase (Dominik 2026-12-10, mockup P1–P4).
@@ -34,6 +35,8 @@ export function RegistrationSheet({ onClose }: { onClose: () => void }) {
   const patch = useAppStore((s) => s.patchRegistration);
   const [removing, setRemoving] = useState<ArchRow | null>(null);
   const { r, banner, now, phase, nextPickAt } = view;
+  // The top of the registration funnel (spec 2026-12-10). Phone/iPad only.
+  useScreenSignal('screen_registration');
 
   // Decision 13: on from the last 15 minutes until every waiting pick is sent.
   // Decided from the picks, not the banner: an earlier refusal on screen must

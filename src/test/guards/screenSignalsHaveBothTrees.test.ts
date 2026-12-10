@@ -94,12 +94,18 @@ const SCREENS: Record<string, { phone: string[]; extension: string[] }> = {
     phone: ['components/mobile/sheets/SupportSheet.tsx'],
     extension: [],
   },
+  // Registrace: phone/iPad only, like registration itself (spec 2026-12-10).
+  screen_registration: {
+    phone: ['components/mobile/registration/RegistrationSheet.tsx'],
+    extension: [],
+  },
 };
 
 const PHONE_ONLY: Record<string, string> = {
   screen_isic: 'src/test/guards/desktopHasNoIskam.test.ts',
   screen_library: 'src/test/guards/desktopHasNoLibraryBooking.test.ts',
   screen_support: 'src/test/guards/supportIsPhoneOnly.test.ts',
+  screen_registration: 'src/test/guards/desktopHasNoRegistration.test.ts',
 };
 
 /**

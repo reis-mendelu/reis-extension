@@ -5,6 +5,7 @@ import { routeSuggestionFor } from '../../../../utils/mobile/lessonActions';
 import { CAMPUS_NAVIGATION_ENABLED } from '../../../../utils/routing/navigationEnabled';
 import { libraryRoomOfBlock } from '../../../../mobile/library/libraryBlock';
 import { openLibrary } from '../map/library/openLibrary';
+import { trackFeatureSignal } from '../../../../api/featureUsage';
 
 /**
  * What "show on map" does for a calendar row: the agenda's pin and the up-next
@@ -25,10 +26,14 @@ export function useShowLessonOnMap(): (lesson: BlockLesson) => void {
       openLibrary(libraryRoom);
       return;
     }
+    // How the student got to the map (spec 2026-12-10): here, from a lesson
+    // (a library booking above is not one). At the entry, not in
+    // focusRoomByCode, which the map's own search calls too.
+    void trackFeatureSignal('map_from_lesson');
     // The room exactly as IS printed it, campus and all: "ZFAC1 (Led)" is how
     // a room with no floor plan finds its campus (lookupRoomPlace); the room
     // lookup strips the bracket itself.
-    focusRoomByCode(lesson.room);
+    focusRoomByCode(lesson.room, { from: 'lesson' });
     // The camera move alone was the whole of this handler, and it left the
     // student looking at the right room with no way to be walked to it: the
     // map's own button asks the timetable what is next TODAY, which on a

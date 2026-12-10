@@ -13,6 +13,12 @@ export interface RegPick extends RegSubject {
   studium?: string;
   /** A companion (the sport's credit, decision 22): sent right after this code got in, never alone. */
   after?: string;
+  /**
+   * IS-clock ms since the pick waits: when it was picked, or when a send left
+   * it unanswered. Only tells a late send from one that went at once
+   * (`registration_send_late`, sendSignals.ts); never leaves the device.
+   */
+  waitingSince?: number;
 }
 
 /** A pick IS refused: shown as "Nepřidáno" with IS's reason until dismissed. */

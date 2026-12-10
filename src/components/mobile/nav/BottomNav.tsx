@@ -4,6 +4,7 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import type { MobileTab } from '../../../store/types';
 import { useCalendarToday } from '../screens/calendar/useCalendarToday';
 import { usePhoneEventsPage } from '../screens/map/usePhoneEventsPage';
+import { trackFeatureSignal } from '../../../api/featureUsage';
 
 // Order and membership are checked against MOBILE_TABS below, so this table
 // and the store's list cannot drift apart.
@@ -65,6 +66,9 @@ export function BottomNav() {
             // still runs first, so the re-tap closes sheets as it always did.
             // From another tab the calendar opens where the student left it.
             onClick={() => {
+              // The map opened from its own tab (spec 2026-12-10), unlike a
+              // lesson, a person or an event that brings it up.
+              if (id === 'map') void trackFeatureSignal('map_from_tab');
               setMobileTab(id);
               if (active && id === 'calendar') goToday();
             }}

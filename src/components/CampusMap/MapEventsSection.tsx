@@ -14,7 +14,7 @@ import {
 } from './eventWhen';
 import { eventDirectLink } from './eventLinks';
 import { resolveSociety } from '../../utils/societies/resolveSociety';
-import { trackMapEventView } from '../../api/featureUsage';
+import { trackFeatureSignal, trackMapEventView } from '../../api/featureUsage';
 import type { MapEvent } from '../../types/events';
 
 // The events tab body shared by the desktop MapSidePanel and the mobile map
@@ -62,6 +62,7 @@ export function MapEventsSection({ fill = false }: { fill?: boolean } = {}) {
     // MapSidePanel, mobile Akce tab), so a row opened here is a map view
     // exactly like a pin.
     void trackMapEventView(e.id);
+    void trackFeatureSignal('map_event_opened');
     focusEvent(e.id, { fly: true });
   };
   const nextHref = next ? directOf(next)?.href : undefined;

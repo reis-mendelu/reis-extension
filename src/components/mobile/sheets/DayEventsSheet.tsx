@@ -6,6 +6,7 @@ import { useTranslation } from '../../../hooks/useTranslation';
 import { useVisibleMapEvents } from '../../../hooks/useVisibleMapEvents';
 import { DayEventsBody } from '../../CampusMap/DayEventsBody';
 import { eventsOnDay, dayEventsTitle } from '../../../utils/dayEvents';
+import { trackFeatureSignal } from '../../../api/featureUsage';
 
 /**
  * One calendar day's society events (RE-006), opened from the Den strip or a
@@ -37,6 +38,10 @@ export function DayEventsSheet({
   // A campus venue on the card: leave the calendar for the map, as a lesson's
   // pin does (useShowLessonOnMap).
   const showMap = () => {
+    // An event brought up on the map from the calendar (spec 2026-12-10). The
+    // session latch keeps a tap that reaches two sites one count.
+    void trackFeatureSignal('map_from_event');
+    void trackFeatureSignal('map_event_opened');
     onClose();
     setMobileTab('map');
   };

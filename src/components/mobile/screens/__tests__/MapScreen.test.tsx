@@ -17,7 +17,15 @@ vi.mock('../../../CampusMap/EventLayer', () => ({
   EventLayer: () => <div data-testid="mock-event-layer" />,
 }));
 
+// Counters are asserted, never sent.
+vi.mock('../../../../api/featureUsage', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../../../api/featureUsage')>()),
+  trackFeatureSignal: vi.fn(),
+  trackMapEventView: vi.fn(),
+}));
+
 import { render, screen, fireEvent, act } from '@testing-library/react';
+import { trackFeatureSignal } from '../../../../api/featureUsage';
 import { MapScreen } from '../MapScreen';
 import { useAppStore } from '../../../../store/useAppStore';
 import { __resetSafeBottomCache } from '../../../../hooks/ui/useSafeBottom';
@@ -343,10 +351,15 @@ describe('MapScreen', () => {
         },
       ],
     } as never);
+    vi.mocked(trackFeatureSignal).mockClear();
     render(<MapScreen />);
     fireEvent.click(screen.getByText('Q01'));
+    // No lesson origin: a room search is never a lesson's miss.
     expect(focusRoomByCode).toHaveBeenCalledWith('Q01');
     expect(setMapSearchQuery).toHaveBeenCalledWith('');
+    // Counted as a search (spec 2026-12-10), and as nothing a lesson counts.
+    expect(trackFeatureSignal).toHaveBeenCalledWith('map_room_searched');
+    expect(trackFeatureSignal).not.toHaveBeenCalledWith('map_from_lesson');
   });
 
   /**

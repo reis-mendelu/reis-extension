@@ -21,6 +21,7 @@ import {
 } from '../../components/CampusMap/mapHelpers';
 import { fetchMapEvents, toMapEvent } from '../../api/mapEvents';
 import { logError } from '../../utils/reportError';
+import { trackFeatureSignal } from '../../api/featureUsage';
 import { createBuildingGeometryActions } from './buildingGeometryActions';
 import { lookupRoomEntry, isNonPhysicalRoom } from '../../utils/rooms/lookupRoom';
 import { lookupRoomPlace, type RoomPlaceEntry } from '../../utils/rooms/lookupRoomPlace';
@@ -138,9 +139,14 @@ export const createMapSlice: AppSlice<MapSlice> = (set, get, api) => ({
       mapSearchResults: searchPlaces(q, INDEX, POIS, LANDMARKS, PLACED, get().venuePins),
     }),
 
-  focusRoomByCode: (code) => {
+  focusRoomByCode: (code, opts) => {
     const entry = lookupRoomEntry(code, INDEX);
     if (!entry) {
+      // A lesson's room the map has no floor plan for: the miss rate students
+      // actually hit (spec 2026-12-10). Only from a lesson, since the map's own
+      // search lands here too, and never for an online room, which has no place.
+      if (opts?.from === 'lesson' && !isNonPhysicalRoom(code))
+        void trackFeatureSignal('map_room_not_on_plan');
       // No floor plan, but a building or campus the map can show (T18 → T).
       const place = lookupRoomPlace(code);
       if (place) {

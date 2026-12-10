@@ -2,6 +2,7 @@ import { User, Map as MapIcon, Clock, ChevronDown, ChevronUp } from 'lucide-reac
 import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
+import { trackFeatureSignal } from '../../../api/featureUsage';
 import type { BlockLesson } from '../../../types/calendarTypes';
 import type { CourseMetadata } from '../../../types/documents';
 import { PersonHoverCard } from '../../PersonHoverCard';
@@ -68,7 +69,11 @@ export function CourseMeta({
             // its building), but not the floor-plan hover card it has no plan for.
             <RoomButtonFrame room={lesson.room} withPlan={target.kind === 'room'}>
               <button
-                onClick={() => useAppStore.getState().focusRoomByCode(lesson.room)}
+                onClick={() => {
+                  // The extension's lesson-to-map path (spec 2026-12-10).
+                  void trackFeatureSignal('map_from_lesson');
+                  useAppStore.getState().focusRoomByCode(lesson.room, { from: 'lesson' });
+                }}
                 className="flex items-center gap-1 hover:text-success transition-colors"
               >
                 <MapIcon size={14} />

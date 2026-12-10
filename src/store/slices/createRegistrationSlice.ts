@@ -44,7 +44,11 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     patch,
     reload: () => get().loadRegistration({ force: true }),
     persistPicks,
-    onSend: () => void trackFeatureSignal('registration_send'),
+    onSend: ({ late }) => {
+      void trackFeatureSignal('registration_send');
+      if (late) void trackFeatureSignal('registration_send_late');
+    },
+    onOutcome: (signals) => signals.forEach((s) => void trackFeatureSignal(s)),
   };
   const arm = () => armRegistrationSender(host);
 
@@ -155,7 +159,11 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
 
     addRegistrationPick: (subject, opts) => {
       const r = get().registration;
-      const own = r.studium ? { studium: r.studium } : {};
+      // Its wait starts now, on IS's clock: a pick added after its window opened is not late.
+      const own = {
+        ...(r.studium ? { studium: r.studium } : {}),
+        waitingSince: Date.now() + r.clockOffset,
+      };
       const companion = opts?.companion;
       const withCompanion =
         companion && !r.picks.some((p) => p.code === companion.code)
