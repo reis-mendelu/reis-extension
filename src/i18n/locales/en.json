@@ -1580,6 +1580,8 @@
       "thisLesson": "This lesson",
       "eventsOn": "Events · {day}",
       "eventsOnCount": "Events this day: {n}",
+      "eventCountFew": "{n} events",
+      "eventCountMany": "{n} events",
       "moreEvents": "More events: {n}",
       "noEventsOnDay": "No events on this day",
       "eventTapHint": "Tap to see the event",

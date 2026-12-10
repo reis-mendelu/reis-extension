@@ -9,7 +9,7 @@ import { lessonPlace } from '../../../../utils/lessonPlace';
  * Týden's "Teď" strip on a phone: NowNextCard's answer in about half its
  * height, because the week grid never scrolls and needs the rest
  * (spec 2026-10-30, decision 8). The running lesson, its room and Trasa on one
- * line, the progress bar, then what follows.
+ * line, the progress bar, then what follows and how long this one has left.
  *
  * Same data and the same rules as the card: it shows only while a lesson
  * runs, and Trasa only when the room is somewhere the map can walk to. A
@@ -19,7 +19,7 @@ import { lessonPlace } from '../../../../utils/lessonPlace';
 export function WeekNowStrip({ data, onRoute }: { data: NowNext; onRoute: () => void }) {
   const { t, language } = useTranslation();
   const nicknames = useAppStore((s) => s.courseNicknames);
-  const { current, next, elapsedPct } = data;
+  const { current, next, elapsedPct, minutesLeft } = data;
   const place = lessonPlace(current, language);
   const name = lessonDisplayName(nicknames, current, localizedCourseName(current, language));
   const nextName = next
@@ -58,14 +58,24 @@ export function WeekNowStrip({ data, onRoute }: { data: NowNext; onRoute: () => 
       <div className="h-1 overflow-hidden rounded-full bg-base-300">
         <div className="h-full rounded-full bg-primary" style={{ width: `${elapsedPct}%` }} />
       </div>
-      {next && (
-        <span className="truncate text-sm font-medium text-base-content/70">
-          <span className="font-bold text-base-content/80">{t('mobile.calendar.nextLabel')}</span>{' '}
-          {[nextName, lessonPlace(next, language).label, next.startTime]
-            .filter(Boolean)
-            .join(' · ')}
+      {/* How long it has left, as Den's card says it (NowNextCard), on the
+          line of what follows: the next lesson gives way, never the count. */}
+      <div className="flex items-baseline gap-3 text-sm">
+        {next && (
+          <span className="min-w-0 flex-1 truncate font-medium text-base-content/70">
+            <span className="font-bold text-base-content/80">{t('mobile.calendar.nextLabel')}</span>{' '}
+            {[nextName, lessonPlace(next, language).label, next.startTime]
+              .filter(Boolean)
+              .join(' · ')}
+          </span>
+        )}
+        <span
+          data-testid="week-now-ends-in"
+          className="ml-auto flex-shrink-0 whitespace-nowrap font-semibold text-base-content/60"
+        >
+          {t('mobile.calendar.endsIn', { minutes: minutesLeft })}
         </span>
-      )}
+      </div>
     </div>
   );
 }

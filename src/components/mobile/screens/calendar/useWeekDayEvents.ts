@@ -1,11 +1,16 @@
 import { useAppStore } from '../../../../store/useAppStore';
 import { useVisibleMapEvents } from '../../../../hooks/useVisibleMapEvents';
 import { eventsOnDay } from '../../../../utils/dayEvents';
+import { weekEventChips, type WeekChipSlot } from '../../../../utils/weekEventChips';
 import type { MapEvent } from '../../../../types/events';
 
 export interface WeekDayEvents {
   /** Each shown day's visible events, by ISO date. */
   byDay: ReadonlyMap<string, MapEvent[]>;
+  /** Each shown day's tag (weekEventChips), by ISO date. */
+  chips: ReadonlyMap<string, WeekChipSlot>;
+  /** Whether any shown day has an event: without one the row has no tags at all. */
+  any: boolean;
   /** The first day of the week with any; where the one-time bubble points. */
   first: string | null;
   /** A day with events opens them; a day without has no action at all. */
@@ -30,8 +35,11 @@ export function useWeekDayEvents(days: readonly string[]): WeekDayEvents {
   const pushSheet = useAppStore((s) => s.pushSheet);
   const markHintSeen = useAppStore((s) => s.markHintSeen);
   const byDay = new Map(days.map((iso) => [iso, eventsOnDay(visible, iso)]));
+  const slots = weekEventChips(days, byDay);
   return {
     byDay,
+    chips: new Map(days.map((iso, i) => [iso, slots[i] ?? { kind: 'none' }])),
+    any: slots.some((s) => s.kind !== 'none'),
     first: days.find((iso) => (byDay.get(iso)?.length ?? 0) > 0) ?? null,
     openOf: (iso) => {
       const events = byDay.get(iso) ?? [];

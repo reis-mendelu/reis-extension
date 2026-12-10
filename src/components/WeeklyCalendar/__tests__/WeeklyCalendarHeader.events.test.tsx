@@ -72,19 +72,22 @@ const day = (iso: string) =>
 describe('WeeklyCalendarHeader — society events', () => {
   beforeEach(() => setEvents([ice, pdv, quiz, trip]));
 
-  it('two emoji and +N under the day, a trip on each of its days', () => {
+  it('a tag under the day: the count on a busy day, a trip running across its days', () => {
     renderHeader();
     const tue = day('2026-12-08')!;
-    expect(within(tue).getByTestId('day-events-two').querySelectorAll('img')).toHaveLength(2);
-    expect(within(tue).getByTestId('day-events-more-2').textContent).toBe('+1');
+    const tag = within(tue).getByTestId('day-event-chip');
+    expect(tag.textContent).toContain('akce');
+    expect(tag.querySelectorAll('img')).toHaveLength(1);
+    // Every day of the trip is a control; the tag starts where the run does,
+    // and a day under it keeps its count for a screen reader.
     expect(day('2026-12-09')).toBeTruthy();
-    expect(day('2026-12-10')).toBeTruthy();
+    expect(day('2026-12-10')).toHaveAccessibleName(/Akce tento den: 1$/);
     expect(day('2026-12-07')).toBeUndefined();
   });
 
   it('the header grows only while there are events to show', () => {
     const { unmount } = renderHeader();
-    expect(screen.getByTestId('weekly-calendar-header').className).toContain('h-[72px]');
+    expect(screen.getByTestId('weekly-calendar-header').className).toContain('h-[74px]');
     unmount();
     setEvents([]);
     renderHeader();
@@ -143,26 +146,26 @@ describe('WeeklyCalendarHeader — society events', () => {
 });
 
 /**
- * RE-009: the whole header cell — date, name and pill — is the control, one
+ * RE-009: the whole header cell — date, name and tag — is the control, one
  * event opens its card at once, a day without events is a plain label, and a
  * one-time bubble says so ("Klikni", it is a mouse here).
  */
 describe('WeeklyCalendarHeader — RE-009', () => {
   beforeEach(() => setEvents([ice, pdv, quiz, { ...trip, date: '2026-12-10', endDate: null }]));
 
-  it('the date and the name are inside the control, on a chip-style pill', () => {
+  it('the date and the name are inside the control, with the day’s tag', () => {
     renderHeader();
     const tue = day('2026-12-08')!;
     expect(tue.textContent).toContain('8');
     expect(tue.textContent).toContain('Úterý');
-    const pill = within(tue).getByTestId('day-events-pill');
-    expect(pill.className).toContain('bg-base-content/15');
+    const tag = within(tue).getByTestId('day-event-chip');
+    expect(tag.className).toContain('bg-primary/10');
     // Named by the date and day it shows, then the count: never only the count,
     // which two days can share (Greptile and cubic on #853).
     expect(tue).toHaveAccessibleName(/^8\s*Úterý.*Akce tento den: 3$/);
     expect(day('2026-12-10')).toHaveAccessibleName(/^10\s*Čtvrtek.*Akce tento den: 1$/);
-    expect(pill.className).toContain('group-active:');
-    expect(pill.className).not.toMatch(/primary/);
+    expect(tag.className).toContain('group-active:');
+    expect(within(day('2026-12-10')!).getByTestId('day-event-chip').textContent).toContain('Výlet');
   });
 
   it('one event opens its card at once, with no way back to a list', () => {

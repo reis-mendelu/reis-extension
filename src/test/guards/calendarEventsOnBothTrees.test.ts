@@ -4,18 +4,19 @@ import { describe, expect, it } from 'vitest';
 
 /**
  * Society events in the calendar (RE-006) are on BOTH trees, by the same rule:
- * the emoji of a day's events under that day, at most two and then "+N"; a
- * click or tap opens the day's list and from it the card; nothing among the
- * hours.
+ * a tag under the day with the emoji and the title, or the count on a day
+ * with more (Google Calendar's way, Dominik 10. 12.); a click or tap opens the
+ * day's list and from it the card; nothing among the hours.
  *
- * - phone and iPad: the Den strip above the agenda and the Týden emoji row
- *   under the day chips, opening a sheet over the calendar;
- * - extension: the emoji under each day's name in the week header, opening a
+ * - phone and iPad: the Den strip above the agenda and the Týden tags under
+ *   the day chips, opening a sheet over the calendar;
+ * - extension: the tags under each day's name in the week header, opening a
  *   popover under it (Elijah, 8 December 2026).
  *
  * Both show the list and the card through one body, `DayEventsBody`, so the
  * two cannot drift apart. Since RE-009 the whole day's header is the control
- * on both, its emoji on one shared pill (`DayEventsPill`), with one shared
+ * on both, its tag one shared component (`DayEventChip`) laid out by one
+ * shared rule (`weekEventChips`), with one shared
  * one-time bubble (`EventTapHint`), and a second one at a lesson
  * (`LessonTapHint`, variant A) that replaced the extension's old dot. This pins
  * every half, so none goes by accident.
@@ -29,9 +30,11 @@ describe('calendar events placement', () => {
     ['components/WeeklyCalendar/WeeklyCalendarHeader.tsx', 'HeaderDayEvents'],
     ['components/mobile/sheets/DayEventsSheet.tsx', 'DayEventsBody'],
     ['components/WeeklyCalendar/HeaderDayEvents.tsx', 'DayEventsBody'],
-    // RE-009: the same chip-style pill and the same one-time bubble on both.
-    ['components/mobile/screens/calendar/WeekDayEvents.tsx', 'DayEventsPill'],
-    ['components/WeeklyCalendar/HeaderDayEvents.tsx', 'DayEventsPill'],
+    // The same tag, laid out by the same rule, and the same one-time bubble on both.
+    ['components/mobile/screens/calendar/WeekDayEvents.tsx', 'DayEventChip'],
+    ['components/WeeklyCalendar/HeaderDayEvents.tsx', 'DayEventChip'],
+    ['components/mobile/screens/calendar/useWeekDayEvents.ts', 'weekEventChips'],
+    ['components/WeeklyCalendar/WeeklyCalendarHeader.tsx', 'weekEventChips'],
     ['components/mobile/screens/calendar/WeekDayEvents.tsx', 'EventTapHint'],
     ['components/WeeklyCalendar/WeeklyCalendarHeader.tsx', 'EventTapHint'],
     // Variant A: the lesson bubble, and the blocks it points at, on both.

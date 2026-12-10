@@ -1580,6 +1580,8 @@
       "thisLesson": "Tato hodina",
       "eventsOn": "Akce · {day}",
       "eventsOnCount": "Akce tento den: {n}",
+      "eventCountFew": "{n} akce",
+      "eventCountMany": "{n} akcí",
       "moreEvents": "Další akce: {n}",
       "noEventsOnDay": "Tento den žádná akce není",
       "eventTapHint": "Klepni a uvidíš akci",

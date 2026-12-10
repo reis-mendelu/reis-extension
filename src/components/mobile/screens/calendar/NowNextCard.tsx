@@ -43,7 +43,12 @@ export function NowNextCard({ data, onRoute }: { data: NowNext; onRoute: () => v
           it read as a promise about the lesson after. */}
       <div className="flex flex-col gap-0.5">
         <div className="flex items-start justify-between gap-2">
+          {/* "Teď", as Týden's strip says it (WeekNowStrip): the two views
+              name the running lesson the same way. */}
           <span className="min-w-0 flex-1 font-display text-lg font-bold tracking-tight">
+            <span className="mr-2 align-[2px] font-sans text-xs font-extrabold uppercase tracking-wide text-[var(--tone-primary)]">
+              {t('mobile.calendar.nowLabel')}
+            </span>
             {currentName}
           </span>
           {routable && (

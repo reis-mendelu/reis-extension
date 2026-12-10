@@ -8,6 +8,7 @@ import { Cobweb } from '../halloween/HalloweenArt';
 import { menuForDay } from '../../utils/menuForDay';
 import { MenuPopoverContent } from './MenuPopoverContent';
 import { HeaderDayEvents } from './HeaderDayEvents';
+import { weekEventChips } from '../../utils/weekEventChips';
 import { useVisibleMapEvents } from '../../hooks/useVisibleMapEvents';
 import { eventsOnDay } from '../../utils/dayEvents';
 import { dateInfoIso, useFirstEventDay } from '../../hooks/useFirstEventDay';
@@ -47,7 +48,13 @@ export function WeeklyCalendarHeader({
   const showEvents = visibleEvents.length > 0;
   const colIso = (d: DateInfo | undefined) => (d ? dateInfoIso(d) : '');
   // The one-time bubble (RE-009) points at the week's first day with events.
-  const firstEventIso = useFirstEventDay(weekDates.slice(0, dayCount).map(dateInfoIso));
+  const colIsos = weekDates.slice(0, dayCount).map(dateInfoIso);
+  const firstEventIso = useFirstEventDay(colIsos);
+  // Each day's tag, a multi-day event running across its days (weekEventChips).
+  const chipSlots = weekEventChips(
+    colIsos,
+    new Map(colIsos.map((iso) => [iso, eventsOnDay(visibleEvents, iso)]))
+  );
   const hint = useEventTapHint(firstEventIso, eventHintWaits);
 
   const locale = language === 'en' ? 'en-GB' : 'cs-CZ';
@@ -69,8 +76,10 @@ export function WeeklyCalendarHeader({
 
   return (
     <div
-      className={`relative z-20 flex border-b border-base-300 bg-base-100 flex-shrink-0 ${showEvents ? 'h-[72px]' : 'h-[48px]'}`}
+      className={`relative z-20 flex border-b border-base-300 bg-base-100 flex-shrink-0 ${showEvents ? 'h-[74px]' : 'h-[48px]'}`}
       data-testid="weekly-calendar-header"
+      // Where a multi-day tag measures its last day (DayEventChip).
+      data-week-row
     >
       {/* The corner above the hours never holds a day or a lesson, which is
           why the Halloween week's cobweb lives here. */}
@@ -112,6 +121,7 @@ export function WeeklyCalendarHeader({
               <HeaderDayEvents
                 dayIso={colDateKey}
                 events={eventsOnDay(visibleEvents, colDateKey)}
+                slot={chipSlots[index] ?? { kind: 'none' }}
                 alignLeft={index <= 1}
                 onShowMap={onShowMap}
               >
@@ -125,7 +135,8 @@ export function WeeklyCalendarHeader({
             {hasMenu && (
               <div
                 ref={isOpen ? popoverRef : undefined}
-                className="absolute top-0 right-1 bottom-0 flex items-center"
+                // Above the day's tag, which runs the cell's full width.
+                className={`absolute top-0 right-1 flex items-center ${showEvents ? 'bottom-7' : 'bottom-0'}`}
               >
                 <button
                   type="button"
