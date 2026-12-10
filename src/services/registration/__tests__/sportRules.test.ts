@@ -152,3 +152,20 @@ describe('free sports and cost', () => {
     expect(freeSportsLeft(sem({ picks: ['POS'] }))).toBe(3);
   });
 });
+
+describe('sport history reads every row IS lists (bug 3)', () => {
+  it('rows without a link (id "") are not taken for one subject', () => {
+    // IS links only some rows: future semesters and the whole-plan pool have
+    // none, so each has id "". A credit enrolled now must still count.
+    const history = sportHistoryFromPlan(
+      plan([
+        subject('EBC-AIS', { id: '', isFulfilled: false, enrollmentCount: 0 }),
+        subject('KRED', { id: '' }),
+        subject('KRED2', { id: '', isFulfilled: false, isEnrolled: true }),
+        subject('PLA', { id: '' }),
+      ])
+    );
+    expect(history?.creditsTaken.sort()).toEqual(['KRED', 'KRED2']);
+    expect(history?.sportsUsed).toBe(1);
+  });
+});

@@ -160,8 +160,12 @@ export const createRegistrationSlice: AppSlice<RegistrationSlice> = (set, get) =
     addRegistrationPick: (subject, opts) => {
       const r = get().registration;
       // Its wait starts now, on IS's clock: a pick added after its window opened is not late.
+      // The window the pick waits for: its faculty's, else the first IS lists.
+      const windows = r.page?.windows ?? [];
+      const period = (windows.find((w) => w.faculty === subject.faculty) ?? windows[0])?.period;
       const own = {
         ...(r.studium ? { studium: r.studium } : {}),
+        ...(period ? { period } : {}),
         waitingSince: Date.now() + r.clockOffset,
       };
       const companion = opts?.companion;

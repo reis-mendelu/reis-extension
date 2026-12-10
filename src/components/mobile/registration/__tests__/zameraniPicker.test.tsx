@@ -46,13 +46,12 @@ const zameranis = [
 ];
 
 /** The picker over the real store, as the group screen draws it. */
-function Picker({ onRemoveArch }: { onRemoveArch: (r: ArchRow) => void }) {
+function Picker() {
   const picks = useAppStore((st) => st.registration.picks);
   const arch = useAppStore((st) => st.registration.page?.arch ?? NONE);
   const chosen = useAppStore((st) => st.zameraniPicks);
-  const summary = zameraniCards({
+  const cards = zameraniCards({
     zameranis,
-    minimum: 2,
     offered,
     arch: new Set(arch.map((a) => a.code)),
     picks: new Set(picks.map((p) => p.code)),
@@ -60,17 +59,16 @@ function Picker({ onRemoveArch }: { onRemoveArch: (r: ArchRow) => void }) {
     studyPlan,
     semester: 4,
   });
-  return <ZameraniPicker summary={summary} arch={arch} onRemoveArch={onRemoveArch} />;
+  return <ZameraniPicker cards={cards} />;
 }
 const NONE: ArchRow[] = [];
-const archRow = { code: 'WGD', name: 'WGD name', required: false } as ArchRow;
+const archRow = { code: 'WGD', name: 'WGD name', required: false, rowId: 'r-WGD' } as ArchRow;
 
 const card = (name: string) =>
   screen.getAllByTestId('registration-zamerani-card').find((c) => c.textContent?.includes(name))!;
 const codes = () => useAppStore.getState().registration.picks.map((p) => p.code);
-const summary = () => screen.getByTestId('registration-zamerani-summary').textContent;
 
-describe('zaměření are only a picker (Dominik 2026-12-10, rules 3, 4, 6)', () => {
+describe('zaměření only help find subjects (rules 3, 6; a tap never adds)', () => {
   beforeEach(() => {
     useAppStore.setState({
       language: 'cz',
@@ -83,54 +81,55 @@ describe('zaměření are only a picker (Dominik 2026-12-10, rules 3, 4, 6)', ()
   });
   afterEach(cleanup);
 
-  it('tapping a card adds only its subjects missing from IS, and it counts', () => {
-    render(<Picker onRemoveArch={vi.fn()} />);
-    fireEvent.click(within(card('Web')).getByRole('button', { pressed: false }));
-    // WGD is in IS already: only WAF goes in.
-    expect(codes()).toEqual(['WAF']);
-    expect(summary()).toContain('Zaměření 1 ze 2');
-  });
-
-  it('a passed subject counts toward its card and is not added', () => {
-    render(<Picker onRemoveArch={vi.fn()} />);
-    fireEvent.click(within(card('Podnik')).getByRole('button', { pressed: false }));
-    expect(codes()).toEqual(['PIS']);
-    expect(within(card('Podnik')).getByText('splněno')).toBeInTheDocument();
-  });
-
-  it('unticking one subject makes the card "neúplné" and the count drops; nothing blocks', () => {
-    render(<Picker onRemoveArch={vi.fn()} />);
+  it('tapping a card selects it and adds nothing', () => {
+    render(<Picker />);
     fireEvent.click(within(card('Mobil')).getByRole('button', { pressed: false }));
-    expect(summary()).toContain('Zaměření 1 ze 2');
-    fireEvent.click(within(card('Mobil')).getByRole('checkbox', { name: 'VI1 name' }));
-    expect(codes()).toEqual(['VA1']);
-    expect(within(card('Mobil')).getByText('neúplné')).toBeInTheDocument();
-    expect(summary()).toContain('Zaměření 0 ze 2');
-  });
-
-  it('deselecting a card takes its waiting subjects away without asking', () => {
-    render(<Picker onRemoveArch={vi.fn()} />);
-    const header = () => within(card('Mobil')).getAllByRole('button')[0]!;
-    fireEvent.click(header());
-    expect(codes()).toEqual(['VA1', 'VI1']);
-    fireEvent.click(header());
     expect(codes()).toEqual([]);
+    expect(card('Mobil').dataset.chosen).toBe('true');
   });
 
-  it('a subject in IS leaves only through the arch-removal confirm', () => {
-    const onRemoveArch = vi.fn();
-    render(<Picker onRemoveArch={onRemoveArch} />);
-    fireEvent.click(within(card('Web')).getByRole('checkbox', { name: 'WGD name' }));
-    expect(onRemoveArch).toHaveBeenCalledWith(archRow);
+  it('each subject is added only with its own Přidat', () => {
+    render(<Picker />);
+    const row = within(card('Web'));
+    // WGD is in IS already: it says Odebrat, only WAF offers Přidat.
+    expect(row.getAllByRole('button', { name: 'Přidat' })).toHaveLength(1);
+    fireEvent.click(row.getByRole('button', { name: 'Přidat' }));
+    expect(codes()).toEqual(['WAF']);
   });
 
-  it('Zahraniční mobilita fills one slot with nothing registered now', () => {
-    render(<Picker onRemoveArch={vi.fn()} />);
+  it('"Přidat zbývající" on a chosen card adds only what is missing', () => {
+    render(<Picker />);
+    fireEvent.click(within(card('Mobil')).getByRole('button', { pressed: false }));
+    fireEvent.click(within(card('Mobil')).getByRole('button', { name: 'Přidat zbývající 2' }));
+    expect(codes()).toEqual(['VA1', 'VI1']);
+  });
+
+  it('deselecting a card removes nothing', () => {
+    useAppStore.setState({ zameraniPicks: ['mobil'] } as never);
+    render(<Picker />);
+    fireEvent.click(within(card('Mobil')).getByRole('button', { name: 'Přidat zbývající 2' }));
+    fireEvent.click(within(card('Mobil')).getByRole('button', { pressed: true }));
+    expect(codes()).toEqual(['VA1', 'VI1']);
+  });
+
+  it('a passed subject shows splněno and offers no Přidat', () => {
+    render(<Picker />);
+    expect(within(card('Podnik')).getByText('splněno')).toBeInTheDocument();
+    expect(within(card('Podnik')).getAllByRole('button', { name: 'Přidat' })).toHaveLength(1);
+  });
+
+  it('a subject in IS leaves only through the removal confirm', () => {
+    render(<Picker />);
+    fireEvent.click(within(card('Web')).getByRole('button', { name: 'Odebrat' }));
+    expect(screen.getByTestId('registration-remove-confirm')).toBeInTheDocument();
+    expect(useAppStore.getState().registration.page?.arch).toHaveLength(1);
+  });
+
+  it('Zahraniční mobilita has nothing to register now', () => {
+    render(<Picker />);
     const mobility = card('Zahraniční mobilita');
-    expect(mobility.textContent).toContain('počítá se jako 1 zaměření · po výjezdu');
     expect(mobility.textContent).toContain('Teď nic neregistruješ.');
     fireEvent.click(within(mobility).getByRole('button', { pressed: false }));
     expect(codes()).toEqual([]);
-    expect(summary()).toContain('Zaměření 1 ze 2');
   });
 });

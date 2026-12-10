@@ -6,7 +6,14 @@ import { stillMissing, type GroupNeed } from './requirements';
 export type ResultTodo =
   | { kind: 'overLimit'; row: ArchRow }
   /** `group`: the plan group it belongs to, so Vybrat jiný opens that group's screen. */
-  | { kind: 'refused'; refused: RegRefused; group: number | null; needed: boolean }
+  /** `needed`: IS says its group still lacks it; `optional`: IS says the group is met. Neither: IS gave no number, so nothing is said. */
+  | {
+      kind: 'refused';
+      refused: RegRefused;
+      group: number | null;
+      needed: boolean;
+      optional: boolean;
+    }
   | { kind: 'missing'; need: GroupNeed };
 
 export interface SendResultView {
@@ -41,11 +48,14 @@ export function sendResult(input: {
 
   const refused: ResultTodo[] = input.refused.map((r) => {
     const group = groupOf(r.code);
+    const need = needs.find((n) => n.index === group);
+    const needed = group !== null && missing.some((m) => m.index === group);
     return {
       kind: 'refused',
       refused: r,
       group,
-      needed: group !== null && missing.some((m) => m.index === group),
+      needed,
+      optional: !needed && need?.known === true && need.missing === 0,
     };
   });
   const explained = new Set(refused.map((t) => (t.kind === 'refused' ? t.group : null)));

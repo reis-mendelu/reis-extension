@@ -85,17 +85,19 @@ export function ResultTodos({ todos, needs }: { todos: ResultTodo[]; needs: Grou
             );
           }
           if (todo.kind === 'refused') {
-            const { refused: r, group, needed } = todo;
+            const { refused: r, group, needed, optional } = todo;
             return (
               <Item key={r.code} n={i + 1} tone="bg-error/15" title={r.name}>
                 <p className="text-sm text-base-content">
                   {t('registration.isReason', { reason: r.reason })}
                 </p>
-                <p className={sub}>
-                  {needed
-                    ? t('registration.todoRefusedNeeded', { group: groupName(group) })
-                    : t('registration.todoRefusedOptional')}
-                </p>
+                {(needed || optional) && (
+                  <p className={sub}>
+                    {needed
+                      ? t('registration.todoRefusedNeeded', { group: groupName(group) })
+                      : t('registration.todoRefusedOptional')}
+                  </p>
+                )}
                 <div className="mt-1 flex items-center gap-4">
                   <button
                     type="button"
@@ -124,9 +126,7 @@ export function ResultTodos({ todos, needs }: { todos: ResultTodo[]; needs: Grou
                 onClick={() => openAdd(need.index)}
                 className="btn btn-outline mt-1 min-h-11 px-5"
               >
-                {t(
-                  need.unit === 'zamerani' ? 'registration.barPickZamerani' : 'registration.barFill'
-                )}
+                {t('registration.barFill')}
               </button>
             </Item>
           );

@@ -9,8 +9,8 @@ const NONE: Zamerani[] = [];
 
 /**
  * The zaměření of the student's plan and the ones chosen, the same choice
- * Studijní plán stores (useZameraniPicks; IS does not record it). The
- * minimum is the plan's, else 2.
+ * Studijní plán stores (useZameraniPicks; IS does not record it). reIS
+ * counts no zaměření: the group's requirement is IS's own (requirements.ts).
  */
 export function useZameraniFilter() {
   const plan = useStudyPlan();
@@ -20,7 +20,6 @@ export function useZameraniFilter() {
     const zameranis: Zamerani[] = plan?.zameranis ?? NONE;
     return {
       zameranis,
-      minimum: plan?.zameraniMinimum ?? (zameranis.length ? 2 : 0),
       picks: effectivePicks,
       /** Whether a group's subjects belong to zaměření (its cards replace its list). */
       groupHasZamerani: (subjects: RegSubject[]) =>

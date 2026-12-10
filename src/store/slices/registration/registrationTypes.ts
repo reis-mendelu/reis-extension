@@ -11,6 +11,8 @@ export interface RegPick extends RegSubject {
   openAt: string | null;
   /** The study it was picked in; picks never cross to another study. */
   studium?: string;
+  /** The period it was picked for (IS's "LS 2026/2027"); a later period's read drops it, so it is never sent then. */
+  period?: string;
   /** A companion (the sport's credit, decision 22): sent right after this code got in, never alone. */
   after?: string;
   /**

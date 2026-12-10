@@ -24,6 +24,9 @@ export function RemoveArchSheet({ row, onClose }: { row: ArchRow; onClose: () =>
       <SheetHeader title={t('registration.removeTitle', { name: row.name })} onClose={onClose} />
       <div data-testid="registration-remove-confirm" className="flex flex-col gap-3 px-4 pb-5">
         <p className="text-sm text-base-content/80">{t('registration.removeBody')}</p>
+        {!row.rowId && (
+          <p className="text-sm font-medium text-base-content">{t('registration.cannotRemove')}</p>
+        )}
         {failed && (
           <p className="text-sm font-medium text-base-content">{t('registration.removeFailed')}</p>
         )}
@@ -38,7 +41,7 @@ export function RemoveArchSheet({ row, onClose }: { row: ArchRow; onClose: () =>
           <button
             type="button"
             onClick={() => void confirm()}
-            disabled={busy}
+            disabled={busy || !row.rowId}
             className="min-h-11 flex-1 rounded-xl bg-error text-base font-semibold text-error-content"
           >
             {t('registration.remove')}

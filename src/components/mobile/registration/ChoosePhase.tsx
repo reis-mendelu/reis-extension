@@ -9,7 +9,6 @@ import { ChoosePath, Legend } from './ChoosePath';
 import { opensAtOf } from './pathText';
 import { GroupBody, type GroupTarget } from './GroupBody';
 import { NoPlanCard, YourPicks } from './NoPlanCard';
-import { RegistrationSearch } from './RegistrationSearch';
 import { pragueDate, pragueTime } from './format';
 import type { useRegistrationView } from './useRegistrationView';
 
@@ -60,7 +59,7 @@ export function ChoosePhase({
         ) : (
           <NoPlanCard />
         )}
-        <RegistrationSearch placeholder={t('registration.searchPlaceholderAdd')} />
+        <AddEntry />
         <YourPicks onRemoveArch={onRemoveArch} />
         <Legend at={opensAtOf(view)} />
       </>
@@ -87,7 +86,7 @@ export function ChoosePhase({
         )}
       </div>
       <div className="flex flex-col gap-4">
-        <GroupBody target={target} view={view} onRemoveArch={onRemoveArch} embedded />
+        <GroupBody target={target} view={view} embedded />
       </div>
     </div>
   );

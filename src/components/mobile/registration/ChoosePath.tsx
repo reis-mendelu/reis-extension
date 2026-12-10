@@ -57,7 +57,7 @@ export function ChoosePath({ view, selected, onSelect }: Props) {
             title={pathTitle(item, t)}
             sub={pathSub(item, t, language, view.specializace !== null)}
             last={i === items.length - 1}
-            compact={!!onSelect && item.kind === 'group' && item.need?.unit === 'zamerani'}
+            compact={!!onSelect && item.need !== null && item.need.index === view.zameraniGroup}
             selected={selected === item.key}
             pill={(code) =>
               credit &&

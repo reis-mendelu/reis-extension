@@ -9,7 +9,7 @@ import {
 import { isTime, pickOpensAt } from '../../../services/registration/opensAt';
 import { isClock } from '../../../services/registration/registrationSender';
 import { specializaceOf, zameraniApplies } from '../../../services/registration/subPlan';
-import { withZamerani, zameraniCards } from '../../../services/registration/zameraniCards';
+import { zameraniCards } from '../../../services/registration/zameraniCards';
 import { registrationPhase } from '../../../services/registration/registrationPhase';
 import { dueNowCount } from '../../../services/registration/duePicks';
 import { homeFaculty } from '../../../services/registration/homeFaculty';
@@ -46,7 +46,6 @@ export function useRegistrationView() {
         ? null
         : zameraniCards({
             zameranis: zam.zameranis,
-            minimum: zam.minimum,
             offered: r.plan.groups.flatMap((g) => g.subjects),
             arch: new Set(arch.map((a) => a.code)),
             picks: new Set(r.picks.map((p) => p.code)),
@@ -57,12 +56,10 @@ export function useRegistrationView() {
     [zameraniGroup, r.plan, r.picks, arch, zam, studyPlan]
   );
 
+  // IS's own "chybí N" per group, never a count of zaměření (Dominik 2026-12-10).
   const needs: GroupNeed[] | null = useMemo(
-    () =>
-      r.plan
-        ? withZamerani(computeNeeds(r.plan, arch, r.picks, studyPlan), zameraniGroup, zameranis)
-        : null,
-    [r.plan, arch, r.picks, studyPlan, zameraniGroup, zameranis]
+    () => (r.plan ? computeNeeds(r.plan, arch, r.picks, studyPlan) : null),
+    [r.plan, arch, r.picks, studyPlan]
   );
 
   const nextPickAt = useMemo(() => {
@@ -76,6 +73,8 @@ export function useRegistrationView() {
   const banner = chooseBanner(r, now, nextPickAt);
 
   const missing = needs ? stillMissing(needs) : [];
+  // "Nic ti nechybí" only when IS gave a number for every group it asks of.
+  const needsKnown = needs !== null && needs.every((n) => n.known);
   const semesterCredits =
     arch.reduce((n, a) => n + a.credits, 0) + r.picks.reduce((n, p) => n + p.credits, 0);
   const home = homeFaculty(r);
@@ -107,6 +106,7 @@ export function useRegistrationView() {
     arch,
     needs,
     missing,
+    needsKnown,
     banner,
     semesterCredits,
     lastEnd,

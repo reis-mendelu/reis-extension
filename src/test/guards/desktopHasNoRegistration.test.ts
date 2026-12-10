@@ -73,13 +73,13 @@ const PHONE_ONLY = [
 /**
  * Touched by registration work but not phone-only, named so the tree-parity
  * hook sees the decision: SheetHost is the phone's screen host (it renders the
- * two Registrace screens), and requirements.ts, zameraniCards.ts, choosePath.ts, sendResult.ts, archStatus.ts, duePicks.ts, poolGroups.ts, subPlan.ts, prereqInProgress.ts and
+ * two Registrace screens), and requirements.ts, zameraniCards.ts, choosePath.ts, sendResult.ts, archStatus.ts, duePicks.ts, isGroupStatus.ts, subPlan.ts, prereqInProgress.ts and
  * homeFaculty.ts are shared logic the extension will reuse when its Registrace lands.
  */
 const ALSO_PHONE_REGISTRATION = [
   'components/mobile/sheets/SheetHost.tsx',
   'services/registration/requirements.ts',
-  'services/registration/poolGroups.ts',
+  'services/registration/isGroupStatus.ts',
   'services/registration/subPlan.ts',
   'services/registration/prereqInProgress.ts',
   'services/registration/registrationPhase.ts',

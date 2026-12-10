@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, Clock, X } from 'lucide-react';
+import { AlertTriangle, Check, Clock } from 'lucide-react';
 import { useTranslation } from '../../../hooks/useTranslation';
 import { useAppStore } from '../../../store/useAppStore';
 import { studyPlanUrl } from '../../../api/registration/registration';
@@ -50,7 +50,11 @@ export function NoPlanCard() {
   );
 }
 
-/** "Tvůj výběr": what IS has and what waits, each waiting pick with its X (P1e). */
+/**
+ * "Tvůj výběr": what IS has and what waits (P1e), each with Odebrat: a waiting
+ * pick at once, a subject in IS through the removal confirm whenever IS gives
+ * its row a remove box (a povinný one too), else IS's refusal in words.
+ */
 export function YourPicks({ onRemoveArch }: { onRemoveArch: (row: ArchRow) => void }) {
   const { t } = useTranslation();
   const picks = useAppStore((s) => s.registration.picks);
@@ -60,7 +64,7 @@ export function YourPicks({ onRemoveArch }: { onRemoveArch: (row: ArchRow) => vo
   const waiting = picks.filter((p) => !archCodes.has(p.code));
   const count = arch.length + waiting.length;
   if (count === 0) return null;
-  const xBtn = 'btn btn-ghost btn-sm btn-square min-h-11 min-w-11 text-base-content/70';
+  const removeBtn = 'btn btn-ghost btn-sm min-h-11 flex-shrink-0 px-3 text-base-content';
   return (
     <section
       data-testid="registration-your-picks"
@@ -76,15 +80,14 @@ export function YourPicks({ onRemoveArch }: { onRemoveArch: (row: ArchRow) => vo
             <Check size={14} strokeWidth={3} />
           </span>
           <span className="min-w-0 flex-1 text-base-content">{a.name}</span>
-          {!a.required && (
-            <button
-              type="button"
-              aria-label={t('registration.remove')}
-              onClick={() => onRemoveArch(a)}
-              className={xBtn}
-            >
-              <X size={18} />
+          {a.rowId ? (
+            <button type="button" onClick={() => onRemoveArch(a)} className={removeBtn}>
+              {t('registration.remove')}
             </button>
+          ) : (
+            <span className="flex-shrink-0 text-xs text-base-content/70">
+              {t('registration.cannotRemove')}
+            </span>
           )}
         </div>
       ))}
@@ -94,13 +97,8 @@ export function YourPicks({ onRemoveArch }: { onRemoveArch: (row: ArchRow) => vo
             <Clock size={14} />
           </span>
           <span className="min-w-0 flex-1 text-base-content">{p.name}</span>
-          <button
-            type="button"
-            aria-label={t('registration.remove')}
-            onClick={() => remove(p.code)}
-            className={xBtn}
-          >
-            <X size={18} />
+          <button type="button" onClick={() => remove(p.code)} className={removeBtn}>
+            {t('registration.remove')}
           </button>
         </div>
       ))}
