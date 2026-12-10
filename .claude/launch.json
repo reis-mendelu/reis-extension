@@ -81,7 +81,13 @@
     {
       "name": "reis-webapp-block-reasons",
       "runtimeExecutable": "/usr/bin/env",
-      "runtimeArgs": ["REIS_FIXTURE=examBlockReasons", "npx", "vite", "--config", "vite.web.config.ts"],
+      "runtimeArgs": [
+        "REIS_FIXTURE=examBlockReasons",
+        "npx",
+        "vite",
+        "--config",
+        "vite.web.config.ts"
+      ],
       "port": 3000,
       "autoPort": true
     }
