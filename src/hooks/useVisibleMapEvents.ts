@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { useViewer } from './useViewer';
 import { inMyCalendar } from '../utils/societyPrefs';
+import { mergeDuplicateEvents } from '../utils/sameOccasion';
 import type { MapEvent } from '../types/events';
 
 /**
@@ -20,7 +21,8 @@ export function useVisibleMapEvents(): MapEvent[] {
   const prefs = useAppStore((s) => s.societyPrefs);
   const viewer = useViewer();
   return useMemo(
-    () => inMyCalendar(events, societies, viewer, prefs),
+    // Filter first, then fold: a hidden society's copy never names it as a host.
+    () => mergeDuplicateEvents(inMyCalendar(events, societies, viewer, prefs)),
     [events, societies, viewer, prefs]
   );
 }

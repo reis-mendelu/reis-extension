@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { useViewer } from './useViewer';
 import { canSeeOnMap } from '../utils/eventAudience';
+import { mergeDuplicateEvents } from '../utils/sameOccasion';
 import type { MapEvent } from '../types/events';
 
 /**
@@ -18,7 +19,8 @@ export function useMapEvents(): MapEvent[] {
   const societies = useAppStore((s) => s.societies);
   const viewer = useViewer();
   return useMemo(
-    () => events.filter((e) => canSeeOnMap(e, societies, viewer)),
+    // Filter first, then fold: an event two societies posted is one pin.
+    () => mergeDuplicateEvents(events.filter((e) => canSeeOnMap(e, societies, viewer))),
     [events, societies, viewer]
   );
 }
