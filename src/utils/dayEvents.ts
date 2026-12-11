@@ -5,15 +5,19 @@ import type { MapEvent } from '../types/events';
  * strip and Týden emoji row and the extension's week header show, and what the
  * day's sheet or popover lists. Shared by both trees, hence not under mobile/.
  *
- * A multi-day event is on every day from its date to its end date, so a trip is
- * on Monday's strip AND Wednesday's. Earliest start first; an event without a
+ * An event of up to three days is on every day from its date to its end date,
+ * so a trip is on Monday's strip AND Wednesday's. A longer one (a collection
+ * drive open for weeks) is on its first day only: on every day it took the
+ * whole event row of each week it ran and hid the days with something else.
+ * Its card says until when, and the map and Novinky still list it. Earliest
+ * start first; an event without a
  * time after the timed ones, since "od 9:00" is the more useful thing to see
  * first. Nothing here is written anywhere: the events come from the map feed
  * every time and are never copied into the student's own calendar entries.
  */
 export function eventsOnDay(events: readonly MapEvent[], iso: string): MapEvent[] {
   return events
-    .filter((e) => e.date <= iso && iso <= (e.endDate && e.endDate > e.date ? e.endDate : e.date))
+    .filter((e) => e.date <= iso && iso <= lastCalendarDay(e))
     .sort((a, b) => {
       const ta = timeOnDay(a, iso);
       const tb = timeOnDay(b, iso);
@@ -21,6 +25,18 @@ export function eventsOnDay(events: readonly MapEvent[], iso: string): MapEvent[
       if (!!ta !== !!tb) return ta ? -1 : 1;
       return a.title.localeCompare(b.title);
     });
+}
+
+/** Longest span, in days, that the calendar shows on every day it runs. */
+export const MAX_SPAN_DAYS = 3;
+
+const DAY_MS = 86_400_000;
+
+/** The last day the calendar shows it on: its end, or its start if it is long. */
+function lastCalendarDay(e: Pick<MapEvent, 'date' | 'endDate'>): string {
+  if (!e.endDate || e.endDate <= e.date) return e.date;
+  const days = Math.round((Date.parse(e.endDate) - Date.parse(e.date)) / DAY_MS) + 1;
+  return days > MAX_SPAN_DAYS ? e.date : e.endDate;
 }
 
 /**

@@ -30,6 +30,18 @@ describe('eventsOnDay', () => {
     ).toEqual([0, 1, 1, 1, 0]);
   });
 
+  // A collection drive open for weeks took the whole event row of every week
+  // it ran (FRRMS, 25. 11.–18. 12.). Past three days it is on its first day
+  // only; its card still says until when, and the map and Novinky keep it.
+  it('an event longer than three days is on its first day only', () => {
+    const drive = ev({ id: 'd', date: '2026-11-25', endDate: '2026-12-18' });
+    expect(eventsOnDay([drive], '2026-11-25')).toEqual([drive]);
+    expect(eventsOnDay([drive], '2026-11-26')).toEqual([]);
+    expect(eventsOnDay([drive], '2026-12-18')).toEqual([]);
+    const four = ev({ id: 'f', date: '2026-12-07', endDate: '2026-12-10' });
+    expect(eventsOnDay([four], '2026-12-08')).toEqual([]);
+  });
+
   it('an end date before the start counts as the start day only', () =>
     expect(eventsOnDay([ev({ endDate: '2026-12-01' })], '2026-12-08')).toHaveLength(1));
 
