@@ -143,7 +143,7 @@ describe('NotificationFeed', () => {
     });
 
     // Simulate intersection
-    const notificationItem = screen.getByText('Test Notification 1').closest('button');
+    const notificationItem = screen.getByText('Test Notification 1').closest('li');
     if (notificationItem) {
       await act(async () => {
         triggerIntersection(notificationItem, true);
@@ -178,7 +178,7 @@ describe('NotificationFeed', () => {
       expect(screen.getByText('Test Notification 1')).toBeInTheDocument();
     });
 
-    const notificationItem = screen.getByText('Test Notification 1').closest('button');
+    const notificationItem = screen.getByText('Test Notification 1').closest('li');
     if (notificationItem) {
       await act(async () => {
         triggerIntersection(notificationItem, true);

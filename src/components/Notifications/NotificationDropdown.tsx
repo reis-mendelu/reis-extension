@@ -1,27 +1,24 @@
 import { Bell, X } from 'lucide-react';
 import { createPortal } from 'react-dom';
-import { NotificationRow } from './NotificationRow';
-import { AlertSections, SectionLabel } from './AlertSections';
+import { NovinkyList } from './NovinkyList';
 import { QuestionList } from '../Questions/QuestionList';
 import { ReisForClaudeRow } from './ReisForClaudeRow';
 import { useReisForClaude } from '../../hooks/useReisForClaude';
 import { useQuestions } from '../../hooks/useQuestions';
 import { useOpenNotification } from '../../hooks/useOpenNotification';
 import { useTranslation } from '../../hooks/useTranslation';
-import type { SpolekNotification } from '../../services/spolky';
 import type { DeadlineAlert } from '../../hooks/useDeadlineAlerts';
+import type { useNovinky } from '../../hooks/useNovinky';
 import { useIsMobile } from '../../hooks/ui/useIsMobile';
 import { useScreenSignal } from '../../hooks/useScreenSignal';
 
 interface NotificationDropdownProps {
-  notifications: SpolekNotification[];
-  loading: boolean;
+  /** The bell's own useNovinky: one list for the badge and the rows. */
+  novinky: ReturnType<typeof useNovinky>;
   onClose: () => void;
-  onVisible: (id: string) => void;
   /** Switches the extension to its map view, where the tapped event is selected. */
   onShowMap: () => void;
   dropdownRef: React.RefObject<HTMLDivElement | null>;
-  deadlineAlerts: DeadlineAlert[];
   /** Opens a subject's drawer on Záznamník: the "Nové body" row. */
   onOpenSubject?: (alert: DeadlineAlert) => void;
   /** Switches to Zkoušky: the "Nový termín" row. */
@@ -29,13 +26,10 @@ interface NotificationDropdownProps {
 }
 
 export function NotificationDropdown({
-  notifications,
-  loading,
+  novinky,
   onClose,
-  onVisible,
   onShowMap,
   dropdownRef,
-  deadlineAlerts,
   onOpenSubject,
   onShowExams,
 }: NotificationDropdownProps) {
@@ -44,11 +38,8 @@ export function NotificationDropdown({
   const isMobile = useIsMobile();
   const questions = useQuestions();
   const reisForClaude = useReisForClaude();
-  const hasContent =
-    notifications.length > 0 ||
-    deadlineAlerts.length > 0 ||
-    questions.visible.length > 0 ||
-    reisForClaude.visible;
+  const { items, isUnread, markAllRead, loading, markVisible } = novinky;
+  const hasContent = items.length > 0 || questions.visible.length > 0 || reisForClaude.visible;
   // The phone's Novinky sheet runs this same hook. A row without a link used to
   // be a disabled button here while the phone opened it on the map.
   const { opensSomewhere, openNotification } = useOpenNotification({
@@ -56,34 +47,16 @@ export function NotificationDropdown({
     showMap: onShowMap,
   });
 
-  // Cards in a gapped column, not `divide-y` rows: the two row components are
-  // now self-contained `ExamRowCard`-style cards (see NotificationItem), and a
-  // divider between two bordered cards draws a third line between them.
   const notificationList = (
-    <div className="flex flex-col gap-2 p-3">
+    <div className="flex flex-col">
       {/* First: the dropdown is 320px tall, and only the top fits unscrolled.
           The phone's Novinky sheet mounts it too (questionsOnBothTrees.test.ts). */}
-      <QuestionList />
-      {/* Extension only (phoneHasNoReisForClaude.test.ts). */}
-      <ReisForClaudeRow />
-      <AlertSections
-        alerts={deadlineAlerts}
-        onOpenExams={
-          onShowExams &&
-          (() => {
-            onClose();
-            onShowExams();
-          })
-        }
-        onOpenNews={
-          onOpenSubject &&
-          ((a) => {
-            onClose();
-            onOpenSubject(a);
-          })
-        }
-      />
-      {loading && !notifications.length ? (
+      <div className="flex flex-col gap-2 px-3 pt-3 empty:hidden">
+        <QuestionList />
+        {/* Extension only (phoneHasNoReisForClaude.test.ts). */}
+        <ReisForClaudeRow />
+      </div>
+      {loading && !hasContent ? (
         <div className="p-4 text-center text-base-content/60">{t('notifications.loading')}</div>
       ) : !hasContent ? (
         <div className="p-8 text-center text-base-content/60">
@@ -91,21 +64,28 @@ export function NotificationDropdown({
           <p>{t('notifications.empty')}</p>
         </div>
       ) : (
-        <div className="flex flex-col gap-2">
-          {/* Labelled only when there is something above it to tell it apart from. */}
-          {deadlineAlerts.length > 0 && notifications.length > 0 && (
-            <SectionLabel>{t('notifications.sectionSocieties')}</SectionLabel>
-          )}
-          {notifications.map((n) => (
-            <NotificationRow
-              key={n.id}
-              notification={n}
-              onVisible={() => onVisible(n.id)}
-              onOpen={() => void openNotification(n)}
-              clickable={opensSomewhere(n)}
-            />
-          ))}
-        </div>
+        <NovinkyList
+          items={items}
+          isUnread={isUnread}
+          markAllRead={markAllRead}
+          onVisible={markVisible}
+          onOpenNotification={(n) => void openNotification(n)}
+          opensSomewhere={opensSomewhere}
+          onOpenExams={
+            onShowExams &&
+            (() => {
+              onClose();
+              onShowExams();
+            })
+          }
+          onOpenNews={
+            onOpenSubject &&
+            ((a) => {
+              onClose();
+              onOpenSubject(a);
+            })
+          }
+        />
       )}
     </div>
   );

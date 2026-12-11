@@ -121,6 +121,8 @@ describe('society events stay reduced', () => {
         'src/hooks/useNotificationFeed.ts',
         'src/hooks/useSettingsSocieties.ts',
         'src/utils/novinky/buildFeed.ts',
+        // Novinky's history: a hidden society's remembered rows go with it (local only).
+        'src/hooks/useNovinky.ts',
         'src/components/CampusMap/SocietyEventMenu.tsx',
         'src/components/mobile/screens/profile/SocietyCalendarRows.tsx',
         'src/components/Sidebar/Profile/SocietyCalendarSection.tsx',

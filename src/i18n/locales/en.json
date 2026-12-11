@@ -555,15 +555,19 @@
     "yesterday": "Yesterday",
     "tomorrow": "Tomorrow",
     "fromReis": "reIS",
-    "sectionDeadlines": "Upcoming deadlines",
-    "sectionSocieties": "From societies",
     "systemLabel": "Phone notifications",
     "systemOn": "On",
     "systemOff": "Off",
     "systemEnable": "Turn on",
     "systemBanner": "Notifications are off, so you won't get new points, submission boxes, exam dates or exam reminders.",
     "openInIs": "Open in IS",
-    "openLink": "Open link"
+    "openLink": "Open link",
+    "age": {
+      "minutes": "{n} min",
+      "hours": "{n}h",
+      "days": "{n}d",
+      "weeks": "{n}w"
+    }
   },
   "examReminders": {
     "title": "An exam opens soon",

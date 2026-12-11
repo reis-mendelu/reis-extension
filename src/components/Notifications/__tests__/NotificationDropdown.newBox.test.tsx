@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { createRef } from 'react';
+import { novinkyOf } from './novinkyProp';
 import { NotificationDropdown } from '../NotificationDropdown';
 import { useAppStore } from '../../../store/useAppStore';
 import type { DeadlineAlert } from '../../../hooks/useDeadlineAlerts';
@@ -23,13 +24,10 @@ describe('extension bell: new odevzdávárna', () => {
     const onOpenSubject = vi.fn();
     render(
       <NotificationDropdown
+        novinky={novinkyOf({ notifications: [], alerts: [NEW_BOX], markVisible: vi.fn() })}
         dropdownRef={createRef()}
-        notifications={[]}
-        loading={false}
         onClose={onClose}
-        onVisible={vi.fn()}
         onShowMap={vi.fn()}
-        deadlineAlerts={[NEW_BOX]}
         onOpenSubject={onOpenSubject}
       />
     );
@@ -44,21 +42,23 @@ describe('extension bell: new odevzdávárna', () => {
     expect(onOpenSubject).toHaveBeenCalledWith(NEW_BOX);
   });
 
-  it('a box with no date leaves the meta column empty, not "Nová" twice', () => {
+  it('a box with no date says when it arrived, and "Nová" once on screen', () => {
     render(
       <NotificationDropdown
+        novinky={novinkyOf({
+          notifications: [],
+          alerts: [{ ...NEW_BOX, deadline: undefined }],
+          markVisible: vi.fn(),
+        })}
         dropdownRef={createRef()}
-        notifications={[]}
-        loading={false}
         onClose={vi.fn()}
-        onVisible={vi.fn()}
         onShowMap={vi.fn()}
-        deadlineAlerts={[{ ...NEW_BOX, deadline: undefined }]}
         onOpenSubject={vi.fn()}
       />
     );
     const row = screen.getByRole('button', { name: /Matematika/ });
     expect(row.textContent?.match(/Nová/g)).toHaveLength(2); // sr-only kind + the lead
+    expect(row).toHaveTextContent(/\d+ min/);
     expect(row).not.toHaveTextContent(
       /odevzdávárnaNová odevzdávárna|Proficiency.*Nová odevzdávárna/
     );

@@ -2,11 +2,9 @@ import { useEffect } from 'react';
 import { Bell } from 'lucide-react';
 import { Sheet } from '../primitives/Sheet';
 import { SheetHeader } from '../primitives/SheetHeader';
-import { useNotificationFeed } from '../../../hooks/useNotificationFeed';
-import { useDeadlineAlerts } from '../../../hooks/useDeadlineAlerts';
+import { useNovinky } from '../../../hooks/useNovinky';
 import { useOpenNotification } from '../../../hooks/useOpenNotification';
-import { NotificationRow } from '../../Notifications/NotificationRow';
-import { AlertSections, SectionLabel } from '../../Notifications/AlertSections';
+import { NovinkyList } from '../../Notifications/NovinkyList';
 import { QuestionList } from '../../Questions/QuestionList';
 import { useQuestions } from '../../../hooks/useQuestions';
 import { useTranslation } from '../../../hooks/useTranslation';
@@ -23,61 +21,22 @@ export interface NotificationsSheetProps {
 }
 
 /**
- * Full-size feed of deadline alerts + spolky notifications, reusing the
- * exact same `useNotificationFeed`/`useDeadlineAlerts` hooks and
- * `NotificationItem`/`DeadlineAlertItem` renderers as desktop's
- * `NotificationDropdown` — this is the phone's whole "novinky" surface, not
- * a second implementation of it.
+ * The phone's whole Novinky surface: the same `useNovinky` list and
+ * `NovinkyList` rows as the extension's `NotificationDropdown`, newest first,
+ * not a second implementation of it.
  */
 export function NotificationsSheet({ onClose }: NotificationsSheetProps) {
   useScreenSignal('screen_notifications');
   const { t } = useTranslation();
-  const { notifications, loading, markVisible, readIds } = useNotificationFeed();
-  const { alerts, markAllSeen } = useDeadlineAlerts();
+  const { items, isUnread, markAllRead, loading, markVisible } = useNovinky();
   const questions = useQuestions();
   const appUpdate = useAppStore((s) => s.appUpdate);
   const markAppUpdateSeen = useAppStore((s) => s.markAppUpdateSeen);
   const supportRow = useAppStore(visibleSupportRow);
   const hasContent =
-    notifications.length > 0 ||
-    alerts.length > 0 ||
-    questions.visible.length > 0 ||
-    !!appUpdate ||
-    !!supportRow;
+    items.length > 0 || questions.visible.length > 0 || !!appUpdate || !!supportRow;
   const setMobileTab = useAppStore((s) => s.setMobileTab);
   const pushSheet = useAppStore((s) => s.pushSheet);
-  const markNotificationsRead = useAppStore((s) => s.markNotificationsRead);
-
-  /**
-   * Opening this sheet IS reading the feed — so the sheet marks it read.
-   *
-   * The bell's badge counts `notifications` minus `readIds`, and the only code
-   * that ever added to `readIds` was `useNotificationFeed().toggle()`, which
-   * belongs to the DESKTOP dropdown. The phone's bell calls `pushSheet`, so the
-   * student read every notification here and the dot stayed lit forever.
-   *
-   * Following the list, not the mount: on a cold open the feed can still be
-   * empty for a tick, and marking then would mark nothing and leave the badge.
-   * It also covers the 5-minute refetch landing while the sheet is still up.
-   */
-  useEffect(() => {
-    const unread = notifications.filter((n) => !readIds.has(n.id)).map((n) => n.id);
-    if (unread.length) void markNotificationsRead(unread);
-  }, [notifications, readIds, markNotificationsRead]);
-
-  /**
-   * The other half of the same badge. The bell counts unseen deadline alerts
-   * too now that the calendar's strip is gone and this sheet is the only place
-   * a deadline appears — so a count that opening the sheet could not clear
-   * would be the very bug above, moved one field across.
-   *
-   * `markAllSeen` is already idempotent against `seenDeadlineAlertIds`, and
-   * unlike the feed these are derived synchronously from data the store
-   * already holds, so there is no settings gate to wait on.
-   */
-  useEffect(() => {
-    if (alerts.length) markAllSeen(alerts.map((a) => a.id));
-  }, [alerts, markAllSeen]);
 
   // The bell counts "Nová verze reISu" too; opening the sheet with it in is
   // seeing it, once per version (createAppUpdateSlice).
@@ -117,26 +76,7 @@ export function NotificationsSheet({ onClose }: NotificationsSheetProps) {
         <div className="pb-1 pt-1 empty:hidden">
           <SupportAppealRow />
         </div>
-        {/* The same two groups as the extension's bell: both kinds of news
-            open the subject's Záznamník. */}
-        <AlertSections
-          alerts={alerts}
-          onOpenExams={() => {
-            onClose();
-            setMobileTab('exams');
-          }}
-          onOpenNews={(a) =>
-            a.courseCode &&
-            pushSheet({
-              kind: 'subjectDrawer',
-              courseCode: a.courseCode,
-              courseName: a.title,
-              courseId: a.courseId,
-              initialTab: 'zaznamnik',
-            })
-          }
-        />
-        {loading && !notifications.length ? (
+        {loading && !items.length && !hasContent ? (
           <div className="p-6 text-center text-base text-base-content/60">
             {t('notifications.loading')}
           </div>
@@ -145,27 +85,33 @@ export function NotificationsSheet({ onClose }: NotificationsSheetProps) {
             <Bell size={40} className="opacity-40" />
             <p>{t('notifications.empty')}</p>
           </div>
-        ) : notifications.length > 0 ? (
-          <>
-            {/* Labelled only when there is something above it to tell it apart
-                from — a lone group under a header that already says "Novinky"
-                would be labelling the sheet twice. */}
-            {alerts.length > 0 && (
-              <SectionLabel>{t('notifications.sectionSocieties')}</SectionLabel>
-            )}
-            <div className="flex flex-col gap-2">
-              {notifications.map((n) => (
-                <NotificationRow
-                  key={n.id}
-                  notification={n}
-                  onVisible={() => markVisible(n.id)}
-                  onOpen={() => void openNotification(n)}
-                  clickable={opensSomewhere(n)}
-                />
-              ))}
-            </div>
-          </>
-        ) : null}
+        ) : (
+          // Flush to the sheet's edges, as Teams' list is: the rows bring their own padding.
+          <div className="-mx-4">
+            <NovinkyList
+              items={items}
+              isUnread={isUnread}
+              markAllRead={markAllRead}
+              onVisible={markVisible}
+              onOpenNotification={(n) => void openNotification(n)}
+              opensSomewhere={opensSomewhere}
+              onOpenExams={() => {
+                onClose();
+                setMobileTab('exams');
+              }}
+              onOpenNews={(a) =>
+                a.courseCode &&
+                pushSheet({
+                  kind: 'subjectDrawer',
+                  courseCode: a.courseCode,
+                  courseName: a.title,
+                  courseId: a.courseId,
+                  initialTab: 'zaznamnik',
+                })
+              }
+            />
+          </div>
+        )}
       </div>
     </Sheet>
   );

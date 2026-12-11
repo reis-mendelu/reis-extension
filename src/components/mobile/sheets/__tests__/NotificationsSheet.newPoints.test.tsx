@@ -29,11 +29,10 @@ describe('NotificationsSheet: new záznamník points', () => {
     } as never);
   });
 
-  it('lists the subject and what was added, under Záznamník', () => {
+  it('lists the subject and what was added', () => {
     render(<NotificationsSheet onClose={vi.fn()} />);
-    expect(screen.getByText('Záznamník')).toBeInTheDocument();
     expect(screen.getByText('Počítačové sítě')).toBeInTheDocument();
-    expect(screen.getByText('IPv4-subnt-NAOPAK: 9')).toBeInTheDocument();
+    expect(screen.getByText('Nové body · IPv4-subnt-NAOPAK: 9')).toBeInTheDocument();
   });
 
   it('a tap opens the subject on Záznamník', () => {

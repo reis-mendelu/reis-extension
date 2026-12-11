@@ -53,6 +53,7 @@ import { createViewportSlice } from './slices/createViewportSlice';
 import { createMobileUiSlice } from './slices/createMobileUiSlice';
 import { createHintsSlice } from './slices/createHintsSlice';
 import { createSocietyPrefsSlice } from './slices/createSocietyPrefsSlice';
+import { createNovinkyHistorySlice } from './slices/createNovinkyHistorySlice';
 import { createMapSlice } from './slices/createMapSlice';
 import { createSocietiesSlice } from './slices/createSocietiesSlice';
 import { createAdminSlice } from './slices/createAdminSlice';
@@ -143,6 +144,7 @@ export const useAppStore = create<AppState>()(
     ...createMobileUiSlice(...a),
     ...createHintsSlice(...a),
     ...createSocietyPrefsSlice(...a),
+    ...createNovinkyHistorySlice(...a),
     ...createMapSlice(...a),
     ...createSocietiesSlice(...a),
     ...createAdminSlice(...a),
@@ -265,7 +267,10 @@ export const initializeStore = async () => {
     await s2.hydrateLastExamClassmatesFetchedAt();
     s2.fetchZaznamnik();
     s2.loadHiddenItems();
-    void s2.hydrateSocietyPrefs();
+    // Novinky's history only after the saved society choices: the first feed
+    // it records is the student's filtered list, and a post the choices let in
+    // a moment later would otherwise miss its publication date. Never rejects.
+    void s2.hydrateSocietyPrefs().finally(() => s2.hydrateNovinkyHistory());
     // Before the calendar loads its blocks, so a retired RSVP block is never
     // drawn once (see retireSocietyFeatures). Never rejects.
     void retireSocietyFeatures().finally(() => s2.loadCalendarCustomEvents());

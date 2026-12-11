@@ -106,7 +106,8 @@ describe('NotificationsSheet event notifications', () => {
   it('renders the row as interactive when it opens something', () => {
     render(<NotificationsSheet onClose={vi.fn()} />);
     const row = screen.getByText('ESN party tonight').closest('button');
-    expect(row?.className).toContain('cursor-pointer');
+    expect(row).not.toBeNull();
+    expect(row).not.toBeDisabled();
   });
 
   // Inert has to mean inert to a KEYBOARD too: an enabled button that ignores
@@ -114,9 +115,8 @@ describe('NotificationsSheet event notifications', () => {
   it('leaves the row inert when nothing would open', () => {
     useAppStore.setState({ mapEvents: [], mapEventsLoaded: true } as never);
     render(<NotificationsSheet onClose={vi.fn()} />);
-    const row = screen.getByText('ESN party tonight').closest('button');
-    expect(row?.className).toContain('cursor-default');
-    expect(row).toBeDisabled();
+    // Not a control at all: no focus stop announcing an action it will not take.
+    expect(screen.getByText('ESN party tonight').closest('button')).toBeNull();
   });
 
   /**
@@ -144,9 +144,7 @@ describe('NotificationsSheet event notifications', () => {
   it('renders the row as interactive while the map feed is still loading', () => {
     useAppStore.setState({ mapEvents: [], mapEventsLoaded: false } as never);
     render(<NotificationsSheet onClose={vi.fn()} />);
-    expect(screen.getByText('ESN party tonight').closest('button')?.className).toContain(
-      'cursor-pointer'
-    );
+    expect(screen.getByText('ESN party tonight').closest('button')).not.toBeNull();
   });
 
   /**
