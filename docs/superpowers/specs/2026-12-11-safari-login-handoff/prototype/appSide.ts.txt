@@ -27,11 +27,14 @@ App.addListener('appUrlOpen', async ({ url }) => {
   const u = new URL(url);
   if (u.protocol !== 'reis:' || u.host !== 'login-done') return;
   const nonce = u.searchParams.get('n');
-  const asked = pending;
+  // Not ours, or not asked for: ignore it and touch nothing. Any app or link
+  // can open reis://login-done, so a stray callback must not be able to
+  // cancel the login in progress or delete the item the real one will take.
+  if (!pending || !nonce || nonce !== pending.nonce) return;
+  const expired = Date.now() > pending.expiresAt;
   pending = null;
-  // Not ours, not asked for, or asked too long ago.
-  if (!asked || nonce !== asked.nonce || Date.now() > asked.expiresAt) {
-    if (nonce) await SafariHandoff.take({ nonce: '' }); // still delete any left-over item
+  if (expired) {
+    await SafariHandoff.take({ nonce: '' }); // our own request, too late: delete the item
     return;
   }
   const { token } = await SafariHandoff.take({ nonce });
