@@ -34,22 +34,30 @@ today's in-app login (`saveStoredToken`) and continues as usual.
 ### Flow
 
 1. Login screen: **Přihlásit přes Safari** (beside today's button, never
-   instead of it). reIS makes a random nonce, keeps it in memory, and opens
-   `https://is.mendelu.cz/system/login.pl?lang=cz&reis_handoff=<nonce>` in
-   Safari (`launchInSystemBrowser`).
+   instead of it). reIS makes a random nonce with a 10-minute deadline, keeps
+   both in memory, and opens
+   `x-safari-https://is.mendelu.cz/system/login.pl?lang=cz&reis_handoff=<nonce>`.
+   The `x-safari-https` scheme (iOS 17+) opens Safari even when the student's
+   default browser is another one, which has no extensions and could never
+   hand anything back. A plain `https` link through `launchInSystemBrowser`
+   would go to the default browser.
 2. The extension's content script sees `reis_handoff` and arms the background
    with the nonce (10-minute lifetime).
 3. The student logs in, with Safari filling the password (or is already logged
    in in Safari, and IS sends them straight on).
 4. On the first `/auth/` page the content script tells the background. If it is
    armed, the background reads `UISAuth` and sends `{nonce, token}` to the
-   native handler, which writes it to a Keychain item in a sharing group only
-   reIS's own targets can read.
+   native handler, which writes it, with the time it was written, to a
+   Keychain item in a sharing group only reIS's own targets can read.
 5. The content script navigates to `reis://login-done?n=<nonce>`. Safari asks
    "Open in reIS?" once; the app opens.
-6. The app checks the nonce against the one it made, takes the Keychain item
-   (deleting it whatever happens), checks the token against `TOKEN_CHARSET`,
-   and saves it.
+6. The app checks the nonce against the one it made and that its deadline
+   has not passed, takes the Keychain item (deleting it whatever happens),
+   refuses it if it was written more than 10 minutes ago, checks the token
+   against `TOKEN_CHARSET`, and saves it.
+7. If the student never comes back (closed Safari, no extension, another
+   browser), nothing happens: the request dies with the deadline and today's
+   login is still there.
 
 ### What keeps it safe
 
@@ -61,8 +69,12 @@ today's in-app login (`saveStoredToken`) and continues as usual.
   extension does nothing, so browsing IS in Safari never signs the app in
   behind the student's back, and a stale hand-off cannot be picked up later.
 - **Host permission is `is.mendelu.cz` only.** No other site, no `<all_urls>`.
-- Same session, two places: reIS and Safari share one IS session. A sign-out
-  in reIS ends it for Safari too; that is acceptable and should be said.
+- Same session, two places: reIS and Safari share one IS session, and a
+  sign-out in reIS does **not** end it. `signOutMobile` deliberately clears
+  only the app's copy and never calls IS's logout (`src/mobile/signOut.ts`).
+  Safari stays signed in to IS until the student logs out there or the session
+  lapses. Today `UISAuth` lives only in reIS; with this it also lives in
+  Safari, so the sign-out text and the privacy text must say so.
 
 ### Costs
 
@@ -90,6 +102,8 @@ today's in-app login (`saveStoredToken`) and continues as usual.
 4. Does the shared Keychain item written by the extension read back in the app?
 5. Does the MV3 `service_worker` background behave on iOS, or must it be an MV3
    non-persistent `scripts` background?
+6. Does `x-safari-https://` open Safari from the app when another browser is
+   the default, and does the content script see `reis_handoff` on that page?
 
 ## Prototype (`2026-12-11-safari-login-handoff/prototype/`)
 
@@ -106,7 +120,8 @@ None of it is in the Xcode project or the app build yet.
 
 **Step 1, unknowns 1, 2 and 5 (an hour or less):**
 
-1. `npm run build:ios` as usual, open `ios/App/App.xcworkspace`.
+1. `npm run cap:sync`, then open `ios/App/App.xcodeproj` (Swift Package
+   Manager, no workspace).
 2. File → New → Target → **Safari Extension** (iOS), name `reIS Login`,
    embedded in App. Replace its `Resources/` with the prototype's and its
    handler with `SafariWebExtensionHandler.swift`.
@@ -119,7 +134,7 @@ None of it is in the Xcode project or the app build yet.
 
 If the banner says **NEVIDITELNÁ**, stop here: the idea does not work.
 
-**Step 2, unknowns 3 and 4:** add the Keychain Sharing capability with group
+**Step 2, unknowns 3, 4 and 6:** add the Keychain Sharing capability with group
 `cz.reis.app.shared` to both targets, an `AppIdentifierPrefix` key with value
 `$(AppIdentifierPrefix)` to both Info.plists, the URL type `reis`, register
 `SafariHandoffPlugin`, wire `appSide.ts.txt` to a temporary button, and walk the

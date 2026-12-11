@@ -28,8 +28,11 @@ public class SafariHandoffPlugin: CAPPlugin, CAPBridgedPlugin {
         let status = SecItemCopyMatching(read as CFDictionary, &out)
         SecItemDelete(query as CFDictionary)
         guard status == errSecSuccess, let data = out as? Data,
-              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: String],
-              obj["nonce"] == nonce, let token = obj["token"]
+              let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              !nonce.isEmpty, obj["nonce"] as? String == nonce,
+              let at = obj["at"] as? Double,
+              Date().timeIntervalSince1970 - at <= Handoff.maxAge,
+              let token = obj["token"] as? String
         else { return call.resolve(["token": NSNull()]) }
         call.resolve(["token": token])
     }

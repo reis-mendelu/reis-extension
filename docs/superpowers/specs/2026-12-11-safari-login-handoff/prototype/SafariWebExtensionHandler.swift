@@ -10,6 +10,8 @@ import Security
 enum Handoff {
     static let service = "cz.reis.app.safarihandoff"
     static let account = "pending"
+    /// A hand-off older than this is refused by the app even with the right nonce.
+    static let maxAge: TimeInterval = 10 * 60
     static var accessGroup: String {
         // AppIdentifierPrefix is read from Info.plist ($(AppIdentifierPrefix) in a
         // custom key), because Swift cannot see the build setting.
@@ -45,7 +47,9 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
 
     private func store(nonce: String?, token: String?) -> Bool {
         guard let nonce, let token, Handoff.plausibleNonce(nonce), Handoff.plausibleToken(token),
-              let data = try? JSONSerialization.data(withJSONObject: ["nonce": nonce, "token": token])
+              let data = try? JSONSerialization.data(withJSONObject: [
+                "nonce": nonce, "token": token, "at": Date().timeIntervalSince1970,
+              ] as [String: Any])
         else { return false }
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,

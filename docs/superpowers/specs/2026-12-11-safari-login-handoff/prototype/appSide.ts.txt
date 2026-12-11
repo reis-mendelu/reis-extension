@@ -11,20 +11,29 @@ const SafariHandoff = registerPlugin<{ take(o: { nonce: string }): Promise<{ tok
   'SafariHandoff',
 );
 
-let pending: string | null = null; // memory only: a cold start forgets the request
+const TTL_MS = 10 * 60 * 1000;
+// Memory only: a cold start forgets the request.
+let pending: { nonce: string; expiresAt: number } | null = null;
 
 export async function loginViaSafari(): Promise<void> {
   const bytes = crypto.getRandomValues(new Uint8Array(24));
-  pending = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  await launchInSystemBrowser(`https://is.mendelu.cz/system/login.pl?lang=cz&reis_handoff=${pending}`);
+  const nonce = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  pending = { nonce, expiresAt: Date.now() + TTL_MS };
+  // x-safari-https (iOS 17+): Safari even when another browser is the default.
+  await launchInSystemBrowser(`x-safari-https://is.mendelu.cz/system/login.pl?lang=cz&reis_handoff=${nonce}`);
 }
 
 App.addListener('appUrlOpen', async ({ url }) => {
   const u = new URL(url);
   if (u.protocol !== 'reis:' || u.host !== 'login-done') return;
   const nonce = u.searchParams.get('n');
-  if (!pending || nonce !== pending) return; // not ours, or not asked for
+  const asked = pending;
   pending = null;
+  // Not ours, not asked for, or asked too long ago.
+  if (!asked || nonce !== asked.nonce || Date.now() > asked.expiresAt) {
+    if (nonce) await SafariHandoff.take({ nonce: '' }); // still delete any left-over item
+    return;
+  }
   const { token } = await SafariHandoff.take({ nonce });
   if (!isPlausibleToken(token)) return; // falls back to the normal login
   await saveStoredToken(token);
