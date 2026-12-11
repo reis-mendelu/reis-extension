@@ -4,7 +4,8 @@ import type { StudyPlan } from '@/types/studyPlan';
 import { GraduationCap, Layers, ClipboardList, Star, type LucideIcon } from 'lucide-react';
 import { Fragment } from 'react';
 import { schoolOrigin } from '../../utils/school';
-import { isUntitledPlan } from '@/api/studyPlanHeading';
+import { planHeading } from '../../utils/planHeading';
+import { useAppStore } from '../../store/useAppStore';
 
 export interface ZameraniProgress {
   enrolled: number;
@@ -104,6 +105,8 @@ export function SubjectsPanelHeader({
 }: SubjectsPanelHeaderProps) {
   const { t, language } = useTranslation();
   const { params } = useUserParams();
+  const userProgramme = useAppStore((s) => s.userProgramme);
+  const userSemester = useAppStore((s) => s.userSemester);
   const studium = params?.studium || '';
   const lang = language === 'cz' ? 'cz' : 'en';
   const registrationsUrl = isStudentUrl('registrace.pl', studium, lang);
@@ -115,12 +118,11 @@ export function SubjectsPanelHeader({
     ? Array.from(zameraniProgress.values()).filter((p) => p.touched).length
     : 0;
 
-  // ČZU and VŠE print no plan heading; the parser's stand-in is English.
+  // Some plan pages print no heading: the programme IS names elsewhere stands
+  // in (planHeading), and only with nothing at all (ČZU, VŠE) the UI's words.
   const heading = !plan
     ? t('subjects.title')
-    : isUntitledPlan(plan.title)
-      ? t('subjects.studyPlan')
-      : plan.title;
+    : (planHeading(plan.title, userProgramme, userSemester) ?? t('subjects.studyPlan'));
 
   const pct =
     creditsRequired > 0 ? Math.min(100, Math.round((creditsAcquired / creditsRequired) * 100)) : 0;
