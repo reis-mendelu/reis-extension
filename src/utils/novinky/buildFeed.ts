@@ -7,6 +7,7 @@ import { isReisOwn, type Viewer } from '../eventAudience';
 import { inNovinky, societyPrefFor, type SocietyPrefs } from '../societyPrefs';
 import { viewerOf } from '../../hooks/useViewer';
 import { isNoticeRows, pragueMinuteIso } from '../isNoticeRows';
+import { dropDuplicatePosts } from '../sameOccasion';
 
 /** reIS's own rows are for everyone, exchange students included. */
 const isReisRow = (n: SpolekNotification) => isReisOwn(n.associationId);
@@ -79,18 +80,21 @@ export function buildFeed({
   isNoticeMutes,
   language,
 }: FeedInputs): SpolekNotification[] {
-  return dropBeyondNovinkyWindow(
-    dropPastEvents(
-      [
-        // The student's own IS notices lead, under MENDELU. They skip the
-        // audience rule: IS already decided they are for this student.
-        ...isNoticeRows(isNotices[language] ?? [], isNoticeMutes, todayIso, nowMinute),
-        ...allNotifications.filter((n) =>
-          inStudentsNovinky(n, { societies, viewer, societyPrefs })
-        ),
-      ],
+  // One row per occasion: two societies posting the same event is one row.
+  return dropDuplicatePosts(
+    dropBeyondNovinkyWindow(
+      dropPastEvents(
+        [
+          // The student's own IS notices lead, under MENDELU. They skip the
+          // audience rule: IS already decided they are for this student.
+          ...isNoticeRows(isNotices[language] ?? [], isNoticeMutes, todayIso, nowMinute),
+          ...allNotifications.filter((n) =>
+            inStudentsNovinky(n, { societies, viewer, societyPrefs })
+          ),
+        ],
+        todayIso
+      ),
       todayIso
-    ),
-    todayIso
+    )
   );
 }

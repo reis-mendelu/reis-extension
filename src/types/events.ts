@@ -130,6 +130,9 @@ export interface MapEvent extends MendeluEvent {
   /** A 'notice' never reaches the student map (fetchMapEvents drops it); only
    *  the society's own console list carries one. Absent = event. */
   kind?: PostKind;
+  /** Other societies that posted the same event (utils/sameOccasion): the
+   *  card names them beside `societyId`. Set on the student's device only. */
+  coHostIds?: string[];
 }
 
 export const FACULTY_LABEL_TO_KEY: Record<string, FacultyKey> = {

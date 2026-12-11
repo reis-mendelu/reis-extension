@@ -15,6 +15,8 @@ import type { MapEvent } from '../../types/events';
 const at = (societyId: string, subscribersOnly: boolean, id: string): MapEvent => ({
   ...MOCK_MAP_EVENTS[0]!,
   id,
+  // Its own title: the same event under two societies is now one (sameOccasion).
+  title: id,
   societyId,
   subscribersOnly,
 });
