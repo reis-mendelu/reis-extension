@@ -179,7 +179,7 @@ describe('TermRow — registration not open yet', () => {
     expect(screen.getByText('21. 9. 13:00')).toBeInTheDocument();
   });
 
-  it('paints that label warning, not the success green a bookable term earns', () => {
+  it('paints that label red (not bookable yet), not the success green a bookable term earns', () => {
     render(
       <TermRow
         term={notOpenYet}
@@ -190,7 +190,7 @@ describe('TermRow — registration not open yet', () => {
       />
     );
     expect(screen.getByText('otevírá se').parentElement?.className).toContain(
-      'text-[var(--tone-warning)]'
+      'text-[var(--tone-error)]'
     );
   });
 

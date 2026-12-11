@@ -54,7 +54,10 @@ describe('Stáže', () => {
   it('lists the partner programme with a link that leaves the app', () => {
     render(<InternshipsSheet onClose={() => {}} />);
     const link = screen.getByRole('link', { name: /Cesta s EY/ });
-    expect(link).toHaveAttribute('href', 'https://cestasey.cz/');
+    expect(link).toHaveAttribute(
+      'href',
+      'https://cestasey.cz/volne-pozice?experienceRequired=student,absolvent'
+    );
     expect(link).toHaveAttribute('target', '_blank');
     expect(screen.getAllByRole('img', { name: 'EY' }).length).toBeGreaterThan(0);
     // The card says what it is; an intro line above it was redundant (Task List).
@@ -125,7 +128,7 @@ describe('Stáže', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Stáže' }));
       expect(screen.getByRole('link', { name: /Cesta s EY/ })).toHaveAttribute(
         'href',
-        'https://cestasey.cz/'
+        'https://cestasey.cz/volne-pozice?experienceRequired=student,absolvent'
       );
       expect(screen.queryByText(/se kterými spolupracujeme/)).toBeNull();
     });

@@ -29,7 +29,9 @@ export const PARTNER_INTERNSHIPS: readonly PartnerInternship[] = [
   {
     partnerId: 'ey',
     title: 'Cesta s EY',
-    url: 'https://cestasey.cz/',
+    // Straight to the open positions for students and graduates (Dominik,
+    // 2026-12-11): the home page made a student look for them.
+    url: 'https://cestasey.cz/volne-pozice?experienceRequired=student,absolvent',
     clickSignal: 'internship_click_ey',
     body: {
       cz: 'Program EY pro studenty. Podrobnosti najdeš na webu programu.',

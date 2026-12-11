@@ -224,7 +224,7 @@ function SectionStatePill({
     );
   if (state.type === 'opening')
     return (
-      <span className="text-[10px] font-bold text-[var(--tone-warning)] uppercase tracking-wide">
+      <span className="text-[10px] font-bold text-[var(--tone-error)] uppercase tracking-wide">
         {t('exams.opening')}
       </span>
     );

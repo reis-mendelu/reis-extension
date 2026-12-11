@@ -84,7 +84,7 @@ export function TermTile({
           onSelect();
         }
       }}
-      className={`relative flex flex-col w-full rounded-lg border transition-all text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${isArmed || isFiring ? 'bg-warning/10 border-warning shadow-[0_0_10px_rgba(251,189,35,0.3)]' : isFuture || justOpened ? 'bg-warning/5 border-warning/30' : isFull || isClosed || isBlocked ? 'bg-base-200 border-transparent opacity-60' : 'bg-base-100 border-transparent hover:border-primary shadow-sm cursor-pointer'}`}
+      className={`relative flex flex-col w-full rounded-lg border transition-all text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${isArmed || isFiring ? 'bg-warning/10 border-warning shadow-[0_0_10px_rgba(251,189,35,0.3)]' : isFuture ? 'bg-error/5 border-error/30' : justOpened ? 'bg-warning/5 border-warning/30' : isFull || isClosed || isBlocked ? 'bg-base-200 border-transparent opacity-60' : 'bg-base-100 border-transparent hover:border-primary shadow-sm cursor-pointer'}`}
     >
       {attemptAccent && (
         <div className={`absolute left-0 top-0 bottom-0 w-[3px] rounded-l-lg ${attemptAccent}`} />
@@ -152,7 +152,7 @@ export function TermTile({
           {isFuture ? (
             <div className="flex items-center gap-2 sm:gap-3 justify-end flex-wrap">
               <div
-                className={`flex flex-col items-end transition-colors ${isWithinSniperWindow ? 'text-warning' : 'text-base-content/30'}`}
+                className={`flex flex-col items-end transition-colors ${isWithinSniperWindow ? 'text-[var(--tone-error)]' : 'text-base-content/30'}`}
               >
                 <span className="text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
                   {t('exams.opening')} {formatCountdown(msRemaining)}
@@ -325,7 +325,7 @@ export function TermTile({
             {isFuture ? (
               <div className="flex items-center gap-2">
                 <div
-                  className={`flex flex-col items-end ${isWithinSniperWindow ? 'text-warning' : 'text-base-content/30'}`}
+                  className={`flex flex-col items-end ${isWithinSniperWindow ? 'text-[var(--tone-error)]' : 'text-base-content/30'}`}
                 >
                   <span className="text-[9px] font-bold uppercase tracking-wider whitespace-nowrap">
                     {t('exams.opening')} {formatCountdown(msRemaining)}

@@ -81,7 +81,7 @@ export function TermRowStatus({
     // 375px screen — it ate the room name and cut the time mid-digit
     // ("po 9. 11. · 10:2…"). Stacked, it is about as wide as the register
     // button that will replace it, which is the point of the slot.
-    <span className="flex flex-shrink-0 flex-col items-end leading-tight text-[var(--tone-warning)]">
+    <span className="flex flex-shrink-0 flex-col items-end leading-tight text-[var(--tone-error)]">
       <span className="whitespace-nowrap text-2sm">{t('mobile.exams.opensAtLabel')}</span>
       <span className="whitespace-nowrap text-2sm font-medium">{formatOpensAtBare(opensAt)}</span>
     </span>

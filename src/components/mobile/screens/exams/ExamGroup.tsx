@@ -10,7 +10,8 @@ export type ExamGroupTone = 'registered' | 'notYetOpen' | 'open' | 'blocked' | '
 // contrast (the "2 přihlášené" pill measured 4.01:1).
 const TONE: Record<ExamGroupTone, { dot: string; rule: string }> = {
   registered: { dot: 'bg-success', rule: 'border-success/40' },
-  notYetOpen: { dot: 'bg-warning', rule: 'border-warning/40' },
+  // Red: not bookable yet (Dominik, 2026-12-11); orange read as "hurry".
+  notYetOpen: { dot: 'bg-error', rule: 'border-error/40' },
   open: { dot: 'bg-info', rule: 'border-info/40' },
   // Grey: shown, but nothing to act on.
   blocked: { dot: 'bg-base-content/40', rule: 'border-base-content/20' },
