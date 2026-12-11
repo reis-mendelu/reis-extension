@@ -1,0 +1,32 @@
+// Sketch, not compiled: the JS half in the app (would live in src/mobile/).
+// Prototype step 3 only. Nothing here reaches a server other than IS.
+
+import { App } from '@capacitor/app';
+import { registerPlugin } from '@capacitor/core';
+import { isPlausibleToken } from '../platform/sessionToken';
+import { saveStoredToken } from '../platform/tokenStore';
+import { launchInSystemBrowser } from './openInBrowser';
+
+const SafariHandoff = registerPlugin<{ take(o: { nonce: string }): Promise<{ token: string | null }> }>(
+  'SafariHandoff',
+);
+
+let pending: string | null = null; // memory only: a cold start forgets the request
+
+export async function loginViaSafari(): Promise<void> {
+  const bytes = crypto.getRandomValues(new Uint8Array(24));
+  pending = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  await launchInSystemBrowser(`https://is.mendelu.cz/system/login.pl?lang=cz&reis_handoff=${pending}`);
+}
+
+App.addListener('appUrlOpen', async ({ url }) => {
+  const u = new URL(url);
+  if (u.protocol !== 'reis:' || u.host !== 'login-done') return;
+  const nonce = u.searchParams.get('n');
+  if (!pending || nonce !== pending) return; // not ours, or not asked for
+  pending = null;
+  const { token } = await SafariHandoff.take({ nonce });
+  if (!isPlausibleToken(token)) return; // falls back to the normal login
+  await saveStoredToken(token);
+  // then the same path as after the in-app login: verify the session, sync.
+});

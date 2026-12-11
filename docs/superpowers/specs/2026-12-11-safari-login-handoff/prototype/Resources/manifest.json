@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "reIS přihlášení",
+  "description": "Po přihlášení do IS v Safari předá přihlášení aplikaci reIS. Nic neposílá mimo telefon.",
+  "version": "0.0.1",
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://is.mendelu.cz/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["cookies", "nativeMessaging", "storage"],
+  "host_permissions": ["https://is.mendelu.cz/*"]
+}
