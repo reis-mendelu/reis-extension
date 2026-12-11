@@ -11,6 +11,7 @@ import { getCzechHoliday } from '../../../utils/holidays';
 import { isOutsideTeaching } from '../../../utils/mobile/teachingPeriod';
 import { semesterStart } from '../../../utils/mobile/semesterStart';
 import { customEventToLesson } from '../../../utils/customEventLesson';
+import { examsToLessons } from '../../../utils/examLessons';
 import { useShowLessonOnMap } from './calendar/useShowLessonOnMap';
 import { ScreenHeader } from './calendar/ScreenHeader';
 import { NowNextCard } from './calendar/NowNextCard';
@@ -51,6 +52,7 @@ export function CalendarScreen() {
   const now = useAppStore((s) => s.now);
   const teachingWeekData = useAppStore((s) => s.teachingWeekData);
   const customEvents = useAppStore((s) => s.customEvents);
+  const exams = useAppStore((s) => s.exams.data);
   const scheduleRefreshing = useAppStore((s) => s.scheduleRefreshing);
   const triggerScheduleRefresh = useAppStore((s) => s.triggerScheduleRefresh);
   const screenRef = useRef<HTMLDivElement>(null);
@@ -79,8 +81,13 @@ export function CalendarScreen() {
   // holding a single society event. For the same reason it stays out of
   // `semesterStart` (a party is not the first teaching day) and out of
   // `defaultCalendarDay` (the calendar must still open on a teaching day).
+  //
+  // Registered exams join here for the same reasons, from the same mapping the
+  // extension's grid uses (utils/examLessons). They were missing for as long
+  // as the custom events were: a term the student signed up for was on the
+  // Zkoušky tab and nowhere in Kalendář.
   const customLessons = customEvents.map(customEventToLesson);
-  const dayLessons = [...visibleSchedule, ...customLessons];
+  const dayLessons = [...visibleSchedule, ...examsToLessons(exams), ...customLessons];
   const lessonDates = new Set(dayLessons.map((l) => l.date));
   const header = useCalendarTitle({ selectedIso, lessonDates, isAway });
   const eventDays = useEventStartDays();
