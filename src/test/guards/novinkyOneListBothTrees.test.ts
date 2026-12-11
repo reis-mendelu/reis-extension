@@ -25,4 +25,15 @@ describe('Novinky: one list on both trees', () => {
   ])('%s counts the bold rows of useNovinky', (file) => {
     expect(read(file)).toContain('useNovinky()');
   });
+
+  // The first feed the history records dates its posts by publication. It is
+  // the student's filtered list, so the saved society choices must be in the
+  // store first, or a post they let in a moment later would lose that date.
+  it('reads the history only after the saved society choices', () => {
+    const store = read('src/store/useAppStore.ts');
+    expect(store).toMatch(
+      /hydrateSocietyPrefs\(\)\.finally\(\(\) => s2\.hydrateNovinkyHistory\(\)\)/
+    );
+    expect(store.match(/hydrateNovinkyHistory\(/g)).toHaveLength(1);
+  });
 });
