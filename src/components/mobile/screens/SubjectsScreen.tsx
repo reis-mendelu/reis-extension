@@ -22,7 +22,7 @@ import { SubmissionBoxesSummary } from '../../SubmissionBoxes/SubmissionBoxesSum
 import { useScreenSignal } from '../../../hooks/useScreenSignal';
 import { UnreadablePage } from '../../SendPage/UnreadablePage';
 import { useFirstUnreadable } from '../../SendPage/useUnreadable';
-import { isUntitledPlan } from '../../../api/studyPlanHeading';
+import { planHeading } from '../../../utils/planHeading';
 
 function SubjectsSkeleton() {
   const { t } = useTranslation();
@@ -63,6 +63,8 @@ export function SubjectsScreen() {
   // regular student never sees it; see useEffectiveStudyPlan.
   const { plan, planUsable, isFallback } = useEffectiveStudyPlan();
   const studyStats = useAppStore((s) => s.studyStats);
+  const userProgramme = useAppStore((s) => s.userProgramme);
+  const userSemester = useAppStore((s) => s.userSemester);
   const studyComparison = useAppStore((s) => s.studyComparison);
   const pushSheet = useAppStore((s) => s.pushSheet);
   const handshakeDone = useAppStore((s) => s.syncStatus.handshakeDone);
@@ -212,7 +214,8 @@ export function SubjectsScreen() {
         </AlwaysScrollable>
       </div>
     </>,
-    // No made-up English title over "Předměty" when IS printed no heading.
-    isUntitledPlan(plan.title) ? '' : plan.title
+    // No made-up English title over "Předměty" when IS printed no heading:
+    // the programme IS names elsewhere instead, or nothing (planHeading).
+    planHeading(plan.title, userProgramme, userSemester) ?? ''
   );
 }
