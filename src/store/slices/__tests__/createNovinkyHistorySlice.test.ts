@@ -69,13 +69,13 @@ describe('Novinky history', () => {
   // Posts are dated by publication until the society feed first answers on
   // this device, an empty answer included, and never again after it.
   describe('first society-feed load', () => {
-    const post = (id: string, createdAt = '2026-12-01T10:00:00Z') => ({
+    const post = (id: string) => ({
       kind: 'notification' as const,
       notification: {
         id,
         title: id,
         body: '',
-        createdAt,
+        createdAt: '2026-12-01T10:00:00Z',
         expiresAt: '2026-12-31',
         priority: 'normal',
       } as never,
@@ -100,29 +100,41 @@ describe('Novinky history', () => {
       expect(arrival('n:a')).toBe(PUBLISHED);
     });
 
-    // The list is filtered by the student's saved preferences, which can load
-    // after the feed: a post let in late was still published before it.
-    it('a post let in after the first feed is dated by publication if it was published before', async () => {
-      await hydrate(undefined);
-      useAppStore.getState().recordNovinkyHistory(live, true);
-      useAppStore.getState().recordNovinkyHistory([...live, post('d')], true);
-      expect(arrival('n:d')).toBe(PUBLISHED);
-    });
-
-    it('an empty first feed ends it, and remembers when on the device', async () => {
+    it('an empty first feed ends it, and remembers that on the device', async () => {
       const set = await hydrate(undefined);
       useAppStore.getState().recordNovinkyHistory(live, true);
-      expect(set).toHaveBeenCalledWith('meta', 'novinky_posts_seeded', now());
-      useAppStore
-        .getState()
-        .recordNovinkyHistory([...live, post('b', '2026-12-11T12:00:00Z')], true);
+      expect(set).toHaveBeenCalledWith('meta', 'novinky_posts_seeded', true);
+      useAppStore.getState().recordNovinkyHistory([...live, post('b')], true);
       expect(arrival('n:b')).toBe(now());
     });
 
-    it('a device that has seen the feed before dates newer posts by now', async () => {
-      await hydrate(Date.parse('2026-11-20T00:00:00Z'));
+    it('a device that has seen the feed before dates new posts by now', async () => {
+      await hydrate(true);
       useAppStore.getState().recordNovinkyHistory([post('c')], true);
       expect(arrival('n:c')).toBe(now());
     });
+  });
+
+  // Posts that reach the list after the first feed are new to the student,
+  // whenever they were published: an event entering the Novinky week later.
+  it('a post that reaches the list after the first feed arrives now', async () => {
+    vi.spyOn(IndexedDBService, 'get').mockResolvedValue(undefined);
+    vi.spyOn(IndexedDBService, 'set').mockResolvedValue(undefined as never);
+    await useAppStore.getState().hydrateNovinkyHistory();
+    useAppStore.getState().recordNovinkyHistory(live, true);
+    const later = {
+      kind: 'notification' as const,
+      notification: {
+        id: 'week',
+        title: 'week',
+        body: '',
+        createdAt: '2026-11-20T10:00:00Z',
+        expiresAt: '2026-12-31',
+        priority: 'normal',
+      } as never,
+    };
+    useAppStore.getState().recordNovinkyHistory([...live, later], true);
+    const e = useAppStore.getState().novinkyHistory.find((x) => x.key === 'n:week');
+    expect(e?.firstSeenAt).toBe(useAppStore.getState().now.getTime());
   });
 });

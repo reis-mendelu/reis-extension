@@ -258,7 +258,6 @@ export const initializeStore = async () => {
     s2.fetchOdevzdavarny();
     void s2.loadExamTermsNew();
     void s2.loadNotifySocieties();
-    void s2.hydrateNovinkyHistory();
     s2.fetchAllFiles();
     s2.fetchAllClassmates();
     await s2.hydrateLastFilesFetchedAt();
@@ -266,7 +265,10 @@ export const initializeStore = async () => {
     await s2.hydrateLastExamClassmatesFetchedAt();
     s2.fetchZaznamnik();
     s2.loadHiddenItems();
-    void s2.hydrateSocietyPrefs();
+    // Novinky's history only after the saved society choices: the first feed
+    // it records is the student's filtered list, and a post the choices let in
+    // a moment later would otherwise miss its publication date. Never rejects.
+    void s2.hydrateSocietyPrefs().finally(() => s2.hydrateNovinkyHistory());
     // Before the calendar loads its blocks, so a retired RSVP block is never
     // drawn once (see retireSocietyFeatures). Never rejects.
     void retireSocietyFeatures().finally(() => s2.loadCalendarCustomEvents());
