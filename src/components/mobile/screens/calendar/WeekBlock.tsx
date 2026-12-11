@@ -19,6 +19,9 @@ export interface WeekBlockProps {
   onOpen: (lesson: BlockLesson) => void;
 }
 
+/** The space left under every block, so two that meet still read as two. */
+const END_GAP_PX = 4;
+
 /** Fixed line height, so the clamp below and the CSS agree at every width. */
 const NAME_LINE_PX = 12;
 /**
@@ -57,7 +60,7 @@ export function WeekBlock({ block, wide, gridPx, onOpen }: WeekBlockProps) {
   const styles = eventStyles(lesson);
   const box = blockBox(block.lane, block.lanes);
   const hold = useHoldToHide(lesson);
-  const blockPx = (block.height / 100) * gridPx;
+  const blockPx = (block.height / 100) * gridPx - END_GAP_PX;
   // A phone block shows as many whole lines of the name as fit above the room;
   // the iPad's wider block wraps less and keeps two.
   const lines = wide ? 2 : nameLines(blockPx, NAME_LINE_PX, library ? 0 : RESERVED_PX);
@@ -85,7 +88,9 @@ export function WeekBlock({ block, wide, gridPx, onOpen }: WeekBlockProps) {
       {...hold}
       style={{
         top: `${block.top}%`,
-        height: `${block.height}%`,
+        // 4px short of its end: a study room booked until 15:00 touched the
+        // lesson at 15:00 with no line between them (Dominik, 10. 12.).
+        height: `calc(${block.height}% - ${END_GAP_PX}px)`,
         left: box.left,
         width: box.width,
       }}
