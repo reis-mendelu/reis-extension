@@ -29,7 +29,7 @@ export function TermsSummary({
         <span className="text-[10px] uppercase font-bold text-base-content/70 tracking-wider whitespace-nowrap">
           {count} {label}
         </span>
-        <span className="flex items-center gap-1 text-[10px] font-bold text-[var(--tone-warning)] tracking-wide">
+        <span className="flex items-center gap-1 text-[10px] font-bold text-[var(--tone-error)] tracking-wide">
           <Clock size={9} className="shrink-0" />
           {t('exams.opens')} {ms > 0 ? formatCountdown(ms) : t('exams.opening')}
         </span>

@@ -52,7 +52,7 @@ export function NotYetOpenCard({
       subtitle={row.sectionName}
       primaryMeta={t('mobile.exams.opensFrom', { when: formatOpensAtBare(opensAt) })}
       primaryTone="muted"
-      accent="warning"
+      accent="error"
       secondaryMeta={t(
         `mobile.exams.termCount${pluralSuffix(language, row.section.terms.length)}`,
         {

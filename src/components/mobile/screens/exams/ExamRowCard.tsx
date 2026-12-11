@@ -1,12 +1,13 @@
 import type { ReactNode } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
-export type ExamAccent = 'success' | 'warning' | 'info' | 'neutral';
+export type ExamAccent = 'success' | 'warning' | 'error' | 'info' | 'neutral';
 
 // Literal class names: Tailwind only ships classes it can find verbatim.
 const ACCENT_BAR: Record<ExamAccent, string> = {
   success: 'bg-success',
   warning: 'bg-warning',
+  error: 'bg-error',
   info: 'bg-info',
   neutral: 'bg-base-content/30',
 };
@@ -33,7 +34,7 @@ export interface ExamRowCardProps {
   secondaryMeta: string;
   /**
    * The colour of the left bar, which says which group the row is in:
-   * registered (success), still to open (warning), bookable (info). The bar is
+   * registered (success), still to open (error), bookable (info). The bar is
    * the only always-on colour in the row, so it is what tells the three apart
    * at a glance — "ať se mezi tím user vyzná".
    */

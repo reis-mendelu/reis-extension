@@ -5,7 +5,7 @@ describe('PARTNER_INTERNSHIPS', () => {
   it('lists EY’s programme site first, then its Brno job (Tonda, 2026-11-29)', () => {
     const ey = PARTNER_INTERNSHIPS.filter((i) => i.partnerId === 'ey');
     expect(ey.map((i) => i.url)).toEqual([
-      'https://cestasey.cz/',
+      'https://cestasey.cz/volne-pozice?experienceRequired=student,absolvent',
       'https://cestasey.cz/volne-pozice/2001464139-audit-support-specialist---centrum-auditnich-sluzeb',
     ]);
   });
