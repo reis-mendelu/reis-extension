@@ -6,8 +6,12 @@ import { personInitials } from '../../../../utils/mobile/personInitials';
 import { useLongPress } from '../../../../hooks/ui/useLongPress';
 import { SupportChip, SupporterHeart } from './SupportChip';
 
+// Holding the photo drew a SQUARE around the round avatar (Dominik,
+// 2026-12-11): WebKit's tap highlight and focus outline, and the image's own
+// preview, follow the box, not the crop. None of the three here; keyboard
+// focus gets a ring, which is a shadow and so follows rounded-full.
 const AVATAR =
-  'flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-base-200 font-display text-base font-bold text-[var(--tone-primary)]';
+  'flex h-11 w-11 flex-shrink-0 select-none items-center justify-center overflow-hidden rounded-full bg-base-200 font-display text-base font-bold text-[var(--tone-primary)] outline-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] focus-visible:ring-2 focus-visible:ring-primary/50';
 
 function Initials({ name }: { name: string }) {
   return name ? <>{personInitials(name)}</> : <User size={18} />;
@@ -33,7 +37,14 @@ export function ProfileIdentity() {
 
   const name = fullName ?? '';
   const face = (alt: string) =>
-    photo ? <img src={photo} alt={alt} className="h-full w-full object-cover" /> : null;
+    photo ? (
+      <img
+        src={photo}
+        alt={alt}
+        draggable={false}
+        className="pointer-events-none h-full w-full select-none rounded-full object-cover [-webkit-touch-callout:none]"
+      />
+    ) : null;
 
   const avatar = () => {
     // A reIS admin's avatar, photo or initials, opens "Zobrazit jako" on the
