@@ -2,15 +2,12 @@ import { useMemo } from 'react';
 import { useSchedule, useExams } from '../../hooks/data';
 import { useAppStore } from '../../store/useAppStore';
 import { getCzechHoliday } from '../../utils/holidays';
-import { parseDate } from '../../utils/date';
 import { getWeekForDate } from '../../api/teachingWeek';
 import { isLessonHidden } from '../../utils/hiddenLessons';
 import { customEventToLesson } from '../../utils/customEventLesson';
+import { examsToLessons } from '../../utils/examLessons';
 import { useEventStartDays } from '../../hooks/useEventStartDays';
 import type { BlockLesson, DateInfo } from '../../types/calendarTypes';
-
-/** Used only when IS Mendelu doesn't publish a length for the term. */
-const DEFAULT_EXAM_MINUTES = 90;
 
 export function useCalendarData(initialDate: Date) {
   const { schedule: storedSchedule, isLoaded: isScheduleLoaded } = useSchedule();
@@ -50,64 +47,7 @@ export function useCalendarData(initialDate: Date) {
     return weekDates.map((d) => `${d.year}${d.month.padStart(2, '0')}${d.day.padStart(2, '0')}`);
   }, [weekDates]);
 
-  const examLessons = useMemo((): BlockLesson[] => {
-    if (!storedExams) return [];
-    const allExams: any[] = []; // eslint-disable-line @typescript-eslint/no-explicit-any
-    storedExams.forEach((subject) => {
-      subject.sections.forEach((section) => {
-        if (section.status === 'registered' && section.registeredTerm) {
-          allExams.push({
-            id: section.id,
-            subjectCode: subject.code,
-            title: `${subject.name} - ${section.name}`,
-            start: parseDate(section.registeredTerm.date, section.registeredTerm.time),
-            location: section.registeredTerm.room || 'Unknown',
-            durationMinutes: section.registeredTerm.durationMinutes,
-            meta: {
-              teacher: section.registeredTerm.teacher || 'Unknown',
-              teacherId: section.registeredTerm.teacherId || '',
-            },
-          });
-        }
-      });
-    });
-
-    return allExams.map((exam) => {
-      const dateObj = new Date(exam.start);
-      const dateStr = `${dateObj.getFullYear()}${String(dateObj.getMonth() + 1).padStart(2, '0')}${String(dateObj.getDate()).padStart(2, '0')}`;
-      const startTime = `${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}`;
-      // "Délka trvání akce" from the term detail page, attached during sync
-      // (services/sync/examDurations.ts). IS omits it on some terms and the
-      // fetch can fail, so keep the historical 90-minute assumption as the
-      // fallback rather than inventing a different one.
-      const endObj = new Date(
-        dateObj.getTime() + (exam.durationMinutes ?? DEFAULT_EXAM_MINUTES) * 60000
-      );
-      return {
-        id: `exam-${exam.id}-${exam.start}`,
-        date: dateStr,
-        startTime,
-        endTime: `${String(endObj.getHours()).padStart(2, '0')}:${String(endObj.getMinutes()).padStart(2, '0')}`,
-        courseCode: exam.subjectCode,
-        courseName: exam.title,
-        room: exam.location,
-        roomStructured: { name: exam.location, id: '' },
-        teachers: [
-          { fullName: exam.meta.teacher, shortName: exam.meta.teacher, id: exam.meta.teacherId },
-        ],
-        isExam: true,
-        examEvent: exam,
-        isConsultation: 'false',
-        studyId: '',
-        facultyCode: '',
-        isDefaultCampus: 'true',
-        courseId: '',
-        campus: '',
-        isSeminar: 'false',
-        periodId: '',
-      } as BlockLesson;
-    });
-  }, [storedExams]);
+  const examLessons = useMemo(() => examsToLessons(storedExams), [storedExams]);
 
   const hiddenItems = useAppStore((state) => state.hiddenItems);
 
