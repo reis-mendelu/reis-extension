@@ -54,7 +54,9 @@ export function OpenCard({
   // lock: one box over the rows read as a banner nobody tied to a term
   // (Dominik, 12. 12.). The box stays only for a shared sentence reIS has no
   // short form for, which would otherwise repeat in full under every row.
-  const boxed = shared && !sayable ? shared : null;
+  // Only that sentence: a known reason shared with it stays on each row.
+  const unknownShared = sayable ? [] : (shared ?? []).filter((r) => r.kind === 'unknown');
+  const boxed = unknownShared.length > 0 ? unknownShared : null;
   // Without one shared reason the group's own title ("Nelze se přihlásit")
   // already says it; the rows say theirs.
   const primaryMeta = blocked

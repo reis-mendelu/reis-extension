@@ -90,6 +90,17 @@ describe("IS's reason is shown on both trees", () => {
     expect(screen.queryAllByTestId('term-unknown-reason')).toHaveLength(0);
   });
 
+  it('phone: a known reason shared with an unknown sentence stays on every row', () => {
+    const odd = 'Termín je vyhrazen pro jinou skupinu.';
+    const both = { blockReasons: [NO_CREDIT, odd] };
+    phone(section([term('1', both), term('2', both)]));
+    const box = screen.getByTestId('block-reason-box');
+    expect(within(box).queryByText(/zápočet/i)).toBeNull();
+    const rows = screen.getAllByTestId('term-block-reason');
+    expect(rows).toHaveLength(2);
+    for (const row of rows) expect(within(row).getByText('Nemáš zápočet')).toBeTruthy();
+  });
+
   it('phone: with no reason common to every term, each row says its own', () => {
     phone(section([term('1'), term('2', { blockReasons: [ATTEMPTS] })]));
     expect(screen.queryByTestId('block-reason-box')).toBeNull();
