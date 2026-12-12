@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, Lock } from 'lucide-react';
 
 export type ExamAccent = 'success' | 'warning' | 'error' | 'info' | 'neutral';
 
@@ -39,6 +39,12 @@ export interface ExamRowCardProps {
    * at a glance — "ať se mezi tím user vyzná".
    */
   accent?: ExamAccent;
+  /**
+   * Nothing in this section can be taken: a lock before the reason, so the
+   * closed card already says it without being opened (Dominik, 12. 12.).
+   * Its label is what a screen reader says in place of the icon.
+   */
+  lockedLabel?: string;
   expanded: boolean;
   onToggle: () => void;
   children?: ReactNode;
@@ -63,6 +69,7 @@ export function ExamRowCard({
   primaryTone = 'accent',
   secondaryMeta,
   accent = 'success',
+  lockedLabel,
   expanded,
   onToggle,
   children,
@@ -86,12 +93,21 @@ export function ExamRowCard({
         <span className="flex flex-shrink-0 flex-col items-end gap-0.5">
           {/* Each rendered only when there is something to say: an empty span
               still takes a line box, which pushed the remaining line off centre. */}
-          {primaryMeta && (
+          {(primaryMeta || lockedLabel) && (
             <span
-              className={`whitespace-nowrap text-2sm font-bold ${
+              className={`flex items-center gap-1 whitespace-nowrap text-2sm font-bold ${
                 primaryTone === 'muted' ? 'text-base-content/70' : 'text-[var(--tone-success)]'
               }`}
             >
+              {lockedLabel && (
+                <Lock
+                  size={12}
+                  role="img"
+                  aria-label={lockedLabel}
+                  data-testid="exam-locked"
+                  className="flex-shrink-0 text-[var(--tone-warning)]"
+                />
+              )}
               {primaryMeta}
             </span>
           )}
