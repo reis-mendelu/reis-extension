@@ -5,6 +5,7 @@ import { RegisteredTermDetails } from './RegisteredTermDetails';
 import { ExamClassmatesStrip } from './ExamClassmatesStrip';
 import { TermNoteBlock } from './TermNoteBlock';
 import { TermsSummary } from './TermsSummary';
+import { SectionLock } from './SectionLock';
 import { AttemptPillLegend } from './AttemptPillLegend';
 import { useTranslation } from '../../hooks/useTranslation';
 import { useAppStore } from '../../store/useAppStore';
@@ -84,6 +85,7 @@ export function ExamSectionCard({
               </span>
             )}
             {!isReg && <SectionStatePill state={sectionState} t={t} />}
+            {!isReg && <SectionLock section={section} now={now} />}
           </div>
           {isReg && section.registeredTerm ? (
             <RegisteredTermDetails section={section} isCollapsed={!isExpanded} />

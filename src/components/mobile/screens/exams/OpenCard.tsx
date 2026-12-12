@@ -50,6 +50,13 @@ export function OpenCard({
   const shared = blocked ? sharedSectionReasons(row.section, now) : null;
   // A sentence reIS does not know is too long for the one-line slot: the box says it.
   const sayable = shared?.every((r) => r.kind !== 'unknown') ? shared : null;
+  // Each term says its own short reason ("Nemáš zápočet"), and the header a
+  // lock: one box over the rows read as a banner nobody tied to a term
+  // (Dominik, 12. 12.). The box stays only for a shared sentence reIS has no
+  // short form for, which would otherwise repeat in full under every row.
+  // Only that sentence: a known reason shared with it stays on each row.
+  const unknownShared = sayable ? [] : (shared ?? []).filter((r) => r.kind === 'unknown');
+  const boxed = unknownShared.length > 0 ? unknownShared : null;
   // Without one shared reason the group's own title ("Nelze se přihlásit")
   // already says it; the rows say theirs.
   const primaryMeta = blocked
@@ -66,6 +73,7 @@ export function OpenCard({
       accent={accent}
       primaryMeta={primaryMeta}
       primaryTone={blocked ? 'muted' : 'accent'}
+      lockedLabel={blocked ? t('mobile.exams.cannotRegister') : undefined}
       secondaryMeta={t(
         `mobile.exams.termCount${pluralSuffix(language, row.section.terms.length)}`,
         {
@@ -77,7 +85,7 @@ export function OpenCard({
     >
       {/* One "Více" for the card; the rows open nothing and say inline until
           when they take registrations, as under a registered card. */}
-      {shared && <BlockReasonBox reasons={shared} termCount={row.section.terms.length} />}
+      {boxed && <BlockReasonBox reasons={boxed} termCount={row.section.terms.length} />}
       <SectionMore section={row.section} />
       {bookableFirst(row.section.terms).map((term) => (
         <TermRow
@@ -88,7 +96,7 @@ export function OpenCard({
           now={now}
           isProcessing={isProcessing}
           onRegister={onRegister}
-          boxedReasons={shared ?? undefined}
+          boxedReasons={boxed ?? undefined}
         />
       ))}
       <AttemptBadgeLegend terms={row.section.terms} />

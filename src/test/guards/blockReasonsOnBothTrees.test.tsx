@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, cleanup, within } from '@testing-library/react';
 import { OpenCard } from '../../components/mobile/screens/exams/OpenCard';
 import { TermTile } from '../../components/TermTile';
+import { ExamSectionCard } from '../../components/ExamPanel/ExamSectionCard';
 import { useAppStore } from '../../store/useAppStore';
 import type { ExamSection, ExamTerm } from '../../types/exams';
 
@@ -64,32 +65,51 @@ describe("IS's reason is shown on both trees", () => {
   beforeEach(() => useAppStore.setState({ now: NOW, language: 'cz' }));
   afterEach(cleanup);
 
-  it('phone: the reason where the seat count goes, once in a box, and no "Proč?"', () => {
+  it('phone: every term says its own reason, the header a lock, and no box (Dominik, 12. 12.)', () => {
     phone(section([term('1'), term('2'), term('3')]));
-    expect(screen.getByText('Nemáš zápočet')).toBeTruthy();
-    const box = screen.getByTestId('block-reason-box');
-    expect(
-      within(box).getByText(/Přihlásit se půjde, až ti ho vyučující zapíše do IS\./)
-    ).toBeTruthy();
-    expect(within(box).getByText('Platí pro všechny 3 termíny.')).toBeTruthy();
+    expect(screen.queryByTestId('block-reason-box')).toBeNull();
+    const rows = screen.getAllByTestId('term-block-reason');
+    expect(rows).toHaveLength(3);
+    for (const row of rows) expect(within(row).getByText('Nemáš zápočet')).toBeTruthy();
+    expect(screen.getByTestId('exam-locked')).toBeTruthy();
     expect(screen.queryByText('Proč?')).toBeNull();
-    expect(screen.queryAllByTestId('term-block-reason')).toHaveLength(0);
   });
 
-  it('phone: the common zápočet is said once; only the extra reason stays on its row', () => {
+  it('phone: a row with an extra reason says both', () => {
     phone(section([term('1'), term('2', { blockReasons: [NO_CREDIT, ATTEMPTS] })]));
-    const box = screen.getByTestId('block-reason-box');
-    expect(within(box).getByText(/vyučující zapíše do IS/)).toBeTruthy();
     const rows = screen.getAllByTestId('term-block-reason');
-    expect(rows).toHaveLength(1);
-    expect(within(rows[0]!).getByText('Jiný typ pokusu')).toBeTruthy();
-    expect(within(rows[0]!).queryByText('Nemáš zápočet')).toBeNull();
+    expect(rows).toHaveLength(2);
+    expect(within(rows[1]!).getByText('Nemáš zápočet')).toBeTruthy();
+    expect(within(rows[1]!).getByText('Jiný typ pokusu')).toBeTruthy();
+  });
+
+  it('phone: a shared sentence reIS has no short form for is said once, in the box', () => {
+    const odd = 'Termín je vyhrazen pro jinou skupinu.';
+    phone(section([term('1', { blockReasons: [odd] }), term('2', { blockReasons: [odd] })]));
+    expect(screen.getByTestId('block-reason-box')).toBeTruthy();
+    expect(screen.queryAllByTestId('term-unknown-reason')).toHaveLength(0);
+  });
+
+  it('phone: a known reason shared with an unknown sentence stays on every row', () => {
+    const odd = 'Termín je vyhrazen pro jinou skupinu.';
+    const both = { blockReasons: [NO_CREDIT, odd] };
+    phone(section([term('1', both), term('2', both)]));
+    const box = screen.getByTestId('block-reason-box');
+    expect(within(box).queryByText(/zápočet/i)).toBeNull();
+    const rows = screen.getAllByTestId('term-block-reason');
+    expect(rows).toHaveLength(2);
+    for (const row of rows) expect(within(row).getByText('Nemáš zápočet')).toBeTruthy();
   });
 
   it('phone: with no reason common to every term, each row says its own', () => {
     phone(section([term('1'), term('2', { blockReasons: [ATTEMPTS] })]));
     expect(screen.queryByTestId('block-reason-box')).toBeNull();
     expect(screen.getAllByTestId('term-block-reason')).toHaveLength(2);
+  });
+
+  it('phone: the header has its lock even when the terms are blocked for different reasons', () => {
+    phone(section([term('1'), term('2', { blockReasons: [ATTEMPTS] })]));
+    expect(screen.getByTestId('exam-locked')).toBeTruthy();
   });
 
   it("phone: a reason reIS could not read keeps IS's link", () => {
@@ -102,6 +122,22 @@ describe("IS's reason is shown on both trees", () => {
     render(<TermTile term={t} section={section([t])} onSelect={vi.fn()} />);
     expect(screen.getAllByText('Nemáš zápočet').length).toBeGreaterThan(0);
     expect(screen.queryByText('Proč nedostupný?')).toBeNull();
+  });
+
+  it('extension: a section nothing can be taken in has a lock on its header', () => {
+    const s1 = section([term('1'), term('2')]);
+    render(
+      <ExamSectionCard
+        subject={{ id: 's', code: 'EBC-PS', name: 'Počítačové sítě', sections: [s1] } as never}
+        section={s1}
+        isExpanded={false}
+        isProcessing={false}
+        onToggleExpand={vi.fn()}
+        onRegister={vi.fn()}
+        onUnregister={vi.fn()}
+      />
+    );
+    expect(screen.getByTestId('exam-locked')).toBeTruthy();
   });
 
   it('extension: a table_2 term with an unread reason says it cannot be taken, not UZAVŘENO', () => {
