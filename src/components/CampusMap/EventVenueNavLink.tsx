@@ -8,8 +8,8 @@ import { venueMapUrl } from '../../utils/venueMapUrl';
 /**
  * Hands a place in town to a maps app, so the student can navigate there.
  * coord is [lng, lat]; every maps URL wants lat,lng, and venueMapUrl does
- * that swap. EventVenueLine uses it for the venue's name on the map's own
- * card, and for the arrow beside the name on a card over the calendar.
+ * that swap. EventVenueLine uses it for the "Otevřít v mapách" button on the
+ * map's own card, the only way from an event to a maps app.
  */
 export function EventVenueNavLink({
   coord,

@@ -28,10 +28,6 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
-	<string>reIS adds an event to your calendar only when you tap Add to calendar and confirm it in the calendar window. It never reads your calendar. / reIS přidá akci do kalendáře jen tehdy, když ťukneš na Do kalendáře a potvrdíš ji v okně kalendáře. Tvůj kalendář nikdy nečte.</string>
-	<key>NSCalendarsUsageDescription</key>
-	<string>reIS adds an event to your calendar only when you tap Add to calendar and confirm it in the calendar window. It never reads your calendar. / reIS přidá akci do kalendáře jen tehdy, když ťukneš na Do kalendáře a potvrdíš ji v okně kalendáře. Tvůj kalendář nikdy nečte.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>reIS uses the camera only when you choose to take a photo: to attach it to a problem report, or to put it on a page of your notes in the iPad reader. / reIS použije fotoaparát jen tehdy, když se rozhodneš něco vyfotit: k hlášení problému, nebo na stránku svých poznámek ve čtečce na iPadu.</string>
 	<key>UIApplicationSceneManifest</key>

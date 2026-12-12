@@ -1,7 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { useSociety } from '../../hooks/useSociety';
 import { useTranslation } from '../../hooks/useTranslation';
-import { AddToCalendarButton } from './AddToCalendarButton';
 import { Body } from './EventRow';
 import { EventThumb } from './EventImage';
 import { formatEventCountdown, formatEventWhen } from './eventWhen';
@@ -75,7 +74,6 @@ export function NextEventCard({
           {society && ` · ${society.name}`}
         </span>
       </Body>
-      <AddToCalendarButton event={event} className="btn btn-primary btn-sm btn-block mt-3" />
     </div>
   );
 }

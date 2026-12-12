@@ -3,7 +3,6 @@ import { useTranslation } from '../../hooks/useTranslation';
 import { useSociety } from '../../hooks/useSociety';
 import { SocietyLogo } from '../SocietyLogo';
 import { formatEventWhen, formatEventCountdown } from './eventWhen';
-import { AddToCalendarButton } from './AddToCalendarButton';
 import { EventVenueLine } from './EventVenueLine';
 import { EventPoster } from './EventImage';
 import { eventDetailsLink } from './eventLinks';
@@ -115,10 +114,9 @@ export function EventDetailCard({
           <EventVenueLine event={event} onShowMap={onShowMap} />
         </div>
 
-        <AddToCalendarButton event={event} />
-
-        {/* Small, under the one button: "Více informací", to the event's own
-            page or, with none, the society's Instagram (eventDetailsLink). */}
+        {/* Small, at the foot: "Více informací", to the event's own page or,
+            with none, the society's Instagram (eventDetailsLink). No "Do
+            kalendáře": the event is already in the reIS calendar. */}
         {details && (
           <a
             href={details.href}

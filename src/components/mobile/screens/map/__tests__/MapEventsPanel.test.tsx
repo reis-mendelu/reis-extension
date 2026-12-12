@@ -196,7 +196,9 @@ describe('the venue line', () => {
     useAppStore.setState({ mapEvents: [{ ...CITY_GAME, location: 'Kluziště Vodova' }] } as never);
     renderMap();
     act(() => useAppStore.getState().focusEventById('evt-city', {}));
-    const venue = screen.getByText('Kluziště Vodova').closest('a')!;
-    expect(venue.getAttribute('href')).toMatch(/google\.com\/maps|maps/);
+    // The name is plain text; the "Otevřít v mapách" button goes to Maps.
+    expect(screen.getByText('Kluziště Vodova').closest('a')).toBeNull();
+    const nav = screen.getByRole('link', { name: /Otevřít v mapách/ });
+    expect(nav.getAttribute('href')).toMatch(/google\.com\/maps|maps/);
   });
 });

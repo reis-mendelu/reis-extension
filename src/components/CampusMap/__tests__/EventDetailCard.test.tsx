@@ -84,7 +84,8 @@ describe('EventDetailCard', () => {
       coord: [16.6097, 49.1959],
     };
     render(<EventDetailCard event={offEvent} />);
-    const link = screen.getByRole('link', { name: /Bar, který neexistuje/ });
+    expect(screen.getByText(/Bar, který neexistuje/).closest('a')).toBeNull();
+    const link = screen.getByRole('link', { name: /Otevřít v mapách|open in maps/i });
     // Google Maps expects lat,lng; coord is stored [lng, lat].
     expect(link).toHaveAttribute(
       'href',
@@ -237,18 +238,11 @@ describe('EventDetailCard', () => {
     expect(screen.queryByText(/interested/i)).toBeNull();
   });
 
-  // RE-005: one way to keep the event. In the extension it is Google Calendar's
-  // prefilled page; on a phone the tap opens the system editor instead.
-  it('has one "Add to calendar" link, prefilled for Google Calendar in Prague time', () => {
-    render(
-      <EventDetailCard event={{ ...ev, date: '2026-12-09', time: '17:00', location: 'Q01' }} />
-    );
-    const links = screen.getAllByRole('link', { name: /add to calendar/i });
-    expect(links).toHaveLength(1);
-    const u = new URL(links[0]!.getAttribute('href')!);
-    expect(u.searchParams.get('action')).toBe('TEMPLATE');
-    expect(u.searchParams.get('ctz')).toBe('Europe/Prague');
-    expect(u.searchParams.get('dates')).toBe('20261209T170000/20261209T190000');
-    expect(screen.queryByText(/\.ics/)).toBeNull();
+  // Dominik, 12. 12.: no "Do kalendáře". The event is already in reIS's own
+  // calendar, and the button and the system calendar plugin are gone.
+  it('has no add-to-calendar button', () => {
+    render(<EventDetailCard event={{ ...ev, date: '2026-12-09', time: '17:00' }} />);
+    expect(screen.queryByRole('link', { name: /add to calendar|do kalendáře/i })).toBeNull();
+    expect(document.querySelector('a[href*="calendar.google.com"]')).toBeNull();
   });
 });

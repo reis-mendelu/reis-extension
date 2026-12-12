@@ -7,9 +7,9 @@ import type { MapEvent } from '../../../types/events';
 /**
  * A place in town on a card shown over the calendar (Dominik, 10. 12.: "how do
  * I get from here to where the event is on reIS's map?"). Its name shows the
- * event on reIS's map; the arrow beside it still starts navigation in Maps.
- * On the map's own card, which is already beside the pin, the name stays the
- * link to Maps.
+ * event on reIS's map, and nothing there leaves for Maps (Dominik, 12. 12.: the
+ * map first). On the map's own card the name is plain text and one explicit
+ * "Otevřít v mapách" button is the only way to Maps.
  */
 const svarak: MapEvent = {
   id: 'svarak',
@@ -50,16 +50,29 @@ describe('a place in town on a card over the calendar', () => {
     });
   });
 
-  it('the arrow beside it still opens Maps', () => {
+  it('has no arrow to Maps: the map comes first', () => {
     render(<EventVenueLine event={svarak} onShowMap={() => {}} />);
-    expect(screen.getByRole('link', { name: 'Otevřít v mapách' }).getAttribute('href')).toContain(
-      'google.com/maps'
-    );
+    expect(screen.queryByRole('link')).toBeNull();
+  });
+});
+
+describe('a place in town on the map’s own card', () => {
+  it('names the place as plain text, not a link', () => {
+    render(<EventVenueLine event={svarak} />);
+    expect(screen.getByText('před Menzou X').closest('a')).toBeNull();
   });
 
-  it('on the map’s own card the name stays the link to Maps', () => {
+  it('has one explicit “Otevřít v mapách” button to Maps', () => {
     render(<EventVenueLine event={svarak} />);
-    expect(screen.queryByRole('button')).toBeNull();
-    expect(screen.getByRole('link', { name: /před Menzou X/ })).toBeTruthy();
+    const links = screen.getAllByRole('link');
+    expect(links).toHaveLength(1);
+    expect(links[0]!.textContent).toContain('Otevřít v mapách');
+    expect(links[0]!.getAttribute('href')).toContain('google.com/maps');
+  });
+
+  it('a hand-dropped pin with no name still gets the button and no empty name row', () => {
+    render(<EventVenueLine event={{ ...svarak, location: null }} />);
+    expect(screen.getByRole('link', { name: /Otevřít v mapách/ })).toBeTruthy();
+    expect(screen.getAllByText(/Otevřít v mapách/)).toHaveLength(1);
   });
 });
