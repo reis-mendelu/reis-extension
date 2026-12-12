@@ -1,0 +1,44 @@
+// Sketch, not compiled: the JS half in the app (would live in src/mobile/).
+// Prototype step 3 only. Nothing here reaches a server other than IS.
+
+import { App } from '@capacitor/app';
+import { registerPlugin } from '@capacitor/core';
+import { isPlausibleToken } from '../platform/sessionToken';
+import { saveStoredToken } from '../platform/tokenStore';
+import { launchInSystemBrowser } from './openInBrowser';
+
+const SafariHandoff = registerPlugin<{ take(o: { nonce: string }): Promise<{ token: string | null }> }>(
+  'SafariHandoff',
+);
+
+const TTL_MS = 10 * 60 * 1000;
+// Memory only: a cold start forgets the request.
+let pending: { nonce: string; expiresAt: number } | null = null;
+
+export async function loginViaSafari(): Promise<void> {
+  const bytes = crypto.getRandomValues(new Uint8Array(24));
+  const nonce = btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  pending = { nonce, expiresAt: Date.now() + TTL_MS };
+  // x-safari-https (iOS 17+): Safari even when another browser is the default.
+  await launchInSystemBrowser(`x-safari-https://is.mendelu.cz/system/login.pl?lang=cz&reis_handoff=${nonce}`);
+}
+
+App.addListener('appUrlOpen', async ({ url }) => {
+  const u = new URL(url);
+  if (u.protocol !== 'reis:' || u.host !== 'login-done') return;
+  const nonce = u.searchParams.get('n');
+  // Not ours, or not asked for: ignore it and touch nothing. Any app or link
+  // can open reis://login-done, so a stray callback must not be able to
+  // cancel the login in progress or delete the item the real one will take.
+  if (!pending || !nonce || nonce !== pending.nonce) return;
+  const expired = Date.now() > pending.expiresAt;
+  pending = null;
+  if (expired) {
+    await SafariHandoff.take({ nonce: '' }); // our own request, too late: delete the item
+    return;
+  }
+  const { token } = await SafariHandoff.take({ nonce });
+  if (!isPlausibleToken(token)) return; // falls back to the normal login
+  await saveStoredToken(token);
+  // then the same path as after the in-app login: verify the session, sync.
+});
