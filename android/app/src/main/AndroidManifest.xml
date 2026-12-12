@@ -106,9 +106,4 @@
            permission at all — declared-but-denied is what would break it. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
     <uses-permission android:name="android.permission.CAMERA" tools:node="remove" />
-    <!-- @capacitor/calendar declares READ_CALENDAR too. reIS only ever opens the
-         system editor to ADD an event the student confirms ("Do kalendáře"); it
-         never reads the calendar, so the read permission is removed. WRITE stays:
-         the plugin asks for it before opening the editor on Android. -->
-    <uses-permission android:name="android.permission.READ_CALENDAR" tools:node="remove" />
 </manifest>

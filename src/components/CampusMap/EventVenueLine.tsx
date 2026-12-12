@@ -22,8 +22,9 @@ const VENUE_LINK = 'flex items-center gap-1.5 text-sm font-bold text-[var(--tone
  * `onShowMap` brings the map on screen after a venue is focused on it. The
  * map's own card needs none, the map is already there; a card shown over the
  * calendar (RE-006) does, or the tap would move a map nobody sees. On that
- * card a place in town shows the event on reIS's map too, and only the arrow
- * beside it goes to Maps (Dominik, 10. 12.).
+ * card a place in town shows the event on reIS's map too (Dominik, 10. 12.),
+ * and nothing on it leaves for Maps: the map comes first, and its own card
+ * has the one "Otevřít v mapách" button (Dominik, 12. 12.).
  */
 export function EventVenueLine({ event, onShowMap }: { event: MapEvent; onShowMap?: () => void }) {
   const focusRoom = useAppStore((s) => s.focusRoomByCode);
@@ -72,37 +73,38 @@ export function EventVenueLine({ event, onShowMap }: { event: MapEvent; onShowMa
       <MapPin size={13} className="shrink-0" /> {building.label}
     </button>
   ) : event.coord && onShowMap ? (
-    // Over the calendar: the name shows the pin on reIS's map, as a room does,
-    // and the arrow, a 36px target of its own, starts navigation in Maps.
-    <div className="flex items-center gap-1">
-      <button
-        className={VENUE_LINK}
-        onClick={() => {
-          focusEvent(event.id, { fly: true });
-          onShowMap();
-        }}
-      >
-        <MapPin size={13} className="shrink-0" /> {venueName ?? t('map.openInMaps')}
-      </button>
-      <EventVenueNavLink
-        coord={event.coord}
-        venueName={venueName ?? ''}
-        ariaLabel={t('map.openInMaps')}
-        className="-my-2 flex h-9 w-9 items-center justify-center rounded-full text-[var(--tone-primary)] active:bg-base-200"
-      >
-        <Navigation size={14} className="shrink-0" />
-      </EventVenueNavLink>
-    </div>
-  ) : event.coord ? (
-    // Off-campus venue on the map's own card: open it in a map app.
-    <EventVenueNavLink coord={event.coord} venueName={venueName ?? ''} className={VENUE_LINK}>
+    // Over the calendar: the name shows the pin on reIS's map, as a room does.
+    // Nothing here leaves for Maps; that is the map card's button.
+    <button
+      className={VENUE_LINK}
+      onClick={() => {
+        focusEvent(event.id, { fly: true });
+        onShowMap();
+      }}
+    >
       <MapPin size={13} className="shrink-0" /> {venueName ?? t('map.openInMaps')}
-      {/* Navigation, not ExternalLink. The ↗ is the app's mark for
-          "this leaves for a web page", and it was promising exactly
-          the wrong thing on the one control whose job is to start a
-          journey. */}
-      <Navigation size={11} className="shrink-0 opacity-40" />
-    </EventVenueNavLink>
+    </button>
+  ) : event.coord ? (
+    // On the map's own card, beside the pin: the name is only a name, and one
+    // explicit button hands the place to a maps app.
+    <>
+      {venueName && (
+        <div className="flex items-center gap-1.5 text-sm font-bold text-base-content">
+          <MapPin size={13} className="shrink-0 text-[var(--tone-primary)]" /> {venueName}
+        </div>
+      )}
+      <div className="pt-1.5">
+        <EventVenueNavLink
+          coord={event.coord}
+          venueName={venueName ?? ''}
+          className="btn btn-outline btn-sm btn-block gap-1.5"
+        >
+          {/* Navigation, not ExternalLink: the ↗ means "a web page", and this
+              starts a journey. */}
+          <Navigation size={14} className="shrink-0" aria-hidden /> {t('map.openInMaps')}
+        </EventVenueNavLink>
+      </div>
+    </>
   ) : venueName ? (
     // A name and nothing to open it with. Not reachable from the
     // composer (it will not publish without a coordinate) but rows

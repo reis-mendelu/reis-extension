@@ -475,15 +475,7 @@ export const SCHOOL_LISTING_FLOWS: Record<string, string[]> = {
 
 export const PLATFORM_PERMISSIONS = {
   /** Info.plist NS*UsageDescription keys. */
-  ios: [
-    'NSCameraUsageDescription',
-    // "Do kalendáře" on an event card (RE-005): the system's own event editor,
-    // prefilled, saved only when the student confirms it. iOS 17+ needs no
-    // permission for that editor; iOS 15–16 ask for calendar access first.
-    // Nothing is read from the calendar and nothing leaves the phone.
-    'NSCalendarsWriteOnlyAccessUsageDescription',
-    'NSCalendarsUsageDescription',
-  ],
+  ios: ['NSCameraUsageDescription'],
   /**
    * What the merged release manifest requests (app manifest + every Capacitor
    * plugin's, minus tools:node="remove"), without the android.permission. prefix.
@@ -510,9 +502,5 @@ export const PLATFORM_PERMISSIONS = {
     'RECEIVE_BOOT_COMPLETED',
     'WAKE_LOCK',
     'com.android.vending.BILLING',
-    // "Do kalendáře" (RE-005, @capacitor/calendar): the plugin asks for it before
-    // opening the system's event editor. READ_CALENDAR, which the plugin also
-    // declares, is removed in the app manifest: reIS never reads the calendar.
-    'WRITE_CALENDAR',
   ],
 };

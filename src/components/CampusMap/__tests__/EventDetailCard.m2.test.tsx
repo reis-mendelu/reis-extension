@@ -33,14 +33,23 @@ describe('the event card, as in m2', () => {
 
   // A tap on a phone leaves the hover state behind, so `hover:underline`
   // underlined the place on the phone and not in the extension.
-  it.each([
-    ['a street', ev],
-    ['a room', { ...ev, roomCode: 'Q01', coord: null }],
-  ])('shows %s in lime and bold, never underlined', (_, event) => {
-    render(<EventDetailCard event={event as MapEvent} />);
-    const venue = screen.getByText(/Orlí 36|Q01/).closest('a,button')!;
-    expect(venue.className).toContain('font-bold');
-    expect(venue.className).toContain('text-[var(--tone-primary)]');
-    expect(venue.className).not.toContain('underline');
+  it.each([['a room', { ...ev, roomCode: 'Q01', coord: null }]])(
+    'shows %s in lime and bold, never underlined',
+    (_, event) => {
+      render(<EventDetailCard event={event as MapEvent} />);
+      const venue = screen.getByText(/Orlí 36|Q01/).closest('a,button')!;
+      expect(venue.className).toContain('font-bold');
+      expect(venue.className).toContain('text-[var(--tone-primary)]');
+      expect(venue.className).not.toContain('underline');
+    }
+  );
+
+  // Dominik, 12. 12.: on the map's own card a street is a name, not a link;
+  // the "Otevřít v mapách" button is the way to Maps.
+  it('shows a street bold but as plain text', () => {
+    render(<EventDetailCard event={ev} />);
+    const name = screen.getByText(/Orlí 36/);
+    expect(name.closest('a,button')).toBeNull();
+    expect(name.className).toContain('font-bold');
   });
 });

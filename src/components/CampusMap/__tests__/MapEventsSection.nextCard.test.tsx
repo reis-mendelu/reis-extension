@@ -60,10 +60,9 @@ describe('the "Nejbližší" card', () => {
     expect(screen.getAllByText('Workshop EY')).toHaveLength(1);
   });
 
-  it('offers "Do kalendáře"', () => {
+  it('has no "Do kalendáře": the event is already in the reIS calendar', () => {
     render(<MapEventsSection />);
-    const add = within(card()).getByRole('link', { name: 'Do kalendáře' });
-    expect(add.getAttribute('href')).toContain('calendar.google.com');
+    expect(within(card()).queryByRole('link', { name: 'Do kalendáře' })).toBeNull();
   });
 
   it('opens the event like a row does, and counts it as a map view', async () => {

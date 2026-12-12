@@ -50,14 +50,15 @@ describe('the venue line of an event card', () => {
   it('a place in town opens navigation, even with a stale building code', () => {
     render(<EventVenueLine event={{ ...ev, venueKind: 'offcampus', location: 'Bar' }} />);
     expect(screen.queryByRole('button')).toBeNull();
-    expect(screen.getByRole('link', { name: /Bar/ }).getAttribute('href')).toContain(
+    expect(screen.getByRole('link', { name: /Otevřít v mapách/ }).getAttribute('href')).toContain(
       'google.com/maps'
     );
   });
 
   it('a building the map does not know falls back to its pin', () => {
     render(<EventVenueLine event={{ ...ev, buildingCode: 'W' }} />);
-    expect(screen.getByRole('link', { name: /Budova Q/ })).toBeTruthy();
+    expect(screen.getByText(/Budova Q/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /Otevřít v mapách/ })).toBeTruthy();
   });
 });
 

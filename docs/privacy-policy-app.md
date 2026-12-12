@@ -164,10 +164,6 @@ briefly, which come with the same notifications library; Wi-Fi state, only for
 optional one-tap eduroam, where Android's own dialog saves the network.
 Google Play Billing (`com.android.vending.BILLING`), only so you can buy the
 supporter badge; it asks you for nothing, and Play's own sheet takes the payment.
-Writing to the calendar (`WRITE_CALENDAR`), only when you tap "Do kalendáře"
-on a society event: Android asks you first, then its own calendar editor opens
-with the event filled in and saves it only if you confirm. reIS never reads
-your calendar (the read permission is removed) and sends nothing about it.
 
 **Android background check:** at most every 15 minutes (less often when the
 phone saves battery), while reIS is closed and the phone is online, the app asks IS Mendelu — with the sign-in you already gave
@@ -179,10 +175,7 @@ signing out, stops it.
 **iOS:** the camera, only if you choose to take a photo — to attach to a problem
 report, where the photo goes into the report form like any other picture, or, on
 an iPad, to put on a page of your notes, where it stays on the device with your
-ink. iOS asks you first. The calendar, only when you tap "Do kalendáře" on a
-society event: the system's own editor opens with the event filled in and saves
-it only if you confirm; on iOS 17 and later that needs no permission, earlier
-versions ask first. reIS never reads your calendar. Notifications, for the same Novinky news and exam
+ink. iOS asks you first. Notifications, for the same Novinky news and exam
 reminders as on Android, asked once you are registered for an exam.
 
 Notifications are made on the phone from what reIS already has there; nothing
