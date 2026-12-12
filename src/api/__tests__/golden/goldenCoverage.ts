@@ -25,6 +25,7 @@ export const NOT_MENDELU_IS: Record<string, string> = {
   'src/test/fixtures/protected-aes256.pdf': 'a PDF, not a page',
   'src/test/fixtures/q39Plan.ts': 'map rooms, not a page',
   'src/test/fixtures/sklubVenueRow.ts': 'a Supabase venue row, not a page',
+  'src/test/fixtures/designLabVenueRow.ts': 'a Supabase venue row, not a page',
 };
 
 /** A repo-relative path with `/` separators, whatever the OS (Windows' `relative` gives `\\`). */

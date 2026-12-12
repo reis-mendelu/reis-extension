@@ -1,5 +1,6 @@
 import { useAppStore } from '../../store/useAppStore';
 import { useWideViewport } from '../../hooks/ui/useWideViewport';
+import { useVenueSignal } from '../../hooks/useVenueSignal';
 import { VenueHeader } from './VenueHeader';
 import { VenueMenu, VenueMenuPage } from './VenueMenu';
 import { VenueEvents, VenueLunch, VenuePhotos } from './VenueSections';
@@ -26,6 +27,9 @@ export function VenueCard({
   const now = useAppStore((s) => s.now);
   const sectionId = useAppStore((s) => s.venueMenuSection);
   const wide = useWideViewport();
+  // Shown, on every surface that opens a venue: the denominator of the venue's
+  // menu and link counts, and what its operator is told (data/venueSignals.ts).
+  useVenueSignal(pin.id, 'card');
   const frame = flush ? '' : 'overflow-hidden rounded-lg border border-base-300 bg-base-100';
 
   if (!wide && sectionId && venue.menu.some((m) => m.id === sectionId)) {

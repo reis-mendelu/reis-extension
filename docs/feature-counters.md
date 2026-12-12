@@ -33,3 +33,17 @@ especially a partner (EY's "Cesta s EY" in Stáže is the worked example, #721).
   right-click, which only opens the context menu.
 - The admin panel shows "under 5" for a count below its floor, so a young
   counter looks empty; that is the floor, not a bug.
+
+## Venues on the map
+
+S-klub Pixie and Design Lab MENDELU (the `venues` table) count four things each,
+under labels of their own so each venue can be told its number: the card shown,
+a menu category tapped, directions or Instagram tapped, and (S-klub only) its
+Jídelníček tab shown. `src/data/venueSignals.ts` maps a venue id to its labels;
+`VenueCard`, `VenueHeader`, `VenueMenuTab` and `setVenueMenuSection` do the
+counting, so all three surfaces (phone sheet, iPad rail, extension panel) are
+covered by one call each (`venueSignals.test.ts` pins it).
+
+**A new venue** needs, in the same PR: its `venue_<id>_card|menu|link` labels in
+`FEATURE_SIGNALS`, a migration widening the whitelist, a row in `VENUE_SIGNALS`,
+the admin labels, and the label names in the "Venue opened" disclosure.
