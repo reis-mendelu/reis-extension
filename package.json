@@ -89,7 +89,7 @@
     "@capacitor/local-notifications": "^8.3.1",
     "@capacitor/preferences": "^8.0.1",
     "@capacitor/share": "^8.0.3",
-    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
     "@capawesome/capacitor-app-update": "^8.1.1",
     "@capgo/capacitor-inappbrowser": "^8.27.9",
     "@capgo/native-purchases": "8.11.2",
